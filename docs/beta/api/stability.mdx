@@ -19,9 +19,9 @@ Lifecycle status of every endpoint exposed on the **beta** tier. Anything not li
 
 | Status | Endpoints |
 | --- | --- |
-| General availability | 72 |
+| General availability | 298 |
 | Early Access | 0 |
-| Deprecated | 0 |
+| Deprecated | 2 |
 
 _Counts cover the **beta** tier. Switch tiers from the navbar to see the equivalent stability map for another release surface._
 
@@ -33,4 +33,7 @@ _No endpoints currently in Early Access on this tier._
 
 ### Deprecated
 
-_No endpoints currently marked deprecated on this tier._
+| Endpoint | Method | Tag |
+| --- | --- | --- |
+| [Get medical settings notifications consent](/beta/api/high-level/slim-user/slim-user-controller-get-medical-settings-notifications-consent-v-1) | `GET` `/v1/slim/user/medical-settings-notifications-consent` | Slim/User |
+| [Update medical settings notifications consent](/beta/api/high-level/slim-user/slim-user-controller-update-medical-settings-notifications-consent-v-1) | `POST` `/v1/slim/user/medical-settings-notifications-consent` | Slim/User |

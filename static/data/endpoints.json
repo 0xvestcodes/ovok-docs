@@ -1,5 +1,19 @@
 [
   {
+    "method": "GET",
+    "path": "/accounts",
+    "summary": "Fetch data of existing accounts",
+    "description": "Get all user accounts within a project",
+    "tag": "Accounts",
+    "operationId": "AccountsController_getAllAccountsOfProject",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
     "method": "POST",
     "path": "/auth/b2b/login",
     "summary": "Login",
@@ -9,7 +23,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "jHoS!CL3JJOyXrVW",
+      "password": "K[6zO,PitA};LHKJ",
       "clientId": "a703da46-ec97-a84a-4573-c50634706367",
       "tenantId": "f6f4da8d-93e8-8a08-220e-03b7810451d3"
     },
@@ -29,7 +43,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "jHoS!CL3JJOyXrVW",
+      "password": "K[6zO,PitA};LHKJ",
       "name": "Max",
       "surname": "Mustermann",
       "tenantId": "79762310-6da9-48e3-f18a-8ae1f4a6dc25",
@@ -43,6 +57,98 @@
   },
   {
     "method": "POST",
+    "path": "/auth/b2b/social/google",
+    "summary": "Authenticate with Google",
+    "description": "This API endpoint allows users to authenticate with Google.",
+    "tag": "Authentication - B2B",
+    "operationId": "AuthB2BSocialController_socialGoogle",
+    "parameters": [
+      {
+        "name": "clientId",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "tenantId",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "idToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk",
+      "access_token": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk",
+      "expires_in": 3600,
+      "scope": "openid",
+      "token_type": "bearer"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/auth/b2b/social/apple",
+    "summary": "Authenticate with Apple",
+    "description": "This API endpoint allows users to authenticate with Apple.",
+    "tag": "Authentication - B2B",
+    "operationId": "AuthB2BSocialController_socialApple",
+    "parameters": [
+      {
+        "name": "clientId",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "tenantId",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "identityToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk",
+      "realUserStatus": 1,
+      "authorizationCode": "hfdwe58hgsj734jh358j632gi954g.0.wfgsfv.krsvEREWF_WRFCVsrbc",
+      "state": null,
+      "fullName": {
+        "namePrefix": "Dr.",
+        "givenName": "Max",
+        "familyName": "Mustermann",
+        "nickname": "Maxi",
+        "middleName": "John",
+        "nameSuffix": "Esq."
+      },
+      "user": "834456.54ltk5mn78n23jrki7k76564edkl64l12qe.3790",
+      "email": "max.mustermann@example.com"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/v2/auth/change-password",
+    "summary": "Change user password",
+    "description": "This API is used to change the password of a user.",
+    "tag": "Authentication",
+    "operationId": "AuthChangePasswordController_changePassword_v2",
+    "parameters": [],
+    "bodyExample": {
+      "oldPassword": "string",
+      "newPassword": "string"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
     "path": "/auth/refresh-token",
     "summary": "Refresh access token",
     "description": "By making a POST request to this endpoint you can refresh the access token, ensuring uninterrupted access to protected resources.",
@@ -50,7 +156,7 @@
     "operationId": "AuthController_refreshToken",
     "parameters": [],
     "bodyExample": {
-      "refresh_token": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3ODY1Mzk1NDUsImV4cCI6MTc4NjU0MzE0NX0.T0GYJuvDTNAPEOJOvr3kK13VvcERL5tY4tdzT8wFPbA"
+      "refresh_token": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk"
     },
     "deprecated": false,
     "availableIn": [
@@ -116,7 +222,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "jHoS!CL3JJOyXrVW",
+      "password": "K[6zO,PitA};LHKJ",
       "clientId": "c3499c27-2973-0a7f-807e-fb8676a92dcb"
     },
     "deprecated": false,
@@ -150,7 +256,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "jHoS!CL3JJOyXrVW",
+      "password": "K[6zO,PitA};LHKJ",
       "clientId": "c3499c27-2973-0a7f-807e-fb8676a92dcb",
       "name": "Max",
       "surname": "Mustermann"
@@ -158,6 +264,42 @@
     "deprecated": false,
     "availableIn": [
       "alpha",
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v2/auth/reset-password",
+    "summary": "Send reset password email",
+    "description": "The Reset Password API endpoint allows a user to reset their password.",
+    "tag": "Reset Password",
+    "operationId": "AuthResetPasswordController_resetPassword_v2",
+    "parameters": [],
+    "bodyExample": {
+      "email": "string",
+      "clientId": "string",
+      "type": "Patient"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v2/auth/reset-password/process",
+    "summary": "Reset user password with the information from the email.",
+    "description": "This API is used to process the reset password request.",
+    "tag": "Reset Password",
+    "operationId": "AuthResetPasswordController_processSecurityRequest_v2",
+    "parameters": [],
+    "bodyExample": {
+      "id": "87ea5dfc-8b8e-384d-8489-79496e706390",
+      "secret": "8p9d8ry1UH",
+      "password": "K[6zO,PitA};LHKJ"
+    },
+    "deprecated": false,
+    "availableIn": [
       "beta"
     ]
   },
@@ -208,8 +350,8 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "jHoS!CL3JJOyXrVW",
-      "codeChallenge": "qEovxEcW0RWpfd5PyhlLTyVg1BVQOSdi"
+      "password": "K[6zO,PitA};LHKJ",
+      "codeChallenge": "YQ05f6LHAoGK14vtdMOzPE5Gnq7zy2cg"
     },
     "deprecated": false,
     "availableIn": [
@@ -226,8 +368,8 @@
     "operationId": "TenantPractitionerAuthController_finishLogin",
     "parameters": [],
     "bodyExample": {
-      "sessionCode": "c8CKwIJSATc3zMDRmN4DAsfrxkj9qjYb",
-      "codeVerifier": "Mgubuafp9YUfvXJOIfJGm1g9ZFTyhYnKneBJ03Qvy0nK1FDUwXsI8n5ZqcJCYxd3",
+      "sessionCode": "aL4TmSWk4n669zvV8PCZ2IJ1L0dbQsSO",
+      "codeVerifier": "QQ5SBsRMUqRXEis7PtNbcym82GaIV6YmUNk5wzG23BgRnUntANfz55sgArQkB8DQ",
       "tenantCode": "big-health-company"
     },
     "deprecated": false,
@@ -256,6 +398,26 @@
   },
   {
     "method": "POST",
+    "path": "/auth/tenant/Practitioner/register",
+    "summary": "Practitioner - Register",
+    "description": "Register a new practitioner, given PRACTITIONER_REGISTRATION_ENABLED on the project. The membership gets the project's default practitioner access policy (the text setting DEFAULT_PRACTITIONER_ACCESS_",
+    "tag": "Tenant Authentication",
+    "operationId": "TenantPractitionerAuthController_register",
+    "parameters": [],
+    "bodyExample": {
+      "email": "max.mustermann@example.com",
+      "password": "K[6zO,PitA};LHKJ",
+      "name": "Max",
+      "surname": "Mustermann",
+      "tenantCode": "big-health-company"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
     "path": "/auth/tenant/Patient/login/start",
     "summary": "Patient - Login",
     "description": "Login with email and password. Response either contains challange or MFA challenge - which is followed up by challenge as a second step as well.",
@@ -264,8 +426,8 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "jHoS!CL3JJOyXrVW",
-      "codeChallenge": "dbxCnUzpskBrYGiWbkOrXpEdns1YdmmO",
+      "password": "K[6zO,PitA};LHKJ",
+      "codeChallenge": "dvr3IHVujLw81E3mShALtLCA6poYdpjP",
       "tenantCode": "big-health-company"
     },
     "deprecated": false,
@@ -283,8 +445,8 @@
     "operationId": "TenantPatientAuthController_finishLogin",
     "parameters": [],
     "bodyExample": {
-      "sessionCode": "mas02or4R5QivLHXxixiRrQ6eIq3CWUS",
-      "codeVerifier": "e4cRJlO4hLQEwCuY6Ni1Pied4oUWHD63ktO0pkqr6oYgN2RnW8mLKw3ztavmyEO5"
+      "sessionCode": "p6xkic1x0PJ1wn3S3caemkb5x8ov1YZ7",
+      "codeVerifier": "aYSADUtdpiuaKV8z35AwCFzRoizOEeOsjNpDIzsASjBZTIJYHfUfNR8qmGOWGTqh"
     },
     "deprecated": false,
     "availableIn": [
@@ -314,13 +476,13 @@
     "method": "POST",
     "path": "/auth/tenant/Patient/register",
     "summary": "Patient - Register",
-    "description": "Register a new user.",
+    "description": "Register a new user. When the project has CLINICIAN_INVITE_ON_BUSINESS_EMAIL on and the address is a business one, no patient is created: a clinician invite is emailed and the response is `{ nextStep:",
     "tag": "Tenant Authentication",
     "operationId": "TenantPatientAuthController_register",
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "jHoS!CL3JJOyXrVW",
+      "password": "K[6zO,PitA};LHKJ",
       "name": "Max",
       "surname": "Mustermann",
       "tenantCode": "big-health-company"
@@ -328,6 +490,34 @@
     "deprecated": false,
     "availableIn": [
       "alpha",
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/email/templates",
+    "summary": "GET /email/templates",
+    "description": "",
+    "tag": "Email",
+    "operationId": "EmailController_getTemplates",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/email/templates",
+    "summary": "List the email templates and their params",
+    "description": "Every email template a project can map in its email ConceptMap: who receives it (`audience`), every param it receives with its type and whether it can be null, a full example, and how each provider re",
+    "tag": "Email",
+    "operationId": "emailTemplatesList",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
       "beta"
     ]
   },
@@ -369,6 +559,506 @@
     ]
   },
   {
+    "method": "GET",
+    "path": "/v1/slim/policy",
+    "summary": "List access policies",
+    "description": "Retrieves access policies with optional filtering.",
+    "tag": "Slim/Policy",
+    "operationId": "SlimRoleController_getPolicies_v1",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "projectId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "profile",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/policy",
+    "summary": "Create access policy",
+    "description": "Creates a new access policy.",
+    "tag": "Slim/Policy",
+    "operationId": "SlimRoleController_createPolicy_v1",
+    "parameters": [],
+    "bodyExample": {
+      "policy": {
+        "resourceType": "AccessPolicy",
+        "name": "Policy 1",
+        "resource": [
+          {
+            "resourceType": "Patient",
+            "interaction": [
+              "read",
+              "create",
+              "update",
+              "delete",
+              "search",
+              "history",
+              "vread"
+            ]
+          }
+        ]
+      },
+      "members": [
+        {
+          "reference": "Patient/1",
+          "display": "John Doe"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/policy/{id}",
+    "summary": "Get access policy",
+    "description": "# Get Access Policy by ID",
+    "tag": "Slim/Policy",
+    "operationId": "SlimRoleController_getPolicy_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/policy/{id}",
+    "summary": "Update access policy",
+    "description": "Updates an existing access policy.",
+    "tag": "Slim/Policy",
+    "operationId": "SlimRoleController_updatePolicy_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "policy": {
+        "resourceType": "AccessPolicy",
+        "name": "Policy 1",
+        "resource": [
+          {
+            "resourceType": "Patient",
+            "interaction": [
+              "read",
+              "create",
+              "update",
+              "delete",
+              "search",
+              "history",
+              "vread"
+            ]
+          }
+        ]
+      },
+      "members": [
+        {
+          "reference": "Patient/1",
+          "display": "John Doe"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/policy/{id}",
+    "summary": "Delete access policy",
+    "description": "Deletes an access policy.",
+    "tag": "Slim/Policy",
+    "operationId": "SlimRoleController_deletePolicy_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sub-project/access-policy/drift",
+    "summary": "AccessPolicy drift in your child projects",
+    "description": "Compares each direct child project's AccessPolicies with the caller's own, by name, on compartment, resource and ipAccessRule. `missing`: the child has no copy. `changed`: the child's copy differs. `o",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_accessPolicyDrift[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/internal/sub-project/access-policy/drift",
+    "summary": "AccessPolicy drift in your child projects",
+    "description": "Compares each direct child project's AccessPolicies with the caller's own, by name, on compartment, resource and ipAccessRule. `missing`: the child has no copy. `changed`: the child's copy differs. `o",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_accessPolicyDrift[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/sub-project/access-policy/drift",
+    "summary": "AccessPolicy drift in your child projects",
+    "description": "Compares each direct child project's AccessPolicies with the caller's own, by name, on compartment, resource and ipAccessRule. `missing`: the child has no copy. `changed`: the child's copy differs. `o",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_accessPolicyDrift[2]_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/internal/sub-project/access-policy/drift",
+    "summary": "AccessPolicy drift in your child projects",
+    "description": "Compares each direct child project's AccessPolicies with the caller's own, by name, on compartment, resource and ipAccessRule. `missing`: the child has no copy. `changed`: the child's copy differs. `o",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_accessPolicyDrift[3]_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sub-project/access-policy/reconcile",
+    "summary": "Repair AccessPolicy drift in your child projects",
+    "description": "Creates each `missing` copy and overwrites each `changed` one from the caller's policy, then answers what it found, as GET access-policy/drift would have. An `orphan` is listed and never deleted: a ch",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_reconcileAccessPolicies[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/internal/sub-project/access-policy/reconcile",
+    "summary": "Repair AccessPolicy drift in your child projects",
+    "description": "Creates each `missing` copy and overwrites each `changed` one from the caller's policy, then answers what it found, as GET access-policy/drift would have. An `orphan` is listed and never deleted: a ch",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_reconcileAccessPolicies[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/sub-project/access-policy/reconcile",
+    "summary": "Repair AccessPolicy drift in your child projects",
+    "description": "Creates each `missing` copy and overwrites each `changed` one from the caller's policy, then answers what it found, as GET access-policy/drift would have. An `orphan` is listed and never deleted: a ch",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_reconcileAccessPolicies[2]_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/internal/sub-project/access-policy/reconcile",
+    "summary": "Repair AccessPolicy drift in your child projects",
+    "description": "Creates each `missing` copy and overwrites each `changed` one from the caller's policy, then answers what it found, as GET access-policy/drift would have. An `orphan` is listed and never deleted: a ch",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_reconcileAccessPolicies[3]_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sub-project",
+    "summary": "Create a sub tenant",
+    "description": "You can create a sub tenant as admin, and the admin user will join the sub tenant as a practitioner.",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_createSubTenant[0]",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Actimi"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sub-project",
+    "summary": "List project relationships",
+    "description": "You can list all project relationships as admin.",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_getProjectRelationships[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/internal/sub-project",
+    "summary": "Create a sub tenant",
+    "description": "You can create a sub tenant as admin, and the admin user will join the sub tenant as a practitioner.",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_createSubTenant[1]",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Actimi"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/internal/sub-project",
+    "summary": "List project relationships",
+    "description": "You can list all project relationships as admin.",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_getProjectRelationships[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/sub-project",
+    "summary": "Create a sub tenant",
+    "description": "You can create a sub tenant as admin, and the admin user will join the sub tenant as a practitioner.",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_createSubTenant[2]_v1",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Actimi"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/sub-project",
+    "summary": "List project relationships",
+    "description": "You can list all project relationships as admin.",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_getProjectRelationships[2]_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/internal/sub-project",
+    "summary": "Create a sub tenant",
+    "description": "You can create a sub tenant as admin, and the admin user will join the sub tenant as a practitioner.",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_createSubTenant[3]_v1",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Actimi"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/internal/sub-project",
+    "summary": "List project relationships",
+    "description": "You can list all project relationships as admin.",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_getProjectRelationships[3]_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/sub-project/{subProjectId}",
+    "summary": "Delete a sub tenant",
+    "description": "You can delete a sub tenant as admin. A project that still holds a Patient, Device or Location, or is the parent of another project, is refused with a 409 naming the count per type and the child proje",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_deleteSubTenant[0]",
+    "parameters": [
+      {
+        "name": "subProjectId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/internal/sub-project/{subProjectId}",
+    "summary": "Delete a sub tenant",
+    "description": "You can delete a sub tenant as admin. A project that still holds a Patient, Device or Location, or is the parent of another project, is refused with a 409 naming the count per type and the child proje",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_deleteSubTenant[1]",
+    "parameters": [
+      {
+        "name": "subProjectId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/sub-project/{subProjectId}",
+    "summary": "Delete a sub tenant",
+    "description": "You can delete a sub tenant as admin. A project that still holds a Patient, Device or Location, or is the parent of another project, is refused with a 409 naming the count per type and the child proje",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_deleteSubTenant[2]_v1",
+    "parameters": [
+      {
+        "name": "subProjectId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/internal/sub-project/{subProjectId}",
+    "summary": "Delete a sub tenant",
+    "description": "You can delete a sub tenant as admin. A project that still holds a Patient, Device or Location, or is the parent of another project, is refused with a 409 naming the count per type and the child proje",
+    "tag": "Sub Project",
+    "operationId": "SubProjectController_deleteSubTenant[3]_v1",
+    "parameters": [
+      {
+        "name": "subProjectId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
     "method": "POST",
     "path": "/organizations/code/email",
     "summary": "Receive Organization Codes",
@@ -402,61 +1092,61 @@
   },
   {
     "method": "GET",
-    "path": "/partner/health-check",
-    "summary": "GET /partner/health-check",
-    "description": "",
-    "tag": "Partner",
-    "operationId": "PartnerController_healthCheck[0]",
+    "path": "/v1/project/settings",
+    "summary": "Get current project settings",
+    "description": "Returns the current project's ProjectSettingKey booleans. Reads FHIR Project.setting[] entries by name and projects them as the full record, defaulting missing keys to false so the console always rece",
+    "tag": "Projects",
+    "operationId": "projectSettingsGetCurrent",
     "parameters": [],
     "bodyExample": null,
     "deprecated": false,
     "availableIn": [
-      "alpha",
       "beta"
     ]
   },
   {
-    "method": "GET",
-    "path": "/v1/partner/health-check",
-    "summary": "GET /v1/partner/health-check",
-    "description": "",
-    "tag": "Partner",
-    "operationId": "PartnerController_healthCheck[1]_v1",
-    "parameters": [],
-    "bodyExample": null,
+    "method": "PUT",
+    "path": "/v1/project/settings/{key}",
+    "summary": "Update a project setting",
+    "description": "Upserts a single ProjectSettingKey on the current project's FHIR Project.setting[] array (preserves all unrelated entries). Uses optimistic concurrency via meta.versionId — returns 409 on conflict. An",
+    "tag": "Projects",
+    "operationId": "projectSettingsUpdate",
+    "parameters": [
+      {
+        "name": "key",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "enabled": true
+    },
     "deprecated": false,
     "availableIn": [
-      "alpha",
       "beta"
     ]
   },
   {
-    "method": "GET",
-    "path": "/v2/partner/health-check",
-    "summary": "GET /v2/partner/health-check",
-    "description": "",
-    "tag": "Partner",
-    "operationId": "PartnerController_healthCheck[2]_v2",
-    "parameters": [],
-    "bodyExample": null,
+    "method": "PUT",
+    "path": "/v1/project/settings/values/{key}",
+    "summary": "Update a project text setting",
+    "description": "Sets a single ProjectTextSettingKey on the current project's FHIR Project.setting[] array, or removes it when value is null (preserves all unrelated entries). App URLs are https URLs on any host (http",
+    "tag": "Projects",
+    "operationId": "projectSettingsUpdateValue",
+    "parameters": [
+      {
+        "name": "key",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "value": "https://app.example.com"
+    },
     "deprecated": false,
     "availableIn": [
-      "alpha",
-      "beta"
-    ]
-  },
-  {
-    "method": "GET",
-    "path": "/v3/partner/health-check",
-    "summary": "GET /v3/partner/health-check",
-    "description": "",
-    "tag": "Partner",
-    "operationId": "PartnerController_healthCheck[3]_v3",
-    "parameters": [],
-    "bodyExample": null,
-    "deprecated": false,
-    "availableIn": [
-      "alpha",
       "beta"
     ]
   },
@@ -480,6 +1170,1570 @@
     "deprecated": false,
     "availableIn": [
       "alpha",
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/project/users",
+    "summary": "List current project users",
+    "description": "List practitioner memberships for the current project.",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_getCurrentProjectUsers_v1",
+    "parameters": [
+      {
+        "name": "profileType",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "accessPolicyId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "profileId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "userId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/project/child",
+    "summary": "Create a child project",
+    "description": "You can create a child project as admin, and the admin user will join the child project as a practitioner. The parent project MUST already hold at least one AccessPolicy, because the child is provisio",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_createChildProject_v1",
+    "parameters": [],
+    "bodyExample": {
+      "id": "f6f4da8d-93e8-8a08-220e-03b7810451d3",
+      "name": "Actimi",
+      "contact": [
+        {
+          "telecom": [
+            {
+              "system": "email",
+              "use": "work",
+              "value": "info@actimi.com"
+            }
+          ],
+          "gender": "male",
+          "name": {
+            "use": "official",
+            "given": [
+              "John"
+            ],
+            "family": "Doe"
+          },
+          "address": {
+            "line": [
+              "123 Main St"
+            ],
+            "city": "Anytown",
+            "state": "NY",
+            "postalCode": "12345",
+            "country": "USA"
+          }
+        }
+      ],
+      "address": [
+        {
+          "line": [
+            "123 Main St"
+          ],
+          "city": "Anytown",
+          "state": "NY",
+          "postalCode": "12345",
+          "country": "USA"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/project/child",
+    "summary": "List child project relationships",
+    "description": "You can list all child project relationships as admin.",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_getChildProjectRelationships_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v2/slim/project/child",
+    "summary": "List child project relationships",
+    "description": "You can list all child project relationships as admin.",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_getChildProjectsRelationships_v2",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/project/child/{subProjectId}",
+    "summary": "Delete a child project",
+    "description": "You can delete a child project as admin. A project that still holds a Patient, Device or Location, or is the parent of another project, is refused with a 409 naming the count per type and the child pr",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_deleteChildProject_v1",
+    "parameters": [
+      {
+        "name": "subProjectId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/project/{id}/users",
+    "summary": "List project users",
+    "description": "List practitioner memberships for a specific project as an administrator.",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_getProjectUsers_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "profileType",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "accessPolicyId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "profileId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "userId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/project/{id}/device-counts",
+    "summary": "Get project device counts",
+    "description": "Return device summary counts for a project.",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_getProjectDeviceCounts_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/project/{id}/patient-counts",
+    "summary": "Get project patient counts",
+    "description": "Return resident summary counts for a project.",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_getProjectPatientCounts_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/project/{id}",
+    "summary": "Update a project",
+    "description": "You can update a project as admin.",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_updateProject_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "id": "f6f4da8d-93e8-8a08-220e-03b7810451d3",
+      "name": "Actimi",
+      "contact": [
+        {
+          "telecom": [
+            {
+              "system": "email",
+              "use": "work",
+              "value": "info@actimi.com"
+            }
+          ],
+          "gender": "male",
+          "name": {
+            "use": "official",
+            "given": [
+              "John"
+            ],
+            "family": "Doe"
+          },
+          "address": {
+            "line": [
+              "123 Main St"
+            ],
+            "city": "Anytown",
+            "state": "NY",
+            "postalCode": "12345",
+            "country": "USA"
+          }
+        }
+      ],
+      "address": [
+        {
+          "line": [
+            "123 Main St"
+          ],
+          "city": "Anytown",
+          "state": "NY",
+          "postalCode": "12345",
+          "country": "USA"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/project/{id}",
+    "summary": "Get a project",
+    "description": "You can get a project as admin.",
+    "tag": "Slim/Project",
+    "operationId": "SlimProjectController_getProject_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/threshold",
+    "summary": "Get current threshold",
+    "description": "Retrieves the current threshold configuration for the project.",
+    "tag": "Slim/Threshold",
+    "operationId": "SlimThresholdController_query_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/threshold",
+    "summary": "Update threshold",
+    "description": "Updates the threshold configuration for the project.",
+    "tag": "Slim/Threshold",
+    "operationId": "SlimThresholdController_create_v1",
+    "parameters": [],
+    "bodyExample": {
+      "id": "123",
+      "date": {},
+      "metrics": {
+        "heartRate": {
+          "unit": "bpm",
+          "thresholds": {
+            "type": "relative",
+            "values": {
+              "min": 60,
+              "max": 100
+            }
+          }
+        },
+        "respiratoryRate": {
+          "unit": "bpm",
+          "thresholds": {
+            "type": "absolute",
+            "values": {
+              "min": 60,
+              "max": 100
+            }
+          }
+        },
+        "durationOfOutOfBed": {
+          "unit": "min",
+          "thresholds": {
+            "type": "absolute",
+            "values": {
+              "min": 60,
+              "max": 100
+            }
+          }
+        }
+      }
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/threshold/patient/{patientId}",
+    "summary": "Get patient effective threshold",
+    "description": "# Get Patient Effective Threshold",
+    "tag": "Slim/Threshold/Patient",
+    "operationId": "SlimPatientThresholdController_getPatientThreshold_v1",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/threshold/patient/{patientId}",
+    "summary": "Update patient threshold",
+    "description": "# Update Patient Threshold",
+    "tag": "Slim/Threshold/Patient",
+    "operationId": "SlimPatientThresholdController_updatePatientThreshold_v1",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "id": "123",
+      "patientId": "patient-123",
+      "date": {},
+      "settings": {
+        "heartRate": {
+          "mode": "patient",
+          "enabled": true,
+          "absolute": {
+            "enabled": true,
+            "min": 60,
+            "max": 100
+          }
+        },
+        "respiratoryRate": {
+          "mode": "organization",
+          "enabled": false,
+          "absolute": {
+            "enabled": false,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v2/slim/threshold",
+    "summary": "Get current org threshold (v2)",
+    "description": "Retrieves the current org threshold configuration in the v2 contract.",
+    "tag": "Slim/Threshold/v2",
+    "operationId": "SlimThresholdV2Controller_query",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v2/slim/threshold",
+    "summary": "Update org threshold (v2)",
+    "description": "Updates the org threshold in the v2 contract. `mode` is required on",
+    "tag": "Slim/Threshold/v2",
+    "operationId": "SlimThresholdV2Controller_update",
+    "parameters": [],
+    "bodyExample": {
+      "settings": {
+        "heartRate": {
+          "mode": "organization",
+          "enabled": true,
+          "min": 55,
+          "max": 110
+        },
+        "respiratoryRate": {
+          "mode": "baseline",
+          "enabled": true,
+          "deviationPercent": 20
+        },
+        "outOfBed": {
+          "mode": "organization",
+          "enabled": true,
+          "maxDurationSeconds": 900
+        },
+        "bedTimePeriod": {
+          "mode": "organization",
+          "start": "22:00:00",
+          "end": "06:00:00"
+        },
+        "oxygenSaturation": {
+          "mode": "organization",
+          "enabled": true,
+          "min": 92,
+          "max": null
+        }
+      },
+      "ranges": {
+        "heartRate": {
+          "min": 40,
+          "max": 220
+        }
+      }
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v2/slim/threshold/patient/{patientId}",
+    "summary": "Get patient effective threshold (v2)",
+    "description": "Retrieves the effective patient threshold for a resident in the v2",
+    "tag": "Slim/Threshold/Patient/v2",
+    "operationId": "SlimPatientThresholdV2Controller_getPatientThreshold",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v2/slim/threshold/patient/{patientId}",
+    "summary": "Update patient threshold (v2)",
+    "description": "Updates the patient threshold in the v2 contract. `mode` is required on",
+    "tag": "Slim/Threshold/Patient/v2",
+    "operationId": "SlimPatientThresholdV2Controller_updatePatientThreshold",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "settings": {
+        "heartRate": {
+          "mode": "patient",
+          "enabled": true,
+          "min": 60,
+          "max": 100
+        },
+        "respiratoryRate": {
+          "mode": "organization"
+        },
+        "outOfBed": {
+          "mode": "patient",
+          "enabled": true,
+          "maxDurationSeconds": 1200,
+          "deviationPercent": 50
+        },
+        "bedTimePeriod": {
+          "mode": "organization"
+        }
+      }
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/threshold/patient/{patientId}/vitals",
+    "summary": "Get patient vital thresholds",
+    "description": "The thresholds Signals holds for this resident on vitals other than heart rate, respiratory rate, out-of-bed and sleep, which the `/v1/slim/threshold` and `/v2/slim/threshold` routes own.",
+    "tag": "Slim/Threshold/Patient",
+    "operationId": "SlimVitalThresholdController_getVitalThresholds_v1",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/threshold/patient/{patientId}/vitals/{code}",
+    "summary": "Set a patient vital threshold",
+    "description": "Replaces the Signals trigger for one vital code on this resident. Codes the `/v1/slim/threshold` and `/v2/slim/threshold` routes own are refused.",
+    "tag": "Slim/Threshold/Patient",
+    "operationId": "SlimVitalThresholdController_setVitalThreshold_v1",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "code",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "min": 0,
+      "max": 0
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/threshold/patient/{patientId}/vitals/{code}",
+    "summary": "Remove a patient vital threshold",
+    "description": "Deletes the Signals trigger for one vital code on this resident, so that code no longer alerts.",
+    "tag": "Slim/Threshold/Patient",
+    "operationId": "SlimVitalThresholdController_removeVitalThreshold_v1",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "code",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/change-history",
+    "summary": "List change history",
+    "description": "Returns a paginated list of audit rows showing every user-initiated change across the platform — threshold updates, location changes, resident status changes, and resource creations.",
+    "tag": "Slim/Change History",
+    "operationId": "SlimAuditController_listChangeHistory_v1",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "types",
+        "in": "query",
+        "required": false,
+        "type": null
+      },
+      {
+        "name": "scope",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "userId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "residentId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "deviceId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "locationId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "zoneId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/signals/observations",
+    "summary": "List Signals-landed observations",
+    "description": "Returns Observations landed on this project via the Signals webhook. Filtered server-side to identifier.system starting with `https://signals.actimi.com`. Optional filters: patient, code (LOINC), _sin",
+    "tag": "Signals",
+    "operationId": "SignalsObservationsController_list_v1",
+    "parameters": [
+      {
+        "name": "patient",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "code",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "_since",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "_count",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/signals/config/unconfirmed",
+    "summary": "Residents whose limits Signals has not confirmed",
+    "description": "Residents of the caller's project whose latest heart-rate / respiratory-rate push Signals did not confirm. `count` is how many are flagged; `residents` lists up to 200 of them, oldest first. Nothing r",
+    "tag": "Signals",
+    "operationId": "SignalsConfigController_unconfirmed",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/signals/config/unconfirmed/repush",
+    "summary": "Re-push the residents whose limits Signals has not confirmed",
+    "description": "Re-pushes the residents GET unconfirmed lists (up to 200 per call, oldest first), each from their own stored threshold, and waits for Signals to confirm. `unconfirmed` is how many are still not confir",
+    "tag": "Signals",
+    "operationId": "SignalsConfigController_repushUnconfirmed",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/signals/config/undeliverable",
+    "summary": "Residents whose Signals alerts cannot be delivered",
+    "description": "Residents of the caller's project enrolled in Signals without a working subscriber association: Signals evaluates their heart and breathing rate but sends no alert, so no notification ever appears. `c",
+    "tag": "Signals",
+    "operationId": "SignalsConfigController_undeliverable",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/signals/config/undeliverable/repair",
+    "summary": "Re-establish Signals alert delivery for residents",
+    "description": "Re-associates residents with the Signals submitter and subscriber (idempotent). With no body, it repairs the residents GET undeliverable lists. With `patientIds` (up to 200), it repairs those resident",
+    "tag": "Signals",
+    "operationId": "SignalsConfigController_repairUndeliverable",
+    "parameters": [],
+    "bodyExample": {
+      "patientIds": [
+        "string"
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/signals/config/coverage",
+    "summary": "How many Signals triggers carry the project stamp",
+    "description": "Proxies GET /api/trigger/coverage for the caller's own project; `project` may be omitted, and naming any other project is refused with 403. Pass the same `type` and `codes` an org-wide push would use ",
+    "tag": "Signals",
+    "operationId": "SignalsConfigController_coverage",
+    "parameters": [
+      {
+        "name": "type",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "codes",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/query",
+    "summary": "Query devices with telemetry (compatibility)",
+    "description": "Compatibility route for legacy query clients. Prefer the focused `/v1/slim/device` and `/v1/slim/patient` route families for new integrations.",
+    "tag": "Slim/Query",
+    "operationId": "SlimQueryController_query_v1",
+    "parameters": [
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "deviceId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "project",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "effectiveSleepStatus",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "organization",
+        "in": "query",
+        "required": false,
+        "type": null
+      },
+      {
+        "name": "residentState",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "includeUnassigned",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "mustInclude",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "shouldInclude",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/query/telemetry",
+    "summary": "Query telemetry and alerts maps (compatibility)",
+    "description": "Compatibility route for legacy live telemetry polling. Prefer `/v1/slim/device/live/telemetry` for new integrations.",
+    "tag": "Slim/Query",
+    "operationId": "SlimQueryController_queryTelemetry_v1",
+    "parameters": [
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "deviceId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "project",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "effectiveSleepStatus",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "organization",
+        "in": "query",
+        "required": false,
+        "type": null
+      },
+      {
+        "name": "residentState",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "includeUnassigned",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "mustInclude",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "shouldInclude",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/query/patient/{id}",
+    "summary": "Query patient devices with telemetry (compatibility)",
+    "description": "Compatibility route for legacy patient vitals clients. Prefer `/v1/slim/patient/:id/current-vitals` for new integrations.",
+    "tag": "Slim/Query",
+    "operationId": "SlimQueryController_queryPatient_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "project",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/query/organization/device/count",
+    "summary": "Query organization device count (compatibility)",
+    "description": "Compatibility route for legacy zone count clients. Prefer `/v1/slim/zones/device-counts` for new integrations.",
+    "tag": "Slim/Query",
+    "operationId": "SlimQueryController_queryOrganizationCount_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/query/user",
+    "summary": "Query users (compatibility)",
+    "description": "Compatibility route for legacy current-project user queries. Prefer `/v1/slim/project/users` for new integrations.",
+    "tag": "Slim/Query",
+    "operationId": "SlimQueryController_queryUser_v1",
+    "parameters": [
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "profileType",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "project",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "accessPolicy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "profile",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "user",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/query/admin/user",
+    "summary": "Query users (Admin compatibility)",
+    "description": "Compatibility route for legacy cross-project user queries. Prefer `/v1/slim/project/:id/users` for new integrations.",
+    "tag": "Slim/Query",
+    "operationId": "SlimQueryController_queryUserAdmin_v1",
+    "parameters": [
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "profileType",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "project",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "accessPolicy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "profile",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "user",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/user/medical-settings-notifications-consent",
+    "summary": "Get medical settings notifications consent",
+    "description": "Deprecated: use GET /v1/me/consent/medical. Returns the current medical settings notifications consent status for the logged-in practitioner.",
+    "tag": "Slim/User",
+    "operationId": "SlimUserController_getMedicalSettingsNotificationsConsent_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": true,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/user/medical-settings-notifications-consent",
+    "summary": "Update medical settings notifications consent",
+    "description": "Deprecated: use POST /v1/me/consent/medical. Grants or withdraws the medical settings notifications consent for the logged-in practitioner. Other consents are not touched.",
+    "tag": "Slim/User",
+    "operationId": "SlimUserController_updateMedicalSettingsNotificationsConsent_v1",
+    "parameters": [],
+    "bodyExample": {
+      "medicalSettingsNotificationsConsent": true
+    },
+    "deprecated": true,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/user/terms-and-conditions-consent",
+    "summary": "Get terms and conditions consent",
+    "description": "Returns the current terms-and-conditions consent status for the logged-in practitioner. Reads false once the consent has been revoked after a terms update, until the practitioner re-accepts.",
+    "tag": "Slim/User",
+    "operationId": "SlimUserController_getTermsAndConditionsConsent_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/user/terms-and-conditions-consent",
+    "summary": "Update terms and conditions consent",
+    "description": "Accepts or withdraws the terms-and-conditions consent for the logged-in practitioner. Accepting stamps the currently published terms version; other consents are not touched.",
+    "tag": "Slim/User",
+    "operationId": "SlimUserController_updateTermsAndConditionsConsent_v1",
+    "parameters": [],
+    "bodyExample": {
+      "termsAndConditionsConsent": true
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/user/consents",
+    "summary": "Get all user consents",
+    "description": "Returns the status of every user consent for the logged-in practitioner in one response. termsAndConditionsConsent reads false once the consent has been revoked after a terms update.",
+    "tag": "Slim/User",
+    "operationId": "SlimUserController_getUserConsents_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/user/consents",
+    "summary": "Update user consents",
+    "description": "Updates one or more user consents for the logged-in practitioner. Only the fields present in the body are updated; the response always carries the resulting state of every consent.",
+    "tag": "Slim/User",
+    "operationId": "SlimUserController_updateUserConsents_v1",
+    "parameters": [],
+    "bodyExample": {
+      "medicalSettingsNotificationsConsent": true,
+      "termsAndConditionsConsent": true
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/user/support",
+    "summary": "Send support message",
+    "description": "# Send Support Message",
+    "tag": "Slim/User",
+    "operationId": "SlimUserController_support_v1",
+    "parameters": [],
+    "bodyExample": {
+      "message": "string",
+      "version": "string",
+      "environment": "string"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/user/{profileType}/{profileId}",
+    "summary": "Delete user",
+    "description": "Deletes a user from the system.",
+    "tag": "Slim/User",
+    "operationId": "SlimUserController_deleteUser_v1",
+    "parameters": [
+      {
+        "name": "profileType",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "profileId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/me/consent/legal",
+    "summary": "Get legal consent",
+    "description": "The latest legal consent of the logged-in practitioner: the terms they accepted (link and when those terms were last updated) and whether it is still active. Publishing new terms revokes it (\"tos-upda",
+    "tag": "Me/Consent",
+    "operationId": "MeConsentController_getLegalConsent_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/me/consent/legal",
+    "summary": "Accept or withdraw the terms",
+    "description": "Accepting records a legal consent on the currently published terms; withdrawing revokes it (\"withdrawn\"). Answers the resulting legal consent.",
+    "tag": "Me/Consent",
+    "operationId": "MeConsentController_updateLegalConsent_v1",
+    "parameters": [],
+    "bodyExample": {
+      "termsAndConditionsConsent": true
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/me/consent/medical",
+    "summary": "Get medical consent",
+    "description": "The medical settings notifications consent of the logged-in practitioner, null when not given. Nothing revokes it but withdrawing.",
+    "tag": "Me/Consent",
+    "operationId": "MeConsentController_getMedicalConsent_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/me/consent/medical",
+    "summary": "Give or withdraw the medical consent",
+    "description": "Grants or withdraws the medical settings notifications consent; other consents are not touched. Answers the resulting medical consent.",
+    "tag": "Me/Consent",
+    "operationId": "MeConsentController_updateMedicalConsent_v1",
+    "parameters": [],
+    "bodyExample": {
+      "medicalSettingsNotificationsConsent": true
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/public/{token}",
+    "summary": "Get a public resource",
+    "description": "Public resource access",
+    "tag": "Public Resource Access",
+    "operationId": "PublicResourceController_getPublicResource",
+    "parameters": [
+      {
+        "name": "token",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/public/{resourceType}/{id}",
+    "summary": "Change public resource token",
+    "description": "Change public resource token",
+    "tag": "Public Resource Access",
+    "operationId": "PublicResourceController_changeToken",
+    "parameters": [
+      {
+        "name": "resourceType",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/public/{resourceType}/{id}",
+    "summary": "Delete public resource token",
+    "description": "Delete public resource token",
+    "tag": "Public Resource Access",
+    "operationId": "PublicResourceController_deleteToken",
+    "parameters": [
+      {
+        "name": "resourceType",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
       "beta"
     ]
   },
@@ -701,6 +2955,163 @@
     ]
   },
   {
+    "method": "GET",
+    "path": "/v1/payment/subscription",
+    "summary": "Get current Stripe subscription",
+    "description": "Returns the current Stripe subscription for the caller's project. When STRIPE_API_KEY is unset the response is { mode: \"internal\" }. When Stripe is configured but no customer / subscription exists the",
+    "tag": "Billing",
+    "operationId": "billingGetSubscription",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/payment/invoices",
+    "summary": "List invoices",
+    "description": "Paginated invoice list. `limit` is clamped to [1, 100] (default 10). `startingAfter` is a Stripe cursor. When STRIPE_API_KEY is unset or the project has no Stripe customer the response is { mode: \"int",
+    "tag": "Billing",
+    "operationId": "billingListInvoices",
+    "parameters": [
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "startingAfter",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/payment/payment-methods",
+    "summary": "List card payment methods",
+    "description": "Card payment methods on the caller's Stripe customer. Empty array when Stripe is disabled or no customer id is on the Project.",
+    "tag": "Billing",
+    "operationId": "billingListPaymentMethods",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/payment/tiers",
+    "summary": "Get tier catalog + current tier",
+    "description": "Returns the static tier catalog and (when Stripe is configured) the caller's current tier resolved from their active subscription's product id. `currentUsage` is stubbed at 0 in S-BILL-1; S-BILL-2 wir",
+    "tag": "Billing",
+    "operationId": "billingGetTierState",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/payment/attach-plan",
+    "summary": "Attach a plan",
+    "description": "Attach a plan to the caller's project. Non-free tiers create or update the caller's Stripe subscription (with `create_prorations` on tier switches and a 14-day trial on the first CREATE per customer).",
+    "tag": "Billing",
+    "operationId": "billingAttachPlan",
+    "parameters": [],
+    "bodyExample": {
+      "tier": "free"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/payment/payment-methods/setup-intent",
+    "summary": "Create a payment-method SetupIntent",
+    "description": "Creates a Stripe SetupIntent scoped to the caller's Stripe customer and returns `{ clientSecret }`. The console feeds the client secret into `stripe.confirmCardSetup` to attach a new card without the ",
+    "tag": "Billing",
+    "operationId": "billingCreatePaymentMethodSetupIntent",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/payment/payment-methods/{id}/default",
+    "summary": "Set default payment method",
+    "description": "Sets the given payment method as the default on the caller's Stripe customer. IDOR-guarded: the payment method must belong to the caller's customer (otherwise 404). Returns the updated payment method ",
+    "tag": "Billing",
+    "operationId": "billingSetDefaultPaymentMethod",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/payment/payment-methods/{id}",
+    "summary": "Delete a payment method",
+    "description": "Detaches the given payment method from the caller's Stripe customer. IDOR-guarded: the payment method must belong to the caller's customer (otherwise 404). Returns { removed: true, id }.",
+    "tag": "Billing",
+    "operationId": "billingDeletePaymentMethod",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/payment/customer-portal",
+    "summary": "Create a Stripe Billing Portal session",
+    "description": "Creates a Stripe Billing Portal session for the caller's project and returns `{ url }`. The console redirects the user to the returned URL. `returnUrl` (optional) is where Stripe sends the user after ",
+    "tag": "Billing",
+    "operationId": "billingCreateCustomerPortalSession",
+    "parameters": [],
+    "bodyExample": {
+      "returnUrl": "string"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
     "method": "POST",
     "path": "/bots",
     "summary": "Execute a bot with request body",
@@ -719,6 +3130,661 @@
     "deprecated": false,
     "availableIn": [
       "alpha",
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/patient",
+    "summary": "List patients",
+    "description": "List project residents with backend-side patient deduplication.",
+    "tag": "Slim/Patient",
+    "operationId": "SlimPatientController_listPatients_v1",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "residentState",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "includeDischargedRecent",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "organizationId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "hasDevice",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "medicalSettings",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "bedActivitySettings",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/patient",
+    "summary": "Create patient",
+    "description": "Creates a new patient in the system.",
+    "tag": "Slim/Patient",
+    "operationId": "SlimPatientController_createPatient_v1",
+    "parameters": [],
+    "bodyExample": {
+      "name": [
+        {
+          "use": "official",
+          "given": [
+            "John"
+          ],
+          "family": "Doe"
+        }
+      ],
+      "deviceId": "123",
+      "organizationId": "456",
+      "locationId": "789",
+      "admissionDate": {}
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/patient/{id}/current-vitals",
+    "summary": "Get patient current vitals",
+    "description": "Get the current live telemetry snapshot for a patient.",
+    "tag": "Slim/Patient",
+    "operationId": "SlimPatientController_getCurrentVitals_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/patient/{id}/$everything",
+    "summary": "Get patient $everything",
+    "description": "Returns a FHIR Bundle containing all resources related to the patient (Patient/$everything).",
+    "tag": "Slim/Patient",
+    "operationId": "SlimPatientController_getPatientEverything_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/patient/{id}",
+    "summary": "Get patient",
+    "description": "Retrieves a patient by their unique identifier.",
+    "tag": "Slim/Patient",
+    "operationId": "SlimPatientController_getPatient_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/patient/{id}",
+    "summary": "Update patient",
+    "description": "Updates an existing patient's information.",
+    "tag": "Slim/Patient",
+    "operationId": "SlimPatientController_updatePatient_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "name": "Patient 1",
+      "gender": "male",
+      "birthDate": {},
+      "residentState": "discharged"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/patient/{id}",
+    "summary": "Delete patient",
+    "description": "Deletes a patient and all associated data.",
+    "tag": "Slim/Patient",
+    "operationId": "SlimPatientController_deletePatient_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/patient/check-name-exists",
+    "summary": "Check patient name exists",
+    "description": "Checks if a patient with the given name already exists in the current project.",
+    "tag": "Slim/Patient",
+    "operationId": "SlimPatientController_checkNameExists_v1",
+    "parameters": [],
+    "bodyExample": {
+      "name": [
+        {
+          "use": "nickname",
+          "given": [
+            "RW"
+          ]
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/device/assign/project",
+    "summary": "List projects for device assignment",
+    "description": "Lists child projects that devices can be assigned to.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_getProjectsForAssignment_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/device/assign/project",
+    "summary": "Assign device to project",
+    "description": "Moves a device to a different child project.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_assignDeviceToProject_v1",
+    "parameters": [],
+    "bodyExample": {
+      "deviceId": "123",
+      "projectId": "456",
+      "locationId": "789"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/device",
+    "summary": "List devices",
+    "description": "List project devices for directory and administration use cases.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_listDevices_v1",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "patientSearch",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "organizationId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "locationId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "patientId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "active",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/device",
+    "summary": "Create device",
+    "description": "Creates a new device in the system.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_createDevice_v1",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Device 1",
+      "thingsboardId": "123",
+      "organizationId": "456",
+      "locationId": "789",
+      "patientId": "101"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/device/live",
+    "summary": "List live devices",
+    "description": "List live device rows for the dashboard's monitoring views.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_listLiveDevices_v1",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "deviceId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "organizationId",
+        "in": "query",
+        "required": false,
+        "type": null
+      },
+      {
+        "name": "effectiveSleepStatus",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "residentState",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "includeUnassigned",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/device/live/cloudwatch/{deviceId}",
+    "summary": "Get device sleep status from CloudWatch",
+    "description": "Computes the away/awake/asleep status for a device from its latest presence and sleep observations in CloudWatch Logs.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_getDeviceSleepStatusFromCloudWatch_v1",
+    "parameters": [
+      {
+        "name": "deviceId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/device/live/telemetry",
+    "summary": "List live device telemetry maps",
+    "description": "Return paged live telemetry and alerts keyed by device id.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_listLiveTelemetry_v1",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "deviceId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "organizationId",
+        "in": "query",
+        "required": false,
+        "type": null
+      },
+      {
+        "name": "effectiveSleepStatus",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "residentState",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "includeUnassigned",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/device/routing",
+    "summary": "Resolve device serial routing",
+    "description": "Returns, per serial, the manufacturer and model ingest resolves it to, and whether ingest accepts it at all (routable: false means ingest refuses the serial with 400). Bare serials only: Masimo is nev",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_getDeviceRouting_v1",
+    "parameters": [],
+    "bodyExample": {
+      "serials": [
+        "3001453",
+        "MC1234567890",
+        "12,34"
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/device/{id}",
+    "summary": "Get device",
+    "description": "Retrieves a device by its unique identifier.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_getDevice_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/device/{id}",
+    "summary": "Update device",
+    "description": "Updates an existing device's information.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_updateDevice_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "name": "Device 1",
+      "thingsboardId": "123",
+      "organizationId": "456",
+      "locationId": "789",
+      "patientId": "101"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/device/{id}",
+    "summary": "Delete device",
+    "description": "Deletes a device and all associated data.",
+    "tag": "Slim/Device",
+    "operationId": "SlimDeviceController_deleteDevice_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/export/pdf",
+    "summary": "Export patient data to PDF",
+    "description": "Exports patient data and associated resources as a PDF document.",
+    "tag": "Slim/Export",
+    "operationId": "SlimExportController_exportPdf_v1",
+    "parameters": [],
+    "bodyExample": {
+      "code": "string",
+      "mailTo": [
+        "string"
+      ],
+      "timeZone": "string",
+      "language": "Cy-az-AZ",
+      "patientId": "string",
+      "period": {
+        "start": "string",
+        "end": "string"
+      }
+    },
+    "deprecated": false,
+    "availableIn": [
       "beta"
     ]
   },
@@ -1420,6 +4486,1249 @@
   },
   {
     "method": "GET",
+    "path": "/v1/slim/location/assignment-candidates",
+    "summary": "List location assignment candidates",
+    "description": "Search assignment-ready locations for resident placement flows.",
+    "tag": "Slim/Location",
+    "operationId": "SlimLocationController_listAssignmentCandidates_v1",
+    "parameters": [
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "organizationId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "occupied",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/location",
+    "summary": "List locations",
+    "description": "Lists locations for the current project, including related device, patient, and organization details when available.",
+    "tag": "Slim/Location",
+    "operationId": "SlimLocationController_listLocations_v1",
+    "parameters": [
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "floor",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "room",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "bed",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "organizationId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "deviceId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/location",
+    "summary": "Create location",
+    "description": "Creates a new location in the system.",
+    "tag": "Slim/Location",
+    "operationId": "SlimLocationController_createLocation_v1",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Location 1",
+      "floor": "1",
+      "room": "101",
+      "bed": "1",
+      "organizationId": "123"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/location/admin/list",
+    "summary": "List locations by project (Admin)",
+    "description": "# List Locations by Project (Admin)",
+    "tag": "Slim/Location",
+    "operationId": "SlimLocationController_adminListLocations_v1",
+    "parameters": [
+      {
+        "name": "projectId",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/location/admin",
+    "summary": "Create location in project (Admin)",
+    "description": "# Create Location in Project (Admin)",
+    "tag": "Slim/Location",
+    "operationId": "SlimLocationController_adminCreateLocation_v1",
+    "parameters": [],
+    "bodyExample": {
+      "projectId": "9028484d-1cea-48cb-82b4-27b001c3ba0e",
+      "name": "Room 18",
+      "floor": "2",
+      "room": "18",
+      "organizationId": "123e4567-e89b-12d3-a456-426614174000"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/location/{id}",
+    "summary": "Get location",
+    "description": "Retrieves a location by its unique identifier.",
+    "tag": "Slim/Location",
+    "operationId": "SlimLocationController_getLocation_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/location/{id}",
+    "summary": "Update location",
+    "description": "Updates an existing location's information.",
+    "tag": "Slim/Location",
+    "operationId": "SlimLocationController_updateLocation_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "name": "Location 1",
+      "floor": "1",
+      "room": "101",
+      "bed": "1",
+      "organizationId": "519255ae-1f74-ffc5-ddd2-9979295c7572",
+      "deviceId": "a5a74a6d-f092-78b8-8cb6-ea23b7d7f257",
+      "patientId": "de5c57ff-7257-57b0-13ab-aab6f5f91498"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/location/{id}",
+    "summary": "Delete location",
+    "description": "Deletes a location and all associated data.",
+    "tag": "Slim/Location",
+    "operationId": "SlimLocationController_deleteLocation_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/organization/{id}",
+    "summary": "Get organization",
+    "description": "Retrieves an organization by its unique identifier.",
+    "tag": "Slim/Organization",
+    "operationId": "SlimOrganizationController_getOrganization_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/organization/{id}",
+    "summary": "Update organization",
+    "description": "Updates an existing organization's information.",
+    "tag": "Slim/Organization",
+    "operationId": "SlimOrganizationController_updateOrganization_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "name": "Organization 1",
+      "parentOrganizationId": "123",
+      "description": "Description 1"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/organization/{id}",
+    "summary": "Delete organization",
+    "description": "Deletes an organization and all associated data.",
+    "tag": "Slim/Organization",
+    "operationId": "SlimOrganizationController_deleteOrganization_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/organization",
+    "summary": "Create organization",
+    "description": "Creates a new organization in the system.",
+    "tag": "Slim/Organization",
+    "operationId": "SlimOrganizationController_createOrganization_v1",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Organization 1",
+      "parentOrganizationId": "123",
+      "description": "Description 1"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/zones",
+    "summary": "List zones",
+    "description": "List zone summaries for the current project.",
+    "tag": "Slim/Zones",
+    "operationId": "SlimZonesController_listZones_v1",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/zones/device-counts",
+    "summary": "Get zone device counts",
+    "description": "Return aggregate device counts per zone for the current project. By default, `deviceCount` matches the rows returned by `/v1/slim/device/live` for each zone (active resident live rows only). Pass `all",
+    "tag": "Slim/Zones",
+    "operationId": "SlimZonesController_getZoneDeviceCounts_v1",
+    "parameters": [
+      {
+        "name": "all",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "effectiveSleepStatus",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "includeUnassigned",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "includeEmpty",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/zones/{zoneId}",
+    "summary": "Get zone detail",
+    "description": "# Get Zone Detail",
+    "tag": "Slim/Zones",
+    "operationId": "SlimZonesController_getZoneDetail_v1",
+    "parameters": [
+      {
+        "name": "zoneId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/zones/{zoneId}/locations",
+    "summary": "Create location in zone",
+    "description": "# Create Location in Zone",
+    "tag": "Slim/Zones",
+    "operationId": "SlimZonesController_createLocationInZone_v1",
+    "parameters": [
+      {
+        "name": "zoneId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "name": "Location 1",
+      "floor": "1",
+      "room": "101",
+      "bed": "1"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/zones/{zoneId}/locations/{locationId}",
+    "summary": "Update location in zone",
+    "description": "Update a location that belongs to the zone. Location must have managingOrganization equal to zoneId.",
+    "tag": "Slim/Zones",
+    "operationId": "SlimZonesController_updateLocationInZone_v1",
+    "parameters": [
+      {
+        "name": "zoneId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "locationId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "name": "Location 1",
+      "floor": "1",
+      "room": "101",
+      "bed": "1",
+      "deviceId": "a5a74a6d-f092-78b8-8cb6-ea23b7d7f257",
+      "patientId": "de5c57ff-7257-57b0-13ab-aab6f5f91498"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/slim/zones/{zoneId}/locations/{locationId}",
+    "summary": "Delete location in zone",
+    "description": "Delete a location in the zone. Use ?dryRun=true to preview affected devices and residents without mutating. Without dryRun, deletes the location only when no devices are assigned and writes an audit e",
+    "tag": "Slim/Zones",
+    "operationId": "SlimZonesController_deleteLocationInZone_v1",
+    "parameters": [
+      {
+        "name": "zoneId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "locationId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "dryRun",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/invite/practitioner",
+    "summary": "Invite practitioner",
+    "description": "Invites a new practitioner to the project.",
+    "tag": "Slim/Invite",
+    "operationId": "SlimInviteController_invitePractitioner_v1",
+    "parameters": [],
+    "bodyExample": {
+      "email": "string",
+      "name": "string",
+      "surname": "string",
+      "accessPolicyId": "string",
+      "admin": false,
+      "projectId": "string"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/sleep/statistics",
+    "summary": "Get Sleep Statistics",
+    "description": "# Get Sleep Statistics",
+    "tag": "Slim/Sleep",
+    "operationId": "getSleepStatistics",
+    "parameters": [
+      {
+        "name": "endDate",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "lastDayCount",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "patientId",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/telemetry/effectiveIds",
+    "summary": "Project effective observation IDs",
+    "description": "Map of effective observation IDs per device for the caller's project.",
+    "tag": "Slim/Telemetry",
+    "operationId": "SlimTelemetryController_listProjectEffectiveIds_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/telemetry/lastIds",
+    "summary": "Project last-sent observation IDs",
+    "description": "Map of last-sent observation IDs per device for the caller's project.",
+    "tag": "Slim/Telemetry",
+    "operationId": "SlimTelemetryController_listProjectLastSentIds_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/telemetry/{deviceId}/effectiveIds",
+    "summary": "Effective observation IDs (single device)",
+    "description": "Effective observation IDs for one device.",
+    "tag": "Slim/Telemetry",
+    "operationId": "SlimTelemetryController_getDeviceEffectiveIds_v1",
+    "parameters": [
+      {
+        "name": "deviceId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/telemetry/{deviceId}/lastIds",
+    "summary": "Last-sent observation IDs (single device)",
+    "description": "Last-sent observation IDs for one device.",
+    "tag": "Slim/Telemetry",
+    "operationId": "SlimTelemetryController_getDeviceLastSentIds_v1",
+    "parameters": [
+      {
+        "name": "deviceId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/telemetry/{deviceId}",
+    "summary": "Device telemetry + alerts",
+    "description": "Current telemetry + alerts for a single device. FE polls every 5s on the resident detail view (replaces the legacy /patient/:id/current-vitals 60s poll).",
+    "tag": "Slim/Telemetry",
+    "operationId": "SlimTelemetryController_getDeviceTelemetry_v1",
+    "parameters": [
+      {
+        "name": "deviceId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/practitioner/{id}",
+    "summary": "Get practitioner",
+    "description": "Retrieve a practitioner profile by ID. When requesting your own profile only `Practitioner:read` is required; requesting another practitioner additionally requires `Practitioner:update`.",
+    "tag": "Slim/Practitioner",
+    "operationId": "SlimPractitionerController_getPractitioner_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/slim/practitioner/{id}",
+    "summary": "Update practitioner",
+    "description": "Update a practitioner profile. When updating your own profile only `Practitioner:read` is required; updating another practitioner additionally requires `Practitioner:update`.",
+    "tag": "Slim/Practitioner",
+    "operationId": "SlimPractitionerController_updatePractitioner_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "name": "John",
+      "surname": "Doe",
+      "email": "john.doe@example.com",
+      "phone": "+491234567890",
+      "address": {
+        "line": "123 Main St",
+        "city": "Anytown",
+        "state": "NY",
+        "postalCode": "12345",
+        "country": "USA"
+      }
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/notifications",
+    "summary": "List notifications",
+    "description": "# List Notifications",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_list_v1",
+    "parameters": [
+      {
+        "name": "patient",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "project",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/notifications/recent",
+    "summary": "Recent notifications (sidebar bell)",
+    "description": "Read the newest N active notifications for the tenant, served purely from the Redis projection when warm. Falls back to a single tight-timeout Medplum search on cold cache or when the projection flag ",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_recent_v1",
+    "parameters": [
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/notifications/recent/medical",
+    "summary": "Recent HR/BR notifications (sidebar bell)",
+    "description": "The newest unacknowledged medical episodes for the project, open and closed, read from Signals.",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_recentMedical_v1",
+    "parameters": [
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/notifications/recent/oob",
+    "summary": "Recent out-of-bed notifications (sidebar bell)",
+    "description": "The newest active out-of-bed notifications for the tenant.",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_recentOutOfBed_v1",
+    "parameters": [
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/notifications/oob",
+    "summary": "The out-of-bed notification feed",
+    "description": "The project's out-of-bed notifications — filtered, paged and acknowledgeable exactly as `/v1/slim/notifications` is. This route pins the notification type and accepts no `type` parameter.",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_listOutOfBed_v1",
+    "parameters": [
+      {
+        "name": "patient",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "project",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/notifications/alarms",
+    "summary": "The alarm notification feed",
+    "description": "The project's device alarms and attention presses: the notifications a sender such as Kinderspitex decides and ovok only transports. One row per alarm episode, CommunicationRequest-backed, and acknowl",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_listAlarms_v1",
+    "parameters": [
+      {
+        "name": "patient",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "project",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "severity",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/notifications/medical",
+    "summary": "The HR/BR notification feed",
+    "description": "The project's medical notifications, newest first, cursor-paged.",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_medicalList_v1",
+    "parameters": [
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "acknowledged",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "patient",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "codes",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/notifications/medical/{episodeId}",
+    "summary": "One HR/BR notification with its full value history",
+    "description": "The detail behind one medical notification, addressed by the episode id a feed row carries.",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_medicalDetail_v1",
+    "parameters": [
+      {
+        "name": "episodeId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/slim/notifications/medical/{episodeId}/ack",
+    "summary": "Acknowledge one HR/BR notification",
+    "description": "Marks one medical notification seen, so it leaves the bell.",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_acknowledgeMedical_v1",
+    "parameters": [
+      {
+        "name": "episodeId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/slim/notifications/{id}/ack",
+    "summary": "Acknowledge notification",
+    "description": "# Acknowledge Notification",
+    "tag": "Slim/Notifications",
+    "operationId": "SlimNotificationsController_acknowledge_v1",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/trends/graphs",
+    "summary": "Get Patient Trends Data",
+    "description": "This endpoint retrieves patient health trend data grouped by device and graph type. It aggregates observations within a specified date range and compares them against configured thresholds and baselin",
+    "tag": "Slim/Trends",
+    "operationId": "getPatientTrends",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "graphType",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/trends/realtime",
+    "summary": "Get Patient Realtime Trends Data",
+    "description": "This endpoint returns the same trend data as `GET /v1/slim/trends/graphs`, in the same shape, but read from the resident's Signals readings instead of Medplum Observations. Use it for the recent, live",
+    "tag": "Slim/Trends",
+    "operationId": "getPatientRealtimeTrends",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "startTime",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "endTime",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "graphType",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/slim/health",
+    "summary": "Get Slim health status",
+    "description": "Returns aggregated health metrics for the Slim backend including Medplum server stats, Redis status, and ingest pipeline gauges. No authentication required.",
+    "tag": "Slim/Health",
+    "operationId": "SlimHealthController_getHealth_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/consent/signature/{consentId}",
+    "summary": "Request consent signature",
+    "description": "Generates a PDF from the FHIR Consent resource specified by `consentId`, uploads it to Documenso for e-signature, and returns the document metadata including the signer email.",
+    "tag": "Consent Signature",
+    "operationId": "ConsentController_requestSignature",
+    "parameters": [
+      {
+        "name": "consentId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
     "path": "/fhir/Observation/$lastn",
     "summary": "Get last observations",
     "description": "This endpoint allows users to fetch patient informations, specifically observations.",
@@ -1646,7 +5955,7 @@
         "name": "withSignals",
         "in": "query",
         "required": false,
-        "type": "boolean"
+        "type": null
       }
     ],
     "bodyExample": null,
@@ -1668,7 +5977,7 @@
         "name": "withSignals",
         "in": "query",
         "required": false,
-        "type": "boolean"
+        "type": null
       }
     ],
     "bodyExample": null,
@@ -1682,7 +5991,7 @@
     "method": "PUT",
     "path": "/fhir/Patient/{id}/threshold",
     "summary": "Update patient threshold",
-    "description": "Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes the configuration to Signals.",
+    "description": "Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes the configuration to Signals. Needs `signals_config:update`, `signals_silence:update` and update access to the Patient: ",
     "tag": "FHIR Operations",
     "operationId": "FhirController_updatePatientThreshold[0]",
     "parameters": [
@@ -1696,7 +6005,7 @@
         "name": "updateOnSignals",
         "in": "query",
         "required": false,
-        "type": "boolean"
+        "type": null
       }
     ],
     "bodyExample": {
@@ -1734,7 +6043,7 @@
     "method": "PUT",
     "path": "/fhir/R4/Patient/{id}/threshold",
     "summary": "Update patient threshold",
-    "description": "Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes the configuration to Signals.",
+    "description": "Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes the configuration to Signals. Needs `signals_config:update`, `signals_silence:update` and update access to the Patient: ",
     "tag": "FHIR Operations",
     "operationId": "FhirController_updatePatientThreshold[1]",
     "parameters": [
@@ -1748,7 +6057,7 @@
         "name": "updateOnSignals",
         "in": "query",
         "required": false,
-        "type": "boolean"
+        "type": null
       }
     ],
     "bodyExample": {
@@ -1779,6 +6088,48 @@
     "deprecated": false,
     "availableIn": [
       "alpha",
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/fhir/Patient/{id}/$enable-signals",
+    "summary": "Enable Signals for a patient",
+    "description": "Provisions the Signals patient for an existing Patient, as `withSignals=true` does on create, all or nothing: the Patient is stamped with its Signals id only once Signals holds it with its triggers an",
+    "tag": "FHIR Operations",
+    "operationId": "FhirController_enableSignals[0]",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/fhir/R4/Patient/{id}/$enable-signals",
+    "summary": "Enable Signals for a patient",
+    "description": "Provisions the Signals patient for an existing Patient, as `withSignals=true` does on create, all or nothing: the Patient is stamped with its Signals id only once Signals holds it with its triggers an",
+    "tag": "FHIR Operations",
+    "operationId": "FhirController_enableSignals[1]",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
       "beta"
     ]
   },
@@ -2137,6 +6488,1507 @@
     "availableIn": [
       "alpha",
       "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/mcp/stream",
+    "summary": "POST /mcp/stream",
+    "description": "",
+    "tag": "MCP",
+    "operationId": "McpController_handlePost",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/mcp/stream",
+    "summary": "GET /mcp/stream",
+    "description": "",
+    "tag": "MCP",
+    "operationId": "McpController_handleGet",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/mcp/stream",
+    "summary": "DELETE /mcp/stream",
+    "description": "",
+    "tag": "MCP",
+    "operationId": "McpController_handleDelete",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/payment/webhook",
+    "summary": "POST /payment/webhook",
+    "description": "",
+    "tag": "Payment",
+    "operationId": "PaymentController_webhook",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/payment/project",
+    "summary": "Setup project and Stripe user",
+    "description": "This API setups a project and a Stripe use.",
+    "tag": "Payment",
+    "operationId": "PaymentController_setupStripeProject",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Dr. Max John Mustermann",
+      "email": "max.mustermann@example.com",
+      "password": "K[6zO,PitA};LHKJ",
+      "productId": "prod_8p9d8ry1UH",
+      "projectPurpose": "",
+      "organizationName": "My Organization"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/payment/products",
+    "summary": "Get Stripe products",
+    "description": "This API returns the available Stripe products.",
+    "tag": "Payment",
+    "operationId": "PaymentController_getStripeProducts",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/projects/me/features",
+    "summary": "Get current project features",
+    "description": "Returns the enabled FHIR Project.features for the caller's current project. Values are passed through verbatim as opaque strings so unknown / future FHIR enum values do not 500 the console.",
+    "tag": "Projects",
+    "operationId": "projectsGetMyFeatures",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/projects/me/features",
+    "summary": "Update current project features",
+    "description": "Replaces the FHIR Project.features array on the caller's current project. Idempotent set-write, not a merge. Values are validated against the 11-value FHIR enum. Uses optimistic concurrency via meta.v",
+    "tag": "Projects",
+    "operationId": "projectsUpdateMyFeatures",
+    "parameters": [],
+    "bodyExample": {
+      "features": [
+        "bots",
+        "cron",
+        "websocket-subscriptions"
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/patient-sharing/settings",
+    "summary": "Get patient sharing settings",
+    "description": "Whether patients in the caller's project can share their data with each other (`enabled`), and whether the patient↔practitioner invites (/v1/invites) are on (`practitionerSharingEnabled`). Don't enabl",
+    "tag": "Patient sharing",
+    "operationId": "patientSharingGetSettings",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/patient-sharing/settings",
+    "summary": "Enable or disable patient sharing",
+    "description": "Turning it on creates the read-only template AccessPolicy (or updates it). Turning it off stops new invites and redemptions; existing shares stay until revoked. `practitionerSharingEnabled` does the s",
+    "tag": "Patient sharing",
+    "operationId": "patientSharingUpdateSettings",
+    "parameters": [],
+    "bodyExample": {
+      "enabled": true,
+      "practitionerSharingEnabled": false
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/patient-sharing/invites",
+    "summary": "Create a share invite",
+    "description": "Creates a one-time invite to share the given Observation codes until revoked. endsAt must be null for now: a share with an end date is refused (400) until the scheduled expiry job exists. The code is ",
+    "tag": "Patient sharing",
+    "operationId": "patientSharingCreateInvite",
+    "parameters": [],
+    "bodyExample": {
+      "codes": [
+        "8480-6",
+        "8462-4",
+        "8867-4"
+      ],
+      "endsAt": null
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/patient-sharing/invites/redeem",
+    "summary": "Accept a share invite",
+    "description": "Grants the calling patient read access to what the invite shares. Single use.",
+    "tag": "Patient sharing",
+    "operationId": "patientSharingRedeemInvite",
+    "parameters": [],
+    "bodyExample": {
+      "inviteId": "6f1c9c2e-3b1e-4b8f-9d7a-2c4e5f6a7b8c",
+      "code": "Jp0xP8b6tq3gRr2cN6m1Vw9sYd4kLh7e"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/patient-sharing/shares",
+    "summary": "List shares",
+    "description": "Active shares: what the caller shares (outgoing), what is shared with them (incoming), and their whole record shared with practitioners (practitioners).",
+    "tag": "Patient sharing",
+    "operationId": "patientSharingListShares",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/patient-sharing/shares/{consentId}",
+    "summary": "End a share",
+    "description": "Ends a share (the sharer or the recipient; a practitioner share, the patient), cancels a pending invite (the sharer) or declines a practitioner's invite (the patient). Access stops at once.",
+    "tag": "Patient sharing",
+    "operationId": "patientSharingRevokeShare",
+    "parameters": [
+      {
+        "name": "consentId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/invites/practitioner",
+    "summary": "Invite a practitioner to my record",
+    "description": "The signed-in patient shares their whole record with a practitioner, by email, given PRACTITIONER_INVITATION_ENABLED. A new address becomes a practitioner account of the project, with its default prac",
+    "tag": "Invites",
+    "operationId": "invitesInvitePractitioner",
+    "parameters": [],
+    "bodyExample": {
+      "email": "max.mustermann@example.com",
+      "firstName": "Max",
+      "lastName": "Mustermann"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/invites/practitioner/accept",
+    "summary": "Accept a patient's shared record",
+    "description": "The signed-in practitioner accepts the offer in their PRACTITIONER_PATIENT_SHARED email: the `invite` and `code` of its link. The patient's record is shared with them from then on. Single use; only th",
+    "tag": "Invites",
+    "operationId": "invitesAcceptPractitionerInvite",
+    "parameters": [],
+    "bodyExample": {
+      "inviteId": "6f1c9c2e-3b1e-4b8f-9d7a-2c4e5f6a7b8c",
+      "code": "Jp0xP8b6tq3gRr2cN6m1Vw9sYd4kLh7e"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/invites/patient",
+    "summary": "Invite a patient",
+    "description": "A signed-in practitioner of the project invites a patient by email, given PATIENT_INVITATION_ENABLED. A new address becomes a patient account of the project, with its default patient access policy, wh",
+    "tag": "Invites",
+    "operationId": "invitesInvitePatient",
+    "parameters": [],
+    "bodyExample": {
+      "email": "max.mustermann@example.com",
+      "firstName": "Max",
+      "lastName": "Mustermann"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/invites/patient/accept",
+    "summary": "Accept a practitioner's invite",
+    "description": "The signed-in patient accepts the invite in their PATIENT_ASSIGNMENT_REQUEST email: the `invite` and `code` of its link. Their whole record is shared with the inviting practitioner from then on, until",
+    "tag": "Invites",
+    "operationId": "invitesAcceptPatientInvite",
+    "parameters": [],
+    "bodyExample": {
+      "inviteId": "6f1c9c2e-3b1e-4b8f-9d7a-2c4e5f6a7b8c",
+      "code": "Jp0xP8b6tq3gRr2cN6m1Vw9sYd4kLh7e"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/projects",
+    "summary": "Create a project",
+    "description": "Creates a new project owned by the caller as admin, parented on the caller's current project. Response includes the freshly-minted tenant code so callers (e.g. the Ovok Builder host tool `create_ovok_",
+    "tag": "Projects",
+    "operationId": "projectsCreateCurrentUserProject",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Ovok Signals Monitor"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/projects",
+    "summary": "List the projects the caller administers",
+    "description": "Every other /v1/projects route answers about the single project the bearer token resolves to, so a Practitioner with several projects cannot discover them. This returns the caller's own Practitioner m",
+    "tag": "Projects",
+    "operationId": "projectsListAdministered",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/projects/bootstrap",
+    "summary": "Bootstrap the first project for an invited operator",
+    "description": "Creates a ROOT project owned by the signed-in operator as admin, for an operator who administers none yet and therefore cannot use POST /v1/projects. Requires the bootstrap key header in addition to t",
+    "tag": "Projects",
+    "operationId": "projectsBootstrapInvitedOperatorProject",
+    "parameters": [],
+    "bodyExample": {
+      "name": "Ovok Signals Monitor"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/projects/me/tenant-code",
+    "summary": "Get current project tenant code",
+    "description": "Returns the tenant / organization code for the caller's current project. Same body as GET /v1/organizations/code — stable path for the console's settings surface.",
+    "tag": "Projects",
+    "operationId": "projectsGetMyTenantCode",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/projects/me/members",
+    "summary": "List current project members",
+    "description": "Paginated list of Practitioner memberships on the caller's current project. Reads ProjectMembership FHIR resources directly.",
+    "tag": "Projects",
+    "operationId": "projectsListMyMembers",
+    "parameters": [
+      {
+        "name": "accessPolicyId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "profileId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "userId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/projects/me/members",
+    "summary": "Invite a Practitioner to the current project",
+    "description": "Creates a new Practitioner + User + ProjectMembership on the caller's project and emails the invitee a magic-link to set their password. An address that already signs in (a password, or another projec",
+    "tag": "Projects",
+    "operationId": "projectsInviteMember",
+    "parameters": [],
+    "bodyExample": {
+      "email": "alex@acme.com",
+      "firstName": "Alex",
+      "lastName": "Lee",
+      "admin": false
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/projects/me/members/{membershipId}",
+    "summary": "Read a project member",
+    "description": "One Practitioner membership of the caller's project, with the User's `emailVerified` (true once they redeemed an emailed set-password link). Cross-project attempts 404.",
+    "tag": "Projects",
+    "operationId": "projectsGetMember",
+    "parameters": [
+      {
+        "name": "membershipId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/projects/me/members/{membershipId}",
+    "summary": "Update a project member",
+    "description": "Toggle the admin flag on an existing Practitioner ProjectMembership, and/or replace its access[] entries (AccessPolicies of this project only, 400 otherwise; never none without an accessPolicy). Pass ",
+    "tag": "Projects",
+    "operationId": "projectsUpdateMember",
+    "parameters": [
+      {
+        "name": "membershipId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "admin": true
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/projects/me/members/{membershipId}",
+    "summary": "Remove a project member",
+    "description": "Deletes the Practitioner ProjectMembership + orphan Practitioner. The linked User is deleted only when they have no OTHER memberships anywhere — cross-project users survive removal from one project. C",
+    "tag": "Projects",
+    "operationId": "projectsRemoveMember",
+    "parameters": [
+      {
+        "name": "membershipId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/signals/patients/{patientId}/thresholds",
+    "summary": "A resident's Signals thresholds",
+    "description": "One absolute band per LOINC code. `editable` is false for a rule that is not an absolute band ovok can read (a relative band, for one; listed with null bounds), or one that reads constants or a certif",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_listThresholds_v1",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/signals/patients/{patientId}/thresholds/{code}",
+    "summary": "Set a resident's Signals threshold",
+    "description": "Sets the absolute band for one code, any code a reading can carry (LOINC, or MDC/keys like `PI`; 422 `signals_code_invalid` for a malformed one), as this resident's own (`source: individual`): a band ",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_putThreshold_v1",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "code",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "low": 0,
+      "high": 0,
+      "reason": "string"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/signals/patients/{patientId}/thresholds/{code}",
+    "summary": "Remove a resident's Signals threshold",
+    "description": "The resident stops being alerted on that code (422 `signals_code_invalid` for a malformed one). Needs a `reason`, as `?reason=` or in the body (422 when neither has one). 404 when the code has no thre",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_deleteThreshold_v1",
+    "parameters": [
+      {
+        "name": "patientId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "code",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "reason",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "reason": "string"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/signals/alerts",
+    "summary": "The Signals alert feed",
+    "description": "The project's medical episodes, newest first. Rows of residents the caller can't read are dropped; a thinned page is topped up from up to three Signals pages, so it may still be shorter than `limit`: ",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_listAlerts_v1",
+    "parameters": [
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "acknowledged",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "codes",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/signals/alerts/{episodeId}",
+    "summary": "One Signals alert",
+    "description": "The episode with its readings. 404 when it isn't this project's, or the caller can't read its resident. 409 `signals_episodes_disabled` when the project's `episodicAlerts` is off.",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_getAlert_v1",
+    "parameters": [
+      {
+        "name": "episodeId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/signals/alerts/{episodeId}/ack",
+    "summary": "Acknowledge a Signals alert",
+    "description": "Acknowledging closes the episode; the next breaching reading opens a new one. Needs update access to the resident (403 when the caller can only read it, 404 when not even that), and a person profile t",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_ackAlert_v1",
+    "parameters": [
+      {
+        "name": "episodeId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/signals/raw-alerts",
+    "summary": "The Signals raw alert feed",
+    "description": "The project's individual Signals alerts, newest first, without episodes: it works whether or not the project's `episodicAlerts` is on. An alert stays open for the caller until someone acknowledges it,",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_listRawAlerts_v1",
+    "parameters": [
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "acknowledged",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "patientId",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "codes",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "until",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/signals/raw-alerts/{alertId}",
+    "summary": "One Signals raw alert",
+    "description": "One individual alert. 404 when it isn't this project's, or the caller can't read its resident.",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_getRawAlert_v1",
+    "parameters": [
+      {
+        "name": "alertId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/signals/raw-alerts/{alertId}/ack",
+    "summary": "Acknowledge a Signals raw alert",
+    "description": "Acknowledging resolves the alert in Signals and records when and who (`acknowledgedAt`, `acknowledgedActor`); the next breaching reading opens a new alert. Works whether or not `episodicAlerts` is on.",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_ackRawAlert_v1",
+    "parameters": [
+      {
+        "name": "alertId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/signals/settings",
+    "summary": "The project's Signals settings",
+    "description": "`tenant` is `project` when the project has its own Signals tenant, `shared` when it uses the shared one.",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_getSettings_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/signals/settings",
+    "summary": "Change the project's Signals settings",
+    "description": "Only the settings given change. `episodicAlerts` needs a project admin; `throttleLimit` and `synchronousMode` a Super Admin (403 otherwise; a ClientApplication never qualifies). Switching `episodicAle",
+    "tag": "Signals",
+    "operationId": "SignalsApiController_patchSettings_v1",
+    "parameters": [],
+    "bodyExample": {
+      "episodicAlerts": false,
+      "synchronousMode": false,
+      "throttleLimit": 0,
+      "reason": "string"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sleepiz/backfill",
+    "summary": "Backfill missed Sleepiz nights from the Sleepiz public API",
+    "description": "Pulls each night from `from` to `to` (inclusive, YYYY-MM-DD, completed nights only, at most 7 per call) for one Sleepiz device of the caller's project and routes it through the live ingest path. Idemp",
+    "tag": "Sleepiz",
+    "operationId": "SleepizBackfillController_backfill",
+    "parameters": [],
+    "bodyExample": {
+      "serialNumber": "string",
+      "from": "string",
+      "to": "string"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/v1/iot-device/pulsene/setup",
+    "summary": "Setup an IoT device",
+    "description": "",
+    "tag": "IotDevice",
+    "operationId": "IotDeviceController_setup_v1",
+    "parameters": [],
+    "bodyExample": {
+      "serialNumber": "SN123456789",
+      "apiKey": "wahjeeviyahr8ohL1ooshee2Zah9Ied5"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/video-call/livekit/access-permission/{appointmentId}",
+    "summary": "Fetch user's video call access permission",
+    "description": "This endpoint fetches video call access permission of the logged in user.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallAccessPermissionController_getLivekitVideoCallAccessPermissionOfUser",
+    "parameters": [
+      {
+        "name": "appointmentId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/video-call/livekit/guest-access/{appointmentId}",
+    "summary": "Create video call guest access",
+    "description": "This endpoint creates a video call access URL for a non-Ovok user.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallAccessController_createLivekitVideoCallGuestAccess",
+    "parameters": [
+      {
+        "name": "appointmentId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "guestEmail": "max.mustermann@example.com"
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/video-call/livekit/user-access/{appointmentId}",
+    "summary": "Create video call Ovok-user access",
+    "description": "# Create Video Call User Access",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallAccessController_createLivekitVideoCallUserAccess",
+    "parameters": [
+      {
+        "name": "appointmentId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/video-call/livekit/appointment",
+    "summary": "Create video call Appointment",
+    "description": "This endpoint creates a video call Appointment resource.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallAppointmentController_createLiveKitVideoCallAppointment",
+    "parameters": [],
+    "bodyExample": {
+      "start": {},
+      "end": {},
+      "comment": "Appointment on 31.01.2025",
+      "description": "Check-up appointment",
+      "videoCallParticipants": [
+        {
+          "email": "max.mustermann@example.com"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/video-call/livekit/appointment",
+    "summary": "Fetch user's video call Appointments",
+    "description": "This endpoint fetches video call Appointment resources of the logged in user.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallAppointmentController_getLiveKitVideoCallAppointmentsOfUser",
+    "parameters": [
+      {
+        "name": "startDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/video-call/livekit/appointment/{appointmentId}",
+    "summary": "Update video call Appointment",
+    "description": "This endpoint updates a video call Appointment resource.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallAppointmentController_updateLiveKitVideoCallAppointment",
+    "parameters": [
+      {
+        "name": "appointmentId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": {
+      "start": {},
+      "end": {},
+      "comment": "Appointment on 31.01.2025",
+      "description": "Check-up appointment",
+      "videoCallParticipants": [
+        {
+          "email": "max.mustermann@example.com"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/video-call/livekit/mail/invite",
+    "summary": "Send emails: video call invitation",
+    "description": "This endpoint sends invitation emails to video call Appointment participants.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallEmailController_sendEmailInvite",
+    "parameters": [],
+    "bodyExample": {
+      "appointmentId": "87ea5dfc-8b8e-384d-8489-79496e706390",
+      "emailRecipients": [
+        {
+          "email": "max.mustermann@example.com",
+          "profileRef": "Patient/de5c57ff-7257-57b0-13ab-aab6f5f91498"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/video-call/livekit/mail/update",
+    "summary": "Send emails: video call update",
+    "description": "This endpoint sends update-email to video call Appointment participants.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallEmailController_sendEmailUpdate",
+    "parameters": [],
+    "bodyExample": {
+      "appointmentId": "87ea5dfc-8b8e-384d-8489-79496e706390",
+      "emailRecipients": [
+        {
+          "email": "max.mustermann@example.com",
+          "profileRef": "Patient/de5c57ff-7257-57b0-13ab-aab6f5f91498"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/video-call/livekit/mail/cancel",
+    "summary": "Send emails: video call cancellation",
+    "description": "This endpoint sends cancellation emails to video call Appointment participants.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallEmailController_sendEmailCancel",
+    "parameters": [],
+    "bodyExample": {
+      "appointmentId": "87ea5dfc-8b8e-384d-8489-79496e706390",
+      "emailRecipients": [
+        {
+          "email": "max.mustermann@example.com",
+          "profileRef": "Patient/de5c57ff-7257-57b0-13ab-aab6f5f91498"
+        }
+      ]
+    },
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/video-call/livekit/notification/active-call/{appointmentId}",
+    "summary": "Send notifications to video call participants",
+    "description": "This endpoint sends notifications to video call participants to initiate the video call.",
+    "tag": "Video Call",
+    "operationId": "LivekitVideoCallNotificationController_sendNotificationActiveCall",
+    "parameters": [
+      {
+        "name": "appointmentId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "summary": "Application healthcheck (liveness)",
+    "description": "`ok` is true only when Redis and Medplum both answer inside the probe timeout; email is not checked and never gates `ok`. The HTTP status is 200 even while a dependency is down — this handler also ans",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_healthcheck[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/_health",
+    "summary": "Application healthcheck (liveness)",
+    "description": "`ok` is true only when Redis and Medplum both answer inside the probe timeout; email is not checked and never gates `ok`. The HTTP status is 200 even while a dependency is down — this handler also ans",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_healthcheck[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/healthcheck",
+    "summary": "Application healthcheck (liveness)",
+    "description": "`ok` is true only when Redis and Medplum both answer inside the probe timeout; email is not checked and never gates `ok`. The HTTP status is 200 even while a dependency is down — this handler also ans",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_healthcheck[2]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/ready",
+    "summary": "Application readiness",
+    "description": "Same body and same bounded dependency probes as the root healthcheck, but answers HTTP 503 when `ok` is false and 200 when it is true. Use this for an alert that pages on HTTP status; do NOT point a c",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_readiness[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/_health/ready",
+    "summary": "Application readiness",
+    "description": "Same body and same bounded dependency probes as the root healthcheck, but answers HTTP 503 when `ok` is false and 200 when it is true. Use this for an alert that pages on HTTP status; do NOT point a c",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_readiness[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/healthcheck/ready",
+    "summary": "Application readiness",
+    "description": "Same body and same bounded dependency probes as the root healthcheck, but answers HTTP 503 when `ok` is false and 200 when it is true. Use this for an alert that pages on HTTP status; do NOT point a c",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_readiness[2]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/redis",
+    "summary": "Redis healthcheck",
+    "description": "Pings the Redis instance and returns whether it is reachable.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_redisHealthcheck[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/_health/redis",
+    "summary": "Redis healthcheck",
+    "description": "Pings the Redis instance and returns whether it is reachable.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_redisHealthcheck[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/healthcheck/redis",
+    "summary": "Redis healthcheck",
+    "description": "Pings the Redis instance and returns whether it is reachable.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_redisHealthcheck[2]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/medplum",
+    "summary": "Medplum FHIR server healthcheck",
+    "description": "Checks connectivity to the Medplum FHIR server and returns its health status.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_fhirHealthcheck[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/_health/medplum",
+    "summary": "Medplum FHIR server healthcheck",
+    "description": "Checks connectivity to the Medplum FHIR server and returns its health status.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_fhirHealthcheck[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/healthcheck/medplum",
+    "summary": "Medplum FHIR server healthcheck",
+    "description": "Checks connectivity to the Medplum FHIR server and returns its health status.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_fhirHealthcheck[2]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/email",
+    "summary": "Email service healthcheck",
+    "description": "Verifies email service configuration and connectivity. Returns `skipped: true` when the email provider is not configured.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_emailHealthcheck[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/_health/email",
+    "summary": "Email service healthcheck",
+    "description": "Verifies email service configuration and connectivity. Returns `skipped: true` when the email provider is not configured.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_emailHealthcheck[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/healthcheck/email",
+    "summary": "Email service healthcheck",
+    "description": "Verifies email service configuration and connectivity. Returns `skipped: true` when the email provider is not configured.",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_emailHealthcheck[2]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/worker-stats",
+    "summary": "Worker CPU/memory stats for load-test monitoring",
+    "description": "Returns CPU % and memory usage per Node.js worker process aggregated from Redis. Each worker self-reports every 2s. `cpuPercent` is the process share of ONE core (a saturated worker reads ~100, matchi",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_workerStatsForLoadTest[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/_health/worker-stats",
+    "summary": "Worker CPU/memory stats for load-test monitoring",
+    "description": "Returns CPU % and memory usage per Node.js worker process aggregated from Redis. Each worker self-reports every 2s. `cpuPercent` is the process share of ONE core (a saturated worker reads ~100, matchi",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_workerStatsForLoadTest[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/healthcheck/worker-stats",
+    "summary": "Worker CPU/memory stats for load-test monitoring",
+    "description": "Returns CPU % and memory usage per Node.js worker process aggregated from Redis. Each worker self-reports every 2s. `cpuPercent` is the process share of ONE core (a saturated worker reads ~100, matchi",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_workerStatsForLoadTest[2]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/queue-stats",
+    "summary": "BullMQ queue stats for load-test monitoring",
+    "description": "Returns waiting/active/delayed/failed job counts for the key Sleepiz ingest and Medplum retry queues; `waiting` includes prioritized jobs. Disabled in production. Polled by k6 to track backend queue d",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_queueStatsForLoadTest[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/_health/queue-stats",
+    "summary": "BullMQ queue stats for load-test monitoring",
+    "description": "Returns waiting/active/delayed/failed job counts for the key Sleepiz ingest and Medplum retry queues; `waiting` includes prioritized jobs. Disabled in production. Polled by k6 to track backend queue d",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_queueStatsForLoadTest[1]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/healthcheck/queue-stats",
+    "summary": "BullMQ queue stats for load-test monitoring",
+    "description": "Returns waiting/active/delayed/failed job counts for the key Sleepiz ingest and Medplum retry queues; `waiting` includes prioritized jobs. Disabled in production. Polled by k6 to track backend queue d",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_queueStatsForLoadTest[2]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/telemetry-state/{deviceId}",
+    "summary": "GET /telemetry-state/{deviceId}",
+    "description": "",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_telemetryStateForLoadTest[0]",
+    "parameters": [
+      {
+        "name": "deviceId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/_health/telemetry-state/{deviceId}",
+    "summary": "GET /_health/telemetry-state/{deviceId}",
+    "description": "",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_telemetryStateForLoadTest[1]",
+    "parameters": [
+      {
+        "name": "deviceId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/healthcheck/telemetry-state/{deviceId}",
+    "summary": "GET /healthcheck/telemetry-state/{deviceId}",
+    "description": "",
+    "tag": "Healthcheck",
+    "operationId": "HealthcheckController_telemetryStateForLoadTest[2]",
+    "parameters": [
+      {
+        "name": "deviceId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "beta"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/partner/health-check",
+    "summary": "GET /partner/health-check",
+    "description": "",
+    "tag": "Partner",
+    "operationId": "PartnerController_healthCheck[0]",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "alpha"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v1/partner/health-check",
+    "summary": "GET /v1/partner/health-check",
+    "description": "",
+    "tag": "Partner",
+    "operationId": "PartnerController_healthCheck[1]_v1",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "alpha"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v2/partner/health-check",
+    "summary": "GET /v2/partner/health-check",
+    "description": "",
+    "tag": "Partner",
+    "operationId": "PartnerController_healthCheck[2]_v2",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "alpha"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/v3/partner/health-check",
+    "summary": "GET /v3/partner/health-check",
+    "description": "",
+    "tag": "Partner",
+    "operationId": "PartnerController_healthCheck[3]_v3",
+    "parameters": [],
+    "bodyExample": null,
+    "deprecated": false,
+    "availableIn": [
+      "alpha"
     ]
   }
 ]

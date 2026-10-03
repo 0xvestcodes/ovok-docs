@@ -45,6 +45,11 @@
       },
       {
         "type": "doc",
+        "id": "api/fhir/custom-operations/fhir-controller-enable-signals",
+        "label": "Enable Signals for a patient"
+      },
+      {
+        "type": "doc",
         "id": "api/fhir/custom-operations/fhir-controller-populate-questionnaire",
         "label": "Populate questionnaire"
       },

@@ -48,7 +48,36 @@ Login with email and password. Response either contains challange or MFA challen
 ```json
 {
   "nextStep": "token",
-  "sessionCode": "MrvjBmjJeg4s8FKq9lYWXLtasrQHT7Ni",
-  "tenantCode": "big-health-company"
+  "sessionCode": "Ikszsklvfmev74nDAt2MwP3d6PR5KpUf",
+  "profiles": [
+    {
+      "tenantCode": "big-health-company",
+      "project": {
+        "id": "f6f4da8d-93e8-8a08-220e-03b7810451d3",
+        "resourceType": "Project",
+        "name": "Big Health Company"
+      },
+      "profile": {
+        "id": "cd495e76-8385-ecb1-00a6-7e0381de4e42",
+        "resourceType": "Practitioner"
+      },
+      "isMainProject": true,
+      "parentProjectId": null
+    },
+    {
+      "tenantCode": "big-health-ward-3",
+      "project": {
+        "id": "0b12565c-e388-780e-5230-661264cf307a",
+        "resourceType": "Project",
+        "name": "Big Health Ward 3"
+      },
+      "profile": {
+        "id": "e3efd251-f09d-3259-11e2-da53eb379997",
+        "resourceType": "Practitioner"
+      },
+      "isMainProject": false,
+      "parentProjectId": "f6f4da8d-93e8-8a08-220e-03b7810451d3"
+    }
+  ]
 }
 ```

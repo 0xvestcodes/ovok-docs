@@ -1,7 +1,7 @@
 ---
 title: "Update patient threshold"
 sidebar_label: "Update patient threshold"
-description: "Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes the configuration to Signals."
+description: "Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes the configuration to Signals. Needs `signals_config:update`, `signals_silence:up"
 ---
 
 # Update patient threshold
@@ -17,7 +17,7 @@ description: "Save a patient-level threshold CarePlan. When updateOnSignals=true
 
 </div>
 
-Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes the configuration to Signals.
+Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes the configuration to Signals. Needs `signals_config:update`, `signals_silence:update` and update access to the Patient: the save can loosen any band.
 
 
 ## Parameters
@@ -25,7 +25,7 @@ Save a patient-level threshold CarePlan. When updateOnSignals=true, also pushes 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | `string` | **yes** |  |
-| `updateOnSignals` | query | `boolean` | no |  |
+| `updateOnSignals` | query | `—` | no |  |
 
 
 ## Request body

@@ -23,7 +23,7 @@ Server-side logout — adds the caller's Bearer token to a Redis-backed
 revocation denylist so it cannot be replayed after the user signs out.
 
 Closes the token-reuse-after-logout gap tracked in
-[carehub-product-roadmap#949](https://github.com/Actimi/carehub-product-roadmap/issues/949).
+roadmap issue #949.
 Prior to this endpoint, the FE could only clear `localStorage`; the
 token itself stayed cryptographically valid on every API endpoint for
 its natural 60-minute lifetime.

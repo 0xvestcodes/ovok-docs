@@ -1,7 +1,7 @@
 ---
 title: "Patient - Register"
 sidebar_label: "Patient - Register"
-description: "Register a new user."
+description: "Register a new user. When the project has CLINICIAN_INVITE_ON_BUSINESS_EMAIL on and the address is a business one, no patient is created: a clinician invite is "
 ---
 
 # Patient - Register
@@ -16,7 +16,7 @@ description: "Register a new user."
 
 </div>
 
-Register a new user.
+Register a new user. When the project has CLINICIAN_INVITE_ON_BUSINESS_EMAIL on and the address is a business one, no patient is created: a clinician invite is emailed and the response is `{ nextStep: "clinician-invite" }`. Pass `continueAsPatientToken` from that email's link to register as a patient anyway.
 
 
 
@@ -29,6 +29,7 @@ Register a new user.
 - `name`: `string` **(required)**
 - `surname`: `string` **(required)**
 - `tenantCode`: `string` **(required)**
+- `continueAsPatientToken`: `string`
 
 
 ## Responses
@@ -59,8 +60,8 @@ Register a new user.
 
 ```json
 {
-  "accessToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3ODY1Mzk1NDUsImV4cCI6MTc4NjU0MzE0NX0.T0GYJuvDTNAPEOJOvr3kK13VvcERL5tY4tdzT8wFPbA",
-  "refreshToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3ODY1Mzk1NDUsImV4cCI6MTc4NjU0MzE0NX0.T0GYJuvDTNAPEOJOvr3kK13VvcERL5tY4tdzT8wFPbA",
+  "accessToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk",
+  "refreshToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk",
   "expiresIn": 3600,
   "project": {
     "reference": "Project/f6f4da8d-93e8-8a08-220e-03b7810451d3",

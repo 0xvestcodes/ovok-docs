@@ -6,6 +6,22 @@
   },
   {
     "type": "category",
+    "label": "Accounts",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/accounts/accounts-controller-get-all-accounts-of-project"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/accounts/accounts-controller-get-all-accounts-of-project",
+        "label": "Fetch data of existing accounts"
+      }
+    ]
+  },
+  {
+    "type": "category",
     "label": "AI Translation",
     "link": {
       "type": "doc",
@@ -25,10 +41,15 @@
     "label": "Authentication",
     "link": {
       "type": "doc",
-      "id": "api/high-level/authentication/auth-me-controller-get-user-profile"
+      "id": "api/high-level/authentication/auth-change-password-controller-change-password-v-2"
     },
     "collapsed": true,
     "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/authentication/auth-change-password-controller-change-password-v-2",
+        "label": "Change user password"
+      },
       {
         "type": "doc",
         "id": "api/high-level/authentication/auth-me-controller-get-user-profile",
@@ -66,10 +87,20 @@
     "label": "Authentication - B2B",
     "link": {
       "type": "doc",
-      "id": "api/high-level/authentication-b-2-b/auth-b-2-b-login-controller-login"
+      "id": "api/high-level/authentication-b-2-b/auth-b-2-b-social-controller-social-apple"
     },
     "collapsed": true,
     "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/authentication-b-2-b/auth-b-2-b-social-controller-social-apple",
+        "label": "Authenticate with Apple"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/authentication-b-2-b/auth-b-2-b-social-controller-social-google",
+        "label": "Authenticate with Google"
+      },
       {
         "type": "doc",
         "id": "api/high-level/authentication-b-2-b/auth-b-2-b-login-controller-login",
@@ -100,6 +131,62 @@
         "type": "doc",
         "id": "api/high-level/authentication-session-management/auth-session-controller-revoke-sessions",
         "label": "Revoke sessions"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Billing",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/billing/billing-attach-plan"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-attach-plan",
+        "label": "Attach a plan"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-create-payment-method-setup-intent",
+        "label": "Create a payment-method SetupIntent"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-create-customer-portal-session",
+        "label": "Create a Stripe Billing Portal session"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-delete-payment-method",
+        "label": "Delete a payment method"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-get-subscription",
+        "label": "Get current Stripe subscription"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-get-tier-state",
+        "label": "Get tier catalog + current tier"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-list-payment-methods",
+        "label": "List card payment methods"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-list-invoices",
+        "label": "List invoices"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/billing/billing-set-default-payment-method",
+        "label": "Set default payment method"
       }
     ]
   },
@@ -172,6 +259,22 @@
   },
   {
     "type": "category",
+    "label": "Consent Signature",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/consent-signature/consent-controller-request-signature"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/consent-signature/consent-controller-request-signature",
+        "label": "Request consent signature"
+      }
+    ]
+  },
+  {
+    "type": "category",
     "label": "Document",
     "link": {
       "type": "doc",
@@ -213,6 +316,125 @@
         "type": "doc",
         "id": "api/high-level/document/document-controller-create-upload-credentials",
         "label": "Upload document - Generate credentials"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Email",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/email/email-controller-get-templates"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/email/email-controller-get-templates",
+        "label": "GET /email/templates"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/email/email-templates-list",
+        "label": "List the email templates and their params"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Healthcheck",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/healthcheck/healthcheck-controller-telemetry-state-for-load-test"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/healthcheck/healthcheck-controller-telemetry-state-for-load-test",
+        "label": "GET /telemetry-state/{deviceId}"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/healthcheck/healthcheck-controller-healthcheck",
+        "label": "Application healthcheck (liveness)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/healthcheck/healthcheck-controller-readiness",
+        "label": "Application readiness"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/healthcheck/healthcheck-controller-queue-stats-for-load-test",
+        "label": "BullMQ queue stats for load-test monitoring"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/healthcheck/healthcheck-controller-email-healthcheck",
+        "label": "Email service healthcheck"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/healthcheck/healthcheck-controller-fhir-healthcheck",
+        "label": "Medplum FHIR server healthcheck"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/healthcheck/healthcheck-controller-redis-healthcheck",
+        "label": "Redis healthcheck"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/healthcheck/healthcheck-controller-worker-stats-for-load-test",
+        "label": "Worker CPU/memory stats for load-test monitoring"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Invites",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/invites/invites-accept-practitioner-invite"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/invites/invites-accept-practitioner-invite",
+        "label": "Accept a patient's shared record"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/invites/invites-accept-patient-invite",
+        "label": "Accept a practitioner's invite"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/invites/invites-invite-patient",
+        "label": "Invite a patient"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/invites/invites-invite-practitioner",
+        "label": "Invite a practitioner to my record"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "IotDevice",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/iot-device/iot-device-controller-setup-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/iot-device/iot-device-controller-setup-v-1",
+        "label": "Setup an IoT device"
       }
     ]
   },
@@ -285,6 +507,63 @@
   },
   {
     "type": "category",
+    "label": "MCP",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/mcp/mcp-controller-handle-post"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/mcp/mcp-controller-handle-post",
+        "label": "POST /mcp/stream"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/mcp/mcp-controller-handle-get",
+        "label": "GET /mcp/stream"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/mcp/mcp-controller-handle-delete",
+        "label": "DELETE /mcp/stream"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Me/Consent",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/me-consent/me-consent-controller-update-legal-consent-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/me-consent/me-consent-controller-update-legal-consent-v-1",
+        "label": "Accept or withdraw the terms"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/me-consent/me-consent-controller-get-legal-consent-v-1",
+        "label": "Get legal consent"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/me-consent/me-consent-controller-get-medical-consent-v-1",
+        "label": "Get medical consent"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/me-consent/me-consent-controller-update-medical-consent-v-1",
+        "label": "Give or withdraw the medical consent"
+      }
+    ]
+  },
+  {
+    "type": "category",
     "label": "Organization Code Information",
     "link": {
       "type": "doc",
@@ -306,17 +585,1091 @@
   },
   {
     "type": "category",
-    "label": "Partner",
+    "label": "Patient sharing",
     "link": {
       "type": "doc",
-      "id": "api/high-level/partner/partner-controller-health-check"
+      "id": "api/high-level/patient-sharing/patient-sharing-redeem-invite"
     },
     "collapsed": true,
     "items": [
       {
         "type": "doc",
-        "id": "api/high-level/partner/partner-controller-health-check",
-        "label": "GET /partner/health-check"
+        "id": "api/high-level/patient-sharing/patient-sharing-redeem-invite",
+        "label": "Accept a share invite"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/patient-sharing/patient-sharing-create-invite",
+        "label": "Create a share invite"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/patient-sharing/patient-sharing-update-settings",
+        "label": "Enable or disable patient sharing"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/patient-sharing/patient-sharing-revoke-share",
+        "label": "End a share"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/patient-sharing/patient-sharing-get-settings",
+        "label": "Get patient sharing settings"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/patient-sharing/patient-sharing-list-shares",
+        "label": "List shares"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Payment",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/payment/payment-controller-webhook"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/payment/payment-controller-webhook",
+        "label": "POST /payment/webhook"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/payment/payment-controller-get-stripe-products",
+        "label": "Get Stripe products"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/payment/payment-controller-setup-stripe-project",
+        "label": "Setup project and Stripe user"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Projects",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/projects/projects-bootstrap-invited-operator-project"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-bootstrap-invited-operator-project",
+        "label": "Bootstrap the first project for an invited operator"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-create-current-user-project",
+        "label": "Create a project"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-get-my-features",
+        "label": "Get current project features"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/project-settings-get-current",
+        "label": "Get current project settings"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-get-my-tenant-code",
+        "label": "Get current project tenant code"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-invite-member",
+        "label": "Invite a Practitioner to the current project"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-list-my-members",
+        "label": "List current project members"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-list-administered",
+        "label": "List the projects the caller administers"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-get-member",
+        "label": "Read a project member"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-remove-member",
+        "label": "Remove a project member"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-update-member",
+        "label": "Update a project member"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/project-settings-update",
+        "label": "Update a project setting"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/project-settings-update-value",
+        "label": "Update a project text setting"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/projects/projects-update-my-features",
+        "label": "Update current project features"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Public Resource Access",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/public-resource-access/public-resource-controller-change-token"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/public-resource-access/public-resource-controller-change-token",
+        "label": "Change public resource token"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/public-resource-access/public-resource-controller-delete-token",
+        "label": "Delete public resource token"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/public-resource-access/public-resource-controller-get-public-resource",
+        "label": "Get a public resource"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Reset Password",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/reset-password/auth-reset-password-controller-process-security-request-v-2"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/reset-password/auth-reset-password-controller-process-security-request-v-2",
+        "label": "Reset user password with the information from the email."
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/reset-password/auth-reset-password-controller-reset-password-v-2",
+        "label": "Send reset password email"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Signals",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/signals/signals-api-controller-list-thresholds-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-list-thresholds-v-1",
+        "label": "A resident's Signals thresholds"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-ack-alert-v-1",
+        "label": "Acknowledge a Signals alert"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-ack-raw-alert-v-1",
+        "label": "Acknowledge a Signals raw alert"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-patch-settings-v-1",
+        "label": "Change the project's Signals settings"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-config-controller-coverage",
+        "label": "How many Signals triggers carry the project stamp"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-observations-controller-list-v-1",
+        "label": "List Signals-landed observations"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-get-alert-v-1",
+        "label": "One Signals alert"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-get-raw-alert-v-1",
+        "label": "One Signals raw alert"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-config-controller-repair-undeliverable",
+        "label": "Re-establish Signals alert delivery for residents"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-config-controller-repush-unconfirmed",
+        "label": "Re-push the residents whose limits Signals has not confirmed"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-delete-threshold-v-1",
+        "label": "Remove a resident's Signals threshold"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-config-controller-unconfirmed",
+        "label": "Residents whose limits Signals has not confirmed"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-config-controller-undeliverable",
+        "label": "Residents whose Signals alerts cannot be delivered"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-put-threshold-v-1",
+        "label": "Set a resident's Signals threshold"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-get-settings-v-1",
+        "label": "The project's Signals settings"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-list-alerts-v-1",
+        "label": "The Signals alert feed"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/signals/signals-api-controller-list-raw-alerts-v-1",
+        "label": "The Signals raw alert feed"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Sleepiz",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/sleepiz/sleepiz-backfill-controller-backfill"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/sleepiz/sleepiz-backfill-controller-backfill",
+        "label": "Backfill missed Sleepiz nights from the Sleepiz public API"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Change History",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-change-history/slim-audit-controller-list-change-history-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-change-history/slim-audit-controller-list-change-history-v-1",
+        "label": "List change history"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Device",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-device/slim-device-controller-assign-device-to-project-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-assign-device-to-project-v-1",
+        "label": "Assign device to project"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-create-device-v-1",
+        "label": "Create device"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-delete-device-v-1",
+        "label": "Delete device"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-get-device-v-1",
+        "label": "Get device"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-get-device-sleep-status-from-cloud-watch-v-1",
+        "label": "Get device sleep status from CloudWatch"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-list-devices-v-1",
+        "label": "List devices"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-list-live-telemetry-v-1",
+        "label": "List live device telemetry maps"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-list-live-devices-v-1",
+        "label": "List live devices"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-get-projects-for-assignment-v-1",
+        "label": "List projects for device assignment"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-get-device-routing-v-1",
+        "label": "Resolve device serial routing"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-device/slim-device-controller-update-device-v-1",
+        "label": "Update device"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Export",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-export/slim-export-controller-export-pdf-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-export/slim-export-controller-export-pdf-v-1",
+        "label": "Export patient data to PDF"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Health",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-health/slim-health-controller-get-health-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-health/slim-health-controller-get-health-v-1",
+        "label": "Get Slim health status"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Invite",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-invite/slim-invite-controller-invite-practitioner-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-invite/slim-invite-controller-invite-practitioner-v-1",
+        "label": "Invite practitioner"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Location",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-location/slim-location-controller-create-location-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-location/slim-location-controller-create-location-v-1",
+        "label": "Create location"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-location/slim-location-controller-admin-create-location-v-1",
+        "label": "Create location in project (Admin)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-location/slim-location-controller-delete-location-v-1",
+        "label": "Delete location"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-location/slim-location-controller-get-location-v-1",
+        "label": "Get location"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-location/slim-location-controller-list-assignment-candidates-v-1",
+        "label": "List location assignment candidates"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-location/slim-location-controller-list-locations-v-1",
+        "label": "List locations"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-location/slim-location-controller-admin-list-locations-v-1",
+        "label": "List locations by project (Admin)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-location/slim-location-controller-update-location-v-1",
+        "label": "Update location"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Notifications",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-notifications/slim-notifications-controller-acknowledge-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-acknowledge-v-1",
+        "label": "Acknowledge notification"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-acknowledge-medical-v-1",
+        "label": "Acknowledge one HR/BR notification"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-list-v-1",
+        "label": "List notifications"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-medical-detail-v-1",
+        "label": "One HR/BR notification with its full value history"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-recent-medical-v-1",
+        "label": "Recent HR/BR notifications (sidebar bell)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-recent-v-1",
+        "label": "Recent notifications (sidebar bell)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-recent-out-of-bed-v-1",
+        "label": "Recent out-of-bed notifications (sidebar bell)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-list-alarms-v-1",
+        "label": "The alarm notification feed"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-medical-list-v-1",
+        "label": "The HR/BR notification feed"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-notifications/slim-notifications-controller-list-out-of-bed-v-1",
+        "label": "The out-of-bed notification feed"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Organization",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-organization/slim-organization-controller-create-organization-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-organization/slim-organization-controller-create-organization-v-1",
+        "label": "Create organization"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-organization/slim-organization-controller-delete-organization-v-1",
+        "label": "Delete organization"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-organization/slim-organization-controller-get-organization-v-1",
+        "label": "Get organization"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-organization/slim-organization-controller-update-organization-v-1",
+        "label": "Update organization"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Patient",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-patient/slim-patient-controller-check-name-exists-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-patient/slim-patient-controller-check-name-exists-v-1",
+        "label": "Check patient name exists"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-patient/slim-patient-controller-create-patient-v-1",
+        "label": "Create patient"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-patient/slim-patient-controller-delete-patient-v-1",
+        "label": "Delete patient"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-patient/slim-patient-controller-get-patient-v-1",
+        "label": "Get patient"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-patient/slim-patient-controller-get-patient-everything-v-1",
+        "label": "Get patient $everything"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-patient/slim-patient-controller-get-current-vitals-v-1",
+        "label": "Get patient current vitals"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-patient/slim-patient-controller-list-patients-v-1",
+        "label": "List patients"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-patient/slim-patient-controller-update-patient-v-1",
+        "label": "Update patient"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Policy",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-policy/slim-role-controller-create-policy-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-policy/slim-role-controller-create-policy-v-1",
+        "label": "Create access policy"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-policy/slim-role-controller-delete-policy-v-1",
+        "label": "Delete access policy"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-policy/slim-role-controller-get-policy-v-1",
+        "label": "Get access policy"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-policy/slim-role-controller-get-policies-v-1",
+        "label": "List access policies"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-policy/slim-role-controller-update-policy-v-1",
+        "label": "Update access policy"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Practitioner",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-practitioner/slim-practitioner-controller-get-practitioner-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-practitioner/slim-practitioner-controller-get-practitioner-v-1",
+        "label": "Get practitioner"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-practitioner/slim-practitioner-controller-update-practitioner-v-1",
+        "label": "Update practitioner"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Project",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-project/slim-project-controller-create-child-project-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-create-child-project-v-1",
+        "label": "Create a child project"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-delete-child-project-v-1",
+        "label": "Delete a child project"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-get-project-v-1",
+        "label": "Get a project"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-get-project-device-counts-v-1",
+        "label": "Get project device counts"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-get-project-patient-counts-v-1",
+        "label": "Get project patient counts"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-get-child-project-relationships-v-1",
+        "label": "List child project relationships"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-get-child-projects-relationships-v-2",
+        "label": "List child project relationships"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-get-current-project-users-v-1",
+        "label": "List current project users"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-get-project-users-v-1",
+        "label": "List project users"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-project/slim-project-controller-update-project-v-1",
+        "label": "Update a project"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Query",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-query/slim-query-controller-query-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-query/slim-query-controller-query-v-1",
+        "label": "Query devices with telemetry (compatibility)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-query/slim-query-controller-query-organization-count-v-1",
+        "label": "Query organization device count (compatibility)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-query/slim-query-controller-query-patient-v-1",
+        "label": "Query patient devices with telemetry (compatibility)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-query/slim-query-controller-query-telemetry-v-1",
+        "label": "Query telemetry and alerts maps (compatibility)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-query/slim-query-controller-query-user-admin-v-1",
+        "label": "Query users (Admin compatibility)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-query/slim-query-controller-query-user-v-1",
+        "label": "Query users (compatibility)"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Sleep",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-sleep/get-sleep-statistics"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-sleep/get-sleep-statistics",
+        "label": "Get Sleep Statistics"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Telemetry",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-telemetry/slim-telemetry-controller-get-device-telemetry-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-telemetry/slim-telemetry-controller-get-device-telemetry-v-1",
+        "label": "Device telemetry + alerts"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-telemetry/slim-telemetry-controller-get-device-effective-ids-v-1",
+        "label": "Effective observation IDs (single device)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-telemetry/slim-telemetry-controller-get-device-last-sent-ids-v-1",
+        "label": "Last-sent observation IDs (single device)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-telemetry/slim-telemetry-controller-list-project-effective-ids-v-1",
+        "label": "Project effective observation IDs"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-telemetry/slim-telemetry-controller-list-project-last-sent-ids-v-1",
+        "label": "Project last-sent observation IDs"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Threshold",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-threshold/slim-threshold-controller-query-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold/slim-threshold-controller-query-v-1",
+        "label": "Get current threshold"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold/slim-threshold-controller-create-v-1",
+        "label": "Update threshold"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Threshold/Patient",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-threshold-patient/slim-patient-threshold-controller-get-patient-threshold-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-patient/slim-patient-threshold-controller-get-patient-threshold-v-1",
+        "label": "Get patient effective threshold"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-patient/slim-vital-threshold-controller-get-vital-thresholds-v-1",
+        "label": "Get patient vital thresholds"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-patient/slim-vital-threshold-controller-remove-vital-threshold-v-1",
+        "label": "Remove a patient vital threshold"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-patient/slim-vital-threshold-controller-set-vital-threshold-v-1",
+        "label": "Set a patient vital threshold"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-patient/slim-patient-threshold-controller-update-patient-threshold-v-1",
+        "label": "Update patient threshold"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Threshold/Patient/v2",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-threshold-patient-v-2/slim-patient-threshold-v-2-controller-get-patient-threshold"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-patient-v-2/slim-patient-threshold-v-2-controller-get-patient-threshold",
+        "label": "Get patient effective threshold (v2)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-patient-v-2/slim-patient-threshold-v-2-controller-update-patient-threshold",
+        "label": "Update patient threshold (v2)"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Threshold/v2",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-threshold-v-2/slim-threshold-v-2-controller-query"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-v-2/slim-threshold-v-2-controller-query",
+        "label": "Get current org threshold (v2)"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-threshold-v-2/slim-threshold-v-2-controller-update",
+        "label": "Update org threshold (v2)"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Trends",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-trends/get-patient-realtime-trends"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-trends/get-patient-realtime-trends",
+        "label": "Get Patient Realtime Trends Data"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-trends/get-patient-trends",
+        "label": "Get Patient Trends Data"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/User",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-user/slim-user-controller-delete-user-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-user/slim-user-controller-delete-user-v-1",
+        "label": "Delete user"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-user/slim-user-controller-get-user-consents-v-1",
+        "label": "Get all user consents"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-user/slim-user-controller-get-medical-settings-notifications-consent-v-1",
+        "label": "Get medical settings notifications consent"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-user/slim-user-controller-get-terms-and-conditions-consent-v-1",
+        "label": "Get terms and conditions consent"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-user/slim-user-controller-support-v-1",
+        "label": "Send support message"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-user/slim-user-controller-update-medical-settings-notifications-consent-v-1",
+        "label": "Update medical settings notifications consent"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-user/slim-user-controller-update-terms-and-conditions-consent-v-1",
+        "label": "Update terms and conditions consent"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-user/slim-user-controller-update-user-consents-v-1",
+        "label": "Update user consents"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Slim/Zones",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/slim-zones/slim-zones-controller-create-location-in-zone-v-1"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-zones/slim-zones-controller-create-location-in-zone-v-1",
+        "label": "Create location in zone"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-zones/slim-zones-controller-delete-location-in-zone-v-1",
+        "label": "Delete location in zone"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-zones/slim-zones-controller-get-zone-detail-v-1",
+        "label": "Get zone detail"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-zones/slim-zones-controller-get-zone-device-counts-v-1",
+        "label": "Get zone device counts"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-zones/slim-zones-controller-list-zones-v-1",
+        "label": "List zones"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/slim-zones/slim-zones-controller-update-location-in-zone-v-1",
+        "label": "Update location in zone"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Sub Project",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/sub-project/sub-project-controller-access-policy-drift"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/sub-project/sub-project-controller-access-policy-drift",
+        "label": "AccessPolicy drift in your child projects"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/sub-project/sub-project-controller-create-sub-tenant",
+        "label": "Create a sub tenant"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/sub-project/sub-project-controller-delete-sub-tenant",
+        "label": "Delete a sub tenant"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/sub-project/sub-project-controller-get-project-relationships",
+        "label": "List project relationships"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/sub-project/sub-project-controller-reconcile-access-policies",
+        "label": "Repair AccessPolicy drift in your child projects"
       }
     ]
   },
@@ -363,6 +1716,72 @@
         "type": "doc",
         "id": "api/high-level/tenant-authentication/tenant-practitioner-auth-controller-mfa-start",
         "label": "Practitioner - MFA"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/tenant-authentication/tenant-practitioner-auth-controller-register",
+        "label": "Practitioner - Register"
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Video Call",
+    "link": {
+      "type": "doc",
+      "id": "api/high-level/video-call/livekit-video-call-appointment-controller-create-live-kit-video-call-appointment"
+    },
+    "collapsed": true,
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-appointment-controller-create-live-kit-video-call-appointment",
+        "label": "Create video call Appointment"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-access-controller-create-livekit-video-call-guest-access",
+        "label": "Create video call guest access"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-access-controller-create-livekit-video-call-user-access",
+        "label": "Create video call Ovok-user access"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-access-permission-controller-get-livekit-video-call-access-permission-of-user",
+        "label": "Fetch user's video call access permission"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-appointment-controller-get-live-kit-video-call-appointments-of-user",
+        "label": "Fetch user's video call Appointments"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-email-controller-send-email-cancel",
+        "label": "Send emails: video call cancellation"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-email-controller-send-email-invite",
+        "label": "Send emails: video call invitation"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-email-controller-send-email-update",
+        "label": "Send emails: video call update"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-notification-controller-send-notification-active-call",
+        "label": "Send notifications to video call participants"
+      },
+      {
+        "type": "doc",
+        "id": "api/high-level/video-call/livekit-video-call-appointment-controller-update-live-kit-video-call-appointment",
+        "label": "Update video call Appointment"
       }
     ]
   }

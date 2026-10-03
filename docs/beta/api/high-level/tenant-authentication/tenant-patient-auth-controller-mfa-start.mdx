@@ -50,6 +50,6 @@ Login with MFA token. Success response contains a challenge token that can be us
 ```json
 {
   "nextStep": "token",
-  "sessionCode": "J0PvTcWH7W2CTXAe3lWrgHH6tMsGd7yc"
+  "sessionCode": "FnZVoF8hc6KH7OQGHMYERlkmzM17eDR0"
 }
 ```

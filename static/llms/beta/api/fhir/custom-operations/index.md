@@ -17,5 +17,6 @@ resources. Each is mounted at `/fhir/` and `/fhir/R4/`.
 - [Get device telemetry history](/beta/api/fhir/custom-operations/fhir-controller-get-device-telemetry-history)
 - [Create Patient with Signals linking](/beta/api/fhir/custom-operations/fhir-controller-create-patient)
 - [Update patient threshold](/beta/api/fhir/custom-operations/fhir-controller-update-patient-threshold)
+- [Enable Signals for a patient](/beta/api/fhir/custom-operations/fhir-controller-enable-signals)
 - [Populate questionnaire](/beta/api/fhir/custom-operations/fhir-controller-populate-questionnaire)
 - [Extract observations from questionnaire response](/beta/api/fhir/custom-operations/fhir-controller-extract-observations-from-questionnaire-response)

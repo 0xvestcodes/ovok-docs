@@ -24,7 +24,7 @@ Create a FHIR Patient resource. When withSignals=true, also provisions a corresp
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `withSignals` | query | `boolean` | no |  |
+| `withSignals` | query | `—` | no |  |
 
 
 

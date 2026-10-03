@@ -44,16 +44,18 @@ Login with MFA token. Success response contains a challenge token that can be us
 
 - `nextStep`: `string` **(required)**
 - `sessionCode`: `string` **(required)**
-- `tenants`: `object[]` **(required)**
+- `profiles`: `object[]` **(required)**
   - `project`: `—`
   - `profile`: `—`
   - `tenantCode`: `string` **(required)**
+  - `isMainProject`: `boolean` **(required)** — True when this customer is a MAIN (parent) account — it has no parent of its own. Identical to the field on `POST login/start`; the MFA leg returns the same chooser feed. `null` only when the customer hierarchy could not be read. (roadmap issue #1135)
+  - `parentProjectId`: `string` **(required)** — The id of this customer's parent Project, for grouping. Only ever names a project that also appears in this same list. Identical to the field on `POST login/start`. (roadmap issue #1135)
 
 **Example**
 
 ```json
 {
   "nextStep": "token",
-  "sessionCode": "NeX2i4XuxDh0mKtq7vAHsL1rtwkWr4dR"
+  "sessionCode": "HCMPaRTN32ywsIRtYsZPKVINZmqF9Xgx"
 }
 ```
