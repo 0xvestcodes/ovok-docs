@@ -28,6 +28,8 @@ Updates the threshold configuration for the project.
 
 - `durationOfOutOfBed` is seconds unit
 - `sleepDuration` is hours unit
+- `meanHeartRate` and `meanRespiratoryRate` cannot be enabled for the home: a relative band gives a resident
+  without a baseline of their own no alarm, so the PUT answers 422 on the field. Set baseline limits per resident.
 
 
 

@@ -23,11 +23,11 @@ This endpoint creates a video call Appointment resource.
 ```bash
 curl -X POST \
  --url 'https://api.staging.ovok.com/video-call/livekit/appointment' \
- -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+ -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
  -H 'Content-Type: application/json' \
  -d '{
-    "start": "2026-10-03T12:10:21Z",
-    "end": "2026-10-04T12:10:21Z",
+    "start": "2026-10-03T15:04:36Z",
+    "end": "2026-10-04T15:04:36Z",
     "comment": "Appointment on 31.01.2025",
     "description": "Check-up appointment",
     "videoCallParticipants": [{
@@ -94,6 +94,6 @@ curl -X POST \
       "profileRef": "Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42"
     }
   ],
-  "passphrase": "8p9d8ry1UH"
+  "passphrase": "x3knLfnamy"
 }
 ```

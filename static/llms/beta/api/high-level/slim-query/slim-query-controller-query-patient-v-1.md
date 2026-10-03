@@ -58,7 +58,7 @@ Compatibility route for legacy patient vitals clients. Prefer `/v1/slim/patient/
         "deviceName": [
           {
             "type": "user-friendly-name",
-            "name": "Patient Monitor #8p9d8ry1UH"
+            "name": "Patient Monitor #x3knLfnamy"
           }
         ]
       },

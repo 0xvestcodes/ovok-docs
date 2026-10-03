@@ -49,6 +49,6 @@ Login with email and password. Response either contains challange or MFA challen
 ```json
 {
   "nextStep": "token",
-  "sessionCode": "sZHcXibd56EdVDHslXeLIkywd9Q3R9ip"
+  "sessionCode": "AQ4HeFeaMcfeNZpkvDTTPVSzceSn10hp"
 }
 ```

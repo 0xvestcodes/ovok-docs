@@ -48,7 +48,7 @@ Login with email and password. Response either contains challange or MFA challen
 ```json
 {
   "nextStep": "token",
-  "sessionCode": "Ikszsklvfmev74nDAt2MwP3d6PR5KpUf",
+  "sessionCode": "UKTO5guf4Ow145DsU6VCECKb6aMr6T5O",
   "profiles": [
     {
       "tenantCode": "big-health-company",

@@ -20,11 +20,12 @@ Retrieves the current org threshold configuration in the v2 contract.
 
 **v2 highlights:**
 
-- `settings.heartRate` and `settings.respiratoryRate` are discriminated
-  unions on `mode`: `'organization'` for absolute-bounds alerting, or
-  `'baseline'` for symmetric ±`deviationPercent` around the resident's
-  21-day baseline. Baseline drives the same alert machinery
-  `meanHeartRate` / `meanRespiratoryRate` drove in v1; editors ship later.
+- `settings.heartRate` and `settings.respiratoryRate` carry `mode:
+  'organization'` with absolute bounds. A home stored on a baseline band
+  before carehub-product-roadmap#1258 still reads back as `mode:
+  'baseline'` with `deviationPercent`; a PUT no longer accepts that, so
+  such a home must send an absolute band. Baseline limits are per
+  resident.
 - `settings.outOfBed.maxDurationSeconds` is a non-negative multiple of 60.
   `deviationPercent` is the home's relative out-of-bed band, or `null`.
   `baselineAverage` and `effectiveMaxDurationSeconds` are per resident,
@@ -106,9 +107,10 @@ Retrieves the current org threshold configuration in the v2 contract.
       "max": 110
     },
     "respiratoryRate": {
-      "mode": "baseline",
+      "mode": "organization",
       "enabled": true,
-      "deviationPercent": 20
+      "min": 10,
+      "max": 22
     },
     "outOfBed": {
       "mode": "organization",

@@ -67,27 +67,27 @@ Return paged live telemetry and alerts keyed by device id.
     "a5a74a6d-f092-78b8-8cb6-ea23b7d7f257": {
       "active": {
         "value": true,
-        "ts": 1791029421746
+        "ts": 1791039876358
       },
       "effectiveHeartRate": {
         "value": 74,
-        "ts": 1791029421746
+        "ts": 1791039876358
       },
       "effectiveRespiratoryRate": {
         "value": 16,
-        "ts": 1791029421746
+        "ts": 1791039876358
       },
       "effectiveSleepStatus": {
         "value": "asleep",
-        "ts": 1791029421746
+        "ts": 1791039876358
       },
       "lastMeasurementTime": {
         "value": {},
-        "ts": 1791029421746
+        "ts": 1791039876358
       },
       "lastActivityTime": {
         "value": {},
-        "ts": 1791029421746
+        "ts": 1791039876358
       },
       "name": {
         "value": "Sleepiz/3001472",
@@ -95,7 +95,7 @@ Return paged live telemetry and alerts keyed by device id.
       },
       "effectiveOxygenSaturation": {
         "value": 97,
-        "ts": 1791029421746
+        "ts": 1791039876358
       },
       "effectivePulseRate": {
         "value": null,

@@ -66,7 +66,7 @@ Retrieves a location by its unique identifier.
   "bed": "A",
   "organizationId": "519255ae-1f74-ffc5-ddd2-9979295c7572",
   "organizationName": "My Medical Project North Campus",
-  "deviceName": "Patient Monitor Device #8p9d8ry1UH",
+  "deviceName": "Patient Monitor Device #x3knLfnamy",
   "patientName": "Max"
 }
 ```

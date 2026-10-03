@@ -22,8 +22,8 @@ This endpoint fetches video call Appointment resources of the logged in user.
 
 ```bash
 curl -X GET \
- --url 'https://api.staging.ovok.com/video-call/livekit/appointment?startDate=2026-10-03T12:10:21Z&endDate=le2026-10-04T12:10:21Z' \
- -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+ --url 'https://api.staging.ovok.com/video-call/livekit/appointment?startDate=2026-10-03T15:04:36Z&endDate=le2026-10-04T15:04:36Z' \
+ -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
  -H 'Content-Type: application/json'
 }'
 ```
@@ -82,7 +82,7 @@ Array of `object`:
         "profileRef": "Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42"
       }
     ],
-    "passphrase": "8p9d8ry1UH"
+    "passphrase": "x3knLfnamy"
   }
 ]
 ```

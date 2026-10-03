@@ -79,10 +79,10 @@ Updates an existing device's information.
 
 ```json
 {
-  "name": "Patient Monitor Device #8p9d8ry1UH",
+  "name": "Patient Monitor Device #x3knLfnamy",
   "status": "active",
   "statusReason": [],
-  "thingsboardId": "TB_DEVICE_8p9d8ry1UH",
+  "thingsboardId": "TB_DEVICE_x3knLfnamy",
   "organizationId": "519255ae-1f74-ffc5-ddd2-9979295c7572",
   "organizationName": "My Medical Project",
   "locationId": "d219c681-01f5-32de-10ad-d2cf42fb9dbe",

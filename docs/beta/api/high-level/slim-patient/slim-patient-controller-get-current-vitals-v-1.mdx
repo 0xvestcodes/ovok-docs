@@ -71,27 +71,27 @@ Get the current live telemetry snapshot for a patient.
       "telemetry": {
         "active": {
           "value": true,
-          "ts": 1791029421746
+          "ts": 1791039876358
         },
         "effectiveHeartRate": {
           "value": 74,
-          "ts": 1791029421746
+          "ts": 1791039876358
         },
         "effectiveRespiratoryRate": {
           "value": 16,
-          "ts": 1791029421746
+          "ts": 1791039876358
         },
         "effectiveSleepStatus": {
           "value": "asleep",
-          "ts": 1791029421746
+          "ts": 1791039876358
         },
         "lastMeasurementTime": {
           "value": {},
-          "ts": 1791029421746
+          "ts": 1791039876358
         },
         "lastActivityTime": {
           "value": {},
-          "ts": 1791029421746
+          "ts": 1791039876358
         },
         "name": {
           "value": "Sleepiz/3001472",
@@ -99,7 +99,7 @@ Get the current live telemetry snapshot for a patient.
         },
         "effectiveOxygenSaturation": {
           "value": 97,
-          "ts": 1791029421746
+          "ts": 1791039876358
         },
         "effectivePulseRate": {
           "value": null,

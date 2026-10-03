@@ -20,8 +20,12 @@ Updates the org threshold in the v2 contract. `mode` is required on
 every settings field; `'patient'` is not a valid mode on the org
 endpoint.
 
-- `settings.heartRate.mode`: `'organization'` (send `min` + `max`) or
-  `'baseline'` (send `deviationPercent`).
+- `settings.heartRate`: `mode: 'organization'` + `enabled` + `min` +
+  `max`. The home's band is absolute: `mode: 'baseline'` answers 422 on
+  `settings.heartRate.mode`, because a resident without a baseline of
+  their own would get no alarm from it. Baseline limits are set per
+  resident, on the patient endpoint. A home still stored on a baseline
+  band reads back as `mode: 'baseline'` and must send an absolute band.
 - Same for `settings.respiratoryRate`.
 - `settings.outOfBed`: `mode: 'organization'` + `enabled` +
   `maxDurationSeconds` (multiple of 60, 0 ≤ n ≤ 86400), plus an optional
@@ -61,9 +65,13 @@ endpoint.
   edits still save.
 - If the stored thresholds cannot be read, the PUT answers 502 and
   nothing is saved.
-- Unknown top-level and extra branch keys are stripped — you can echo a
-  GET response as a PUT body during migration. An echoed `ranges` is
-  stored as sent.
+- Unknown top-level and extra branch keys are stripped, so a GET response
+  can be echoed as a PUT body, with two exceptions:
+  - a heart-rate or breathing-rate field still stored on baseline (see
+    above);
+  - a range the GET reports for an optional vital the home has never set
+    (see `ranges`).
+  An echoed `ranges` is otherwise stored as sent.
 
 
 
@@ -126,9 +134,10 @@ endpoint.
       "max": 110
     },
     "respiratoryRate": {
-      "mode": "baseline",
+      "mode": "organization",
       "enabled": true,
-      "deviationPercent": 20
+      "min": 10,
+      "max": 22
     },
     "outOfBed": {
       "mode": "organization",

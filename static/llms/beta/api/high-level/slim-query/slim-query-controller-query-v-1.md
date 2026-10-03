@@ -69,7 +69,7 @@ Compatibility route for legacy query clients. Prefer the focused `/v1/slim/devic
         "deviceName": [
           {
             "type": "user-friendly-name",
-            "name": "Patient Monitor #8p9d8ry1UH"
+            "name": "Patient Monitor #x3knLfnamy"
           }
         ]
       },

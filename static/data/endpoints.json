@@ -23,7 +23,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
+      "password": "8<JzUB]sp(ruS^F$",
       "clientId": "a703da46-ec97-a84a-4573-c50634706367",
       "tenantId": "f6f4da8d-93e8-8a08-220e-03b7810451d3"
     },
@@ -43,7 +43,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
+      "password": "8<JzUB]sp(ruS^F$",
       "name": "Max",
       "surname": "Mustermann",
       "tenantId": "79762310-6da9-48e3-f18a-8ae1f4a6dc25",
@@ -77,8 +77,8 @@
       }
     ],
     "bodyExample": {
-      "idToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk",
-      "access_token": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk",
+      "idToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI",
+      "access_token": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI",
       "expires_in": 3600,
       "scope": "openid",
       "token_type": "bearer"
@@ -110,7 +110,7 @@
       }
     ],
     "bodyExample": {
-      "identityToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk",
+      "identityToken": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI",
       "realUserStatus": 1,
       "authorizationCode": "hfdwe58hgsj734jh358j632gi954g.0.wfgsfv.krsvEREWF_WRFCVsrbc",
       "state": null,
@@ -156,7 +156,7 @@
     "operationId": "AuthController_refreshToken",
     "parameters": [],
     "bodyExample": {
-      "refresh_token": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk"
+      "refresh_token": "example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI"
     },
     "deprecated": false,
     "availableIn": [
@@ -222,7 +222,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
+      "password": "8<JzUB]sp(ruS^F$",
       "clientId": "c3499c27-2973-0a7f-807e-fb8676a92dcb"
     },
     "deprecated": false,
@@ -256,7 +256,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
+      "password": "8<JzUB]sp(ruS^F$",
       "clientId": "c3499c27-2973-0a7f-807e-fb8676a92dcb",
       "name": "Max",
       "surname": "Mustermann"
@@ -295,8 +295,8 @@
     "parameters": [],
     "bodyExample": {
       "id": "87ea5dfc-8b8e-384d-8489-79496e706390",
-      "secret": "8p9d8ry1UH",
-      "password": "K[6zO,PitA};LHKJ"
+      "secret": "x3knLfnamy",
+      "password": "8<JzUB]sp(ruS^F$"
     },
     "deprecated": false,
     "availableIn": [
@@ -350,8 +350,8 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
-      "codeChallenge": "YQ05f6LHAoGK14vtdMOzPE5Gnq7zy2cg"
+      "password": "8<JzUB]sp(ruS^F$",
+      "codeChallenge": "mkGxBZXcTgeTPfj3EH6GZYC7VW6GMCDO"
     },
     "deprecated": false,
     "availableIn": [
@@ -368,8 +368,8 @@
     "operationId": "TenantPractitionerAuthController_finishLogin",
     "parameters": [],
     "bodyExample": {
-      "sessionCode": "aL4TmSWk4n669zvV8PCZ2IJ1L0dbQsSO",
-      "codeVerifier": "QQ5SBsRMUqRXEis7PtNbcym82GaIV6YmUNk5wzG23BgRnUntANfz55sgArQkB8DQ",
+      "sessionCode": "PRxBPVXOLY3PWallFfJejPnzUM1hKOzt",
+      "codeVerifier": "BmUKNZxvO4XhLbafJ0vJEUEK4bwvSvOQSWQftDD37Ri6P11JqQJ3z7JdCAFEHM1M",
       "tenantCode": "big-health-company"
     },
     "deprecated": false,
@@ -406,7 +406,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
+      "password": "8<JzUB]sp(ruS^F$",
       "name": "Max",
       "surname": "Mustermann",
       "tenantCode": "big-health-company"
@@ -426,8 +426,8 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
-      "codeChallenge": "dvr3IHVujLw81E3mShALtLCA6poYdpjP",
+      "password": "8<JzUB]sp(ruS^F$",
+      "codeChallenge": "v3xnr2ga3tDQy9TiOKANDrPKb69Tl0kz",
       "tenantCode": "big-health-company"
     },
     "deprecated": false,
@@ -445,8 +445,8 @@
     "operationId": "TenantPatientAuthController_finishLogin",
     "parameters": [],
     "bodyExample": {
-      "sessionCode": "p6xkic1x0PJ1wn3S3caemkb5x8ov1YZ7",
-      "codeVerifier": "aYSADUtdpiuaKV8z35AwCFzRoizOEeOsjNpDIzsASjBZTIJYHfUfNR8qmGOWGTqh"
+      "sessionCode": "mxexFl5AEM02fEVH9qfVKEmw5lRFyia5",
+      "codeVerifier": "ue16BFuHPdhaPIawIKH2p8Fadc7HthoSvUdIY6DYDfHXbTMv6khTw8y8vpUS3wTB"
     },
     "deprecated": false,
     "availableIn": [
@@ -482,7 +482,7 @@
     "parameters": [],
     "bodyExample": {
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
+      "password": "8<JzUB]sp(ruS^F$",
       "name": "Max",
       "surname": "Mustermann",
       "tenantCode": "big-health-company"
@@ -1708,9 +1708,10 @@
           "max": 110
         },
         "respiratoryRate": {
-          "mode": "baseline",
+          "mode": "organization",
           "enabled": true,
-          "deviationPercent": 20
+          "min": 10,
+          "max": 22
         },
         "outOfBed": {
           "mode": "organization",
@@ -6557,8 +6558,8 @@
     "bodyExample": {
       "name": "Dr. Max John Mustermann",
       "email": "max.mustermann@example.com",
-      "password": "K[6zO,PitA};LHKJ",
-      "productId": "prod_8p9d8ry1UH",
+      "password": "8<JzUB]sp(ruS^F$",
+      "productId": "prod_x3knLfnamy",
       "projectPurpose": "",
       "organizationName": "My Organization"
     },

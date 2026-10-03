@@ -124,7 +124,7 @@ paths:
          -H 'Content-Type: application/json' \
          -d '{
             "email": "max.mustermann@example.com",
-            "password": "K[6zO,PitA};LHKJ",
+            "password": "8&lt;JzUB]sp(ruS^F$",
             "clientId": "87ea5dfc-8b8e-384d-8489-79496e706390",
             "tenantId": "87ea5dfc-8b8e-384d-8489-79496e706390"
         }'
@@ -251,7 +251,7 @@ paths:
          -H 'Content-Type: application/json' \
          -d '{
             "email": "max.mustermann@example.com",
-            "password": "K[6zO,PitA};LHKJ",
+            "password": "8&lt;JzUB]sp(ruS^F$",
             "name": "Max",
             "surname": "Mustermann",
             "tenantId": "87ea5dfc-8b8e-384d-8489-79496e706390",
@@ -1216,7 +1216,7 @@ paths:
 
         curl -X DELETE \
          --url 'https://api.staging.ovok.com/auth/delete' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d '{
             "days": 30,
@@ -1995,7 +1995,7 @@ paths:
 
         curl -X GET \
          --url 'https://api.staging.ovok.com/auth/session' \
-         -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk'
+         -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI'
         ```
       operationId: AuthSessionController_findAll
       parameters: []
@@ -2120,7 +2120,7 @@ paths:
 
         curl -X DELETE \
          --url 'https://api.staging.ovok.com/auth/session/other' \
-         -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk'
+         -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI'
         ```
       operationId: AuthSessionController_revokeSessions
       parameters:
@@ -8609,19 +8609,31 @@ paths:
       tags:
         - Slim/Threshold
     put:
-      description: |
+      description: >
         Updates the threshold configuration for the project.
+
 
         **Side Effects:**
 
+
         - Threshold configuration is updated in the system
+
         - All project thresholds are recalculated based on the new configuration
+
         - Alert and monitoring parameters are updated immediately
+
         - Existing alerts may be triggered or cleared based on new thresholds
+
         - System logs the threshold update for audit purposes
 
+
         - `durationOfOutOfBed` is seconds unit
+
         - `sleepDuration` is hours unit
+
+        - `meanHeartRate` and `meanRespiratoryRate` cannot be enabled for the
+        home: a relative band gives a resident
+          without a baseline of their own no alarm, so the PUT answers 422 on the field. Set baseline limits per resident.
       operationId: SlimThresholdController_create_v1
       parameters: []
       requestBody:
@@ -9075,11 +9087,12 @@ paths:
         **v2 highlights:**
 
 
-        - `settings.heartRate` and `settings.respiratoryRate` are discriminated
-          unions on `mode`: `'organization'` for absolute-bounds alerting, or
-          `'baseline'` for symmetric ±`deviationPercent` around the resident's
-          21-day baseline. Baseline drives the same alert machinery
-          `meanHeartRate` / `meanRespiratoryRate` drove in v1; editors ship later.
+        - `settings.heartRate` and `settings.respiratoryRate` carry `mode:
+          'organization'` with absolute bounds. A home stored on a baseline band
+          before carehub-product-roadmap#1258 still reads back as `mode:
+          'baseline'` with `deviationPercent`; a PUT no longer accepts that, so
+          such a home must send an absolute band. Baseline limits are per
+          resident.
         - `settings.outOfBed.maxDurationSeconds` is a non-negative multiple of
         60.
           `deviationPercent` is the home's relative out-of-bed band, or `null`.
@@ -9221,8 +9234,12 @@ paths:
         endpoint.
 
 
-        - `settings.heartRate.mode`: `'organization'` (send `min` + `max`) or
-          `'baseline'` (send `deviationPercent`).
+        - `settings.heartRate`: `mode: 'organization'` + `enabled` + `min` +
+          `max`. The home's band is absolute: `mode: 'baseline'` answers 422 on
+          `settings.heartRate.mode`, because a resident without a baseline of
+          their own would get no alarm from it. Baseline limits are set per
+          resident, on the patient endpoint. A home still stored on a baseline
+          band reads back as `mode: 'baseline'` and must send an absolute band.
         - Same for `settings.respiratoryRate`.
 
         - `settings.outOfBed`: `mode: 'organization'` + `enabled` +
@@ -9263,9 +9280,14 @@ paths:
           edits still save.
         - If the stored thresholds cannot be read, the PUT answers 502 and
           nothing is saved.
-        - Unknown top-level and extra branch keys are stripped — you can echo a
-          GET response as a PUT body during migration. An echoed `ranges` is
-          stored as sent.
+        - Unknown top-level and extra branch keys are stripped, so a GET
+        response
+          can be echoed as a PUT body, with two exceptions:
+          - a heart-rate or breathing-rate field still stored on baseline (see
+            above);
+          - a range the GET reports for an optional vital the home has never set
+            (see `ranges`).
+          An echoed `ranges` is otherwise stored as sent.
       operationId: SlimThresholdV2Controller_update
       parameters: []
       requestBody:
@@ -9425,6 +9447,12 @@ paths:
         - `ranges`: the home's range for each vital's limits, the same as on
           `GET /v2/slim/threshold`, so an editor can bound a resident's
           inputs.
+        - When `signalsSync` is `pending` with `trigger-mismatch` or
+          `trigger-content-mismatch` (Signals holds something other than the
+          last push), this read also flags the resident as "limits not
+          confirmed". It then appears on `GET /signals/config/unconfirmed`, where
+          `POST /signals/config/unconfirmed/repush` can send their limits again,
+          and the next confirmed push clears the flag.
       operationId: SlimPatientThresholdV2Controller_getPatientThreshold
       parameters:
         - name: patientId
@@ -14196,7 +14224,7 @@ paths:
 
         | Parameter | In       | Description                                                                                                  | Example             |
         | --------- | -------- | ------------------------------------------------------------------------------------------------------------ | ------------------- |
-        | `token`   | `params` | The DocumentReference public token found in the extension of the resource                                    | `example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk` |
+        | `token`   | `params` | The DocumentReference public token found in the extension of the resource                                    | `example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI` |
         | `width`   | `query`  | The width of the image to resize the image to (optional)                                                     | `100`               |
         | `height`  | `query`  | The height of the image to resize the image to (optional)                                                    | `100`               |
         | `fit`     | `query`  | The fit of the image to resize the image to (optional) [See](https://sharp.pixelplumbing.com/api-resize#fit) | `cover`             |
@@ -32335,7 +32363,7 @@ paths:
         ```bash
         curl -X GET \
           'https://api.staging.ovok.com/v1/slim/trends/graphs?patientId=c3499c27-2973-0a7f-807e-fb8676a92dcb&startDate=2024-01-01T00:00:00Z&endDate=2024-01-31T23:59:59Z&graphType=heartRate,respiratoryRate' \
-          -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk'
+          -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI'
         ```
 
         ## Example JSON response
@@ -32593,7 +32621,7 @@ paths:
         ```bash
         curl -X GET \
           'https://api.staging.ovok.com/v1/slim/trends/realtime?patientId=c3499c27-2973-0a7f-807e-fb8676a92dcb&startTime=2026-09-27T09:00:00Z&endTime=2026-09-28T09:00:00Z&graphType=heartRate,respiratoryRate' \
-          -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk'
+          -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI'
         ```
 
         ## Response structure
@@ -34982,7 +35010,7 @@ paths:
         ```bash
         curl -X POST \
          --url 'https://api.staging.ovok.com/fhir/Questionnaire/example-questionnaire-id/$populate' \
-         -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d @populate-body.json # @populate-body.json is the request body from the previous example
         ```
@@ -35359,7 +35387,7 @@ paths:
         ```bash
         curl -X POST \
          --url 'https://api.staging.ovok.com/fhir/Questionnaire/example-questionnaire-id/$populate' \
-         -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d @populate-body.json # @populate-body.json is the request body from the previous example
         ```
@@ -35601,7 +35629,7 @@ paths:
 
         curl -X POST \
           --url 'https://api.staging.ovok.com/QuestionnaireResponse/example-questionnaire-response-id/$extract' \
-          --header 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk'
+          --header 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI'
         ```
 
 
@@ -35844,7 +35872,7 @@ paths:
 
         curl -X POST \
           --url 'https://api.staging.ovok.com/QuestionnaireResponse/example-questionnaire-response-id/$extract' \
-          --header 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk'
+          --header 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI'
         ```
 
 
@@ -44010,7 +44038,7 @@ paths:
 
         curl -X POST \
          --url 'https://api.staging.ovok.com/video-call/livekit/user-access/87ea5dfc-8b8e-384d-8489-79496e706390' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json'
         ```
       operationId: LivekitVideoCallAccessPermissionController_getLivekitVideoCallAccessPermissionOfUser
@@ -44138,7 +44166,7 @@ paths:
 
         curl -X POST \
          --url 'https://api.staging.ovok.com/video-call/livekit/guest-access/87ea5dfc-8b8e-384d-8489-79496e706390' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d '{
              "guestEmail": "max.mustermann@example.com"
@@ -44449,11 +44477,11 @@ paths:
 
         curl -X POST \
          --url 'https://api.staging.ovok.com/video-call/livekit/appointment' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d '{
-            "start": "2026-10-03T12:10:21Z",
-            "end": "2026-10-04T12:10:21Z",
+            "start": "2026-10-03T15:04:36Z",
+            "end": "2026-10-04T15:04:36Z",
             "comment": "Appointment on 31.01.2025",
             "description": "Check-up appointment",
             "videoCallParticipants": [{
@@ -44585,8 +44613,8 @@ paths:
         ```bash
 
         curl -X GET \
-         --url 'https://api.staging.ovok.com/video-call/livekit/appointment?startDate=2026-10-03T12:10:21Z&endDate=le2026-10-04T12:10:21Z' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         --url 'https://api.staging.ovok.com/video-call/livekit/appointment?startDate=2026-10-03T15:04:36Z&endDate=le2026-10-04T15:04:36Z' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json'
         }'
 
@@ -44723,12 +44751,12 @@ paths:
 
         curl -X PUT \
          --url 'https://api.staging.ovok.com/video-call/livekit/appointment/87ea5dfc-8b8e-384d-8489-79496e706390' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d '{
             "id": "87ea5dfc-8b8e-384d-8489-79496e706390",
-            "start": "2026-10-03T12:10:21Z",
-            "end": "2026-10-04T12:10:21Z",
+            "start": "2026-10-03T15:04:36Z",
+            "end": "2026-10-04T15:04:36Z",
             "comment": "Appointment on 31.01.2025",
             "description": "Check-up appointment",
             "videoCallParticipants": [{
@@ -44872,7 +44900,7 @@ paths:
 
         curl -X POST \
          --url 'https://api.staging.ovok.com/video-call/livekit/mail/invite' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d '{
             "appointmentId": "87ea5dfc-8b8e-384d-8489-79496e706390",
@@ -45010,7 +45038,7 @@ paths:
 
         curl -X POST \
          --url 'https://api.staging.ovok.com/video-call/livekit/mail/update' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d '{
             "appointmentId": "87ea5dfc-8b8e-384d-8489-79496e706390",
@@ -45149,7 +45177,7 @@ paths:
 
         curl -X POST \
          --url 'https://api.staging.ovok.com/video-call/livekit/mail/cancel' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json' \
          -d '{
             "appointmentId": "87ea5dfc-8b8e-384d-8489-79496e706390",
@@ -45288,7 +45316,7 @@ paths:
 
         curl -X POST \
          --url 'https://api.staging.ovok.com/video-call/livekit/notification/active-call/87ea5dfc-8b8e-384d-8489-79496e706390' \
-         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk' \
+         -H 'Authorization: Bearer example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI' \
          -H 'Content-Type: application/json'
         ```
       operationId: LivekitVideoCallNotificationController_sendNotificationActiveCall
@@ -48056,7 +48084,7 @@ components:
         - tenantId
       example:
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
+        password: 8<JzUB]sp(ruS^F$
         clientId: a703da46-ec97-a84a-4573-c50634706367
         tenantId: f6f4da8d-93e8-8a08-220e-03b7810451d3
     ResponseRegisterLoginDto:
@@ -48101,8 +48129,8 @@ components:
         - project
         - profile
       example:
-        accessToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
-        refreshToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        accessToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
+        refreshToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
         expiresIn: 3600
         project:
           reference: Project/f6f4da8d-93e8-8a08-220e-03b7810451d3
@@ -48149,7 +48177,7 @@ components:
         - clientId
       example:
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
+        password: 8<JzUB]sp(ruS^F$
         name: Max
         surname: Mustermann
         tenantId: 79762310-6da9-48e3-f18a-8ae1f4a6dc25
@@ -48170,8 +48198,8 @@ components:
       required:
         - idToken
       example:
-        idToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
-        access_token: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        idToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
+        access_token: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
         expires_in: 3600
         scope: openid
         token_type: bearer
@@ -48191,8 +48219,8 @@ components:
         - access_token
         - expires_in
       example:
-        access_token: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
-        refresh_token: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        access_token: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
+        refresh_token: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
         expires_in: 3600
     AppleLoginDto:
       type: object
@@ -48261,7 +48289,7 @@ components:
         - user
         - email
       example:
-        identityToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        identityToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
         realUserStatus: 1
         authorizationCode: hfdwe58hgsj734jh358j632gi954g.0.wfgsfv.krsvEREWF_WRFCVsrbc
         state: null
@@ -48327,7 +48355,7 @@ components:
       required:
         - refresh_token
       example:
-        refresh_token: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        refresh_token: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
     RequestDeleteDto:
       type: object
       properties:
@@ -48418,7 +48446,7 @@ components:
             - lastName
           description: User resource.
       example:
-        scheduled: 2026-10-03T12:10:21.746Z
+        scheduled: 2026-10-03T15:04:36.358Z
         user:
           resourceType: User
           id: 9f8a2389-a20c-a075-2aa9-e95093515517
@@ -48430,7 +48458,7 @@ components:
             display: My Medical Project
           meta:
             versionId: 87ea5dfc-8b8e-384d-8489-79496e706390
-            lastUpdated: 2026-10-03T12:10:21.746Z
+            lastUpdated: 2026-10-03T15:04:36.358Z
             author:
               reference: cd495e76-8385-ecb1-00a6-7e0381de4e42
               display: John Doe
@@ -48460,7 +48488,7 @@ components:
         - clientId
       example:
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
+        password: 8<JzUB]sp(ruS^F$
         clientId: c3499c27-2973-0a7f-807e-fb8676a92dcb
     ChangePasswordDto:
       type: object
@@ -48646,8 +48674,8 @@ components:
         - profile
         - project
       example:
-        accessToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
-        refreshToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        accessToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
+        refreshToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
         expiresIn: 3600
         profile:
           reference: Patient/de5c57ff-7257-57b0-13ab-aab6f5f91498
@@ -48907,7 +48935,7 @@ components:
         - surname
       example:
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
+        password: 8<JzUB]sp(ruS^F$
         clientId: c3499c27-2973-0a7f-807e-fb8676a92dcb
         name: Max
         surname: Mustermann
@@ -49005,8 +49033,8 @@ components:
         - password
       example:
         id: 87ea5dfc-8b8e-384d-8489-79496e706390
-        secret: 8p9d8ry1UH
-        password: K[6zO,PitA};LHKJ
+        secret: x3knLfnamy
+        password: 8<JzUB]sp(ruS^F$
     SessionsResponseDto:
       type: object
       properties:
@@ -49040,7 +49068,7 @@ components:
               - os
             example:
               id: 4e5a2893-bdcc-7d23-9c1d-b72e4c4ffbe4
-              lastUpdated: 2026-10-03T12:10:21.746Z
+              lastUpdated: 2026-10-03T15:04:36.358Z
               authMethod: password
               remoteAddress: 192.168.1.1
               browser: Chrome
@@ -49050,7 +49078,7 @@ components:
       example:
         sessions:
           - id: 4e5a2893-bdcc-7d23-9c1d-b72e4c4ffbe4
-            lastUpdated: 2026-10-03T12:10:21.746Z
+            lastUpdated: 2026-10-03T15:04:36.358Z
             authMethod: password
             remoteAddress: 192.168.1.1
             browser: Chrome
@@ -49094,7 +49122,7 @@ components:
         - project
         - profile
       example:
-        accessToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        accessToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
         expiresIn: 3600
         project:
           reference: Project/f6f4da8d-93e8-8a08-220e-03b7810451d3
@@ -49114,7 +49142,7 @@ components:
       required:
         - tan
       example:
-        tan: V8lBDWn5hAFv
+        tan: olz2Ix81oe97
     StartPractitionerLoginBodyDto:
       type: object
       properties:
@@ -49134,8 +49162,8 @@ components:
         - codeChallenge
       example:
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
-        codeChallenge: YQ05f6LHAoGK14vtdMOzPE5Gnq7zy2cg
+        password: 8<JzUB]sp(ruS^F$
+        codeChallenge: mkGxBZXcTgeTPfj3EH6GZYC7VW6GMCDO
     StartPractitionerLoginResponseDto:
       oneOf:
         - type: object
@@ -49200,7 +49228,7 @@ components:
             - loginId
       example:
         nextStep: token
-        sessionCode: Ikszsklvfmev74nDAt2MwP3d6PR5KpUf
+        sessionCode: UKTO5guf4Ow145DsU6VCECKb6aMr6T5O
         profiles:
           - tenantCode: big-health-company
             project:
@@ -49236,8 +49264,8 @@ components:
         - codeVerifier
         - tenantCode
       example:
-        sessionCode: aL4TmSWk4n669zvV8PCZ2IJ1L0dbQsSO
-        codeVerifier: QQ5SBsRMUqRXEis7PtNbcym82GaIV6YmUNk5wzG23BgRnUntANfz55sgArQkB8DQ
+        sessionCode: PRxBPVXOLY3PWallFfJejPnzUM1hKOzt
+        codeVerifier: BmUKNZxvO4XhLbafJ0vJEUEK4bwvSvOQSWQftDD37Ri6P11JqQJ3z7JdCAFEHM1M
         tenantCode: big-health-company
     StartPractitionerMFABodyDto:
       type: object
@@ -49293,7 +49321,7 @@ components:
         - profiles
       example:
         nextStep: token
-        sessionCode: HCMPaRTN32ywsIRtYsZPKVINZmqF9Xgx
+        sessionCode: aFmPul8VWIcaEE1k6DbqteMIOH2H2mqO
     RegisterPractitionerBodyDto:
       type: object
       properties:
@@ -49318,7 +49346,7 @@ components:
         - tenantCode
       example:
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
+        password: 8<JzUB]sp(ruS^F$
         name: Max
         surname: Mustermann
         tenantCode: big-health-company
@@ -49345,8 +49373,8 @@ components:
         - codeChallenge
       example:
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
-        codeChallenge: dvr3IHVujLw81E3mShALtLCA6poYdpjP
+        password: 8<JzUB]sp(ruS^F$
+        codeChallenge: v3xnr2ga3tDQy9TiOKANDrPKb69Tl0kz
         tenantCode: big-health-company
     StartPatientLoginResponseDto:
       oneOf:
@@ -49374,7 +49402,7 @@ components:
             - loginId
       example:
         nextStep: token
-        sessionCode: sZHcXibd56EdVDHslXeLIkywd9Q3R9ip
+        sessionCode: AQ4HeFeaMcfeNZpkvDTTPVSzceSn10hp
     FinishPatientLoginBodyDto:
       type: object
       properties:
@@ -49386,8 +49414,8 @@ components:
         - sessionCode
         - codeVerifier
       example:
-        sessionCode: p6xkic1x0PJ1wn3S3caemkb5x8ov1YZ7
-        codeVerifier: aYSADUtdpiuaKV8z35AwCFzRoizOEeOsjNpDIzsASjBZTIJYHfUfNR8qmGOWGTqh
+        sessionCode: mxexFl5AEM02fEVH9qfVKEmw5lRFyia5
+        codeVerifier: ue16BFuHPdhaPIawIKH2p8Fadc7HthoSvUdIY6DYDfHXbTMv6khTw8y8vpUS3wTB
     StartPatientMFABodyDto:
       type: object
       properties:
@@ -49414,7 +49442,7 @@ components:
         - sessionCode
       example:
         nextStep: token
-        sessionCode: FnZVoF8hc6KH7OQGHMYERlkmzM17eDR0
+        sessionCode: JZp5IXfrNBPOO0G3Q9D1qtQSMZ0VDiCW
     RegisterPatientBodyDto:
       type: object
       properties:
@@ -49439,7 +49467,7 @@ components:
         - tenantCode
       example:
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
+        password: 8<JzUB]sp(ruS^F$
         name: Max
         surname: Mustermann
         tenantCode: big-health-company
@@ -50285,7 +50313,7 @@ components:
                   project: f6f4da8d-93e8-8a08-220e-03b7810451d3
                   author:
                     reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
-                  lastUpdated: 2026-10-03T12:10:21.746Z
+                  lastUpdated: 2026-10-03T15:04:36.358Z
               members:
                 - reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
                   display: Dr. Max John Mustermann
@@ -50311,7 +50339,7 @@ components:
                 project: f6f4da8d-93e8-8a08-220e-03b7810451d3
                 author:
                   reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
-                lastUpdated: 2026-10-03T12:10:21.746Z
+                lastUpdated: 2026-10-03T15:04:36.358Z
             members:
               - reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
                 display: Dr. Max John Mustermann
@@ -50327,7 +50355,7 @@ components:
                 project: f6f4da8d-93e8-8a08-220e-03b7810451d3
                 author:
                   reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
-                lastUpdated: 2026-10-03T12:10:21.746Z
+                lastUpdated: 2026-10-03T15:04:36.358Z
             members:
               - reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
                 display: Dr. Max John Mustermann
@@ -50417,7 +50445,7 @@ components:
             project: f6f4da8d-93e8-8a08-220e-03b7810451d3
             author:
               reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
-            lastUpdated: 2026-10-03T12:10:21.746Z
+            lastUpdated: 2026-10-03T15:04:36.358Z
         members:
           - reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
             display: Dr. Max John Mustermann
@@ -53074,7 +53102,7 @@ components:
         id: c51f7b72-279e-26fd-7cf6-6d9d61e7f720
         projectId: f6f4da8d-93e8-8a08-220e-03b7810451d3
         status: active
-        date: 2026-10-03T12:10:21.746Z
+        date: 2026-10-03T15:04:36.358Z
         settings:
           heartRate:
             mode: organization
@@ -55136,9 +55164,10 @@ components:
             min: 55
             max: 110
           respiratoryRate:
-            mode: baseline
+            mode: organization
             enabled: true
-            deviationPercent: 20
+            min: 10
+            max: 22
           outOfBed:
             mode: organization
             enabled: true
@@ -55192,37 +55221,6 @@ components:
                     - min
                     - max
                   additionalProperties: false
-                - type: object
-                  properties:
-                    mode:
-                      type: string
-                      enum:
-                        - baseline
-                    enabled:
-                      type: boolean
-                    deviationPercent:
-                      type: integer
-                      minimum: 5
-                      maximum: 60
-                    baselineAverage:
-                      type: number
-                      nullable: true
-                    effectiveBand:
-                      type: object
-                      properties:
-                        min:
-                          type: number
-                        max:
-                          type: number
-                      required:
-                        - min
-                        - max
-                      nullable: true
-                  required:
-                    - mode
-                    - enabled
-                    - deviationPercent
-                  additionalProperties: false
             respiratoryRate:
               discriminator:
                 propertyName: mode
@@ -55248,37 +55246,6 @@ components:
                     - enabled
                     - min
                     - max
-                  additionalProperties: false
-                - type: object
-                  properties:
-                    mode:
-                      type: string
-                      enum:
-                        - baseline
-                    enabled:
-                      type: boolean
-                    deviationPercent:
-                      type: integer
-                      minimum: 5
-                      maximum: 60
-                    baselineAverage:
-                      type: number
-                      nullable: true
-                    effectiveBand:
-                      type: object
-                      properties:
-                        min:
-                          type: number
-                        max:
-                          type: number
-                      required:
-                        - min
-                        - max
-                      nullable: true
-                  required:
-                    - mode
-                    - enabled
-                    - deviationPercent
                   additionalProperties: false
             outOfBed:
               type: object
@@ -55543,9 +55510,10 @@ components:
             min: 55
             max: 110
           respiratoryRate:
-            mode: baseline
+            mode: organization
             enabled: true
-            deviationPercent: 20
+            min: 10
+            max: 22
           outOfBed:
             mode: organization
             enabled: true
@@ -56541,7 +56509,7 @@ components:
               id: a5a74a6d-f092-78b8-8cb6-ea23b7d7f257
               deviceName:
                 - type: user-friendly-name
-                  name: "Patient Monitor #8p9d8ry1UH"
+                  name: "Patient Monitor #x3knLfnamy"
             patient:
               resourceType: Patient
               id: de5c57ff-7257-57b0-13ab-aab6f5f91498
@@ -56654,7 +56622,7 @@ components:
               name: My Medical Project
               meta:
                 project: f6f4da8d-93e8-8a08-220e-03b7810451d3
-                lastUpdated: 2026-10-03T12:10:21.746Z
+                lastUpdated: 2026-10-03T15:04:36.358Z
             deviceCount: 12
             assignedResidentDeviceCount: 12
             activeDeviceCount: 11
@@ -56665,7 +56633,7 @@ components:
               name: My Medical Project - Branch
               meta:
                 project: f6f4da8d-93e8-8a08-220e-03b7810451d3
-                lastUpdated: 2026-10-03T12:10:21.746Z
+                lastUpdated: 2026-10-03T15:04:36.358Z
             deviceCount: 6
             assignedResidentDeviceCount: 6
             activeDeviceCount: 5
@@ -56824,7 +56792,7 @@ components:
               project: f6f4da8d-93e8-8a08-220e-03b7810451d3
               meta:
                 project: f6f4da8d-93e8-8a08-220e-03b7810451d3
-                lastUpdated: 2026-10-03T12:10:21.746Z
+                lastUpdated: 2026-10-03T15:04:36.358Z
             profile:
               resourceType: Practitioner
               id: cd495e76-8385-ecb1-00a6-7e0381de4e42
@@ -56834,7 +56802,7 @@ components:
                   family: Mustermann
               meta:
                 project: f6f4da8d-93e8-8a08-220e-03b7810451d3
-                lastUpdated: 2026-10-03T12:10:21.746Z
+                lastUpdated: 2026-10-03T15:04:36.358Z
             membership:
               resourceType: ProjectMembership
               id: d7f418aa-467d-d1ea-f0fc-d2dd841733e6
@@ -56847,7 +56815,7 @@ components:
                 reference: AccessPolicy/cca28116-f888-97bf-c336-5b992bd02672
               meta:
                 project: f6f4da8d-93e8-8a08-220e-03b7810451d3
-                lastUpdated: 2026-10-03T12:10:21.746Z
+                lastUpdated: 2026-10-03T15:04:36.358Z
             status: Active
             accessPolicy:
               resourceType: AccessPolicy
@@ -56858,7 +56826,7 @@ components:
                 - Device
               meta:
                 project: f6f4da8d-93e8-8a08-220e-03b7810451d3
-                lastUpdated: 2026-10-03T12:10:21.746Z
+                lastUpdated: 2026-10-03T15:04:36.358Z
     MedicalSettingsNotificationsConsentStatusDto:
       type: object
       properties:
@@ -57506,7 +57474,7 @@ components:
         id: 87ea5dfc-8b8e-384d-8489-79496e706390
         fileName: test.txt
         contentType: text/plain
-        publicToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        publicToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
         uploadOptions:
           url: https://example.com/upload
           fields:
@@ -57574,7 +57542,7 @@ components:
               id: 87ea5dfc-8b8e-384d-8489-79496e706390
               fileName: test.txt
               contentType: text/plain
-              publicToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+              publicToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
               uploadOptions:
                 url: https://example.com/upload
                 fields:
@@ -57588,7 +57556,7 @@ components:
           - id: 87ea5dfc-8b8e-384d-8489-79496e706390
             fileName: test.txt
             contentType: text/plain
-            publicToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+            publicToken: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
     UpdateDocumentMetadataDto:
       type: object
       properties:
@@ -58097,7 +58065,7 @@ components:
               name: Maxi
               nickname: Maxi
               residentState: active
-              admissionDate: 2026-10-03T12:10:21.746Z
+              admissionDate: 2026-10-03T15:04:36.358Z
               dischargeDate: null
               organizationId: 519255ae-1f74-ffc5-ddd2-9979295c7572
               organizationName: My Medical Project
@@ -58121,7 +58089,7 @@ components:
             name: Maxi
             nickname: Maxi
             residentState: active
-            admissionDate: 2026-10-03T12:10:21.746Z
+            admissionDate: 2026-10-03T15:04:36.358Z
             dischargeDate: null
             organizationId: 519255ae-1f74-ffc5-ddd2-9979295c7572
             organizationName: My Medical Project
@@ -58422,28 +58390,28 @@ components:
             telemetry:
               active:
                 value: true
-                ts: 1791029421746
+                ts: 1791039876358
               effectiveHeartRate:
                 value: 74
-                ts: 1791029421746
+                ts: 1791039876358
               effectiveRespiratoryRate:
                 value: 16
-                ts: 1791029421746
+                ts: 1791039876358
               effectiveSleepStatus:
                 value: asleep
-                ts: 1791029421746
+                ts: 1791039876358
               lastMeasurementTime:
-                value: 2026-10-03T12:10:21.746Z
-                ts: 1791029421746
+                value: 2026-10-03T15:04:36.358Z
+                ts: 1791039876358
               lastActivityTime:
-                value: 2026-10-03T12:10:21.746Z
-                ts: 1791029421746
+                value: 2026-10-03T15:04:36.358Z
+                ts: 1791039876358
               name:
                 value: Sleepiz/3001472
                 ts: null
               effectiveOxygenSaturation:
                 value: 97
-                ts: 1791029421746
+                ts: 1791039876358
               effectivePulseRate:
                 value: null
                 ts: null
@@ -58827,8 +58795,8 @@ components:
               locationName: Room 201 Bed 1
               patientId: de5c57ff-7257-57b0-13ab-aab6f5f91498
               patientName: Maxi
-              lastActivityTime: 2026-10-03T12:10:21.746Z
-              createdAt: 2026-10-03T12:10:21.746Z
+              lastActivityTime: 2026-10-03T15:04:36.358Z
+              createdAt: 2026-10-03T15:04:36.358Z
       required:
         - total
         - page
@@ -59301,28 +59269,28 @@ components:
               telemetry:
                 active:
                   value: true
-                  ts: 1791029421746
+                  ts: 1791039876358
                 effectiveHeartRate:
                   value: 74
-                  ts: 1791029421746
+                  ts: 1791039876358
                 effectiveRespiratoryRate:
                   value: 16
-                  ts: 1791029421746
+                  ts: 1791039876358
                 effectiveSleepStatus:
                   value: asleep
-                  ts: 1791029421746
+                  ts: 1791039876358
                 lastMeasurementTime:
-                  value: 2026-10-03T12:10:21.746Z
-                  ts: 1791029421746
+                  value: 2026-10-03T15:04:36.358Z
+                  ts: 1791039876358
                 lastActivityTime:
-                  value: 2026-10-03T12:10:21.746Z
-                  ts: 1791029421746
+                  value: 2026-10-03T15:04:36.358Z
+                  ts: 1791039876358
                 name:
                   value: Sleepiz/3001472
                   ts: null
                 effectiveOxygenSaturation:
                   value: 97
-                  ts: 1791029421746
+                  ts: 1791039876358
                 effectivePulseRate:
                   value: null
                   ts: null
@@ -59370,7 +59338,7 @@ components:
                 residentState: active
                 effectiveSleepStatus: asleep
                 active: true
-                admissionDate: 2026-10-03T12:10:21.746Z
+                admissionDate: 2026-10-03T15:04:36.358Z
                 dischargeDate: null
       required:
         - total
@@ -59891,28 +59859,28 @@ components:
           a5a74a6d-f092-78b8-8cb6-ea23b7d7f257:
             active:
               value: true
-              ts: 1791029421746
+              ts: 1791039876358
             effectiveHeartRate:
               value: 74
-              ts: 1791029421746
+              ts: 1791039876358
             effectiveRespiratoryRate:
               value: 16
-              ts: 1791029421746
+              ts: 1791039876358
             effectiveSleepStatus:
               value: asleep
-              ts: 1791029421746
+              ts: 1791039876358
             lastMeasurementTime:
-              value: 2026-10-03T12:10:21.746Z
-              ts: 1791029421746
+              value: 2026-10-03T15:04:36.358Z
+              ts: 1791039876358
             lastActivityTime:
-              value: 2026-10-03T12:10:21.746Z
-              ts: 1791029421746
+              value: 2026-10-03T15:04:36.358Z
+              ts: 1791039876358
             name:
               value: Sleepiz/3001472
               ts: null
             effectiveOxygenSaturation:
               value: 97
-              ts: 1791029421746
+              ts: 1791039876358
             effectivePulseRate:
               value: null
               ts: null
@@ -60063,10 +60031,10 @@ components:
         - locationName
         - patientName
       example:
-        name: "Patient Monitor Device #8p9d8ry1UH"
+        name: "Patient Monitor Device #x3knLfnamy"
         status: active
         statusReason: []
-        thingsboardId: TB_DEVICE_8p9d8ry1UH
+        thingsboardId: TB_DEVICE_x3knLfnamy
         organizationId: 519255ae-1f74-ffc5-ddd2-9979295c7572
         organizationName: My Medical Project
         locationId: d219c681-01f5-32de-10ad-d2cf42fb9dbe
@@ -61517,13 +61485,13 @@ components:
                 url: https://api.example.com/binary/66639f7d-455d-d71f-aa91-47f5d69e5ce8
                 size: 1024000
                 title: Patient Data Export - Max Mustermann
-          created: 2026-10-03T12:10:21.746Z
+          created: 2026-10-03T15:04:36.358Z
         binary:
           resourceType: Binary
           id: 66639f7d-455d-d71f-aa91-47f5d69e5ce8
           contentType: application/pdf
         downloadUrl: https://api.example.com/binary/66639f7d-455d-d71f-aa91-47f5d69e5ce8/download
-        expiresAt: 2026-10-04T12:10:21Z
+        expiresAt: 2026-10-04T15:04:36Z
     ContentBodyDto:
       type: object
       properties:
@@ -62119,7 +62087,7 @@ components:
               bed: A
               organizationId: 519255ae-1f74-ffc5-ddd2-9979295c7572
               organizationName: My Medical Project North Campus
-              deviceName: "Patient Monitor Device #8p9d8ry1UH"
+              deviceName: "Patient Monitor Device #x3knLfnamy"
               patientName: Maxi
               deviceId: a5a74a6d-f092-78b8-8cb6-ea23b7d7f257
               patientId: de5c57ff-7257-57b0-13ab-aab6f5f91498
@@ -62200,7 +62168,7 @@ components:
         bed: A
         organizationId: 519255ae-1f74-ffc5-ddd2-9979295c7572
         organizationName: My Medical Project North Campus
-        deviceName: "Patient Monitor Device #8p9d8ry1UH"
+        deviceName: "Patient Monitor Device #x3knLfnamy"
         patientName: Max
     SlimCreateLocationDto:
       type: object
@@ -62646,7 +62614,7 @@ components:
             project: f6f4da8d-93e8-8a08-220e-03b7810451d3
             author:
               reference: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
-            lastUpdated: 2026-10-03T12:10:21.746Z
+            lastUpdated: 2026-10-03T15:04:36.358Z
         profile:
           resourceType: Practitioner
           id: cd495e76-8385-ecb1-00a6-7e0381de4e42
@@ -62656,7 +62624,7 @@ components:
               family: Mustermann
           meta:
             project: f6f4da8d-93e8-8a08-220e-03b7810451d3
-            lastUpdated: 2026-10-03T12:10:21.746Z
+            lastUpdated: 2026-10-03T15:04:36.358Z
         status: Pending
     SleepStatisticsResponseDto:
       type: object
@@ -63441,11 +63409,11 @@ components:
                 threshold: 600
                 value: 602
                 level: high
-              authoredOn: 2026-10-03T12:10:21.746Z
+              authoredOn: 2026-10-03T15:04:36.358Z
               alertCount: 5
-              occurrenceDateTime: 2026-10-03T12:10:21.746Z
-              effectiveTimestamp: 2026-10-03T12:10:21.746Z
-              latestObservationTimestamp: 2026-10-03T12:10:21.746Z
+              occurrenceDateTime: 2026-10-03T15:04:36.358Z
+              effectiveTimestamp: 2026-10-03T15:04:36.358Z
+              latestObservationTimestamp: 2026-10-03T15:04:36.358Z
               alarm: null
         truncated:
           type: object
@@ -63475,7 +63443,7 @@ components:
         resources:
           - commId: 2adae28d-6664-74a9-3f4c-cad5f551ce1e
             status: active
-            authoredOn: 2026-10-03T12:10:21.746Z
+            authoredOn: 2026-10-03T15:04:36.358Z
             type: hr
     SlimNotificationsRecentResponseDto:
       type: object
@@ -63596,11 +63564,11 @@ components:
                 threshold: 600
                 value: 602
                 level: high
-              authoredOn: 2026-10-03T12:10:21.746Z
+              authoredOn: 2026-10-03T15:04:36.358Z
               alertCount: 5
-              occurrenceDateTime: 2026-10-03T12:10:21.746Z
-              effectiveTimestamp: 2026-10-03T12:10:21.746Z
-              latestObservationTimestamp: 2026-10-03T12:10:21.746Z
+              occurrenceDateTime: 2026-10-03T15:04:36.358Z
+              effectiveTimestamp: 2026-10-03T15:04:36.358Z
+              latestObservationTimestamp: 2026-10-03T15:04:36.358Z
               alarm: null
         total:
           type: integer
@@ -64356,11 +64324,11 @@ components:
           threshold: 600
           value: 602
           level: high
-        authoredOn: 2026-10-03T12:10:21.746Z
+        authoredOn: 2026-10-03T15:04:36.358Z
         alertCount: 5
-        occurrenceDateTime: 2026-10-03T12:10:21.746Z
-        effectiveTimestamp: 2026-10-03T12:10:21.746Z
-        latestObservationTimestamp: 2026-10-03T12:10:21.746Z
+        occurrenceDateTime: 2026-10-03T15:04:36.358Z
+        effectiveTimestamp: 2026-10-03T15:04:36.358Z
+        latestObservationTimestamp: 2026-10-03T15:04:36.358Z
         alarm: null
     GetGraphsDataResponseDto:
       type: object
@@ -66718,8 +66686,8 @@ components:
       example:
         name: Dr. Max John Mustermann
         email: max.mustermann@example.com
-        password: K[6zO,PitA};LHKJ
-        productId: prod_8p9d8ry1UH
+        password: 8<JzUB]sp(ruS^F$
+        productId: prod_x3knLfnamy
         projectPurpose: ""
         organizationName: My Organization
     StripeProductsDto:
@@ -69287,8 +69255,8 @@ components:
         - livekitJwt
         - passphrase
       example:
-        videoCallUrl: https://call.ovok.online/room?token=example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk#m_pmt6dt0fLWkVeBj8X6
-        livekitJwt: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMjk0MjEsImV4cCI6MTc5MTAzMzAyMX0.4VdxHjkMvjngnGk20l6kSA1VhzWLqQt32WGkUvddPwk
+        videoCallUrl: https://call.ovok.online/room?token=example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI#m_pmt6dt0fLWkVeBj8X6
+        livekitJwt: example.jwt.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTEwMzk4NzYsImV4cCI6MTc5MTA0MzQ3Nn0.taVwIGrk1BB1InLcw3QMs9ni4hIh6XspORnJczusgnI
         passphrase: m_pmt6dt0fLWkVeBj8X6
     RequestBodyLivekitVideoCallAppointmentDto:
       type: object
@@ -69419,15 +69387,15 @@ components:
         - passphrase
       example:
         status: booked
-        start: 2026-10-03T12:10:21Z
-        end: 2026-10-04T12:10:21Z
+        start: 2026-10-03T15:04:36Z
+        end: 2026-10-04T15:04:36Z
         comment: Appointment on 31.01.2025
         description: Check-up appointment
         videoCallParticipants:
           - email: max.mustermann@example.com
             status: accepted
             profileRef: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
-        passphrase: 8p9d8ry1UH
+        passphrase: x3knLfnamy
     ResponseBodyLivekitVideoCallAppointmentArrayDto:
       type: array
       items:
@@ -69509,26 +69477,26 @@ components:
           - passphrase
         example:
           status: booked
-          start: 2026-10-03T12:10:21Z
-          end: 2026-10-04T12:10:21Z
+          start: 2026-10-03T15:04:36Z
+          end: 2026-10-04T15:04:36Z
           comment: Appointment on 31.01.2025
           description: Check-up appointment
           videoCallParticipants:
             - email: max.mustermann@example.com
               status: accepted
               profileRef: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
-          passphrase: 8p9d8ry1UH
+          passphrase: x3knLfnamy
       example:
         - status: booked
-          start: 2026-10-03T12:10:21Z
-          end: 2026-10-04T12:10:21Z
+          start: 2026-10-03T15:04:36Z
+          end: 2026-10-04T15:04:36Z
           description: Check-up appointment
           videoCallParticipants:
             - email: max.mustermann@example.com
               name: Max Mustermann
               status: accepted
               profileRef: Practitioner/cd495e76-8385-ecb1-00a6-7e0381de4e42
-          passphrase: 8p9d8ry1UH
+          passphrase: x3knLfnamy
     RequestBodyLivekitVideoCallMailDto:
       type: object
       properties:

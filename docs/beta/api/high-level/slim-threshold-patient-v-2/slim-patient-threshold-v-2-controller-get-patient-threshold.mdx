@@ -55,6 +55,12 @@ alerting.
 - `ranges`: the home's range for each vital's limits, the same as on
   `GET /v2/slim/threshold`, so an editor can bound a resident's
   inputs.
+- When `signalsSync` is `pending` with `trigger-mismatch` or
+  `trigger-content-mismatch` (Signals holds something other than the
+  last push), this read also flags the resident as "limits not
+  confirmed". It then appears on `GET /signals/config/unconfirmed`, where
+  `POST /signals/config/unconfirmed/repush` can send their limits again,
+  and the next confirmed push clears the flag.
 
 
 
