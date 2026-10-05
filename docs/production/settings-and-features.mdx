@@ -36,13 +36,15 @@ Ask these questions:
 | Inheritance | None. | On/off values do not inherit. App URLs can fall back to the parent project. |
 | Concurrent edit | A write can return `409`; read again, reapply your change, and retry. | A write can return `409`; read again, reapply your change, and retry. |
 
+For the authenticated examples below, set `OVOK_TOKEN` to a practitioner access token for the current project. Read requests are available to practitioners; write requests require a project admin.
+
 ## Project features
 
 The feature API reads and writes the current project's complete feature list. For example, to add `cron`, first read the current list, add `cron`, then send the entire updated list. A `PATCH` is a replacement, not an add operation: omitting a feature turns it off.
 
-```http
-GET https://api.sandbox.ovok.com/v1/projects/me/features
-Authorization: Bearer <token>
+```bash
+curl --get 'https://api.sandbox.ovok.com/v1/projects/me/features' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}"
 ```
 
 ```json
@@ -51,14 +53,12 @@ Authorization: Bearer <token>
 }
 ```
 
-```http
-PATCH https://api.sandbox.ovok.com/v1/projects/me/features
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "features": ["bots", "cron", "email", "transaction-bundles", "websocket-subscriptions", "ai"]
-}
+```bash
+curl --request PATCH \
+  --url 'https://api.sandbox.ovok.com/v1/projects/me/features' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}" \
+  --header 'Content-Type: application/json' \
+  --data '{"features":["bots","cron","email","transaction-bundles","websocket-subscriptions","ai"]}'
 ```
 
 The available feature names include:
@@ -83,24 +83,25 @@ The available feature names include:
 
 To change a Boolean, send `{"enabled": true}` or `{"enabled": false}` to `PUT /v1/project/settings/:key`. To set a text value, send `{"value": "..."}` to `PUT /v1/project/settings/values/:key`. Send `{"value": null}` to remove a stored text value.
 
-```http
-PUT https://api.sandbox.ovok.com/v1/project/settings/PATIENT_REGISTRATION_ENABLED
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "enabled": false
-}
+```bash
+curl --get 'https://api.sandbox.ovok.com/v1/project/settings' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}"
 ```
 
-```http
-PUT https://api.sandbox.ovok.com/v1/project/settings/values/PRACTITIONER_APP_URL
-Authorization: Bearer <token>
-Content-Type: application/json
+```bash
+curl --request PUT \
+  --url 'https://api.sandbox.ovok.com/v1/project/settings/PATIENT_REGISTRATION_ENABLED' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}" \
+  --header 'Content-Type: application/json' \
+  --data '{"enabled":false}'
+```
 
-{
-  "value": "https://app.example.com"
-}
+```bash
+curl --request PUT \
+  --url 'https://api.sandbox.ovok.com/v1/project/settings/values/PRACTITIONER_APP_URL' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}" \
+  --header 'Content-Type: application/json' \
+  --data '{"value":"https://app.example.com"}'
 ```
 
 ### Unset settings: what the API shows and what the flow does
