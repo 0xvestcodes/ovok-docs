@@ -40,6 +40,18 @@ Ovok provides:
 
 Your team builds the medical application. Ovok provides the backend APIs and services behind it.
 
+## How the pieces fit together
+
+```mermaid
+flowchart LR
+  devices[Supported devices] -->|Measurements| ovok[Ovok FHIR layer]
+  ovok -->|Vital-sign data| signals[Actimi Signals]
+  signals -->|Alert decisions| ovok
+  ovok -->|FHIR data and decisions| app[Your app]
+```
+
+Ovok stores connected-device data as FHIR resources and sends all vital-sign data to Signals for alert evaluation. Signals returns its decisions through an API; Ovok makes those decisions available to your app. Learn more about [Signals and its intended purpose](/signals).
+
 ## Get Started
 
 Start with your data, explore the RPM App, then build the application your product needs.

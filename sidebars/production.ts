@@ -4,9 +4,10 @@ const sidebars: SidebarsConfig = {
   docs: [
     'intro',
     'fhir-basics',
+    'signals',
     {
       type: 'category',
-      label: 'Primitives',
+      label: 'Ovok primitives',
       link: { type: 'doc', id: 'primitives' },
       items: [
         'primitives/health-and-discovery',
