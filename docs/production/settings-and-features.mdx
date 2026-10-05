@@ -63,17 +63,21 @@ The available feature names include:
 
 | Feature | Enables |
 | --- | --- |
-| `bots` | Automations. |
-| `cron` | Scheduled jobs. Add `bots` as well to run automations on a schedule. |
-| `email` | Email sent by automations. |
-| `websocket-subscriptions` | Live updates through WebSocket subscriptions. |
-| `transaction-bundles` | All-or-nothing FHIR transaction bundles. |
-| `ai` | AI operations. |
-| `aws-comprehend` | AWS Comprehend-backed language operations. |
-| `aws-textract` | Document-reading and text-extraction operations. |
-| `google-auth-required` | Require Google sign-in. |
-| `graphql-introspection` | GraphQL schema introspection. |
-| `validate-terminology` | Terminology validation operations. |
+| [`bots`](/settings-and-features/features/bots) | Automations. |
+| [`cron`](/settings-and-features/features/cron) | Scheduled jobs. Add `bots` as well to run automations on a schedule. |
+| [`email`](/settings-and-features/features/email) | Email sent by automations. It does not control the emails Ovok sends itself. |
+| [`websocket-subscriptions`](/settings-and-features/features/websocket-subscriptions) | Live updates through WebSocket subscriptions. |
+| [`transaction-bundles`](/settings-and-features/features/transaction-bundles) | All-or-nothing FHIR transaction bundles. Without it, a transaction bundle runs as a batch. |
+| [`ai`](/settings-and-features/features/ai) | The AI operation, called with your own model key. |
+| [`aws-comprehend`](/settings-and-features/features/aws-comprehend) | Accepted and stored; no operation depends on it today. Comprehend Medical analysis is an option of `aws-textract`. |
+| [`aws-textract`](/settings-and-features/features/aws-textract) | Document-reading and text-extraction operations. Needs S3 file storage on the platform. |
+| [`google-auth-required`](/settings-and-features/features/google-auth-required) | Require Google sign-in where the platform's standard sign-in applies. |
+| [`graphql-introspection`](/settings-and-features/features/graphql-introspection) | Accepted and stored; GraphQL introspection is currently controlled platform-wide. |
+| [`validate-terminology`](/settings-and-features/features/validate-terminology) | Rejects coded values that break a required terminology binding when a resource is written. |
+
+### Edit the feature list with care
+
+`PATCH` replaces the whole list, and the 409 only protects against a write that overlaps yours inside the same request. If two admins each read the list, change it, and send it back, the second write silently overwrites the first. Read the list immediately before you write it, and send every feature you want to keep.
 
 ## Project settings
 
@@ -108,12 +112,12 @@ An unset Boolean reads as `false` in the settings response. That value does **no
 
 | Setting | `GET` when unset | Flow behavior when unset |
 | --- | --- | --- |
-| `PATIENT_LOGIN_ENABLED` | `false` | Patient sign-in is enabled. |
-| `PRACTITIONER_LOGIN_ENABLED` | `false` | Practitioner sign-in is enabled. |
-| `PATIENT_INVITATION_ENABLED` | `false` | Patient invitations are enabled, subject to their setup requirements. |
-| `PRACTITIONER_INVITATION_ENABLED` | `false` | Practitioner invitations are enabled, subject to their setup requirements. |
-| `PATIENT_REGISTRATION_ENABLED` | `false` | Patient registration is enabled if the project has a default patient AccessPolicy. |
-| `PRACTITIONER_REGISTRATION_ENABLED` | `false` | Practitioner self-registration is disabled. |
+| [`PATIENT_LOGIN_ENABLED`](/settings-and-features/settings/patient-login-enabled) | `false` | Patient sign-in is enabled. |
+| [`PRACTITIONER_LOGIN_ENABLED`](/settings-and-features/settings/practitioner-login-enabled) | `false` | Practitioner sign-in is enabled. |
+| [`PATIENT_INVITATION_ENABLED`](/settings-and-features/settings/patient-invitation-enabled) | `false` | Patient invitations are enabled, subject to their setup requirements. |
+| [`PRACTITIONER_INVITATION_ENABLED`](/settings-and-features/settings/practitioner-invitation-enabled) | `false` | Practitioner invitations are enabled, subject to their setup requirements. |
+| [`PATIENT_REGISTRATION_ENABLED`](/settings-and-features/settings/patient-registration-enabled) | `false` | Patient registration is enabled if the project has a default patient AccessPolicy. |
+| [`PRACTITIONER_REGISTRATION_ENABLED`](/settings-and-features/settings/practitioner-registration-enabled) | `false` | Practitioner self-registration is disabled. |
 
 ### Settings are not permissions
 
@@ -124,8 +128,8 @@ Turning a login switch off stops new sign-ins. Once the login-switch change is d
 Registration and invitation switches also need their corresponding setup:
 
 - Patient registration requires the project's default patient AccessPolicy.
-- Practitioner registration requires `DEFAULT_PRACTITIONER_ACCESS_POLICY`.
-- Invitations need the matching app URL (`PATIENT_APP_URL` or `PRACTITIONER_APP_URL`) and the applicable default AccessPolicy. App URLs can fall back to the parent project. If no URL resolves, the invite request returns `409 app_url_not_configured`.
+- Practitioner registration requires [`DEFAULT_PRACTITIONER_ACCESS_POLICY`](/settings-and-features/settings/default-practitioner-access-policy).
+- Invitations need the matching app URL ([`PATIENT_APP_URL`](/settings-and-features/settings/patient-app-url) or [`PRACTITIONER_APP_URL`](/settings-and-features/settings/practitioner-app-url)) and the applicable default AccessPolicy. App URLs can fall back to the parent project. If no URL resolves, the invite request returns `409 app_url_not_configured`.
 
 The settings response reports values stored on the current project. An app URL shown as `null` there may still resolve from a parent project for link generation.
 
@@ -144,8 +148,8 @@ The settings response reports values stored on the current project. An app URL s
 | Let admins invite colleagues | Setting `PRACTITIONER_INVITATION_ENABLED`, plus `PRACTITIONER_APP_URL` and a default practitioner AccessPolicy. |
 | Let practitioners register themselves | Setting `PRACTITIONER_REGISTRATION_ENABLED` = `true`, plus `DEFAULT_PRACTITIONER_ACCESS_POLICY`. |
 | Make emailed links open my app | Set `PATIENT_APP_URL` and/or `PRACTITIONER_APP_URL`. |
-| Let patients share data | `PATIENT_SHARING_ENABLED` at `/v1/patient-sharing/settings`. |
+| Let patients share data | [`PATIENT_SHARING_ENABLED`](/settings-and-features/settings/patient-sharing-enabled) at `/v1/patient-sharing/settings`. |
 
 ## Reserved settings
 
-`MAILING_ENABLED` and `CONTENT_ENABLED` are accepted settings keys but do not control an active Ovok flow yet. Treat them as reserved; use the `email` feature to allow email sent from automations.
+[`MAILING_ENABLED`](/settings-and-features/settings/mailing-enabled) and [`CONTENT_ENABLED`](/settings-and-features/settings/content-enabled) are accepted settings keys but do not control an active Ovok flow yet. Treat them as reserved; use the `email` feature to allow email sent from automations.
