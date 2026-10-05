@@ -9,12 +9,6 @@ description: Check Ovok API availability and discover OAuth, SMART, FHIR, and se
 
 These endpoints need no authentication. Use them to check whether the API is available, discover sign-in endpoints, and find the FHIR capabilities exposed by a server.
 
-**Base URLs:** production uses `https://api.ovok.com`. Development, sandbox, and staging use `https://api.development.ovok.com`, `https://api.sandbox.ovok.com`, and `https://api.staging.ovok.com` respectively. The examples below target development:
-
-```bash
-export BASE=https://api.development.ovok.com
-```
-
 | Operation | Method | Path |
 |---|---|---|
 | Health check | `GET` | `/healthcheck` |
@@ -37,7 +31,7 @@ export BASE=https://api.development.ovok.com
 Reports whether the API and its dependencies are healthy, and identifies the running build. The same health response is served at `/` and `/_health`.
 
 ```bash
-curl -sS "$BASE/healthcheck"
+curl -sS "https://api.sandbox.ovok.com/healthcheck"
 ```
 
 Example response:
@@ -83,7 +77,7 @@ Any origin may call the health check. Its response includes `Access-Control-Allo
 Returns the OpenID Provider metadata described by [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html). OAuth and OpenID Connect client libraries read it to find sign-in endpoints and supported features.
 
 ```bash
-curl -sS "$BASE/.well-known/openid-configuration"
+curl -sS "https://api.sandbox.ovok.com/.well-known/openid-configuration"
 ```
 
 Example response from development:
@@ -142,7 +136,7 @@ The response is sent with `Cache-Control: no-store`. Use the metadata returned h
 Returns the public signing keys ([RFC 7517](https://www.rfc-editor.org/rfc/rfc7517)). Use them to verify access and ID tokens locally.
 
 ```bash
-curl -sS "$BASE/.well-known/jwks.json"
+curl -sS "https://api.sandbox.ovok.com/.well-known/jwks.json"
 ```
 
 Example response shape (key material is abbreviated):
@@ -179,10 +173,10 @@ Select the key whose `kid` matches the token header. Keys can rotate; if a token
 `GET /.well-known/smart-configuration`<br />
 `GET /fhir/R4/.well-known/smart-configuration`
 
-Returns the [SMART App Launch configuration](https://hl7.org/fhir/smart-app-launch/conformance.html). Both paths return the same document. SMART clients discover configuration relative to the FHIR base URL (`$BASE/fhir/R4`), so clients should use the FHIR-relative path.
+Returns the [SMART App Launch configuration](https://hl7.org/fhir/smart-app-launch/conformance.html). Both paths return the same document. SMART clients discover configuration relative to the FHIR base URL (`https://api.sandbox.ovok.com/fhir/R4`), so clients should use the FHIR-relative path.
 
 ```bash
-curl -sS "$BASE/fhir/R4/.well-known/smart-configuration"
+curl -sS "https://api.sandbox.ovok.com/fhir/R4/.well-known/smart-configuration"
 ```
 
 Example response from development:
@@ -259,7 +253,7 @@ The response is sent with `Cache-Control: no-store`.
 This path currently returns `404 Not Found` in the checked environments. If the route is enabled later, the response body will be an OpenAPI document.
 
 ```bash
-curl -i "$BASE/openapi.json"
+curl -i "https://api.sandbox.ovok.com/openapi.json"
 ```
 
 The checked environments return `404 Not Found`; no response body is documented here because its shape was not included in the captured response. Use the published [API reference](/api) while this endpoint is unavailable.
@@ -273,13 +267,13 @@ The checked environments return `404 Not Found`; no response body is documented 
 Returns the server's [FHIR CapabilityStatement](https://hl7.org/fhir/R4/capabilitystatement.html). It describes supported resource types, interactions, search parameters, operations, security, and the FHIR base URL. Ovok also includes an extension listing public non-FHIR endpoints.
 
 ```bash
-curl -sS "$BASE/fhir/R4/metadata" -H 'Accept: application/fhir+json'
+curl -sS "https://api.sandbox.ovok.com/fhir/R4/metadata" -H 'Accept: application/fhir+json'
 ```
 
 The full response is about 370 KB and lists 146 resource types. This query prints a useful overview; remove the `jq` filter to save the complete response:
 
 ```bash
-curl -sS "$BASE/fhir/R4/metadata" | jq '{
+curl -sS "https://api.sandbox.ovok.com/fhir/R4/metadata" | jq '{
   resourceType,
   status,
   kind,
@@ -430,10 +424,10 @@ Example response shape:
 
 ```bash
 # Every resource type the server supports
-curl -sS "$BASE/fhir/R4/metadata" | jq -r '.rest[0].resource[].type'
+curl -sS "https://api.sandbox.ovok.com/fhir/R4/metadata" | jq -r '.rest[0].resource[].type'
 
 # Every Ovok public endpoint, as "METHOD /path"
-curl -sS "$BASE/fhir/R4/metadata" | jq -r '
+curl -sS "https://api.sandbox.ovok.com/fhir/R4/metadata" | jq -r '
   .extension[] | select(.url | endswith("ovok-public-api")) | .extension[]
   | (.extension | map({(.url): (.valueCode // .valueString)}) | add) | "\(.method) \(.path)"'
 ```
