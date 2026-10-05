@@ -1,7 +1,7 @@
 ---
 title: PATIENT_APP_URL
 sidebar_label: PATIENT_APP_URL
-sidebar_position: 8
+sidebar_position: 9
 description: The address Ovok puts in links it emails to patients, how it is resolved, and what is accepted.
 ---
 
@@ -82,6 +82,7 @@ Patient invitations never use the request `Origin`, because the caller is not th
 
 - **`GET` shows only this project's stored value.** A child project that inherits its parent's URL shows `null`, even though links resolve. Do not use `null` to conclude that links will fail.
 - **`GET` shows the stored text, not the checked form.** A value written outside the settings API that fails the checks above is skipped when an email is sent, with a warning in the logs, and the next address in the list is used. Re-save the value through the API to get it validated.
+- **Business-email sign-up needs it.** The "continue as a patient" link in the clinician invitation is built from it (or from the older `PATIENT_SIGNUP_URL`, used whole). Without one, the invitation is undone and the person is registered as a patient. See [CLINICIAN_INVITE_ON_BUSINESS_EMAIL](/settings-and-features/settings/clinician-invite-on-business-email).
 - **The inheritance is one level.** Only the direct parent is consulted.
 - **Order matters across keys.** A new `PATIENT_APP_URL` on the parent wins over an older `PATIENT_SIGNUP_URL` on the child.
 - **You edit only your own project.** There is no way to set a child's URL from the parent's session.

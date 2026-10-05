@@ -58,7 +58,7 @@ On success the response contains tokens, so the new patient is signed in immedia
 
 ## Business-email sign-ups
 
-When [CLINICIAN_INVITE_ON_BUSINESS_EMAIL](/settings-and-features/settings/default-practitioner-access-policy#business-email-sign-ups) is on, a patient registration with a business address creates a practitioner invitation instead of a patient and returns `{"nextStep":"clinician-invite"}` with no tokens. If the project cannot send that invitation, the person is registered as a patient, silently.
+When [CLINICIAN_INVITE_ON_BUSINESS_EMAIL](/settings-and-features/settings/clinician-invite-on-business-email) is on, a patient registration with a business address creates a practitioner invitation instead of a patient and returns `{"nextStep":"clinician-invite"}` with no tokens. If the project cannot send that invitation, the person is registered as a patient, silently.
 
 ## Gotchas
 
@@ -72,6 +72,8 @@ When [CLINICIAN_INVITE_ON_BUSINESS_EMAIL](/settings-and-features/settings/defaul
 
 ## Related
 
+- [Patient registration](/authentication/patient-registration), the flow this switch controls
+- [Set up your project](/authentication/project-setup)
 - [PATIENT_LOGIN_ENABLED](/settings-and-features/settings/patient-login-enabled)
 - [PATIENT_INVITATION_ENABLED](/settings-and-features/settings/patient-invitation-enabled)
 - [PRACTITIONER_REGISTRATION_ENABLED](/settings-and-features/settings/practitioner-registration-enabled)

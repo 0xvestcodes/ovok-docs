@@ -49,7 +49,7 @@ The check is strict on purpose: a policy from another project is never accepted,
 | Route | What it does with the policy | When it is missing or invalid |
 | --- | --- | --- |
 | `POST /auth/tenant/Practitioner/register` | Gives it to the new practitioner. | `409`, `error` `practitioner_registration_not_configured` |
-| `POST /auth/tenant/Patient/register` with [business-email sign-ups](#business-email-sign-ups) on | Gives it to the invited clinician. | Falls back to a normal patient registration, silently. |
+| `POST /auth/tenant/Patient/register` with [business-email sign-ups](/settings-and-features/settings/clinician-invite-on-business-email) on | Gives it to the invited clinician. | Falls back to a normal patient registration, silently. |
 | `POST /v1/invites/practitioner` and `/accept` | Gives it to the invited practitioner. | `409`, `error` `invitation_not_configured` |
 | `POST /v1/projects/me/members` | Uses it as the base policy when the request carries `access` entries. | `409`, `error` `invitation_not_configured`, only when `access` is sent |
 
@@ -72,20 +72,12 @@ Projects that configured clinician invitations before this setting existed may h
 
 ## Business-email sign-ups
 
-`CLINICIAN_INVITE_ON_BUSINESS_EMAIL` is a Boolean setting, off when unset, that you change with `PUT /v1/project/settings/CLINICIAN_INVITE_ON_BUSINESS_EMAIL`. When it is on, a patient registration with a business address (neither a free-mail nor a throwaway domain) invites that person as a **practitioner** instead of creating a patient.
-
-The invitation is sent only when all of these hold:
-
-- Patient registration would otherwise succeed: [PATIENT_REGISTRATION_ENABLED](/settings-and-features/settings/patient-registration-enabled) is not off and the project has a default patient AccessPolicy.
-- `DEFAULT_PRACTITIONER_ACCESS_POLICY` resolves to a valid policy.
-- A [practitioner app URL](/settings-and-features/settings/practitioner-app-url) resolves. The request's `Origin` is never used for this link.
-
-The call responds with `nextStep` set to `clinician-invite` and no tokens. The email carries two links: one to set a password as a practitioner, and a "continue as a patient" link that is valid for 7 days.
-
-If any condition fails, the person is registered as a patient and the caller is not told; the reason is only logged. An email that already has an account in any project gets `400 Registration failed.`
+With [`CLINICIAN_INVITE_ON_BUSINESS_EMAIL`](/settings-and-features/settings/clinician-invite-on-business-email) on, a patient registration with a work email invites that person as a **practitioner** and gives them this policy. If the policy is missing or invalid the invitation does not go out and the person is registered as a patient, silently. See that page for the full list of requirements.
 
 ## Related
 
+- [Practitioner registration](/authentication/practitioner-registration)
+- [Set up your project](/authentication/project-setup#4-give-new-users-an-accesspolicy)
 - [PRACTITIONER_REGISTRATION_ENABLED](/settings-and-features/settings/practitioner-registration-enabled)
 - [PRACTITIONER_INVITATION_ENABLED](/settings-and-features/settings/practitioner-invitation-enabled)
 - [PRACTITIONER_APP_URL](/settings-and-features/settings/practitioner-app-url)

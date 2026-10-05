@@ -1,7 +1,7 @@
 ---
 title: PRACTITIONER_APP_URL
 sidebar_label: PRACTITIONER_APP_URL
-sidebar_position: 9
+sidebar_position: 10
 description: The address Ovok puts in links it emails to practitioners, which routes read it, and the routes that do not.
 ---
 
@@ -57,7 +57,7 @@ For a practitioner link, Ovok takes the first of these that exists:
 | `POST /v1/projects/me/members` | Yes | Yes |
 | `POST /auth/invite` with `type` `Practitioner` | Yes | No |
 | `POST /v1/invites/practitioner` and `/accept` | Yes | No |
-| Business-email sign-up (see [DEFAULT_PRACTITIONER_ACCESS_POLICY](/settings-and-features/settings/default-practitioner-access-policy#business-email-sign-ups)) | Yes | No |
+| Business-email sign-up (see [CLINICIAN_INVITE_ON_BUSINESS_EMAIL](/settings-and-features/settings/clinician-invite-on-business-email)) | Yes | No |
 | `POST /v2/auth/reset-password` | Yes, for a practitioner who belongs to one project | Yes |
 | `POST /v1/saas/register` | No: uses the platform address | Yes |
 | `POST /v1/slim/invite/practitioner` | **No** | Yes, otherwise the platform default |
