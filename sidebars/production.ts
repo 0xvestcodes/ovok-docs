@@ -6,7 +6,6 @@ const sidebars: SidebarsConfig = {
     'fhir-basics',
     'signals',
     'settings-and-features',
-    { type: 'link', label: 'Security & Compliance / Data hosting', href: 'https://actimi.com/pricing' },
     {
       type: 'category',
       label: 'Ovok primitives',
@@ -75,6 +74,7 @@ const sidebars: SidebarsConfig = {
         'guides/whole-person-wellness',
       ],
     },
+    { type: 'link', label: 'Security & Compliance / Data hosting', href: 'https://actimi.com/pricing' },
   ],
 }
 
