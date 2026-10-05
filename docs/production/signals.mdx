@@ -9,7 +9,11 @@ description: Understand Actimi Signals, its role alongside Ovok, and its MDR Cla
 
 Actimi Signals is standalone, cloud-based medical-device software. It analyzes clinical data, evaluates patient-specific rules, and returns alert decisions to compatible software through an API.
 
-In the Ovok architecture, Ovok stores connected-device data as FHIR resources and sends all vital-sign data to Signals for evaluation. Signals returns decisions through its API, and Ovok makes those decisions available to your application. **Signals is MDR Class IIa; Ovok is not a certified medical-device product.**
+When a product uses Signals, Ovok stores connected-device data as FHIR resources and sends all of that product's vital-sign data to Signals for evaluation. Signals returns decisions through its API, and Ovok makes those decisions available to your application. **Signals is MDR Class IIa; Ovok is not a certified medical-device product.**
+
+## Is Signals required?
+
+No. If you are building a non-clinical product that does not need medical alert evaluation, you can opt out of Signals. You can still use Ovok's FHIR APIs without using Signals.
 
 ## Product details
 
@@ -32,9 +36,9 @@ Signals is not intended to present results directly to end users. It returns res
 ## How Signals fits with Ovok
 
 1. Compatible devices or connected software provide clinical measurements.
-2. Ovok stores the clinical data as FHIR resources and sends all vital-sign data to Signals for alert evaluation.
+2. When Signals is enabled, Ovok stores the clinical data as FHIR resources and sends all vital-sign data for alert evaluation.
 3. Signals evaluates the data and returns its decisions through an API.
-4. Ovok surfaces those decisions to your application, where your product implements the clinician-facing workflow.
+4. Ovok surfaces those decisions to your application, where your product implements the clinician-facing workflow. If you opt out of Signals, this alert-evaluation flow does not apply.
 
 Your application remains responsible for its own experience and workflow. Signals provides the analysis service; Ovok provides the FHIR data layer and API used by your application.
 
