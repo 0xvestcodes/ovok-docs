@@ -167,7 +167,6 @@ const config: Config = {
       logo: { alt: 'OVOK', src: 'img/ovok-mark.svg' },
       items: [
         { to: '/', label: 'Docs', position: 'left', activeBaseRegex: '^/$' },
-        { to: '/authentication', label: 'Authentication', position: 'left' },
         { to: '/guides', label: 'Guides', position: 'left' },
         { to: '/api', label: 'API References', position: 'left' },
         { to: '/web-sdk', label: 'Web SDK', position: 'left' },
