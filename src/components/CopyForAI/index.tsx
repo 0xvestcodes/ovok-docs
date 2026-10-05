@@ -38,7 +38,7 @@ function CopyForAIImpl({ variant = 'inline' }: Props): React.JSX.Element | null 
   const rootRef = useRef<HTMLDivElement>(null);
 
   // Probe whether this page has a markdown twin. Skips the dropdown for
-  // routes that don't (e.g. /playground) instead of producing a useless
+  // routes that don't (for example, non-documentation pages) instead of producing a useless
   // disabled button.
   useEffect(() => {
     let cancelled = false;

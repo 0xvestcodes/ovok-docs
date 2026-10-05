@@ -1,55 +1,33 @@
-# ovok-docs
+# OVOK Docs
 
-Documentation site for the [Ovok](https://ovok.com) platform, built on
-[Docusaurus 3](https://docusaurus.io). One repo, three branches — each
-branch is the docs for one release surface of the platform.
+Documentation for the OVOK healthcare API platform, built with Docusaurus 3 and MDX.
 
-| Branch  | Surface              | Source branch in `ovok-internal` |
-| ------- | -------------------- | -------------------------------- |
-| `alpha` | preview              | `development` |
-| `beta`  | pre-release          | `staging` |
-| `final` | production (default) | `master` |
-
-## How updates land here
-
-A push to `ovok-internal` that touches `**/README.md` or `docs/**` on one
-of the source branches triggers the `publish-ovok-docs` workflow there.
-That workflow downloads the OpenAPI artifact from the matching
-`ovok/backend` run, aggregates the platform READMEs, and pushes the
-result to the corresponding branch on this repo.
-
-So: nothing is hand-edited on `alpha` / `beta` / `final` long-term —
-generators do the writing. Edit `ovok-internal` for content-from-code, or
-add hand-written pages directly here on the right branch.
-
-## Local dev
+## Local development
 
 ```bash
 pnpm install
-pnpm start         # http://localhost:3000
-pnpm build         # static build into ./build
+pnpm start       # http://localhost:3000
+pnpm build       # static build into ./build
 pnpm typecheck
 ```
 
-Node 18+ required.
+Node 18 or newer is required.
 
-## Theming
+## Reading experience
 
-The visual language deliberately matches
-the Ovok Console — warm canvas,
-deep purple, Geist + Instrument Serif. See `src/css/custom.css`.
+The public documentation is served at the site root. The desktop layout pairs one
+navigation sidebar with one reading column. Search uses the local Lunr index, and
+each document includes a Copy for AI menu that uses the generated raw Markdown
+mirror under `static/llms/`.
 
-## Env switcher
+The interface follows the OVOK landing page: near-white surfaces, the lilac-to-
+purple mark colors, Geist for interface and article text, and Geist Mono for code.
 
-The navbar dropdown (top-right) flips the active surface between
-`alpha` / `beta` / `final`. The selection persists across pages and is
-honoured by `<ApiBase />` and any other env-aware MDX component on the
-page. Implementation: `src/lib/useEnv.ts` + `src/theme/NavbarItem/EnvSwitcher.tsx`.
+## Writing docs
 
-## Adding a hand-written doc
+Author Markdown or MDX pages under `docs/production/`. The overview is
+`docs/production/intro.md`, mounted at `/`. Add each new page to
+`sidebars/production.ts` so readers can find it from the sidebar.
 
-1. Drop a `.md` or `.mdx` file under `docs/` on the right surface branch.
-2. Add it to `sidebars.ts`.
-3. Reference `<ApiBase />` (the API), `<ApiBase surface="console" />`
-   or `<ApiBase surface="dashboard" />` inline — they render the host
-   for whichever release tier the visitor is on.
+The site publishes one version: Production. Search indexes the production docs,
+and `pnpm gen:llms` refreshes the Markdown copies used by Copy for AI.

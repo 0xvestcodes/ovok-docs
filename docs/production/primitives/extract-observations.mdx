@@ -1,0 +1,128 @@
+---
+title: Extract Observations from a QuestionnaireResponse
+sidebar_label: Extract observations
+sidebar_position: 4
+description: Generate FHIR Observation resources from a saved QuestionnaireResponse.
+---
+
+# Extract Observations from a QuestionnaireResponse
+
+Generate FHIR `Observation` resources from a saved `QuestionnaireResponse`. The Questionnaire must define which answers to extract, for example with the FHIR Structured Data Capture observation-extract extension and a coded item.
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/fhir/R4/QuestionnaireResponse/:id/$extract` |
+
+First populate and save a QuestionnaireResponse, then pass its saved resource id as `:id`. The operation reads the answers and questionnaire metadata to construct Observations.
+
+## Request
+
+The Alpha reference sends the resource id in the path and no request body.
+
+```bash
+curl --request POST \
+  --url "https://api.sandbox.ovok.com/fhir/R4/QuestionnaireResponse/${QUESTIONNAIRE_RESPONSE_ID}/\$extract" \
+  --header "Authorization: Bearer ${OVOK_TOKEN}"
+```
+
+Example of the saved resource the operation reads:
+
+```json
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "<questionnaire-response-id>",
+  "status": "in-progress",
+  "questionnaire": "https://api.sandbox.ovok.com/fhir/R4/Questionnaire/<questionnaire-id>|0.1.0",
+  "subject": {
+    "type": "Patient",
+    "reference": "Patient/<patient-id>"
+  },
+  "item": [
+    {
+      "linkId": "bmi-calculation",
+      "item": [
+        {
+          "linkId": "bmi-result",
+          "answer": [{ "valueDecimal": 32.7 }]
+        }
+      ]
+    }
+  ]
+}
+```
+
+The answer's `linkId` must correspond to a Questionnaire item configured for extraction. The item's code supplies the Observation code, and the QuestionnaireResponse's `subject` supplies the patient reference.
+
+## Successful response
+
+The operation returns a FHIR `Parameters` resource. Its `response` parameter contains a transaction `Bundle` with a `POST Observation` entry for each extracted result.
+
+```json
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "response",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "transaction",
+        "entry": [
+          {
+            "request": {
+              "method": "POST",
+              "url": "Observation"
+            },
+            "resource": {
+              "resourceType": "Observation",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "60621009",
+                    "display": "Body mass index"
+                  }
+                ]
+              },
+              "subject": {
+                "type": "Patient",
+                "reference": "Patient/<patient-id>"
+              },
+              "derivedFrom": [
+                {
+                  "reference": "QuestionnaireResponse/<questionnaire-response-id>"
+                }
+              ],
+              "valueQuantity": {
+                "value": 32.7
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+- `Parameters.parameter[name=response].resource` contains the generated output Bundle.
+- `Bundle.type: transaction` describes a set of FHIR writes. Each `entry.request` specifies the write method and resource type; `entry.resource` is the Observation to write.
+- `Observation.status` gives the result's status. `code` carries the coded clinical concept, `subject` identifies the patient, and `valueQuantity` holds the extracted value.
+- `derivedFrom` links the generated Observation back to the QuestionnaireResponse that supplied the answer.
+
+The response provides the transaction Bundle; submit that Bundle to the FHIR endpoint if you want the generated Observations written to the project.
+
+## Responses and errors
+
+| HTTP status | Meaning |
+| --- | --- |
+| `200` | Request succeeded; the result contains a transaction Bundle of extracted Observations. |
+| `400` | The request could not be operated on by the server. Check the QuestionnaireResponse and extraction configuration. |
+| `401` | The resource owner or authorization server denied the request. Check the access token and its permissions. |
+| `404` | The QuestionnaireResponse or a referenced resource could not be found. Check the path id and references. |
+| `422` | The server could not validate the request. Check the QuestionnaireResponse and Questionnaire item configuration. |
+| `500` | The server encountered an unexpected condition. Retry later or provide the request ID to support. |
+
+Errors are returned as a FHIR `OperationOutcome`; its `issue` entries describe the failure. Exact diagnostics depend on the request and server state.
+
+Source: [Alpha API reference: Extract observations from QuestionnaireResponse](https://docs.ovok.com/alpha/api/fhir/custom-operations/fhir-controller-extract-observations-from-questionnaire-response).

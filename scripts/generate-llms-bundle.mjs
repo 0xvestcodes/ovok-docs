@@ -1,18 +1,10 @@
 #!/usr/bin/env node
 /**
- * Emit a raw-markdown twin of every doc page into static/llms/. The
- * Copy-for-AI button fetches its matching twin and copies it to the
- * clipboard for pasting into ChatGPT / Claude / Cursor / etc.
+ * Emit a raw-markdown twin of every production doc page into static/llms/.
+ * The production docs folder is mounted at the site root, and its markdown
+ * twins use matching paths under /llms/.
  *
- * URL mapping mirrors the multi-instance docs setup:
- *   - Each env folder docs/<env>/ is mounted at /<env>/ in the browser.
- *   - A file at docs/<env>/<rest>/<name>.md serves at /<env>/<rest>/<name>
- *     and its markdown twin lives at /llms/<env>/<rest>/<name>.md.
- *   - Frontmatter `slug:` overrides the path. `slug: /` collapses the
- *     URL to /<env> (the env's root); the twin lives at /llms/<env>.md.
- *
- * Orphans from prior runs are swept at the end so stale paths from the
- * previous (pre-multi-instance) layout don't linger.
+ * Orphans from earlier route layouts are swept after each run.
  */
 
 import {
@@ -28,7 +20,7 @@ const DOCS = join(REPO_ROOT, 'docs');
 const OUT  = join(REPO_ROOT, 'static/llms');
 const LLMS_TXT = join(REPO_ROOT, 'static/llms.txt');
 
-const ENV_FOLDERS = new Set(['alpha', 'beta', 'final']);
+const PRODUCTION_DOCS_FOLDER = 'production';
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -80,38 +72,29 @@ function sweepOrphans(dir) {
 /**
  * Compute the public URL for a doc file given its on-disk path.
  *
- *   docs/alpha/intro.md           (slug:/)         → /alpha
- *   docs/alpha/platform/foo.md                     → /alpha/platform/foo
- *   docs/alpha/api/fhir/base/patient.mdx           → /alpha/api/fhir/base/patient
- *   docs/intro.md  (legacy, no env folder)         → /intro
+ *   docs/production/intro.md      (slug:/)         → /
+ *   docs/production/platform/foo.md                → /platform/foo
  */
 function urlForDocFile(absPath, content) {
   const fmSlug = parseFrontmatterSlug(content);
   const rel = relative(DOCS, absPath).replace(/\.(md|mdx)$/, '');
   const segments = rel.split(sep);
   const first = segments[0];
-  const isEnvScoped = ENV_FOLDERS.has(first);
-  const envPrefix = isEnvScoped ? `/${first}` : '';
-  const restSegments = isEnvScoped ? segments.slice(1) : segments;
+  const restSegments = first === PRODUCTION_DOCS_FOLDER ? segments.slice(1) : segments;
 
   if (fmSlug) {
     const slug = fmSlug.startsWith('/') ? fmSlug : `/${fmSlug}`;
-    if (slug === '/') {
-      // Page lives at the env root (or site root if not env-scoped).
-      return envPrefix || '/';
-    }
-    return `${envPrefix}${slug}`;
+    return slug === '/' ? '/' : slug;
   }
-  return `${envPrefix}/${restSegments.join('/')}`;
+  return `/${restSegments.join('/')}`;
 }
 
 /**
  * Convert a public URL to the on-disk twin path. The CopyForAI button
  * fetches /llms<pathname>.md, so this mapping has to match.
  *
- *   /alpha              → static/llms/alpha.md
- *   /alpha/api/foo      → static/llms/alpha/api/foo.md
  *   /                   → static/llms/index.md
+ *   /api/foo            → static/llms/api/foo.md
  */
 function llmsPathForUrl(url) {
   const trimmed = url.replace(/\/$/, '');
@@ -128,6 +111,7 @@ const urls = [];
 for (const file of files) {
   const content = readFileSync(file, 'utf8');
   const url = urlForDocFile(file, content);
+  if (url === null) continue;
   writeIfChanged(llmsPathForUrl(url), content);
   count++;
   urls.push(url);

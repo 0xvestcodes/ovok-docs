@@ -1,0 +1,43 @@
+---
+title: Initialize a Project
+sidebar_label: Initialize a Project
+sidebar_position: 27
+description: Create and bootstrap a new Ovok Project.
+---
+
+# Initialize a Project
+
+Create and bootstrap a Project with the FHIR `Project/$init` operation. The operation accepts a FHIR `Parameters` resource; `name` is required, while `owner` and `ownerEmail` can provide an initial owner.
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/fhir/R4/Project/$init` |
+
+## Request
+
+```bash
+curl --request POST \
+  --url 'https://api.sandbox.ovok.com/fhir/R4/Project/$init' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}" \
+  --header 'Content-Type: application/fhir+json' \
+  --data '{"resourceType":"Parameters","parameter":[{"name":"name","valueString":"Remote monitoring sandbox"},{"name":"ownerEmail","valueString":"developer@example.org"}]}'
+```
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | Yes | Display name for the new Project. |
+| `owner` | Reference | No | Optional reference to an initial owner. |
+| `ownerEmail` | string | No | Optional email for the initial owner. |
+
+## Successful response
+
+The server typically returns `201 Created` with a FHIR `Parameters` resource. Its `return` parameter contains the created `Project` resource.
+
+| Response part | Description |
+| --- | --- |
+| `resourceType` | `Parameters`. |
+| `parameter[name=return].resource` | The created `Project` resource. |
+| `parameter[name=return].resource.id` | Server-assigned Project ID. |
+| `parameter[name=return].resource.name` | Project name. |
+
+Initialization may create project defaults and ownership state in addition to the Project resource.
