@@ -5,6 +5,7 @@ const sidebars: SidebarsConfig = {
     'intro',
     'fhir-basics',
     'signals',
+    { type: 'link', label: 'Security & Compliance / Data hosting', href: 'https://actimi.com/pricing' },
     {
       type: 'category',
       label: 'Ovok primitives',
