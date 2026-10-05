@@ -47,6 +47,7 @@ const sidebars: SidebarsConfig = {
         },
       ],
     },
+    'authentication',
     {
       type: 'category',
       label: 'Ovok primitives',
