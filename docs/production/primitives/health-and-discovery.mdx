@@ -2,65 +2,101 @@
 title: Health and discovery
 sidebar_label: Health and discovery
 sidebar_position: 1
-description: Check Ovok availability and discover its FHIR, OAuth, and SMART capabilities.
+description: Check Ovok API availability and discover OAuth, SMART, FHIR, and server capabilities.
 ---
 
 # Health and discovery
 
-These endpoints report service health and publish configuration that clients need to discover Ovok's authentication and FHIR capabilities. Examples use the Ovok sandbox API:
+These endpoints need no authentication. Use them to check whether the API is available, discover sign-in endpoints, and find the FHIR capabilities exposed by a server.
 
-```text
-https://api.sandbox.ovok.com
+**Base URLs:** production uses `https://api.ovok.com`. Development, sandbox, and staging use `https://api.development.ovok.com`, `https://api.sandbox.ovok.com`, and `https://api.staging.ovok.com` respectively. The examples below target development:
+
+```bash
+export BASE=https://api.development.ovok.com
 ```
 
-The successful response examples below were captured from the public sandbox on 5 October 2026. Health, build, signing-key, and capability data can change. The sandbox currently returns `404 Not Found` for `/openapi.json`; that response is documented as observed.
+| Operation | Method | Path |
+|---|---|---|
+| Health check | `GET` | `/healthcheck` |
+| Health check alias | `GET` | `/` |
+| Health check alias | `GET` | `/_health` |
+| Readiness check | `GET` | `/healthcheck/ready` |
+| OpenID Connect discovery | `GET` | `/.well-known/openid-configuration` |
+| JSON Web Key Set | `GET` | `/.well-known/jwks.json` |
+| SMART configuration | `GET` | `/.well-known/smart-configuration` |
+| SMART configuration | `GET` | `/fhir/R4/.well-known/smart-configuration` |
+| OpenAPI document | `GET` | `/openapi.json` |
+| FHIR CapabilityStatement | `GET` | `/fhir/R4/metadata` |
+
+---
 
 ## Health check
 
+`GET /healthcheck`
+
+Reports whether the API and its dependencies are healthy, and identifies the running build. The same health response is served at `/` and `/_health`.
+
 ```bash
-curl -i https://api.sandbox.ovok.com/healthcheck
+curl -sS "$BASE/healthcheck"
 ```
 
-Observed response: `200 OK`.
+Example response:
 
 ```json
 {
   "ok": true,
   "dependencies": {
     "redis": { "ok": true },
-    "medplum": { "ok": true }
+    "fhirStore": { "ok": true }
   },
   "version": null,
-  "buildEnv": "sandbox",
-  "commitHash": "<commit-hash>",
+  "buildEnv": "production",
+  "commitHash": "b336f80",
   "buildDate": null,
-  "runningSince": "<ISO-8601 timestamp>"
+  "runningSince": "2026-10-05T20:15:16.678Z"
 }
 ```
 
-- `ok` is the overall health result.
-- `dependencies` reports the status of checked dependencies; each `ok` value is that dependency's health result.
-- `version`, `commitHash`, and `buildDate` identify the deployed build when populated. Their values depend on build metadata.
-- `buildEnv` identifies the deployment environment.
-- `runningSince` is the process start time in ISO 8601 format.
+| Field | Type | Description |
+|---|---|---|
+| `ok` | boolean | `true` only when every dependency below is `ok`. |
+| `dependencies.redis.ok` | boolean | Whether Redis answered within two seconds. |
+| `dependencies.fhirStore.ok` | boolean | Whether the FHIR store answered within two seconds and reported healthy. |
+| `version` | string or null | Release version, or `null` when the build did not set one. |
+| `buildEnv` | string or null | Runtime environment reported by the build; this can differ from the hostname used to reach the API. |
+| `commitHash` | string or null | First seven characters of the deployed commit. Use it to confirm a deployment is live. |
+| `buildDate` | string or null | Build timestamp, or `null` when the build did not set one. |
+| `runningSince` | string | When this server process started, in ISO 8601 format. It changes after a restart or deployment. |
+
+### Health versus readiness
+
+The status code from `/healthcheck` is `200` even when a dependency is down, so inspect `ok` in the response body. A load balancer or monitor that needs a failing HTTP status should call `GET /healthcheck/ready`; it returns `503` when a dependency is unavailable.
+
+Any origin may call the health check. Its response includes `Access-Control-Allow-Origin: *`.
+
+---
 
 ## OpenID Connect discovery
 
+`GET /.well-known/openid-configuration`
+
+Returns the OpenID Provider metadata described by [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html). OAuth and OpenID Connect client libraries read it to find sign-in endpoints and supported features.
+
 ```bash
-curl -i https://api.sandbox.ovok.com/.well-known/openid-configuration
+curl -sS "$BASE/.well-known/openid-configuration"
 ```
 
-Observed response: `200 OK`.
+Example response from development:
 
 ```json
 {
-  "issuer": "https://api.sandbox.ovok.com/",
-  "authorization_endpoint": "https://api.sandbox.ovok.com/oauth2/authorize",
-  "token_endpoint": "https://api.sandbox.ovok.com/oauth2/token",
-  "userinfo_endpoint": "https://api.sandbox.ovok.com/oauth2/userinfo",
-  "jwks_uri": "https://api.sandbox.ovok.com/.well-known/jwks.json",
-  "introspection_endpoint": "https://api.sandbox.ovok.com/oauth2/introspect",
-  "registration_endpoint": "https://api.sandbox.ovok.com/oauth2/register",
+  "issuer": "https://fhir.dev.ovok.com/",
+  "authorization_endpoint": "https://fhir.dev.ovok.com/oauth2/authorize",
+  "token_endpoint": "https://fhir.dev.ovok.com/oauth2/token",
+  "userinfo_endpoint": "https://fhir.dev.ovok.com/oauth2/userinfo",
+  "jwks_uri": "https://fhir.dev.ovok.com/.well-known/jwks.json",
+  "introspection_endpoint": "https://fhir.dev.ovok.com/oauth2/introspect",
+  "registration_endpoint": "https://fhir.dev.ovok.com/oauth2/register",
   "id_token_signing_alg_values_supported": ["ES256", "HS256", "RS256"],
   "grant_types_supported": [
     "client_credentials",
@@ -71,81 +107,100 @@ Observed response: `200 OK`.
   "response_types_supported": ["code", "id_token", "token id_token"],
   "subject_types_supported": ["pairwise", "public"],
   "scopes_supported": ["openid", "profile", "email", "phone", "address"],
-  "token_endpoint_auth_methods_supported": [
-    "client_secret_basic",
-    "client_secret_post",
-    "private_key_jwt"
-  ],
+  "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post", "private_key_jwt"],
   "request_object_signing_alg_values_supported": ["none"],
   "code_challenge_methods_supported": ["S256", "plain"]
 }
 ```
 
-- `issuer` is the identity authority for this configuration.
-- The `*_endpoint` fields are the URLs for authorization, token exchange, user information, token introspection, and client registration. `jwks_uri` points to the public signing keys.
-- `grant_types_supported` and `response_types_supported` list the supported OAuth grant and response types.
-- `subject_types_supported` describes how subject identifiers can be issued.
-- `scopes_supported` lists the scopes advertised by this OpenID Connect endpoint.
-- `token_endpoint_auth_methods_supported` lists client authentication methods accepted at the token endpoint.
-- The signing algorithm fields describe supported ID-token and request-object algorithms. `code_challenge_methods_supported` lists the advertised PKCE methods.
+| Field | Description |
+|---|---|
+| `issuer` | Token issuer identifier. The `iss` claim in a token must match it exactly. |
+| `authorization_endpoint` | Where to send the user to sign in with the authorization code flow. |
+| `token_endpoint` | Where to exchange a code, refresh token, or client credentials for tokens. |
+| `userinfo_endpoint` | Returns claims for the signed-in user when called with an access token. |
+| `jwks_uri` | Public keys used to verify token signatures. See [JSON Web Key Set](#json-web-key-set). |
+| `introspection_endpoint` | Reports whether a token is active ([RFC 7662](https://www.rfc-editor.org/rfc/rfc7662)). |
+| `registration_endpoint` | Dynamic client registration endpoint. |
+| `grant_types_supported` | OAuth grant types accepted by the token endpoint. |
+| `response_types_supported` | `response_type` values accepted by the authorization endpoint. |
+| `scopes_supported` | OpenID Connect scopes advertised by this provider. |
+| `token_endpoint_auth_methods_supported` | Client authentication methods accepted by the token endpoint. |
+| `id_token_signing_alg_values_supported` | Algorithms that may be used to sign ID tokens. |
+| `code_challenge_methods_supported` | PKCE methods accepted. Use `S256`. |
+| `subject_types_supported` | Subject identifier types the issuer can produce. |
+| `request_object_signing_alg_values_supported` | Algorithms accepted for request objects. |
+
+The response is sent with `Cache-Control: no-store`. Use the metadata returned here rather than constructing issuer or endpoint URLs from the API base URL; the identity service may use a different hostname.
+
+---
 
 ## JSON Web Key Set
 
+`GET /.well-known/jwks.json`
+
+Returns the public signing keys ([RFC 7517](https://www.rfc-editor.org/rfc/rfc7517)). Use them to verify access and ID tokens locally.
+
 ```bash
-curl -i https://api.sandbox.ovok.com/.well-known/jwks.json
+curl -sS "$BASE/.well-known/jwks.json"
 ```
 
-Observed response: `200 OK`.
+Example response shape (key material is abbreviated):
 
 ```json
 {
   "keys": [
     {
       "kid": "<key-id>",
-      "alg": "ES256",
-      "kty": "EC",
+      "alg": "RS256",
+      "kty": "RSA",
       "use": "sig",
-      "x": "<base64url-public-coordinate>",
-      "y": "<base64url-public-coordinate>",
-      "crv": "P-256"
+      "e": "AQAB",
+      "n": "<base64url-encoded-RSA-modulus>"
     }
   ]
 }
 ```
 
-- `keys` contains the public keys published by the issuer.
-- `kid` identifies a key so a verifier can select the matching key for a signed token.
-- `kty`, `crv`, and `alg` identify the key type, elliptic curve, and signing algorithm.
-- `use` says the key is used for signatures. `x` and `y` are the public EC coordinates encoded as Base64URL strings.
+| Field | Description |
+|---|---|
+| `keys[].kid` | Key ID. A token header's `kid` identifies the key that signed it. |
+| `keys[].kty` | Key type, here `RSA`. |
+| `keys[].alg` | Signing algorithm, here `RS256`. |
+| `keys[].use` | Key purpose; `sig` means signature verification. |
+| `keys[].n`, `keys[].e` | RSA modulus and exponent, base64url-encoded. |
 
-Key identifiers and key material rotate; clients should fetch this document and use `kid` rather than pinning the example values.
+Select the key whose `kid` matches the token header. Keys can rotate; if a token names an unknown `kid`, fetch the JWKS again before rejecting it.
+
+---
 
 ## SMART configuration
 
+`GET /.well-known/smart-configuration`<br />
+`GET /fhir/R4/.well-known/smart-configuration`
+
+Returns the [SMART App Launch configuration](https://hl7.org/fhir/smart-app-launch/conformance.html). Both paths return the same document. SMART clients discover configuration relative to the FHIR base URL (`$BASE/fhir/R4`), so clients should use the FHIR-relative path.
+
 ```bash
-curl -i https://api.sandbox.ovok.com/.well-known/smart-configuration
-curl -i https://api.sandbox.ovok.com/fhir/R4/.well-known/smart-configuration
+curl -sS "$BASE/fhir/R4/.well-known/smart-configuration"
 ```
 
-Both routes currently return the same SMART configuration with `200 OK`:
+Example response from development:
 
 ```json
 {
-  "issuer": "https://api.sandbox.ovok.com/",
-  "jwks_uri": "https://api.sandbox.ovok.com/.well-known/jwks.json",
-  "authorization_endpoint": "https://api.sandbox.ovok.com/oauth2/authorize",
+  "issuer": "https://fhir.dev.ovok.com/",
+  "jwks_uri": "https://fhir.dev.ovok.com/.well-known/jwks.json",
+  "authorization_endpoint": "https://fhir.dev.ovok.com/oauth2/authorize",
   "grant_types_supported": [
     "client_credentials",
     "authorization_code",
     "refresh_token",
     "urn:ietf:params:oauth:grant-type:token-exchange"
   ],
-  "token_endpoint": "https://api.sandbox.ovok.com/oauth2/token",
-  "token_endpoint_auth_methods_supported": [
-    "client_secret_basic",
-    "client_secret_post",
-    "private_key_jwt"
-  ],
+  "token_endpoint": "https://fhir.dev.ovok.com/oauth2/token",
+  "introspection_endpoint": "https://fhir.dev.ovok.com/oauth2/introspect",
+  "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post", "private_key_jwt"],
   "token_endpoint_auth_signing_alg_values_supported": ["RS256", "RS384", "ES384"],
   "scopes_supported": [
     "patient/*.rs",
@@ -158,7 +213,6 @@ Both routes currently return the same SMART configuration with `200 OK`:
     "online_access"
   ],
   "response_types_supported": ["code"],
-  "introspection_endpoint": "https://api.sandbox.ovok.com/oauth2/introspect",
   "capabilities": [
     "authorize-post",
     "permission-v1",
@@ -182,44 +236,50 @@ Both routes currently return the same SMART configuration with `200 OK`:
 }
 ```
 
-- `issuer`, `jwks_uri`, and the authorization, token, and introspection endpoint fields identify the SMART authorization server and its key endpoints.
-- `grant_types_supported`, `response_types_supported`, and `token_endpoint_auth_methods_supported` advertise supported OAuth flows and client authentication.
-- `token_endpoint_auth_signing_alg_values_supported` lists signing algorithms for `private_key_jwt` client authentication.
-- `scopes_supported` lists SMART and OpenID scopes.
-- `capabilities` lists SMART features supported by the server, including launch contexts and permission scopes.
-- `code_challenge_methods_supported` advertises PKCE methods; this sandbox currently lists `S256`.
+| Field | Description |
+|---|---|
+| `issuer`, `jwks_uri` | Issuer and public signing-key location, as in [OpenID Connect discovery](#openid-connect-discovery). |
+| `authorization_endpoint`, `token_endpoint`, `introspection_endpoint` | Authorization, token, and token-introspection endpoints. |
+| `grant_types_supported` | Accepted grants. `client_credentials` is used by backend services. |
+| `token_endpoint_auth_methods_supported` | Client authentication methods; `private_key_jwt` is intended for asymmetric backend clients. |
+| `token_endpoint_auth_signing_alg_values_supported` | Algorithms accepted for `private_key_jwt` client assertions. |
+| `scopes_supported` | SMART and OpenID scopes. Examples include `patient/*.rs` (read and search the launch patient's data), `user/*.cruds` (interactions allowed by the user's permissions), and launch, `fhirUser`, and `offline_access` scopes. |
+| `response_types_supported` | Supported response types. This configuration lists the authorization code flow (`code`). |
+| `capabilities` | SMART features such as EHR and standalone launch, public and confidential clients, and v1 and v2 scope syntax. |
+| `code_challenge_methods_supported` | PKCE methods. This configuration lists `S256`. |
+
+The response is sent with `Cache-Control: no-store`.
+
+---
 
 ## OpenAPI document
 
+`GET /openapi.json`
+
+This path currently returns `404 Not Found` in the checked environments. If the route is enabled later, the response body will be an OpenAPI document.
+
 ```bash
-curl -i https://api.sandbox.ovok.com/openapi.json
+curl -i "$BASE/openapi.json"
 ```
 
-Observed response: `404 Not Found`.
+The checked environments return `404 Not Found`; no response body is documented here because its shape was not included in the captured response. Use the published [API reference](/api) while this endpoint is unavailable.
 
-```json
-{
-  "statusCode": 404,
-  "error": "Not Found",
-  "timestamp": "<ISO-8601 timestamp>",
-  "path": "/openapi.json",
-  "message": "Cannot GET /openapi.json",
-  "requestId": "<request-id>"
-}
-```
-
-The sandbox currently does not serve the OpenAPI document at this path. If the route is enabled, its body will be an OpenAPI specification rather than this error response.
+---
 
 ## FHIR CapabilityStatement
 
+`GET /fhir/R4/metadata`
+
+Returns the server's [FHIR CapabilityStatement](https://hl7.org/fhir/R4/capabilitystatement.html). It describes supported resource types, interactions, search parameters, operations, security, and the FHIR base URL. Ovok also includes an extension listing public non-FHIR endpoints.
+
 ```bash
-curl -i https://api.sandbox.ovok.com/fhir/R4/metadata
+curl -sS "$BASE/fhir/R4/metadata" -H 'Accept: application/fhir+json'
 ```
 
-Observed response: `200 OK`, with a FHIR `CapabilityStatement` (`fhirVersion` `4.0.1`). The complete response advertises 146 resource types and is large, so this command prints a useful overview while the unfiltered `curl` response remains available for the complete statement:
+The full response is about 370 KB and lists 146 resource types. This query prints a useful overview; remove the `jq` filter to save the complete response:
 
 ```bash
-curl -sS https://api.sandbox.ovok.com/fhir/R4/metadata | jq '{
+curl -sS "$BASE/fhir/R4/metadata" | jq '{
   resourceType,
   status,
   kind,
@@ -246,12 +306,138 @@ curl -sS https://api.sandbox.ovok.com/fhir/R4/metadata | jq '{
 }'
 ```
 
-The selected response contains:
+Example response shape:
 
-- `resourceType`, `status`, `kind`, and `fhirVersion` identify the response as an active instance-level FHIR R4 CapabilityStatement.
-- `format` lists supported resource formats. `software` identifies the deployed software and version; `implementation` describes the server and its FHIR base URL.
-- `rest` describes the server interface. `mode` is `server`; `security` advertises CORS, security schemes, and OAuth endpoint URIs.
-- Each entry in `rest.resource` describes one resource type, its profile, supported interactions, versioning behavior, and search parameters. The example query reports the total resource count and expands the Patient entry.
-- `rest.interaction` and `rest.searchParam` describe server-wide interactions and search parameters. `extension` fields carry additional implementation details.
+```json
+{
+  "resourceType": "CapabilityStatement",
+  "id": "ovok-server",
+  "url": "https://api.development.ovok.com/fhir/R4/metadata",
+  "version": "b336f80",
+  "name": "OvokCapabilityStatement",
+  "title": "Ovok Capability Statement",
+  "status": "active",
+  "date": "2026-09-28T11:19:50.669Z",
+  "publisher": "Actimi",
+  "description": "What the Ovok platform serves: its FHIR surface, the operations Ovok implements itself, and the public endpoints in the ovok-public-api extension.",
+  "kind": "instance",
+  "software": { "name": "ovok-core", "version": "b336f80" },
+  "implementation": {
+    "description": "Ovok",
+    "url": "https://api.development.ovok.com/fhir/R4/"
+  },
+  "fhirVersion": "4.0.1",
+  "format": ["json"],
+  "patchFormat": ["application/json-patch+json"],
+  "rest": [
+    {
+      "mode": "server",
+      "security": {
+        "cors": true,
+        "service": [
+          { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/restful-security-service", "code": "OAuth" }] },
+          { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/restful-security-service", "code": "SMART-on-FHIR" }] }
+        ],
+        "extension": [
+          {
+            "url": "http://fhir-registry.smarthealthit.org/StructureDefinition/oauth-uris",
+            "extension": [
+              { "url": "authorize", "valueUri": "https://api.development.ovok.com/oauth2/authorize" },
+              { "url": "token", "valueUri": "https://api.development.ovok.com/oauth2/token" }
+            ]
+          }
+        ]
+      },
+      "interaction": [{ "code": "transaction" }, { "code": "batch" }],
+      "searchParam": [
+        { "name": "_count", "type": "number", "definition": "https://www.hl7.org/fhir/search.html#_count" }
+      ],
+      "resource": [
+        {
+          "type": "Observation",
+          "interaction": [
+            { "code": "read" }, { "code": "vread" }, { "code": "update" }, { "code": "patch" },
+            { "code": "delete" }, { "code": "history-instance" }, { "code": "create" }, { "code": "search-type" }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "conditionalDelete": "single",
+          "searchParam": [
+            { "name": "_id", "type": "token" },
+            { "name": "_lastUpdated", "type": "date" }
+          ],
+          "operation": [
+            {
+              "name": "lastn",
+              "definition": "https://fhir.ovok.com/fhir/OperationDefinition/observation-lastn",
+              "documentation": "Returns the most recent Observations for a patient, one search per requested code, merged into a single searchset Bundle."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "https://fhir.ovok.com/fhir/StructureDefinition/ovok-public-api",
+      "extension": [
+        {
+          "url": "endpoint",
+          "extension": [
+            { "url": "method", "valueCode": "POST" },
+            { "url": "path", "valueString": "/v1/saas/register" },
+            { "url": "group", "valueString": "SaaS" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 
-See the [FHIR resources](/api/fhir/r4) reference for the standard resource definitions. The live CapabilityStatement is the source of truth for capabilities advertised by this sandbox deployment.
+| Field | Description |
+|---|---|
+| `id`, `name`, `title` | Identify the statement as Ovok's CapabilityStatement. |
+| `url` | Address from which this statement is served. |
+| `version`, `software.version` | First seven characters of the deployed commit, also shown as `commitHash` in the [health check](#health-check). |
+| `date` | When the FHIR resource definitions behind the statement were last built. |
+| `kind` | `instance`: this statement describes the running server. |
+| `implementation.url` | FHIR base URL; FHIR request paths are relative to it. |
+| `fhirVersion` | FHIR version, here `4.0.1` (R4). |
+| `format`, `patchFormat` | Supported resource formats and PATCH content type. |
+| `rest[].security.service` | Advertised security schemes, including OAuth 2.0 and SMART on FHIR. |
+| `rest[].security.extension` | OAuth authorization and token endpoint URIs for SMART clients. |
+| `rest[].interaction` | Server-wide interactions, such as FHIR transaction and batch Bundles. |
+| `rest[].searchParam` | Search parameters valid across resource types. |
+| `rest[].resource[].type` | A supported FHIR resource type. |
+| `rest[].resource[].interaction` | REST interactions advertised for that type, such as read, create, update, delete, and search. |
+| `rest[].resource[].versioning`, `conditional*` | Version handling and conditional create, update, and delete support. |
+| `rest[].resource[].searchParam` | Search parameters and their types for a specific resource type. |
+| `rest[].resource[].operation` | Extended operations supported on a resource type. |
+| `extension` (`ovok-public-api`) | Ovok's public non-FHIR endpoints with method, path, and group. FHIR clients can ignore this extension. |
+
+### Operations Ovok implements
+
+| Resource | Operation | Level |
+|---|---|---|
+| `Observation` | `$lastn` | type |
+| `Questionnaire` | `$populate` | instance |
+| `QuestionnaireResponse` | `$extract` | instance |
+| `Patient` | `$enable-signals` | instance |
+
+### Useful queries
+
+```bash
+# Every resource type the server supports
+curl -sS "$BASE/fhir/R4/metadata" | jq -r '.rest[0].resource[].type'
+
+# Every Ovok public endpoint, as "METHOD /path"
+curl -sS "$BASE/fhir/R4/metadata" | jq -r '
+  .extension[] | select(.url | endswith("ovok-public-api")) | .extension[]
+  | (.extension | map({(.url): (.valueCode // .valueString)}) | add) | "\(.method) \(.path)"'
+```
+
+The CapabilityStatement is rebuilt at most every five minutes, so a change after deployment may take up to five minutes to appear. If the FHIR store is unavailable, this request returns `503`; a partial statement is not returned. Retry after the store recovers.
+
+See the [FHIR resources](/api/fhir/r4) reference for the standard resource definitions. The live CapabilityStatement is the source of truth for capabilities advertised by the selected environment.

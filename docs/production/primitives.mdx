@@ -20,7 +20,6 @@ Use the [Health and discovery](/primitives/health-and-discovery) reference for c
 | [JSON Web Key Set](/primitives/health-and-discovery#json-web-key-set) | `GET` | `/.well-known/jwks.json` |
 | [SMART configuration](/primitives/health-and-discovery#smart-configuration) | `GET` | `/.well-known/smart-configuration` |
 | [SMART configuration](/primitives/health-and-discovery#smart-configuration) | `GET` | `/fhir/R4/.well-known/smart-configuration` |
-| [OpenAPI document](/primitives/health-and-discovery#openapi-document) | `GET` | `/openapi.json` |
 | [FHIR CapabilityStatement](/primitives/health-and-discovery#fhir-capabilitystatement) | `GET` | `/fhir/R4/metadata` |
 
 ## Observation and questionnaire operations
@@ -52,7 +51,6 @@ Each operation has its own reference page with request parameters, cURL examples
 | [Deploy a Bot](/primitives/deploy-bot) | `POST` | `/fhir/R4/Bot/:id/$deploy` |
 | [Execute a Bot by identifier](/primitives/execute-bot-by-identifier) | `POST` | `/fhir/R4/Bot/$execute?identifier=` |
 | [Clone a Project](/primitives/clone-project) | `POST` | `/fhir/R4/Project/:id/$clone` |
-| [Initialize a Project](/primitives/initialize-project) | `POST` | `/fhir/R4/Project/$init` |
 | [Apply a PlanDefinition](/primitives/apply-plan-definition) | `POST` | `/fhir/R4/PlanDefinition/:id/$apply` |
 | [Apply an ActivityDefinition](/primitives/apply-activity-definition) | `POST` | `/fhir/R4/ActivityDefinition/:id/$apply` |
 
@@ -60,12 +58,12 @@ Each operation has its own reference page with request parameters, cURL examples
 
 | Operation | Method | Path |
 | --- | --- | --- |
-| Export system data | `GET` | `/fhir/R4/$export` |
-| Export Patient data | `GET` | `/fhir/R4/Patient/$export` |
-| Export Group data | `GET` | `/fhir/R4/Group/:id/$export` |
-| Check bulk export status | `GET` | `/fhir/R4/bulkdata/export/:id` |
-| Import data | `POST` | `/fhir/R4/$import` |
-| Check asynchronous job status | `GET` | `/fhir/R4/job/:id/status` |
+| [Export system data](/primitives/export-system-data) | `GET` | `/fhir/R4/$export` |
+| [Export Patient data](/primitives/export-patient-data) | `GET` | `/fhir/R4/Patient/$export` |
+| [Export Group data](/primitives/export-group-data) | `GET` | `/fhir/R4/Group/:id/$export` |
+| [Check bulk export status](/primitives/check-bulk-export-status) | `GET` | `/fhir/R4/bulkdata/export/:id` |
+| [Import data](/primitives/import-data) | `POST` | `/fhir/R4/$import` |
+| [Check asynchronous job status](/primitives/check-async-job-status) | `GET` | `/fhir/R4/job/:id/status` |
 
 ## Terminology operations
 
