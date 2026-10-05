@@ -56,6 +56,6 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
 
 ## A shared foundation
 
-Each example follows the same foundation: create a project, shape the patient workflow, build the app with the SDKs, store clinical data as FHIR resources, and give care teams a clear view of the information they need. Vital-sign data is sent to Signals for alert evaluation; the resulting decisions are surfaced through Ovok.
+Each example follows the same foundation: create a project, shape the patient workflow, build the app with the SDKs, store clinical data as FHIR resources, and give care teams a clear view of the information they need. Vital-sign data is sent to [Signals](/signals) for alert evaluation; the resulting decisions are surfaced through Ovok.
 
 These are implementation guides, not clinical protocols. Set thresholds, care pathways, and escalation rules with the responsible clinical team before using them with patients.

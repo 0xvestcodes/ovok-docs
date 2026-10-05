@@ -38,7 +38,7 @@ Show recent and historical glucose and weight readings with clear units, timesta
 
 ## 5. Send vital data to Signals
 
-Vital-sign readings are sent to Signals for alert evaluation. Ovok surfaces the resulting decisions to the configured care workflow. Thresholds, review timing, and escalation actions should be set by the clinical team; this walkthrough does not define treatment targets.
+Vital-sign readings are sent to [Signals](/signals) for alert evaluation. Ovok surfaces the resulting decisions to the configured care workflow. Thresholds, review timing, and escalation actions should be set by the clinical team; this walkthrough does not define treatment targets.
 
 ## 6. Test the complete workflow
 
