@@ -71,29 +71,15 @@ Example `expand-valueset-parameters.json`:
 
 The response is the expanded `ValueSet` itself, not a `Parameters` wrapper.
 
-```json
-{
-  "resourceType": "ValueSet",
-  "status": "active",
-  "expansion": {
-    "identifier": "urn:uuid:<expansion-id>",
-    "timestamp": "<ISO-8601 timestamp>",
-    "total": 1,
-    "offset": 0,
-    "contains": [
-      {
-        "system": "http://loinc.org",
-        "code": "8867-4",
-        "display": "Heart rate"
-      }
-    ]
-  }
-}
-```
-
-- `expansion.identifier` identifies this generated expansion; `timestamp` records when it was produced.
-- `total` is the total number of matching concepts, and `offset` indicates the starting position when paging is used.
-- `contains` holds the expanded concepts. Each entry can include the code system (`system`), code, display, designations, and other supported properties.
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `ValueSet` | Identifies the returned FHIR resource. |
+| `status` | `active` | Status of the ValueSet. |
+| `expansion.identifier` | `urn:uuid:<expansion-id>` | Identifier for this generated expansion. |
+| `expansion.timestamp` | `<ISO-8601 timestamp>` | Time at which the expansion was produced. |
+| `expansion.total` | `1` | Total number of matching concepts. |
+| `expansion.offset` | `0` | Starting position when paging is used. |
+| `expansion.contains[]` | `http://loinc.org` / `8867-4` / `Heart rate` | Expanded concepts, with their code system, code, display, and possibly designations or other properties. |
 
 An oversized expansion may return an `OperationOutcome` instead. Use `offset` and `count` for supported flat expansions rather than requesting an unbounded result.
 

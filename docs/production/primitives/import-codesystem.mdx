@@ -71,26 +71,15 @@ Example `import-codesystem-parameters.json`:
 
 The operation returns the `CodeSystem` resource that received the imported concepts. The exact response depends on existing CodeSystem content.
 
-```json
-{
-  "resourceType": "CodeSystem",
-  "url": "https://example.org/fhir/CodeSystem/vitals",
-  "status": "active",
-  "content": "fragment",
-  "concept": [
-    {
-      "code": "HR",
-      "display": "Heart rate",
-      "property": [
-        { "code": "unit", "valueString": "bpm" }
-      ],
-      "designation": [
-        { "language": "de", "value": "Herzfrequenz" }
-      ]
-    }
-  ]
-}
-```
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `CodeSystem` | Identifies the returned FHIR resource. |
+| `url` | `https://example.org/fhir/CodeSystem/vitals` | Canonical URL of the CodeSystem. |
+| `status` | `active` | Status of the returned CodeSystem. |
+| `content` | `fragment` | Indicates the resource contains a partial code system. |
+| `concept[].code`, `concept[].display` | `HR`, `Heart rate` | Imported concept code and display. |
+| `concept[].property[]` | `unit` = `bpm` | Additional typed metadata for the concept. |
+| `concept[].designation[]` | `language=de`, `value=Herzfrequenz` | Alternate designation and language. |
 
 The returned `CodeSystem` is the updated resource; `concept` contains imported concepts and their properties/designations. Use the resource `url` or `id` to read it afterward.
 

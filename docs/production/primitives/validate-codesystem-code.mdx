@@ -58,19 +58,14 @@ Example `validate-codesystem-parameters.json`:
 
 ## Successful response
 
-```json
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    { "name": "result", "valueBoolean": true },
-    { "name": "display", "valueString": "Heart rate" }
-  ]
-}
-```
+The operation returns a FHIR `Parameters` resource.
 
-- `result` reports whether the code is valid in the CodeSystem.
-- `message` may explain why the code is invalid or provide a validation hint.
-- `display` may contain the canonical display for the code. A supplied display can be checked according to the code system's case-sensitivity rules.
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `Parameters` | FHIR wrapper for the operation output. |
+| `parameter[name=result].valueBoolean` | `true` | Whether the code is valid in the CodeSystem. |
+| `parameter[name=display].valueString` | `Heart rate` | Canonical display for the code, when available. A supplied display can be checked according to the CodeSystem's case-sensitivity rules. |
+| `parameter[name=message].valueString` | Optional | Validation failure details or a hint, when present. |
 
 Errors are returned as a FHIR `OperationOutcome`. The server may reject unknown systems, malformed inputs, or codes it cannot validate.
 

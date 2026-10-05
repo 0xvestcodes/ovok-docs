@@ -57,58 +57,18 @@ The answer's `linkId` must correspond to a Questionnaire item configured for ext
 
 The operation returns a FHIR `Parameters` resource. Its `response` parameter contains a transaction `Bundle` with a `POST Observation` entry for each extracted result.
 
-```json
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    {
-      "name": "response",
-      "resource": {
-        "resourceType": "Bundle",
-        "type": "transaction",
-        "entry": [
-          {
-            "request": {
-              "method": "POST",
-              "url": "Observation"
-            },
-            "resource": {
-              "resourceType": "Observation",
-              "status": "final",
-              "code": {
-                "coding": [
-                  {
-                    "system": "http://snomed.info/sct",
-                    "code": "60621009",
-                    "display": "Body mass index"
-                  }
-                ]
-              },
-              "subject": {
-                "type": "Patient",
-                "reference": "Patient/<patient-id>"
-              },
-              "derivedFrom": [
-                {
-                  "reference": "QuestionnaireResponse/<questionnaire-response-id>"
-                }
-              ],
-              "valueQuantity": {
-                "value": 32.7
-              }
-            }
-          }
-        ]
-      }
-    }
-  ]
-}
-```
-
-- `Parameters.parameter[name=response].resource` contains the generated output Bundle.
-- `Bundle.type: transaction` describes a set of FHIR writes. Each `entry.request` specifies the write method and resource type; `entry.resource` is the Observation to write.
-- `Observation.status` gives the result's status. `code` carries the coded clinical concept, `subject` identifies the patient, and `valueQuantity` holds the extracted value.
-- `derivedFrom` links the generated Observation back to the QuestionnaireResponse that supplied the answer.
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `Parameters` | FHIR wrapper for the operation output. |
+| `parameter[name=response].resource.resourceType` | `Bundle` | The named response parameter contains the generated output Bundle. |
+| `parameter[name=response].resource.type` | `transaction` | The Bundle describes FHIR writes. |
+| `parameter[name=response].resource.entry[].request` | `POST Observation` | Method and resource type to use when submitting the Bundle. |
+| `...entry[].resource.resourceType` | `Observation` | Resource generated from each configured answer. |
+| `...entry[].resource.status` | `final` | Status assigned to the generated Observation. |
+| `...entry[].resource.code.coding[0]` | SNOMED CT `60621009` — Body mass index | Coded clinical concept from the Questionnaire item. |
+| `...entry[].resource.subject.reference` | `Patient/<patient-id>` | Patient identified by the source QuestionnaireResponse. |
+| `...entry[].resource.derivedFrom[].reference` | `QuestionnaireResponse/<questionnaire-response-id>` | Links the Observation to the response that supplied the answer. |
+| `...entry[].resource.valueQuantity.value` | `32.7` | Extracted answer value. |
 
 The response provides the transaction Bundle; submit that Bundle to the FHIR endpoint if you want the generated Observations written to the project.
 

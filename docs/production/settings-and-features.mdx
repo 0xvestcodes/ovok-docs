@@ -47,11 +47,9 @@ curl --get 'https://api.sandbox.ovok.com/v1/projects/me/features' \
   --header "Authorization: Bearer ${OVOK_TOKEN}"
 ```
 
-```json
-{
-  "features": ["bots", "cron", "email", "transaction-bundles", "websocket-subscriptions"]
-}
-```
+| Response field | Example | Meaning |
+| --- | --- | --- |
+| `features` | `bots`, `cron`, `email`, `transaction-bundles`, `websocket-subscriptions` | Complete list of feature names currently enabled for this project. |
 
 ```bash
 curl --request PATCH \

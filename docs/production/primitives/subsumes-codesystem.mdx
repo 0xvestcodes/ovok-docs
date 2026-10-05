@@ -65,14 +65,12 @@ Example `subsumes-codesystem-parameters.json`:
 
 ## Successful response
 
-```json
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    { "name": "outcome", "valueCode": "subsumed-by" }
-  ]
-}
-```
+The response is a FHIR `Parameters` resource with an `outcome` parameter.
+
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `Parameters` | FHIR wrapper for the operation output. |
+| `parameter[name=outcome].valueCode` | `subsumed-by` | Directional relationship of code A to code B. |
 
 `outcome` has one of four values:
 

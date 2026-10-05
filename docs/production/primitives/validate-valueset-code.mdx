@@ -64,21 +64,14 @@ Example `validate-valueset-code-parameters.json`:
 
 ## Successful response
 
-The operation returns a FHIR `Parameters` resource:
+The operation returns a FHIR `Parameters` resource.
 
-```json
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    { "name": "result", "valueBoolean": true },
-    { "name": "display", "valueString": "Heart rate" }
-  ]
-}
-```
-
-- `result` is `true` when the supplied concept is valid in the ValueSet, otherwise `false`.
-- `message`, when present, explains a validation failure or provides a hint or warning.
-- `display`, when present, is a preferred display string the client can show.
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `Parameters` | FHIR wrapper for the operation output. |
+| `parameter[name=result].valueBoolean` | `true` | Whether the supplied concept is valid in the ValueSet; `false` means it is not. |
+| `parameter[name=display].valueString` | `Heart rate` | Preferred display string, when available. |
+| `parameter[name=message].valueString` | Optional | Validation failure details, hint, or warning, when present. |
 
 If the ValueSet cannot be resolved or the request cannot be evaluated, the server can return an `OperationOutcome` with diagnostic details.
 

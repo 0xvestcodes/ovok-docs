@@ -83,59 +83,16 @@ Example `populate-parameters.json`:
 
 The Alpha reference shows a generated `QuestionnaireResponse` example and also documents a `Parameters` response schema that wraps the response under `parameter[name=response].resource`. The schema example is shown here; inspect the returned `resourceType` and wrapper when integrating with a particular deployment.
 
-```json
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    {
-      "name": "response",
-      "resource": {
-        "resourceType": "QuestionnaireResponse",
-        "status": "in-progress",
-        "questionnaire": "https://api.sandbox.ovok.com/fhir/R4/Questionnaire/<questionnaire-id>|0.1.0",
-        "subject": {
-          "type": "Patient",
-          "reference": "Patient/<patient-id>"
-        },
-        "item": [
-          {
-            "linkId": "bmi-calculation",
-            "text": "BMI Calculation",
-            "item": [
-              {
-                "linkId": "patient-height",
-                "text": "Height",
-                "answer": [{ "valueDecimal": 175 }]
-              },
-              {
-                "linkId": "patient-weight",
-                "text": "Weight",
-                "answer": [{ "valueDecimal": 100 }]
-              },
-              {
-                "linkId": "bmi-result",
-                "text": "Value",
-                "answer": [{ "valueDecimal": 32.7 }]
-              }
-            ]
-          }
-        ],
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaireresponse"
-          ]
-        }
-      }
-    }
-  ]
-}
-```
-
-- The outer `Parameters` resource is the operation response wrapper. Its `parameter` array contains the named output; `name: response` identifies the generated response resource.
-- `questionnaire` identifies the source Questionnaire and may include its version after `|`.
-- `subject` identifies the patient the answers belong to.
-- `item` mirrors the Questionnaire's nested items. `answer` holds supplied or populated values; calculated items such as `bmi-result` are filled from the Questionnaire's expressions.
-- `meta.profile` can identify the QuestionnaireResponse profile used by the implementation.
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `Parameters` | FHIR wrapper for the operation output. |
+| `parameter[name=response].resource.resourceType` | `QuestionnaireResponse` | Generated response resource inside the named output parameter. |
+| `...resource.status` | `in-progress` | Status of the populated response. |
+| `...resource.questionnaire` | `Questionnaire/<questionnaire-id>\|0.1.0` | Source Questionnaire canonical URL and optional version. |
+| `...resource.subject.reference` | `Patient/<patient-id>` | Patient the answers belong to. |
+| `...resource.item[].linkId` | `bmi-calculation`, `patient-height`, `patient-weight`, `bmi-result` | Nested items corresponding to the Questionnaire's structure. |
+| `...answer[].valueDecimal` | `175`, `100`, `32.7` | Supplied or populated answers; calculated answers can be filled from Questionnaire expressions. |
+| `...resource.meta.profile[]` | `http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaireresponse` | QuestionnaireResponse profile used by the implementation, when present. |
 
 The QuestionnaireResponse is returned to the caller. Save it with a FHIR create or update request if it should persist in the project.
 

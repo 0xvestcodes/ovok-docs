@@ -58,36 +58,14 @@ Example `lookup-codesystem-parameters.json`:
 
 The operation returns lookup details in a FHIR `Parameters` resource:
 
-```json
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    { "name": "name", "valueString": "LOINC" },
-    { "name": "version", "valueString": "<code-system-version>" },
-    { "name": "display", "valueString": "Heart rate" },
-    {
-      "name": "designation",
-      "part": [
-        { "name": "language", "valueCode": "en" },
-        { "name": "value", "valueString": "Heart rate" }
-      ]
-    },
-    {
-      "name": "property",
-      "part": [
-        { "name": "code", "valueCode": "status" },
-        { "name": "value", "valueCode": "active" },
-        { "name": "description", "valueString": "Concept status" }
-      ]
-    }
-  ]
-}
-```
-
-- `name` and `version` identify the CodeSystem release used for the lookup.
-- `display` is the preferred human-readable term.
-- Each `designation` part can include a language, usage coding, and the alternate text.
-- Each `property` part identifies a property and its typed value. Properties can describe concept status, hierarchy, or terminology-specific decomposition.
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `Parameters` | FHIR wrapper for the operation output. |
+| `parameter[name=name].valueString` | `LOINC` | Name of the CodeSystem. |
+| `parameter[name=version].valueString` | `<code-system-version>` | Version used for the lookup. |
+| `parameter[name=display].valueString` | `Heart rate` | Preferred human-readable term. |
+| `parameter[name=designation].part` | `language=en`, `value=Heart rate` | Alternate term and optional language or usage coding. |
+| `parameter[name=property].part` | `code=status`, `value=active` | Typed concept property; properties may describe status, hierarchy, or terminology-specific details. |
 
 An unknown code or system is reported with a FHIR `OperationOutcome`.
 

@@ -67,35 +67,15 @@ Example `translate-concept-parameters.json`:
 
 ## Successful response
 
-The operation returns a `Parameters` resource containing the overall result and zero or more matches:
+The operation returns a `Parameters` resource containing the overall result and zero or more matches.
 
-```json
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    { "name": "result", "valueBoolean": true },
-    {
-      "name": "match",
-      "part": [
-        { "name": "equivalence", "valueCode": "equivalent" },
-        {
-          "name": "concept",
-          "valueCoding": {
-            "system": "http://hl7.org/fhir/v3/ActStatus",
-            "code": "active",
-            "userSelected": false
-          }
-        }
-      ]
-    }
-  ]
-}
-```
-
-- `result` is `true` if at least one returned match is acceptable.
-- Each `match` groups an `equivalence` with the translated `concept`. There can be several matches, and some may describe excluded or non-equivalent codes.
-- `equivalence` describes how closely the source and target concepts correspond. Clients must inspect it instead of treating every returned concept as an accepted translation.
-- `message`, when present, contains a warning or explanation. Additional match parts can describe dependencies or products of the mapping.
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `Parameters` | FHIR wrapper for the operation output. |
+| `parameter[name=result].valueBoolean` | `true` | True when at least one returned match is acceptable. |
+| `parameter[name=match].part[name=equivalence].valueCode` | `equivalent` | Describes how closely the source and target concepts correspond. Inspect this before using a match. |
+| `parameter[name=match].part[name=concept].valueCoding` | `http://hl7.org/fhir/v3/ActStatus` / `active` | Translated code and its system. A response can contain multiple matches, including excluded or non-equivalent codes. |
+| `parameter[name=message].valueString` | Optional | Warning or explanation, when present. Other match parts can describe mapping dependencies or products. |
 
 If no applicable ConceptMap can be resolved, the server may return a FHIR `OperationOutcome`.
 

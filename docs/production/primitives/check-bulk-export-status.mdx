@@ -35,29 +35,13 @@ The server returns `202 Accepted` with an empty body. Poll the same URL again af
 
 When the export completes, the server returns `200 OK` with a JSON manifest.
 
-```json
-{
-  "transactionTime": "<ISO-8601 timestamp>",
-  "request": "https://api.sandbox.ovok.com/fhir/R4/Patient/$export",
-  "requiresAccessToken": false,
-  "output": [
-    {
-      "type": "Patient",
-      "url": "<download-url>"
-    }
-  ],
-  "error": [],
-  "deleted": []
-}
-```
-
-| Manifest field | Description |
-| --- | --- |
-| `transactionTime` | Time associated with the export snapshot. |
-| `request` | Original export request URL. |
-| `requiresAccessToken` | Whether file downloads require authorization. Ovok returns presigned download URLs and sets this to `false`. |
-| `output[]` | Generated files, each with a FHIR resource `type` and download `url`. |
-| `error[]` | Export errors reported in the manifest. |
-| `deleted[]` | Deleted-resource records, when present. |
+| Manifest field | Example | Description |
+| --- | --- | --- |
+| `transactionTime` | `<ISO-8601 timestamp>` | Time associated with the export snapshot. |
+| `request` | `https://api.sandbox.ovok.com/fhir/R4/Patient/$export` | Original export request URL. |
+| `requiresAccessToken` | `false` | Whether file downloads require authorization. Ovok returns presigned download URLs and sets this to `false`. |
+| `output[]` | `type: Patient`, `url: <download-url>` | Generated files, each with a FHIR resource type and download URL. |
+| `error[]` | Empty when successful | Export errors reported in the manifest. |
+| `deleted[]` | Empty when none | Deleted-resource records, when present. |
 
 The returned file URLs are presigned; download each file directly and consume it as newline-delimited FHIR JSON (`application/fhir+ndjson`). A cancelled export returns `404 Not Found`.

@@ -37,43 +37,19 @@ curl --get 'https://api.sandbox.ovok.com/fhir/R4/Observation/$lastn' \
 
 The operation returns a FHIR `Bundle` with `type: searchset`. Each `entry` contains an `Observation` and its canonical `fullUrl`.
 
-```json
-{
-  "resourceType": "Bundle",
-  "type": "searchset",
-  "entry": [
-    {
-      "fullUrl": "https://api.sandbox.ovok.com/fhir/R4/Observation/<observation-id>",
-      "resource": {
-        "resourceType": "Observation",
-        "id": "<observation-id>",
-        "status": "final",
-        "subject": {
-          "reference": "Patient/<patient-id>",
-          "display": "Sample patient"
-        },
-        "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "8886-4"
-            }
-          ]
-        },
-        "valueQuantity": {
-          "value": 72,
-          "unit": "bpm"
-        }
-      }
-    }
-  ]
-}
-```
+| Response path | Example | Meaning |
+| --- | --- | --- |
+| `resourceType` | `Bundle` | Identifies the outer FHIR resource. |
+| `type` | `searchset` | Indicates the Bundle contains search results. |
+| `entry[].fullUrl` | `https://api.sandbox.ovok.com/fhir/R4/Observation/<observation-id>` | Canonical URL identifying the returned Observation. |
+| `entry[].resource.resourceType` | `Observation` | Each entry contains an Observation resource. |
+| `entry[].resource.id` | `<observation-id>` | ID of the returned Observation. |
+| `entry[].resource.status` | `final` | Clinical status of the observation. |
+| `entry[].resource.subject.reference` | `Patient/<patient-id>` | Patient associated with the observation. |
+| `entry[].resource.code.coding[0]` | `http://loinc.org` / `8886-4` | Code system and code identifying what was measured. |
+| `entry[].resource.valueQuantity` | `72` `bpm` | Example measurement and unit. Other value types may be used. |
 
-- `resourceType` identifies the outer FHIR resource as a `Bundle`.
-- `type: searchset` means the Bundle contains search results.
-- `entry` is the list of matching results. Each entry's `resource` contains one Observation; `fullUrl` identifies that resource.
-- In an Observation, `status` is its clinical status, `subject` identifies the patient, `code` identifies what was measured, and a value element such as `valueQuantity` carries the measurement and unit. The fields returned depend on the stored Observation.
+The returned fields depend on the stored Observation. Each entry's `resource` contains one matching Observation.
 
 ## Responses and errors
 
