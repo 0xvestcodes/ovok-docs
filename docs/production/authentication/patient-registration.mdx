@@ -60,7 +60,7 @@ On success the answer is the same as a finished [sign-in](/authentication/patien
 | `project.reference`, `project.display` | `Project/<id>`, `Big Health Company` | Project the tokens are for. |
 | `profile.reference`, `profile.display` | `Patient/<id>`, `Ada Lovelace` | Patient profile that was registered. |
 
-A welcome email is sent in the background. The response does not wait for it.
+A welcome email (`PATIENT_WELCOME`) is sent in the background, and only if that template is [mapped](/email-templates/template-catalogue). The response does not wait for it.
 
 The one other success answer is `{ "nextStep": "clinician-invite" }`, with no tokens; see [business-email sign-up](#business-email-sign-up).
 
@@ -92,7 +92,7 @@ The invitation goes out only when **all** of these hold:
 - [`DEFAULT_PRACTITIONER_ACCESS_POLICY`](/settings-and-features/settings/default-practitioner-access-policy) resolves to a valid policy;
 - a [`PRACTITIONER_APP_URL`](/settings-and-features/settings/practitioner-app-url) resolves, for the set-password link;
 - a [`PATIENT_APP_URL`](/settings-and-features/settings/patient-app-url) resolves, for the "continue as a patient" link;
-- the invitation email can be sent.
+- the invitation email can be sent: `CLINICIAN_SIGNUP_INVITE` is [mapped](/email-templates/map-templates) and its provider is `ready`.
 
 If any condition fails, the person is registered as a patient and **you are not told**; the reason is only logged. An email that already has an account in any project answers `400 Registration failed.`
 
@@ -107,6 +107,7 @@ If any condition fails, the person is registered as a patient and **you are not 
 
 ## Related
 
+- [Email templates](/email-templates), for the welcome and invitation emails
 - [Patient sign-in](/authentication/patient-login)
 - [PATIENT_REGISTRATION_ENABLED](/settings-and-features/settings/patient-registration-enabled)
 - [Set up your project](/authentication/project-setup)

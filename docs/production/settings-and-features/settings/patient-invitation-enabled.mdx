@@ -57,11 +57,12 @@ The invitation email carries a link of the form `<patient app URL>/setpassword/<
 - **This is a second way to create a patient account.** While the switch is on and the project has a default patient AccessPolicy, `POST /auth/invite` with `type` `Patient` needs no sign-in. It creates a patient even when [PATIENT_REGISTRATION_ENABLED](/settings-and-features/settings/patient-registration-enabled) is `false`. To stop self-service patient account creation, turn off **both** switches. The route allows 5 requests per minute per client address.
 - **`GET` shows `false` for a project that has never set it, but invitations work.** Set the key to the value you intend.
 - **Projects created with `POST /v1/slim/project/child` start with it off.**
-- **If the email cannot be sent, the account is rolled back** and the call returns `500`. Retrying is safe.
+- **If the email cannot be sent, the account is rolled back** and the call returns `500`. Retrying is safe. Map `PATIENT_INVITE` and `PATIENT_ASSIGNMENT_REQUEST` first: see [Email templates](/email-templates).
 - **Error identifiers are not in one field.** `app_url_not_configured` is in `code`; `invitation_not_configured` is in `error`. Match on both.
 
 ## Related
 
+- [Email templates](/email-templates), for the messages an invitation sends
 - [Invitations](/invitations), the routes this switch gates
 - [PATIENT_APP_URL](/settings-and-features/settings/patient-app-url)
 - [PATIENT_REGISTRATION_ENABLED](/settings-and-features/settings/patient-registration-enabled)

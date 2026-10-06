@@ -90,8 +90,11 @@ Patient invitations never use the request `Origin`, because the caller is not th
 - **Video-call emails use a separate link.** They take their dashboard address from platform configuration, not from this setting.
 - **Deep links lose a path in older settings.** Use `PATIENT_APP_URL` if the patient app lives under a path, because `PATIENT_SIGNUP_URL` contributes only its origin to set-password links.
 
+- **The same address is the `baseUrl` of every patient email.** Your email templates receive it as the `baseUrl` parameter. See [the template parameters](/email-templates/template-catalogue#parameters).
+
 ## Related
 
+- [Email templates](/email-templates), where these links appear
 - [Invitations](/invitations)
 - [PRACTITIONER_APP_URL](/settings-and-features/settings/practitioner-app-url)
 - [PATIENT_INVITATION_ENABLED](/settings-and-features/settings/patient-invitation-enabled)

@@ -79,8 +79,11 @@ For a practitioner link, Ovok takes the first of these that exists:
 - **Password resets never fail on a missing URL.** Set the address before you rely on resets.
 - **You edit only your own project.** A parent admin cannot set a child's URL.
 
+- **The same address is the `baseUrl` of every practitioner email.** Your email templates receive it as the `baseUrl` parameter. See [the template parameters](/email-templates/template-catalogue#parameters).
+
 ## Related
 
+- [Email templates](/email-templates), where these links appear
 - [Invitations](/invitations)
 - [PATIENT_APP_URL](/settings-and-features/settings/patient-app-url)
 - [PRACTITIONER_INVITATION_ENABLED](/settings-and-features/settings/practitioner-invitation-enabled)

@@ -57,7 +57,7 @@ Sign-in and registration are controlled by project settings. Most default to **o
 
 `GET /v1/project/settings` reports `false` for a boolean that was never set, even where the flow behaves as on. See [unset settings](/settings-and-features#unset-settings-what-the-api-shows-and-what-the-flow-does) before you read that response as a switch.
 
-Settings decide whether a flow can run, not what a signed-in user may do. That is the AccessPolicy's job; see [settings are not permissions](/settings-and-features#settings-are-not-permissions).
+Some flows also send an email: a welcome after patient registration, and an invitation for business-email sign-ups. Each is sent only when its template is [mapped](/email-templates). Settings decide whether a flow can run, not what a signed-in user may do. That is the AccessPolicy's job; see [settings are not permissions](/settings-and-features#settings-are-not-permissions).
 
 ## Find your tenant code
 

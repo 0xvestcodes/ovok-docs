@@ -88,6 +88,8 @@ Turning sharing off stops new invitations and redemptions. Existing shares stay 
 - **Redeeming has several distinct failures.** `404` for an unknown invitation or a wrong code, `409` if it was already used, `410` if it expired, `400` if the caller made the invitation or their account has no access policy.
 - **Sharing is read-only.** The recipient can read and search the shared observation codes, and sees the sharer's patient record with contact details and identifiers hidden.
 
+- **Practitioner sharing sends four emails.** `PRACTITIONER_INVITED_BY_PATIENT`, `PRACTITIONER_PATIENT_SHARED`, `PATIENT_INVITE` and `PATIENT_ASSIGNMENT_REQUEST` must be [mapped](/email-templates/map-templates) first, or the invitation is undone.
+
 ## Related
 
 - [Invitations](/invitations), for the patient and practitioner invitations that `practitionerSharingEnabled` switches on

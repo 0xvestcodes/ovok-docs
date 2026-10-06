@@ -44,7 +44,7 @@ Every row must hold for the invitation to go out. If one fails, the person is re
 | [`DEFAULT_PRACTITIONER_ACCESS_POLICY`](/settings-and-features/settings/default-practitioner-access-policy) resolves to a valid policy. | A normal patient registration. |
 | A [`PRACTITIONER_APP_URL`](/settings-and-features/settings/practitioner-app-url) resolves. The request's `Origin` is never used for this link. | A normal patient registration. |
 | A [`PATIENT_APP_URL`](/settings-and-features/settings/patient-app-url) resolves, for the "continue as a patient" link. The older `PATIENT_SIGNUP_URL` is used whole when it is set. | The practitioner account is undone, and a normal patient registration follows. |
-| The invitation email can be sent. | The practitioner account is undone, and a normal patient registration follows. |
+| The invitation email can be sent: [`CLINICIAN_SIGNUP_INVITE`](/email-templates/template-catalogue) is [mapped](/email-templates/map-templates) and its provider is `ready`. | The practitioner account is undone, and a normal patient registration follows. |
 | No account holds the address in any project. | `400` `Registration failed.` |
 
 ## What happens
@@ -73,6 +73,7 @@ The invited practitioner receives the default practitioner AccessPolicy and is n
 
 ## Related
 
+- [Email templates](/email-templates), where the invitation's template is mapped
 - [Patient registration](/authentication/patient-registration#business-email-sign-up)
 - [DEFAULT_PRACTITIONER_ACCESS_POLICY](/settings-and-features/settings/default-practitioner-access-policy)
 - [PRACTITIONER_APP_URL](/settings-and-features/settings/practitioner-app-url)

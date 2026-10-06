@@ -26,7 +26,7 @@ Every row must hold before the address is looked up.
 | A default patient AccessPolicy | `defaultPatientAccessPolicy` on the project; see [set up your project](/authentication/project-setup#4-give-new-users-an-accesspolicy). |
 | An inviter with an AccessPolicy | The practitioner's membership must have one. A member with full project access is refused. |
 | Fewer than 20 pending invitations | Per practitioner. |
-| Two email templates mapped | `PATIENT_INVITE` and `PATIENT_ASSIGNMENT_REQUEST`. |
+| Two email templates mapped | `PATIENT_INVITE` and `PATIENT_ASSIGNMENT_REQUEST`, [mapped](/email-templates/map-templates) with a provider that is `ready`. |
 
 ## Step 1: Invite
 
@@ -111,7 +111,7 @@ On success the answer is `200` with the share (the same shape as [sharing with a
 
 - **Project admins with full access cannot use this route.** A member with no AccessPolicy gets `409` `practitioner_without_access_policy`, because the share would narrow their access. Give inviters a limited AccessPolicy, or onboard patients another way, for example [registration](/authentication/patient-registration).
 - **`202` says nothing about the outcome.** It is the same answer for a new, existing, already-shared or ignored address, so it cannot be used to learn who has an account.
-- **A failed email is silent.** If the message cannot be sent, everything the invitation wrote is undone and the answer is still `202`. Map the two templates first.
+- **A failed email is silent.** If the message cannot be sent, everything the invitation wrote is undone and the answer is still `202`. [Map the two templates](/email-templates/set-up-email) first.
 - **The patient controls the share.** An invitation is single use and expires after 7 days, and the patient can end the share later with `DELETE /v1/patient-sharing/shares/:consentId`.
 - **Sharing is off until an admin turns it on.** Check it first when every call answers `403`.
 - **This is a way to create a patient, besides registration.** Turning [`PATIENT_REGISTRATION_ENABLED`](/settings-and-features/settings/patient-registration-enabled) off does not stop it. Turn off [`PATIENT_INVITATION_ENABLED`](/settings-and-features/settings/patient-invitation-enabled) or practitioner sharing to stop invitations.
@@ -119,6 +119,7 @@ On success the answer is `200` with the share (the same shape as [sharing with a
 
 ## Related
 
+- [Email templates](/email-templates)
 - [Invitations](/invitations)
 - [Share a record with a practitioner](/invitations/share-with-practitioner), the same share started by the patient
 - [PATIENT_INVITATION_ENABLED](/settings-and-features/settings/patient-invitation-enabled)

@@ -104,6 +104,18 @@ curl --request POST \
 | `404` `Tenant not found.` | The tenant code is wrong. |
 | `403` `Login is not enabled.` | [`PATIENT_LOGIN_ENABLED`](/settings-and-features/settings/patient-login-enabled) is `false`. |
 
+## 7. Map the emails your flows send
+
+Some flows send an email, and an email is sent only when its template is mapped to one of yours.
+
+| Flow | Template | If it is not mapped |
+| --- | --- | --- |
+| [Patient registration](/authentication/patient-registration) | `PATIENT_WELCOME` | The new patient gets no welcome email. |
+| [Business-email sign-up](/settings-and-features/settings/clinician-invite-on-business-email) | `CLINICIAN_SIGNUP_INVITE` | The person is registered as a patient. |
+| [Invitations](/invitations) | `INVITE_TO_PROJECT`, `PATIENT_INVITE` and others | If that route needs to send an email, its invitation behavior applies: the write is undone, the route falls back, or it reports an error. An existing account may be added without an email. |
+
+Set them up with [Email templates](/email-templates/set-up-email). Practitioner registration sends no email.
+
 ## Settings are checked at different moments
 
 Not every route checks its setting at the same step. In particular, the practitioner sign-in checks [`PRACTITIONER_LOGIN_ENABLED`](/settings-and-features/settings/practitioner-login-enabled) at `login/token`, not at `login/start`, and the patient sign-in checks [`PATIENT_LOGIN_ENABLED`](/settings-and-features/settings/patient-login-enabled) at `login/start`, not at `login/token`. Each flow page lists where its check happens.
@@ -112,5 +124,6 @@ Turning a switch off stops new sign-ins. It does not end sessions that already e
 
 ## Related
 
+- [Email templates](/email-templates)
 - [Settings and features](/settings-and-features)
 - [Errors and troubleshooting](/authentication/troubleshooting)

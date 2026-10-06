@@ -20,7 +20,7 @@ Adds a practitioner to **your project** and, if they have no account yet, emails
 | Practitioner invitations on | [`PRACTITIONER_INVITATION_ENABLED`](/settings-and-features/settings/practitioner-invitation-enabled) must not be `false`. It is on when unset. |
 | A practitioner app URL | The link needs one: [`PRACTITIONER_APP_URL`](/settings-and-features/settings/practitioner-app-url) on the project, then the parent, then older settings, then the request's `Origin` if it is on the allowed list, then the platform default. If nothing resolves the call answers `409` and creates nothing. |
 | A default practitioner AccessPolicy, **only if you send `access`** | [`DEFAULT_PRACTITIONER_ACCESS_POLICY`](/settings-and-features/settings/default-practitioner-access-policy). |
-| The `INVITE_TO_PROJECT` email template | Mapped in the project's email configuration. |
+| The `INVITE_TO_PROJECT` email template | [Mapped](/email-templates/map-templates) to your template, with a provider that is `ready`. |
 
 ## Request
 
@@ -127,6 +127,7 @@ These routes handle practitioner memberships only; another type answers `400`.
 
 ## Related
 
+- [Email templates](/email-templates)
 - [Invitations](/invitations)
 - [PRACTITIONER_INVITATION_ENABLED](/settings-and-features/settings/practitioner-invitation-enabled)
 - [DEFAULT_PRACTITIONER_ACCESS_POLICY](/settings-and-features/settings/default-practitioner-access-policy)

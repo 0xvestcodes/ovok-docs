@@ -70,8 +70,11 @@ For access-controlled invitations, prefer `POST /v1/projects/me/members` with `a
 - **The refusal wording differs by route.** Match on the status code, not the text.
 - **Error identifiers are not in one field.** `app_url_not_configured` is in `code`; `invitation_not_configured` is in `error`.
 
+- **Every invitation sends an email from a template you map.** `INVITE_TO_PROJECT` for a team member, and `PRACTITIONER_INVITED_BY_PATIENT` and `PRACTITIONER_PATIENT_SHARED` for a patient's share. Without a mapping, or with a provider that is not `ready`, the invitation is undone. See [Email templates](/email-templates).
+
 ## Related
 
+- [Email templates](/email-templates), for the messages an invitation sends
 - [Invitations](/invitations), the routes this switch gates
 - [PRACTITIONER_APP_URL](/settings-and-features/settings/practitioner-app-url)
 - [DEFAULT_PRACTITIONER_ACCESS_POLICY](/settings-and-features/settings/default-practitioner-access-policy)

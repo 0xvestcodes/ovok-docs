@@ -54,7 +54,7 @@ An invitation is an email with a link, and the link points at **your** app, buil
 | Set a password | `<app URL>/setpassword/<id>/<secret>` | Serve a page where the person chooses a password, then send them to sign in. |
 | Accept an invitation | `<app URL>/accept-invite?invite=<inviteId>&code=<code>` | Sign the person in, then post `inviteId` and `code` to the matching `accept` route. |
 
-Each email is rendered from a template that must be mapped in the project's email configuration first: `INVITE_TO_PROJECT` for team members, `PRACTITIONER_INVITED_BY_PATIENT` and `PRACTITIONER_PATIENT_SHARED` for patient-to-practitioner shares, and `PATIENT_INVITE` and `PATIENT_ASSIGNMENT_REQUEST` for patient invitations.
+Each email is rendered from a template that must be [mapped](/email-templates/map-templates) to one of yours first, and whose provider must be `ready`: `INVITE_TO_PROJECT` for team members, `PRACTITIONER_INVITED_BY_PATIENT` and `PRACTITIONER_PATIENT_SHARED` for patient-to-practitioner shares, and `PATIENT_INVITE` and `PATIENT_ASSIGNMENT_REQUEST` for patient invitations. See [Email templates](/email-templates) and [the parameters each one carries](/email-templates/template-catalogue#parameters).
 
 **If an invitation's email cannot be sent, the invitation is undone**, but the routes report it differently:
 
@@ -74,3 +74,4 @@ Each email is rendered from a template that must be mapped in the project's emai
 1. [Invite a team member](/invitations/team-members)
 2. [Share a record with a practitioner](/invitations/share-with-practitioner)
 3. [Invite a patient](/invitations/invite-a-patient)
+4. [Email templates](/email-templates), which choose what each invitation email says

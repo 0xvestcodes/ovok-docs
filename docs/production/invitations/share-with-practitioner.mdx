@@ -25,7 +25,7 @@ Every row must hold before the address is even looked up.
 | A practitioner app URL | [`PRACTITIONER_APP_URL`](/settings-and-features/settings/practitioner-app-url). The request's `Origin` is never used here, because the caller is a patient. |
 | A default practitioner AccessPolicy | [`DEFAULT_PRACTITIONER_ACCESS_POLICY`](/settings-and-features/settings/default-practitioner-access-policy), or the older [`CLINICIAN_INVITE_ACCESS_POLICY`](/settings-and-features/settings/default-practitioner-access-policy). |
 | Fewer than 20 pending offers | Per patient. |
-| Two email templates mapped | `PRACTITIONER_INVITED_BY_PATIENT` and `PRACTITIONER_PATIENT_SHARED`. |
+| Two email templates mapped | `PRACTITIONER_INVITED_BY_PATIENT` and `PRACTITIONER_PATIENT_SHARED`, [mapped](/email-templates/map-templates) with a provider that is `ready`. |
 
 ## Step 1: Invite
 
@@ -43,11 +43,11 @@ curl --request POST \
 | `firstName` | Yes | 1 to 200 characters. Used when a new account is created. |
 | `lastName` | Yes | 1 to 200 characters. |
 
-The answer is **always** `202`:
+The answer is always `202 Accepted`, with the same response for every address outcome below:
 
-```json
-{ "status": "sent" }
-```
+| Field | Value |
+| --- | --- |
+| `status` | `sent` |
 
 ### What happens, by address
 
@@ -120,7 +120,7 @@ The practitioner now has access to the patient's whole record: they can read, se
 ## Gotchas
 
 - **`202` says nothing about the outcome.** It is the same answer whether the address was new, existing, already shared, or ignored, so it cannot be used to learn which emails have accounts. Tell the patient "if they have an account, they will be emailed".
-- **A failed email is silent.** If the message cannot be sent, everything the invitation wrote is undone and the answer is still `202`. Map the two templates first.
+- **A failed email is silent.** If the message cannot be sent, everything the invitation wrote is undone and the answer is still `202`. [Map the two templates](/email-templates/set-up-email) first.
 - **Practitioners with full project access can never receive a share.** A project admin with no AccessPolicy is ignored on invite and refused at accept with `practitioner_without_access_policy`. Give people who should receive shares a limited AccessPolicy.
 - **An offer is single use and lasts 7 days.** A second accept answers `409`.
 - **Sharing is off until an admin turns it on.** Check it first when every call answers `403`.
@@ -130,6 +130,7 @@ The practitioner now has access to the patient's whole record: they can read, se
 
 ## Related
 
+- [Email templates](/email-templates)
 - [Invitations](/invitations)
 - [Invite a patient](/invitations/invite-a-patient), the same share started by the practitioner
 - [PATIENT_SHARING_ENABLED](/settings-and-features/settings/patient-sharing-enabled)

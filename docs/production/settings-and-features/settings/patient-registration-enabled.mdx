@@ -70,8 +70,11 @@ When [CLINICIAN_INVITE_ON_BUSINESS_EMAIL](/settings-and-features/settings/clinic
 - **Social sign-up creates a patient with no AccessPolicy.** Do not rely on this switch to scope what such a patient can see.
 - **Every error is padded to at least one second**, so do not treat a slow failure as an outage.
 
+- **A welcome email goes out only if `PATIENT_WELCOME` is mapped.** A new patient receives nothing otherwise. See [Email templates](/email-templates/template-catalogue).
+
 ## Related
 
+- [Email templates](/email-templates), for the welcome email
 - [Patient registration](/authentication/patient-registration), the flow this switch controls
 - [Set up your project](/authentication/project-setup)
 - [PATIENT_LOGIN_ENABLED](/settings-and-features/settings/patient-login-enabled)

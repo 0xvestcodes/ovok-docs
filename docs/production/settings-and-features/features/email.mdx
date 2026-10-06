@@ -37,7 +37,7 @@ curl --request PATCH \
 
 | Email | What controls it |
 | --- | --- |
-| Invitations, password resets and other messages Ovok sends itself | Not this feature, and not [MAILING_ENABLED](/settings-and-features/settings/mailing-enabled). They are sent when the project's email configuration can deliver the message. |
+| Invitations, password resets and other messages Ovok sends itself | Not this feature, and not [MAILING_ENABLED](/settings-and-features/settings/mailing-enabled). They are sent when the template is [mapped](/email-templates/map-templates) and its provider is `ready`: see [Email templates](/email-templates). |
 | Where the links in those emails point | [PATIENT_APP_URL](/settings-and-features/settings/patient-app-url) and [PRACTITIONER_APP_URL](/settings-and-features/settings/practitioner-app-url) |
 
 Turning `email` off therefore does not stop invitation or password-reset emails.
@@ -55,6 +55,7 @@ Turning `email` off therefore does not stop invitation or password-reset emails.
 
 ## Related
 
+- [Email templates](/email-templates), for the emails Ovok sends itself
 - [bots](/settings-and-features/features/bots)
 - [MAILING_ENABLED](/settings-and-features/settings/mailing-enabled)
 - [PATIENT_APP_URL](/settings-and-features/settings/patient-app-url)
