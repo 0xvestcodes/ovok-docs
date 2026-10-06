@@ -304,6 +304,7 @@
   "/settings-and-features/settings/practitioner-login-enabled",
   "/settings-and-features/settings/practitioner-registration-enabled",
   "/signals",
+  "/signals/connected-ovok",
   "/video-calls",
   "/video-calls/appointments",
   "/video-calls/join-access",

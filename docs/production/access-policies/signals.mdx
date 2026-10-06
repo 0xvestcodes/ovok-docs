@@ -108,6 +108,7 @@ Signals settings have stricter route-specific checks beyond the AccessPolicy: ch
 
 ## Related
 
+- [Working with Signals as a connected part of Ovok](/signals/connected-ovok)
 - [AccessPolicy model and membership](./policy-model)
 - [Default policies](./defaults)
 - [Signals](/signals)

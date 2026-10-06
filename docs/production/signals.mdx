@@ -77,4 +77,5 @@ This is a practical summary of public EU guidance, not a legal determination for
 
 ## Related
 
+- [Working with Signals as a connected part of Ovok](/signals/connected-ovok)
 - [Signals route policies](/access-policies/signals)

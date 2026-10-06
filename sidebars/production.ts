@@ -5,7 +5,12 @@ const sidebars: SidebarsConfig = {
     'intro',
     'fhir-basics',
     'working-with-ai-agents',
-    'signals',
+    {
+      type: 'category',
+      label: 'Signals',
+      link: { type: 'doc', id: 'signals' },
+      items: ['signals/connected-ovok'],
+    },
     {
       type: 'category',
       label: 'Settings and features',

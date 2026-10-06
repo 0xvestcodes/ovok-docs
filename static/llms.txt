@@ -479,6 +479,7 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 ### Signals
 
 - [Signals](https://docs.ovok.com/signals) · [AI-readable page](https://docs.ovok.com/signals/llms.txt) — Understand Actimi Signals, its role alongside Ovok, and its MDR Class IIa status.
+- [Working with Signals as a connected part of Ovok](https://docs.ovok.com/signals/connected-ovok) · [AI-readable page](https://docs.ovok.com/signals/connected-ovok/llms.txt) — Integrate Actimi Signals through Ovok: enroll patients, manage thresholds, read and acknowledge alerts, add notes, and configure a Signals tenant.
 
 ### Start here
 
@@ -499,4 +500,4 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 
 - [Working With AI Agents](https://docs.ovok.com/working-with-ai-agents) · [AI-readable page](https://docs.ovok.com/working-with-ai-agents/llms.txt) — Install the Ovok skill and use coding agents to design, build, and review applications on Ovok.
 
-Full bundle size: 1,799,115 characters.
+Full bundle size: 1,835,096 characters.
