@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 440 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 439 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -38,7 +38,7 @@ Ovok provides:
 - **A FHIR data layer** — Work with patient, device, and observation data through standard FHIR APIs, alongside focused operations for common monitoring workflows.
 - **Device connectivity** — Bring readings from supported blood-pressure monitors, sleep radars, SpO₂ monitors, urine analysers, wearables, and other devices into your application. Access current telemetry and reading history through the API.
 - **Care operations** — Organize work across projects and sub-projects, and support patient management, thresholds, live readings, and trends.
-- **Alert handling** — For products using [Signals](/signals), all vital-sign data is sent for alert evaluation; resulting decisions are surfaced through Ovok.
+- **Alert handling** — For Patients enrolled in [Signals](/signals), Ovok forwards eligible vital-sign readings according to the documented forwarding behavior; resulting decisions are surfaced through Ovok.
 
 Your team builds the medical application. Ovok provides the backend APIs and services behind it.
 
@@ -52,7 +52,7 @@ flowchart LR
   ovok -->|FHIR data and decisions| app[Your app]
 ```
 
-When a product uses Signals, Ovok stores connected-device data as FHIR resources, sends all vital-sign data for alert evaluation, and makes the resulting decisions available to your app. Non-clinical products can opt out; see [Signals](/signals) for details.
+For Patients enrolled in Signals, Ovok stores connected-device data as FHIR resources and forwards eligible vital-sign readings according to the documented Signals forwarding behavior. Do not infer which measurements are forwarded; check [Signals](/signals) and [Data Ingestion](/data-ingestion). Non-clinical products can opt out.
 
 ## Get Started
 
@@ -12831,7 +12831,7 @@ The Ovok team will help you set up the service and coordinate the connection for
 
 1. A connected device or system sends data through the OVOK IoT Service.
 2. Ovok associates and stores the data in your project as FHIR resources.
-3. Your application reads the data through Ovok APIs. For Patients enrolled in Signals, Ovok also forwards all vital-sign data to Signals for evaluation.
+3. Your application reads the data through Ovok APIs. For Patients enrolled in Signals, Ovok also forwards eligible vital-sign readings according to the documented Signals forwarding behavior. Do not infer which measurements are forwarded; check the [Signals documentation](/signals) and the [IoT service details](/data-ingestion/ovok-iot-service).
 
 ## Get set up
 
@@ -12865,7 +12865,7 @@ flowchart LR
   Signals --> App
 ```
 
-Measurements are stored in your Ovok project as FHIR data. Your application continues to use Ovok APIs to read and work with that data. For Patients enrolled in Signals, all vital-sign data Ovok receives is sent to Signals for evaluation; your application reads the resulting alert decisions through Ovok.
+Measurements are stored in your Ovok project as FHIR data. Your application continues to use Ovok APIs to read and work with that data. For Patients enrolled in Signals, Ovok forwards eligible vital-sign readings according to the documented Signals forwarding behavior; your application reads the resulting alert decisions through Ovok. Do not infer which measurements are forwarded; check [Signals](/signals) for the current behavior.
 
 ## Setup with the Ovok team
 
@@ -15445,7 +15445,7 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
 
 ## A shared foundation
 
-Each example follows the same foundation: create a project, shape the patient workflow, build the app with the SDKs, store clinical data as FHIR resources, and give care teams a clear view of the information they need. For products using [Signals](/signals), all vital-sign data is sent for alert evaluation and the resulting decisions are surfaced through Ovok. Non-clinical products can opt out.
+Each example follows the same foundation: create a project, shape the patient workflow, build the app with the SDKs, store clinical data as FHIR resources, and give care teams a clear view of the information they need. For Patients enrolled in [Signals](/signals), Ovok forwards eligible vital-sign readings according to the documented forwarding behavior and surfaces the resulting decisions. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion). Non-clinical products can opt out.
 
 These are implementation guides, not clinical protocols. Set thresholds, care pathways, and escalation rules with the responsible clinical team before using them with patients.
 
@@ -15490,7 +15490,7 @@ Build a dashboard for the care team to review patient enrollment, recent blood p
 
 ## 5. Route vital data through Signals
 
-Vital-sign data is sent to [Signals](/signals) for alert evaluation. Ovok surfaces the resulting alert decisions so the care workflow can present them to the appropriate clinician. Configure thresholds and response procedures with the clinical team; this guide does not prescribe values or treatment actions.
+For Patients enrolled in [Signals](/signals), eligible vital-sign readings are forwarded according to the documented forwarding behavior. Ovok surfaces the resulting alert decisions so the care workflow can present them to the appropriate clinician. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion). Configure thresholds and response procedures with the clinical team; this guide does not prescribe values or treatment actions.
 
 ## 6. Validate the end-to-end journey
 
@@ -15545,7 +15545,7 @@ Give clinicians a concise view of the active plan, upcoming reminders, patient-r
 
 ## 6. Add monitoring when the product needs it
 
-If the app also collects vital signs for a clinical monitoring workflow, it can use [Signals](/signals) for alert evaluation. All vital-sign readings from a Signals-enabled product are sent to Signals, with resulting decisions surfaced through Ovok. A non-clinical reminder product can opt out. Keep medication adherence rules separate from vital-sign alerting and define each workflow with the clinical team.
+If the app also collects vital signs for a clinical monitoring workflow, it can use [Signals](/signals) for alert evaluation. For Patients enrolled in Signals, Ovok forwards eligible vital-sign readings according to the documented forwarding behavior and surfaces the resulting decisions. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion). A non-clinical reminder product can opt out. Keep medication adherence rules separate from vital-sign alerting and define each workflow with the clinical team.
 
 ## Validate before rollout
 
@@ -20242,7 +20242,7 @@ Understand Actimi Signals, its role alongside Ovok, and its MDR Class IIa status
 
 Actimi Signals is standalone, cloud-based medical-device software. It analyzes clinical data, evaluates patient-specific rules, and returns alert decisions to compatible software through an API.
 
-When a product uses Signals, Ovok stores connected-device data as FHIR resources and sends all of that product's vital-sign data to Signals for evaluation. Signals returns decisions through its API, and Ovok makes those decisions available to your application. **Signals is MDR Class IIa; Ovok is not a certified medical-device product.**
+For Patients enrolled in Signals, Ovok stores connected-device data as FHIR resources and forwards eligible vital-sign readings according to the documented Signals forwarding behavior. Signals returns decisions through its API, and Ovok makes those decisions available to your application. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion) for the current forwarding behavior. **Signals is MDR Class IIa; Ovok is not a certified medical-device product.**
 
 ## Is Signals required?
 
@@ -20268,7 +20268,7 @@ Signals is not intended to present results directly to end users. It returns res
 ## How Signals fits with Ovok
 
 1. Compatible devices or connected software provide clinical measurements.
-2. When Signals is enabled, Ovok stores the clinical data as FHIR resources and sends all vital-sign data for alert evaluation.
+2. For Patients enrolled in Signals, Ovok stores clinical data as FHIR resources and forwards eligible vital-sign readings according to the documented forwarding behavior.
 3. Signals evaluates the data and returns its decisions through an API.
 4. Ovok surfaces those decisions to your application, where your product implements the clinician-facing workflow. If you opt out of Signals, this alert-evaluation flow does not apply.
 
@@ -20398,12 +20398,12 @@ Integrate Actimi Signals through Ovok: understand the data flow, shared access r
 
 Signals is Ovok’s connected alert-evaluation service. Your application uses Ovok APIs; it does not need Signals credentials or a direct connection to Signals.
 
-For every Patient enrolled in Signals, **all vital-sign data Ovok receives is sent to Signals for evaluation**. Ovok stores and exposes clinical data through FHIR, forwards the vital data to Signals, and makes the returned alert decisions available to your application. Signals evaluates the readings and rules; Ovok does not independently evaluate vital-sign alerts.
+For Patients enrolled in Signals, Ovok forwards eligible vital-sign readings according to the documented Signals forwarding behavior. Ovok stores and exposes clinical data through FHIR and makes returned alert decisions available to your application. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion) for the current gates and ingestion-path behavior. Signals evaluates the readings and rules; Ovok does not independently evaluate vital-sign alerts.
 
 ## How the parts fit together
 
 1. A supported device or connected system sends measurements into Ovok.
-2. Ovok stores the clinical data as FHIR resources and forwards all vital-sign data for enrolled Patients to Signals.
+2. Ovok stores the clinical data as FHIR resources and forwards eligible vital-sign readings for enrolled Patients according to the documented Signals forwarding behavior.
 3. Signals evaluates the data using the configured rules and returns alert decisions.
 4. Your application reads alert episodes or individual alerts from Ovok, acknowledges them, and records workflow notes through Ovok.
 
@@ -20481,12 +20481,6 @@ Each API operation has its own page with request details, permissions, response 
 | --- | --- | --- |
 | [Read project settings](/signals/get-signals-settings) | `GET` | `/v1/signals/settings` |
 | [Change project settings](/signals/update-signals-settings) | `PATCH` | `/v1/signals/settings` |
-
-### Ovok Patient threshold configuration
-
-| Operation | Method | Path |
-| --- | --- | --- |
-| [Save an Ovok threshold configuration](/signals/save-patient-threshold-config) | `PUT` | `/fhir/R4/Patient/:id/threshold` |
 
 ## Related
 
@@ -21118,54 +21112,6 @@ curl --request PUT \
 ```
 
 Use `PUT` when your client convention expects full replacement. The API changes only the note text; it does not replace other note fields.
-
----
-
-# Save an Ovok Patient threshold configuration
-
-Canonical page: https://docs.ovok.com/signals/save-patient-threshold-config
-
-Save Ovok’s Patient threshold model and optionally push it to Signals.
-
-| Method | Path |
-| --- | --- |
-| `PUT` | `/fhir/R4/Patient/:id/threshold` |
-
-[Shared authentication, project scope, and response conventions](/signals/connected-ovok#before-you-call-the-routes).
-
-This FHIR route saves Ovok's patient-threshold configuration. Its request and response are Ovok's threshold representation, not a standard FHIR `Patient` resource. It is distinct from the direct Signals absolute-band routes above. The request describes the patient threshold model in Ovok; `updateOnSignals=true` additionally pushes the saved configuration to Signals for evaluation.
-
-The unversioned and R5 aliases are `/fhir/Patient/:id/threshold` and `/fhir/R5/Patient/:id/threshold`.
-
-| Requirement or input | Details |
-| --- | --- |
-| Access policy | `signals_config:update`, `signals_silence:update`, and Patient `update` |
-| `:id` | Ovok/Medplum Patient id. |
-| Query `updateOnSignals` | `true` pushes the saved configuration to Signals; `false` or omission saves only in Ovok. |
-| Body | Ovok's Patient-threshold payload requires `patientId`, `status` (`active` or `revoked`), and `settings`. `patientId` should match `:id`. `settings` may define heart rate, mean heart rate, respiratory rate, mean respiratory rate, duration out of bed, sleep duration, number of times out of bed, oxygen saturation, pulse rate, perfusion index, and body temperature. Metric details use `mode` (`organization` or `patient`), `enabled`, `absolute` and/or `relative` bounds, and optional periods/averages as appropriate to that metric. |
-| Success | `200` with the saved threshold resource. |
-
-```bash
-curl --request PUT \
-  --url 'https://api.sandbox.ovok.com/fhir/R4/Patient/3f1c2b7e-8d4a-4c1e-9b2f-6a7d5e4c3b21/threshold?updateOnSignals=true' \
-  --header "Authorization: Bearer ${OVOK_TOKEN}" \
-  --header 'Content-Type: application/fhir+json' \
-  --data '{
-    "patientId": "3f1c2b7e-8d4a-4c1e-9b2f-6a7d5e4c3b21",
-    "status": "active",
-    "settings": {
-      "heartRate": {
-        "mode": "patient",
-        "enabled": true,
-        "absolute": { "enabled": true, "min": 45, "max": 120 }
-      }
-    }
-  }'
-```
-
-`updateOnSignals` defaults to `false`; a body save alone does not mean Signals is already using the new settings. If the push fails, Ovok keeps the saved configuration, returns `502`, and queues background retries (up to five attempts over about an hour). The error says that Signals may still be evaluating against the previous settings. If the update has not reached Signals after the retry window, save the threshold again.
-
-The FHIR threshold payload supports more than a simple low/high band. Use the direct `/v1/signals` threshold routes when the task is to inspect or edit one Signals absolute band. Use this Patient route when your application is saving Ovok's full threshold configuration and wants Ovok to synchronize it to Signals.
 
 ---
 
@@ -27124,9 +27070,10 @@ The skill source is in the [Actimi/ovok-landing repository](https://github.com/A
 
 Ovok Docs publishes Markdown for AI tools alongside each rendered page:
 
-- Start with the [docs index for AI agents](/llms.txt). It explains how the docs are organized and links to every page.
-- For a focused task, give the agent the page-specific Markdown URL, such as [FHIR Basics](/fhir-basics/llms.txt) or [Settings and features](/settings-and-features/llms.txt). The same pattern works for every docs page: `/path/to/page/llms.txt`.
-- For broad discovery, use the [complete docs bundle](/llms-full.txt). It contains the full documentation and is large; for most implementation tasks, the index and a few relevant pages are easier for an agent to work with.
+- Start with the [docs router for AI agents](/llms.txt). It points to the most useful topic pages without loading the whole documentation set.
+- The [exhaustive page manifest](/llms/manifest.json) lists every published page with its title, canonical URL, page-specific Markdown URL, and section.
+- For a focused task, fetch the page-specific Markdown URL, such as [Authentication](/authentication/llms.txt), [Access policies](/access-policies/llms.txt), or [Settings and features](/settings-and-features/llms.txt). The same pattern works for every docs page: `/path/to/page/llms.txt`.
+- Use the [complete docs bundle](/llms-full.txt) only when broad context is needed. It contains every page and is intentionally the largest option; for most implementation tasks, start with the router and fetch only relevant pages.
 
 For example, you can ask: “Read the Ovok docs index, then fetch the page-specific Markdown for authentication, FHIR resources, and settings that apply to this workflow. Use those docs as the source of truth and cite the relevant pages in your plan.”
 
@@ -27157,7 +27104,7 @@ You can ask the agent to explain or plan a workflow before it edits files. For e
 For a feature that uses Ovok, work through these steps with the agent:
 
 1. **Map the user journey.** Identify the actors, project, records, and actions. Decide what the patient, practitioner, and application can each do.
-2. **Confirm the Ovok contract.** Have the agent find the exact docs for [authentication](/authentication), [FHIR basics](/fhir-basics), [FHIR R4 resources](/api/fhir/r4), [Ovok primitives](/primitives), [settings and features](/settings-and-features), and the [Web SDK](/web-sdk) or [Native SDK](/native-sdk), as relevant. Ask it to distinguish standard FHIR behavior from Ovok-specific operations and to verify request, response, and error details.
+2. **Confirm the Ovok contract.** Have the agent find the exact docs for [authentication](/authentication), [Access policies](/access-policies), [settings and features](/settings-and-features), [FHIR basics](/fhir-basics), [FHIR R4 resources](/api/fhir/r4), [Ovok primitives](/primitives), [Slim APIs](/slim-apis), [Data ingestion](/data-ingestion), and the [Web SDK](/web-sdk) or [Native SDK](/native-sdk), as relevant. Authorization should be designed early: confirm both the authenticated identity and the AccessPolicy requirements for each operation. Ask it to distinguish standard FHIR behavior from Ovok-specific operations and to verify request, response, and error details.
 3. **Check project setup.** Identify required feature switches, settings, access policies, app URLs, and other prerequisites. The skill warns about common configuration traps: for example, a feature-list `PATCH` replaces the complete list, an unset setting may behave differently from the value returned by `GET`, and a setting does not replace an access policy.
 4. **Separate Console work from code.** Project creation and administration—settings, email templates, CMS content, billing, memberships, and access configuration—belong in the [OVOK Console](https://ovok.com/console). FHIR requests and application behavior belong in your application code through documented APIs or SDKs. Ask the agent to list Console steps separately from code changes.
 5. **Implement against the existing application.** Keep patient and project scope explicit. Put credentials on the server where required. Use the sandbox for example requests and test data; do not put production tokens or real patient data in prompts, fixtures, or logs.

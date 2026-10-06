@@ -42,7 +42,7 @@ Give clinicians a concise view of the active plan, upcoming reminders, patient-r
 
 ## 6. Add monitoring when the product needs it
 
-If the app also collects vital signs for a clinical monitoring workflow, it can use [Signals](/signals) for alert evaluation. All vital-sign readings from a Signals-enabled product are sent to Signals, with resulting decisions surfaced through Ovok. A non-clinical reminder product can opt out. Keep medication adherence rules separate from vital-sign alerting and define each workflow with the clinical team.
+If the app also collects vital signs for a clinical monitoring workflow, it can use [Signals](/signals) for alert evaluation. For Patients enrolled in Signals, Ovok forwards eligible vital-sign readings according to the documented forwarding behavior and surfaces the resulting decisions. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion). A non-clinical reminder product can opt out. Keep medication adherence rules separate from vital-sign alerting and define each workflow with the clinical team.
 
 ## Validate before rollout
 

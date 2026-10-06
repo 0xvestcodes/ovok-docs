@@ -57,9 +57,10 @@ The skill source is in the [Actimi/ovok-landing repository](https://github.com/A
 
 Ovok Docs publishes Markdown for AI tools alongside each rendered page:
 
-- Start with the [docs index for AI agents](/llms.txt). It explains how the docs are organized and links to every page.
-- For a focused task, give the agent the page-specific Markdown URL, such as [FHIR Basics](/fhir-basics/llms.txt) or [Settings and features](/settings-and-features/llms.txt). The same pattern works for every docs page: `/path/to/page/llms.txt`.
-- For broad discovery, use the [complete docs bundle](/llms-full.txt). It contains the full documentation and is large; for most implementation tasks, the index and a few relevant pages are easier for an agent to work with.
+- Start with the [docs router for AI agents](/llms.txt). It points to the most useful topic pages without loading the whole documentation set.
+- The [exhaustive page manifest](/llms/manifest.json) lists every published page with its title, canonical URL, page-specific Markdown URL, and section.
+- For a focused task, fetch the page-specific Markdown URL, such as [Authentication](/authentication/llms.txt), [Access policies](/access-policies/llms.txt), or [Settings and features](/settings-and-features/llms.txt). The same pattern works for every docs page: `/path/to/page/llms.txt`.
+- Use the [complete docs bundle](/llms-full.txt) only when broad context is needed. It contains every page and is intentionally the largest option; for most implementation tasks, start with the router and fetch only relevant pages.
 
 For example, you can ask: “Read the Ovok docs index, then fetch the page-specific Markdown for authentication, FHIR resources, and settings that apply to this workflow. Use those docs as the source of truth and cite the relevant pages in your plan.”
 
@@ -90,7 +91,7 @@ You can ask the agent to explain or plan a workflow before it edits files. For e
 For a feature that uses Ovok, work through these steps with the agent:
 
 1. **Map the user journey.** Identify the actors, project, records, and actions. Decide what the patient, practitioner, and application can each do.
-2. **Confirm the Ovok contract.** Have the agent find the exact docs for [authentication](/authentication), [FHIR basics](/fhir-basics), [FHIR R4 resources](/api/fhir/r4), [Ovok primitives](/primitives), [settings and features](/settings-and-features), and the [Web SDK](/web-sdk) or [Native SDK](/native-sdk), as relevant. Ask it to distinguish standard FHIR behavior from Ovok-specific operations and to verify request, response, and error details.
+2. **Confirm the Ovok contract.** Have the agent find the exact docs for [authentication](/authentication), [Access policies](/access-policies), [settings and features](/settings-and-features), [FHIR basics](/fhir-basics), [FHIR R4 resources](/api/fhir/r4), [Ovok primitives](/primitives), [Slim APIs](/slim-apis), [Data ingestion](/data-ingestion), and the [Web SDK](/web-sdk) or [Native SDK](/native-sdk), as relevant. Authorization should be designed early: confirm both the authenticated identity and the AccessPolicy requirements for each operation. Ask it to distinguish standard FHIR behavior from Ovok-specific operations and to verify request, response, and error details.
 3. **Check project setup.** Identify required feature switches, settings, access policies, app URLs, and other prerequisites. The skill warns about common configuration traps: for example, a feature-list `PATCH` replaces the complete list, an unset setting may behave differently from the value returned by `GET`, and a setting does not replace an access policy.
 4. **Separate Console work from code.** Project creation and administration—settings, email templates, CMS content, billing, memberships, and access configuration—belong in the [OVOK Console](https://ovok.com/console). FHIR requests and application behavior belong in your application code through documented APIs or SDKs. Ask the agent to list Console steps separately from code changes.
 5. **Implement against the existing application.** Keep patient and project scope explicit. Put credentials on the server where required. Use the sandbox for example requests and test data; do not put production tokens or real patient data in prompts, fixtures, or logs.

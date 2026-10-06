@@ -4,12 +4,6 @@ const sidebars: SidebarsConfig = {
   docs: [
     'intro',
     'fhir-basics',
-    {
-      type: 'category',
-      label: 'Data ingestion',
-      link: { type: 'doc', id: 'data-ingestion' },
-      items: ['data-ingestion/ovok-iot-service'],
-    },
     'working-with-ai-agents',
     {
       type: 'category',
@@ -123,7 +117,6 @@ const sidebars: SidebarsConfig = {
         'signals/delete-alert-note',
         'signals/get-signals-settings',
         'signals/update-signals-settings',
-        'signals/save-patient-threshold-config',
       ],
     },
     {
@@ -437,6 +430,12 @@ const sidebars: SidebarsConfig = {
         'guides/type-2-diabetes',
         'guides/whole-person-wellness',
       ],
+    },
+    {
+      type: 'category',
+      label: 'Data ingestion',
+      link: { type: 'doc', id: 'data-ingestion' },
+      items: ['data-ingestion/ovok-iot-service'],
     },
     { type: 'link', label: 'Security & Compliance / Data hosting', href: 'https://actimi.com/pricing' },
   ],

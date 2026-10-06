@@ -7,7 +7,7 @@ Understand Actimi Signals, its role alongside Ovok, and its MDR Class IIa status
 
 Actimi Signals is standalone, cloud-based medical-device software. It analyzes clinical data, evaluates patient-specific rules, and returns alert decisions to compatible software through an API.
 
-When a product uses Signals, Ovok stores connected-device data as FHIR resources and sends all of that product's vital-sign data to Signals for evaluation. Signals returns decisions through its API, and Ovok makes those decisions available to your application. **Signals is MDR Class IIa; Ovok is not a certified medical-device product.**
+For Patients enrolled in Signals, Ovok stores connected-device data as FHIR resources and forwards eligible vital-sign readings according to the documented Signals forwarding behavior. Signals returns decisions through its API, and Ovok makes those decisions available to your application. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion) for the current forwarding behavior. **Signals is MDR Class IIa; Ovok is not a certified medical-device product.**
 
 ## Is Signals required?
 
@@ -33,7 +33,7 @@ Signals is not intended to present results directly to end users. It returns res
 ## How Signals fits with Ovok
 
 1. Compatible devices or connected software provide clinical measurements.
-2. When Signals is enabled, Ovok stores the clinical data as FHIR resources and sends all vital-sign data for alert evaluation.
+2. For Patients enrolled in Signals, Ovok stores clinical data as FHIR resources and forwards eligible vital-sign readings according to the documented forwarding behavior.
 3. Signals evaluates the data and returns its decisions through an API.
 4. Ovok surfaces those decisions to your application, where your product implements the clinician-facing workflow. If you opt out of Signals, this alert-evaluation flow does not apply.
 

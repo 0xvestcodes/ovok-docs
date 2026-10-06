@@ -145,9 +145,11 @@ function sectionForUrl(url) {
   if (!section) return 'Start here';
 
   const labels = {
+    'access-policies': 'Access policies',
     api: 'API references',
     authentication: 'Authentication',
     cms: 'CMS',
+    'data-ingestion': 'Data ingestion',
     'email-templates': 'Email templates',
     'fhir-basics': 'FHIR basics',
     'fhir-elements': 'FHIR elements',
@@ -157,6 +159,7 @@ function sectionForUrl(url) {
     primitives: 'Ovok primitives',
     signals: 'Signals',
     'settings-and-features': 'Settings and features',
+    'slim-apis': 'Slim APIs',
     'video-calls': 'Video calls',
     'web-sdk': 'Web SDK',
     'working-with-ai-agents': 'Working with AI agents',
@@ -165,76 +168,82 @@ function sectionForUrl(url) {
   return labels[section] || humanize(section);
 }
 
-function rootIndex(docs, fullBundleSize) {
-  const groups = new Map();
-  for (const doc of docs) {
-    const section = sectionForUrl(doc.url);
-    if (!groups.has(section)) groups.set(section, []);
-    groups.get(section).push(doc);
-  }
+function rootIndex(docs) {
+  const byUrl = new Map(docs.map((doc) => [doc.url, doc]));
+  const topics = [
+    {
+      title: 'Start here',
+      urls: ['/', '/working-with-ai-agents'],
+    },
+    {
+      title: 'Authentication, authorization, and project configuration',
+      urls: ['/authentication', '/access-policies', '/settings-and-features', '/data-ingestion'],
+    },
+    {
+      title: 'FHIR and Ovok APIs',
+      urls: ['/fhir-basics', '/api/fhir/r4', '/primitives', '/slim-apis'],
+    },
+    {
+      title: 'Build applications',
+      urls: ['/web-sdk', '/native-sdk', '/guides'],
+    },
+    {
+      title: 'Platform integrations',
+      urls: ['/cms', '/email-templates', '/video-calls', '/signals', '/invitations'],
+    },
+  ];
 
   const lines = [
-    '# Ovok Documentation for AI Agents',
+    '# Ovok Documentation Router',
     '',
-    '> Official Ovok product and API documentation, generated from the published docs source.',
+    '> Official Ovok product and API documentation. Use this page to find the right source, then load only the relevant detail.',
     '',
-    '## How to use this index',
+    '## How to navigate',
     '',
-    '- Start with the page that matches the task. Follow its related links for prerequisites, errors, and connected workflows.',
-    '- Each documentation page has a Markdown copy at its own `/path/llms.txt` URL. The homepage content is included below.',
-    '- [Download the full documentation as one Markdown file](/llms-full.txt). The page list is also available as [JSON](/llms/manifest.json).',
-    '- Raw Markdown copies used by the site’s Copy for AI action are available under `/llms/`.',
+    '- Fetch a topic page’s `llms.txt` for its full content and links to related pages.',
+    '- Use the [exhaustive page manifest](/llms/manifest.json) to discover every published page and its canonical, Markdown, and AI-readable URLs.',
+    '- Use [the full documentation bundle](/llms-full.txt) only when broad context is necessary; it includes every page.',
+    '- For implementation guidance and skill installation, see [Working with AI Agents](https://docs.ovok.com/working-with-ai-agents) and the [Ovok skill](https://github.com/Actimi/ovok-landing/tree/main/skills/ovok).',
     '',
-    '## Guidance for agents',
-    '',
-    '- For coding tasks, read [Working with AI Agents](https://docs.ovok.com/working-with-ai-agents) and install the [Ovok skill](https://github.com/Actimi/ovok-landing/tree/main/skills/ovok) with `npx skills add Actimi/ovok-landing --skill ovok`.',
-    '- Before editing, inspect the application repository, its instructions, and its existing patterns. Identify the workflow and environment, then read the relevant page-specific docs linked below.',
-    '- Treat these docs as the public product contract. Verify exact routes, FHIR versions, request and response fields, defaults, and errors; do not infer behavior from a name.',
-    '- Use the API environment documented for the task. For examples, use `https://api.sandbox.ovok.com` unless another environment is requested.',
-    '- Distinguish standard FHIR behavior from Ovok-specific operations.',
-    '- The OVOK Console is for project administration such as settings, features, email templates, CMS content, billing, and access. Use documented APIs and SDKs for application integrations.',
-    '- Protect patient and project boundaries. Keep PHI, access tokens, and credentials out of prompts, client code, test fixtures, and logs.',
-    '- Ovok is not a certified medical-device platform. In the integrated Signals workflow, vital-sign data is sent to Signals for alert evaluation; consult the Signals docs for the current product and regulatory boundaries.',
-    '',
-    '## Welcome to Ovok',
+    '## Topic routers',
     '',
   ];
 
-  const welcomeDoc = docs.find((doc) => doc.url === '/');
-  if (welcomeDoc) {
-    lines.push(
-      `Canonical page: ${canonicalUrl('/')}`,
-      `Markdown copy: ${markdownUrlFor('/')}`,
-      '',
-      welcomeDoc.description,
-      '',
-      stripMatchingPageHeading(welcomeDoc.body, welcomeDoc.title),
-      '',
-    );
-  } else {
-    lines.push(`Read the published [Ovok documentation](${SITE_URL}/).`, '');
-  }
-
-  lines.push(
-    '## Documentation by topic',
-    '',
-  );
-
-  for (const [section, entries] of [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-    lines.push(`### ${section}`, '');
-    for (const doc of entries) {
-      if (doc.url === '/') {
-        lines.push(`- [${doc.title}](${canonicalUrl('/')}) — [Markdown](${markdownUrlFor('/')})`);
-        continue;
-      }
-      const suffix = doc.description ? ` — ${doc.description}` : '';
-      lines.push(`- [${doc.title}](${canonicalUrl(doc.url)}) · [AI-readable page](${pageLlmsUrlFor(doc.url)})${suffix}`);
+  for (const topic of topics) {
+    const pages = topic.urls.map((url) => byUrl.get(url)).filter(Boolean);
+    if (pages.length === 0) continue;
+    lines.push(`### ${topic.title}`, '');
+    for (const doc of pages) {
+      const detailUrl = doc.url === '/' ? markdownUrlFor(doc.url) : pageLlmsUrlFor(doc.url);
+      lines.push(`- [${doc.title}](${canonicalUrl(doc.url)}) — [AI-readable page](${detailUrl})`);
     }
     lines.push('');
   }
 
-  lines.push(`Full bundle size: ${fullBundleSize.toLocaleString('en')} characters.`, '');
+  lines.push(
+    '## Accuracy and safety',
+    '',
+    '- Treat the published docs as the product contract. Verify the FHIR version, route, authorization, configuration, request, response, and failure behavior from the relevant page before implementing.',
+    '- Read Access Policies early for any workflow that reads or changes patient or project data. Check Data Ingestion and Signals docs for current device and vital-sign forwarding behavior; do not infer which measurements are forwarded.',
+    '- Keep patient and project boundaries explicit. Never put PHI, credentials, or access tokens in prompts, client code, fixtures, or logs.',
+    '',
+  );
+
   return `${normalizeLlmText(lines.join('\n').replace(/\n{3,}/g, '\n\n').trim())}\n`;
+}
+
+function manifestFor(docs) {
+  return {
+    pages: docs.map((doc) => ({
+      path: doc.url,
+      title: doc.title,
+      description: doc.description || null,
+      section: sectionForUrl(doc.url),
+      canonicalUrl: canonicalUrl(doc.url),
+      markdownUrl: markdownUrlFor(doc.url),
+      llmsUrl: pageLlmsUrlFor(doc.url),
+    })),
+  };
 }
 
 function readPreviousPageUrls() {
@@ -313,7 +322,7 @@ for (const doc of docs) {
 }
 
 const sortedUrls = docs.map((doc) => doc.url);
-writeIfChanged(join(OUT, 'manifest.json'), JSON.stringify(sortedUrls, null, 2), writtenRawMarkdown);
+writeIfChanged(join(OUT, 'manifest.json'), JSON.stringify(manifestFor(docs), null, 2), writtenRawMarkdown);
 
 const currentPageUrls = sortedUrls.filter((url) => url !== '/');
 const currentPageSet = new Set(currentPageUrls);
@@ -344,7 +353,7 @@ const fullBundle = [
 const normalizedFullBundle = `${normalizeLlmText(fullBundle)}\n`;
 
 writeIfChanged(FULL_LLMS, normalizedFullBundle);
-writeIfChanged(ROOT_LLMS, rootIndex(docs, normalizedFullBundle.length));
+writeIfChanged(ROOT_LLMS, rootIndex(docs));
 
 const removedRaw = sweepOrphans(OUT, writtenRawMarkdown);
 console.log(

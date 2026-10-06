@@ -7,12 +7,12 @@ Integrate Actimi Signals through Ovok: understand the data flow, shared access r
 
 Signals is Ovok’s connected alert-evaluation service. Your application uses Ovok APIs; it does not need Signals credentials or a direct connection to Signals.
 
-For every Patient enrolled in Signals, **all vital-sign data Ovok receives is sent to Signals for evaluation**. Ovok stores and exposes clinical data through FHIR, forwards the vital data to Signals, and makes the returned alert decisions available to your application. Signals evaluates the readings and rules; Ovok does not independently evaluate vital-sign alerts.
+For Patients enrolled in Signals, Ovok forwards eligible vital-sign readings according to the documented Signals forwarding behavior. Ovok stores and exposes clinical data through FHIR and makes returned alert decisions available to your application. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion) for the current gates and ingestion-path behavior. Signals evaluates the readings and rules; Ovok does not independently evaluate vital-sign alerts.
 
 ## How the parts fit together
 
 1. A supported device or connected system sends measurements into Ovok.
-2. Ovok stores the clinical data as FHIR resources and forwards all vital-sign data for enrolled Patients to Signals.
+2. Ovok stores the clinical data as FHIR resources and forwards eligible vital-sign readings for enrolled Patients according to the documented Signals forwarding behavior.
 3. Signals evaluates the data using the configured rules and returns alert decisions.
 4. Your application reads alert episodes or individual alerts from Ovok, acknowledges them, and records workflow notes through Ovok.
 
@@ -90,12 +90,6 @@ Each API operation has its own page with request details, permissions, response 
 | --- | --- | --- |
 | [Read project settings](/signals/get-signals-settings) | `GET` | `/v1/signals/settings` |
 | [Change project settings](/signals/update-signals-settings) | `PATCH` | `/v1/signals/settings` |
-
-### Ovok Patient threshold configuration
-
-| Operation | Method | Path |
-| --- | --- | --- |
-| [Save an Ovok threshold configuration](/signals/save-patient-threshold-config) | `PUT` | `/fhir/R4/Patient/:id/threshold` |
 
 ## Related
 

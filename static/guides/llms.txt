@@ -56,6 +56,6 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
 
 ## A shared foundation
 
-Each example follows the same foundation: create a project, shape the patient workflow, build the app with the SDKs, store clinical data as FHIR resources, and give care teams a clear view of the information they need. For products using [Signals](/signals), all vital-sign data is sent for alert evaluation and the resulting decisions are surfaced through Ovok. Non-clinical products can opt out.
+Each example follows the same foundation: create a project, shape the patient workflow, build the app with the SDKs, store clinical data as FHIR resources, and give care teams a clear view of the information they need. For Patients enrolled in [Signals](/signals), Ovok forwards eligible vital-sign readings according to the documented forwarding behavior and surfaces the resulting decisions. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion). Non-clinical products can opt out.
 
 These are implementation guides, not clinical protocols. Set thresholds, care pathways, and escalation rules with the responsible clinical team before using them with patients.

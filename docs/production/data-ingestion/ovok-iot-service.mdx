@@ -26,7 +26,7 @@ flowchart LR
   Signals --> App
 ```
 
-Measurements are stored in your Ovok project as FHIR data. Your application continues to use Ovok APIs to read and work with that data. For Patients enrolled in Signals, all vital-sign data Ovok receives is sent to Signals for evaluation; your application reads the resulting alert decisions through Ovok.
+Measurements are stored in your Ovok project as FHIR data. Your application continues to use Ovok APIs to read and work with that data. For Patients enrolled in Signals, Ovok forwards eligible vital-sign readings according to the documented Signals forwarding behavior; your application reads the resulting alert decisions through Ovok. Do not infer which measurements are forwarded; check [Signals](/signals) for the current behavior.
 
 ## Setup with the Ovok team
 

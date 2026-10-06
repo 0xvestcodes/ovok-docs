@@ -325,7 +325,6 @@
   "/signals/list-raw-alert-notes",
   "/signals/list-raw-alerts",
   "/signals/replace-alert-note",
-  "/signals/save-patient-threshold-config",
   "/signals/set-patient-threshold",
   "/signals/update-signals-settings",
   "/slim-apis",

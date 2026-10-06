@@ -15,7 +15,7 @@ The Ovok team will help you set up the service and coordinate the connection for
 
 1. A connected device or system sends data through the OVOK IoT Service.
 2. Ovok associates and stores the data in your project as FHIR resources.
-3. Your application reads the data through Ovok APIs. For Patients enrolled in Signals, Ovok also forwards all vital-sign data to Signals for evaluation.
+3. Your application reads the data through Ovok APIs. For Patients enrolled in Signals, Ovok also forwards eligible vital-sign readings according to the documented Signals forwarding behavior. Do not infer which measurements are forwarded; check the [Signals documentation](/signals) and the [IoT service details](/data-ingestion/ovok-iot-service).
 
 ## Get set up
 
