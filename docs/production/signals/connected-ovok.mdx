@@ -2,7 +2,7 @@
 title: Working with Signals as a connected part of Ovok
 sidebar_label: Working with Signals
 sidebar_position: 1
-description: Integrate Actimi Signals through Ovok: enroll patients, manage thresholds, read and acknowledge alerts, add notes, and configure a Signals tenant.
+description: "Integrate Actimi Signals through Ovok: enroll patients, manage thresholds, read and acknowledge alerts, add notes, and configure a Signals tenant."
 ---
 
 # Working with Signals as a connected part of Ovok
