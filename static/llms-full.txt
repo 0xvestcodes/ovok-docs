@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 336 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 337 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -21259,6 +21259,18 @@ The response has the same shape as `GET /v1/signals/settings`, with the values S
 | `503 signals_audit_failed` | Prior settings were restored; retrying is safe. |
 | `503 signals_undo_failed` | The change remains but could not be rolled back after audit failure; operator follow-up is required. |
 | `503 signals_unavailable` | Signals could not be reached or returned an unusable response. |
+
+---
+
+# Slim APIs
+
+Canonical page: https://docs.ovok.com/slim-apis
+
+Developer reference for the Ovok Slim APIs.
+
+This section documents Ovok’s Slim APIs. Each route page will describe its method and path, access requirements, request fields, response behavior, and a working example.
+
+Use the nested route groups in this sidebar to find an operation.
 
 ---
 

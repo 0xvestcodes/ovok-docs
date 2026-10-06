@@ -329,6 +329,7 @@
   "/signals/save-patient-threshold-config",
   "/signals/set-patient-threshold",
   "/signals/update-signals-settings",
+  "/slim-apis",
   "/video-calls",
   "/video-calls/appointments",
   "/video-calls/join-access",

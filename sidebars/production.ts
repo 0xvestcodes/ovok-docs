@@ -128,6 +128,12 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Slim APIs',
+      link: { type: 'doc', id: 'slim-apis' },
+      items: [],
+    },
+    {
+      type: 'category',
       label: 'Ovok primitives',
       link: { type: 'doc', id: 'primitives' },
       items: [

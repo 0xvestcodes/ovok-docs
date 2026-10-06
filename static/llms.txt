@@ -507,6 +507,10 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 - [Set a Patient’s Signals threshold](https://docs.ovok.com/signals/set-patient-threshold) · [AI-readable page](https://docs.ovok.com/signals/set-patient-threshold/llms.txt) — Create or replace one absolute Signals threshold band for a Patient.
 - [Change project Signals settings](https://docs.ovok.com/signals/update-signals-settings) · [AI-readable page](https://docs.ovok.com/signals/update-signals-settings/llms.txt) — Change settings for the project’s own Signals tenant.
 
+### Slim Apis
+
+- [Slim APIs](https://docs.ovok.com/slim-apis) · [AI-readable page](https://docs.ovok.com/slim-apis/llms.txt) — Developer reference for the Ovok Slim APIs.
+
 ### Start here
 
 - [Welcome to Ovok](https://docs.ovok.com/) — [Markdown](https://docs.ovok.com/llms/index.md)
@@ -526,4 +530,4 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 
 - [Working With AI Agents](https://docs.ovok.com/working-with-ai-agents) · [AI-readable page](https://docs.ovok.com/working-with-ai-agents/llms.txt) — Install the Ovok skill and use coding agents to design, build, and review applications on Ovok.
 
-Full bundle size: 1,852,118 characters.
+Full bundle size: 1,852,469 characters.

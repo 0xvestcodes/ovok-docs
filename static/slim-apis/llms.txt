@@ -1,0 +1,10 @@
+# Slim APIs
+
+Canonical page: https://docs.ovok.com/slim-apis
+Source Markdown: https://docs.ovok.com/llms/slim-apis.md
+
+Developer reference for the Ovok Slim APIs.
+
+This section documents Ovok’s Slim APIs. Each route page will describe its method and path, access requirements, request fields, response behavior, and a working example.
+
+Use the nested route groups in this sidebar to find an operation.
