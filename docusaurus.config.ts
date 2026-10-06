@@ -169,7 +169,6 @@ const config: Config = {
         { to: '/', label: 'Docs', position: 'left', activeBaseRegex: '^/$' },
         { to: '/guides', label: 'Guides', position: 'left' },
         { to: '/api', label: 'API References', position: 'left' },
-        { type: 'docSidebar', sidebarId: 'cms', docsPluginId: DOCS_ID, label: 'CMS', position: 'left' },
         { to: '/web-sdk', label: 'Web SDK', position: 'left' },
         { to: '/native-sdk', label: 'Native SDK', position: 'left' },
         { type: 'search', position: 'right' },
