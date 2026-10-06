@@ -31,14 +31,14 @@ curl --request PUT \
 
 ## Routes it covers
 
-Four routes invite a practitioner. They behave differently, so choose deliberately.
+Three routes add a practitioner to a project, and a fourth lets a patient share their record with one. They behave differently, so choose deliberately; the [Invitations](/invitations) section explains when to use each.
 
 | Route | Caller | Access policy of the invited practitioner | Link base |
 | --- | --- | --- | --- |
-| `POST /v1/projects/me/members` | Project admin | The default practitioner AccessPolicy, plus any `access` entries you send. Without `access`, none is named. | `PRACTITIONER_APP_URL`, then parent, then older fallbacks, then the request `Origin` (if it is on the allowed-origins list), then the deployment default |
+| [`POST /v1/projects/me/members`](/invitations/team-members) | Project admin | The default practitioner AccessPolicy, plus any `access` entries you send. Without `access`, none is named. | `PRACTITIONER_APP_URL`, then parent, then older fallbacks, then the request `Origin` (if it is on the allowed-origins list), then the deployment default |
 | `POST /auth/invite` with `type` `Practitioner` | Project admin | **None.** The default practitioner AccessPolicy is not applied, so no policy limits the member. | `PRACTITIONER_APP_URL` chain |
 | `POST /v1/slim/invite/practitioner` | A practitioner with permission to create practitioners | The `accessPolicyId` in the body | The request's `Origin`, else the deployment default. **`PRACTITIONER_APP_URL` is not read.** |
-| `POST /v1/invites/practitioner` and `/accept` | A practitioner of the project | The default practitioner AccessPolicy | `PRACTITIONER_APP_URL` chain |
+| [`POST /v1/invites/practitioner`](/invitations/share-with-practitioner) and `/accept` | A patient makes the offer; a practitioner accepts | The default practitioner AccessPolicy for a new account, plus the patient's record as a share. This is not a colleague invitation. | `PRACTITIONER_APP_URL` chain; the request `Origin` is never used |
 
 For access-controlled invitations, prefer `POST /v1/projects/me/members` with `access` entries.
 
@@ -72,6 +72,7 @@ For access-controlled invitations, prefer `POST /v1/projects/me/members` with `a
 
 ## Related
 
+- [Invitations](/invitations), the routes this switch gates
 - [PRACTITIONER_APP_URL](/settings-and-features/settings/practitioner-app-url)
 - [DEFAULT_PRACTITIONER_ACCESS_POLICY](/settings-and-features/settings/default-practitioner-access-policy)
 - [PATIENT_INVITATION_ENABLED](/settings-and-features/settings/patient-invitation-enabled)

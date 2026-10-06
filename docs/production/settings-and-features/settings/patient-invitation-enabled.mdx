@@ -34,7 +34,8 @@ curl --request PUT \
 | Route | Who calls it | Notes |
 | --- | --- | --- |
 | `POST /auth/invite` with `type` `Patient` | No bearer token required; the project comes from `projectId` in the body | The invitation switch is the only gate besides the default patient AccessPolicy. |
-| `POST /v1/invites/patient` and `POST /v1/invites/patient/accept` | A practitioner of the project | Patient sharing must also be on, see [PATIENT_SHARING_ENABLED](/settings-and-features/settings/patient-sharing-enabled). |
+| [`POST /v1/invites/patient`](/invitations/invite-a-patient) | A practitioner of the project | Patient sharing must also be on, see [PATIENT_SHARING_ENABLED](/settings-and-features/settings/patient-sharing-enabled). |
+| `POST /v1/invites/patient/accept` | The invited patient | Patient sharing must also be on. |
 
 ## What the invitation needs
 
@@ -61,6 +62,7 @@ The invitation email carries a link of the form `<patient app URL>/setpassword/<
 
 ## Related
 
+- [Invitations](/invitations), the routes this switch gates
 - [PATIENT_APP_URL](/settings-and-features/settings/patient-app-url)
 - [PATIENT_REGISTRATION_ENABLED](/settings-and-features/settings/patient-registration-enabled)
 - [PRACTITIONER_INVITATION_ENABLED](/settings-and-features/settings/practitioner-invitation-enabled)
