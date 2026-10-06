@@ -1,9 +1,33 @@
 ---
 title: Working With AI Agents
 sidebar_label: Working With AI Agents
-description: Guidance for building with AI agents using Ovok APIs and documentation.
+description: Install the Ovok skill and use coding agents to build with Ovok APIs, SDKs, and documentation.
 ---
 
 # Working With AI Agents
 
-This section will collect practical guidance for using AI agents to build with Ovok APIs, SDKs, and documentation.
+Use a coding agent to explore Ovok, plan an integration, and build against the APIs and SDKs. The [Ovok skill](https://github.com/Actimi/ovok-landing/tree/main/skills/ovok) gives agents a repeatable workflow: read the current Ovok docs and available source, verify APIs and project configuration, then implement within your application's existing patterns.
+
+:::info[Runtime AI is a different topic]
+Building AI *into* your application at runtime, such as clinical summarization, agents acting on patient data, or MCP-driven workflows, is a different topic; see [Build with AI on Ovok](/settings-and-features/features/ai). This page is about using AI to *develop* on Ovok.
+:::
+
+## Install the Ovok skill
+
+From the project where you want the skill available, run:
+
+```bash
+npx skills add Actimi/ovok-landing --skill ovok
+```
+
+The Skills CLI detects the current coding agent. To install specifically for Codex, run:
+
+```bash
+npx skills add Actimi/ovok-landing --skill ovok --agent codex
+```
+
+The skill is hosted in the [Actimi/ovok-landing repository](https://github.com/Actimi/ovok-landing/tree/main/skills/ovok). After installation, ask your agent to use the `ovok` skill for Ovok API, FHIR, SDK, authentication, settings, or integration work. The skill directs the agent to verify details against the current docs and source available to it.
+
+:::warning[AI gets things wrong; review its output]
+Agents are fast and often right, but they hallucinate fields, mix FHIR versions, and produce plausible-but-wrong code. Treat everything an agent writes as a draft to review, not a finished answer. Apply extra scrutiny to anything that affects security or data exposure, especially access policies, `ProjectMembership` scopes, and PHI handling.
+:::
