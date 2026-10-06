@@ -130,7 +130,244 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Slim APIs',
       link: { type: 'doc', id: 'slim-apis' },
-      items: [],
+      items: [
+        {
+          type: 'category',
+          label: "Health",
+          collapsed: true,
+          items: [
+            "slim-apis/health/get-health-status"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Patients",
+          collapsed: true,
+          items: [
+            "slim-apis/patient/check-patient-name-exists",
+            "slim-apis/patient/create-patient",
+            "slim-apis/patient/delete-patient",
+            "slim-apis/patient/get-patient",
+            "slim-apis/patient/get-patient-everything",
+            "slim-apis/patient/get-patient-current-vitals",
+            "slim-apis/patient/list-patients",
+            "slim-apis/patient/update-patient"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Devices",
+          collapsed: true,
+          items: [
+            "slim-apis/device/compare-device-sleep-status-with-ingest-logs",
+            "slim-apis/device/create-device",
+            "slim-apis/device/delete-device",
+            "slim-apis/device/get-device",
+            "slim-apis/device/list-devices",
+            "slim-apis/device/list-live-device-rows",
+            "slim-apis/device/list-live-telemetry-and-alerts-by-device",
+            "slim-apis/device/list-projects-for-device-assignment",
+            "slim-apis/device/move-device-to-another-project",
+            "slim-apis/device/resolve-how-ingest-routes-device-serials",
+            "slim-apis/device/update-device"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Locations",
+          collapsed: true,
+          items: [
+            "slim-apis/location/create-location",
+            "slim-apis/location/create-location-in-a-project-admin",
+            "slim-apis/location/delete-location",
+            "slim-apis/location/get-location",
+            "slim-apis/location/list-location-assignment-candidates",
+            "slim-apis/location/list-locations",
+            "slim-apis/location/list-locations-in-a-project-admin",
+            "slim-apis/location/update-location"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Zones",
+          collapsed: true,
+          items: [
+            "slim-apis/zones/create-location-in-zone",
+            "slim-apis/zones/delete-location-in-zone",
+            "slim-apis/zones/get-zone-detail",
+            "slim-apis/zones/get-zone-device-counts",
+            "slim-apis/zones/list-zones",
+            "slim-apis/zones/update-location-in-zone"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Organizations",
+          collapsed: true,
+          items: [
+            "slim-apis/organization/create-organization",
+            "slim-apis/organization/delete-organization",
+            "slim-apis/organization/get-organization",
+            "slim-apis/organization/update-organization"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Projects",
+          collapsed: true,
+          items: [
+            "slim-apis/project/create-a-child-project",
+            "slim-apis/project/delete-a-child-project",
+            "slim-apis/project/get-a-project",
+            "slim-apis/project/get-project-device-counts",
+            "slim-apis/project/get-project-patient-counts",
+            "slim-apis/project/list-child-project-relationships",
+            "slim-apis/project/list-child-projects-with-device-counts",
+            "slim-apis/project/list-current-project-users",
+            "slim-apis/project/list-project-users",
+            "slim-apis/project/update-a-project"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Access policies",
+          collapsed: true,
+          items: [
+            "slim-apis/policy/create-access-policy",
+            "slim-apis/policy/delete-access-policy",
+            "slim-apis/policy/get-access-policy",
+            "slim-apis/policy/list-access-policies",
+            "slim-apis/policy/update-access-policy"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Practitioners",
+          collapsed: true,
+          items: [
+            "slim-apis/practitioner/get-practitioner",
+            "slim-apis/practitioner/update-practitioner"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Invitations",
+          collapsed: true,
+          items: [
+            "slim-apis/invite/invite-practitioner"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Notifications",
+          collapsed: true,
+          items: [
+            "slim-apis/notifications/a-medical-notifications-notes",
+            "slim-apis/notifications/a-raw-signals-alerts-notes",
+            "slim-apis/notifications/acknowledge-medical-notification",
+            "slim-apis/notifications/acknowledge-notification",
+            "slim-apis/notifications/an-alarm-notifications-notes",
+            "slim-apis/notifications/an-out-of-bed-notifications-notes",
+            "slim-apis/notifications/delete-a-note",
+            "slim-apis/notifications/edit-a-notes-text",
+            "slim-apis/notifications/get-medical-notification",
+            "slim-apis/notifications/leave-a-note-on-a-notification",
+            "slim-apis/notifications/list-alarm-notifications",
+            "slim-apis/notifications/list-medical-notifications",
+            "slim-apis/notifications/list-out-of-bed-notifications",
+            "slim-apis/notifications/list-recent-alarm-notifications",
+            "slim-apis/notifications/list-recent-medical-notifications",
+            "slim-apis/notifications/list-recent-notifications",
+            "slim-apis/notifications/list-recent-out-of-bed-notifications",
+            "slim-apis/notifications/replace-a-notes-text"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Thresholds",
+          collapsed: true,
+          items: [
+            "slim-apis/threshold/get-current-threshold",
+            "slim-apis/threshold/get-patient-effective-threshold",
+            "slim-apis/threshold/get-patient-vital-thresholds",
+            "slim-apis/threshold/remove-a-patient-vital-threshold",
+            "slim-apis/threshold/set-a-patient-vital-threshold",
+            "slim-apis/threshold/update-patient-threshold",
+            "slim-apis/threshold/update-threshold"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Telemetry",
+          collapsed: true,
+          items: [
+            "slim-apis/telemetry/get-device-telemetry-and-alerts",
+            "slim-apis/telemetry/get-effective-observation-ids-for-a-device",
+            "slim-apis/telemetry/get-last-received-observation-ids-for-a-device",
+            "slim-apis/telemetry/list-effective-observation-ids-by-device",
+            "slim-apis/telemetry/list-last-received-observation-ids-by-device"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Trends",
+          collapsed: true,
+          items: [
+            "slim-apis/trends/get-realtime-trends-graphs",
+            "slim-apis/trends/get-trends-graphs"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Sleep",
+          collapsed: true,
+          items: [
+            "slim-apis/sleep/get-sleep-statistics"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Reports and exports",
+          collapsed: true,
+          items: [
+            "slim-apis/export/create-night-report-pdf"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Queries",
+          collapsed: true,
+          items: [
+            "slim-apis/query/count-devices-per-zone-compatibility",
+            "slim-apis/query/get-resident-devices-with-telemetry-compatibility",
+            "slim-apis/query/list-devices-with-telemetry-compatibility",
+            "slim-apis/query/list-telemetry-and-alerts-compatibility",
+            "slim-apis/query/list-users-compatibility",
+            "slim-apis/query/list-users-across-projects-compatibility"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Users",
+          collapsed: true,
+          items: [
+            "slim-apis/user/delete-user",
+            "slim-apis/user/get-all-user-consents",
+            "slim-apis/user/get-terms-and-conditions-consent",
+            "slim-apis/user/send-support-message",
+            "slim-apis/user/update-terms-and-conditions-consent",
+            "slim-apis/user/update-user-consents"
+          ],
+        },
+        {
+          type: 'category',
+          label: "Audit",
+          collapsed: true,
+          items: [
+            "slim-apis/audit/list-change-history"
+          ],
+        }
+      ],
     },
     {
       type: 'category',
