@@ -120,6 +120,7 @@ const sidebars: SidebarsConfig = {
         'primitives/reindex-resource',
         'primitives/resource-graph',
         'primitives/patient-everything',
+        'primitives/enable-signals-patient',
         'primitives/set-accounts-patient',
         'primitives/set-accounts-resource',
         'primitives/resend-resource',

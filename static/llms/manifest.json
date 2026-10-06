@@ -251,6 +251,7 @@
   "/primitives/check-bulk-export-status",
   "/primitives/clone-project",
   "/primitives/deploy-bot",
+  "/primitives/enable-signals-patient",
   "/primitives/execute-bot-by-id",
   "/primitives/execute-bot-by-identifier",
   "/primitives/expand-valueset",

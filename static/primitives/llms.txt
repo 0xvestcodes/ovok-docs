@@ -30,6 +30,14 @@ Each operation has its own reference page with request parameters, cURL examples
 | [Populate a Questionnaire](/primitives/populate-questionnaire) | `POST` | `/fhir/R4/Questionnaire/:id/$populate` |
 | [Extract Observations from a QuestionnaireResponse](/primitives/extract-observations) | `POST` | `/fhir/R4/QuestionnaireResponse/:id/$extract` |
 
+## Signals operations
+
+Use this operation to enroll an existing Patient in Signals. See [Working with Signals](/signals/connected-ovok) for the full Signals workflow and related routes.
+
+| Operation | Method | Path |
+| --- | --- | --- |
+| [Enable Signals for a Patient](/primitives/enable-signals-patient) | `POST` | `/fhir/R4/Patient/:id/$enable-signals` |
+
 ## FHIR resource operations
 
 | Operation | Method | Path |

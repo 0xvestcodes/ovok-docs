@@ -40,26 +40,7 @@ Alert objects include both `patientId` (the Ovok/Medplum Patient id) and `signal
 
 ## Enroll a Patient in Signals
 
-### Create a Patient with Signals enabled
-
-`POST /fhir/R4/Patient?withSignals=true` creates the FHIR Patient and provisions its Signals enrollment as one operation. Use this when your application creates a new Patient that should be monitored from the start. The unversioned and R5 aliases are `/fhir/Patient` and `/fhir/R5/Patient`. The query flag accepts `true` or `false`; it is `false` when omitted. Patient creation still needs the caller's normal FHIR create permission; this route does not add a separate `signals_*` capability check.
-
-```bash
-curl --request POST \
-  --url 'https://api.sandbox.ovok.com/fhir/R4/Patient?withSignals=true' \
-  --header "Authorization: Bearer ${OVOK_TOKEN}" \
-  --header 'Content-Type: application/fhir+json' \
-  --data '{
-    "resourceType": "Patient",
-    "name": [{ "family": "Muster", "given": ["Anna"] }]
-  }'
-```
-
-With `withSignals=true`, a failed Signals enrollment rolls back the Patient creation instead of leaving a half-enrolled Patient. On success, the route returns `201` with the created FHIR `Patient`, including its server-assigned `id`. Without the flag, it creates a normal Patient without enrolling it in Signals.
-
-### Enable Signals for an existing Patient
-
-#### `POST /fhir/R4/Patient/:id/$enable-signals`
+### `POST /fhir/R4/Patient/:id/$enable-signals`
 
 Use this for a Patient that already exists in the project and was created without Signals. The unversioned and R5 aliases are also available: `/fhir/Patient/:id/$enable-signals` and `/fhir/R5/Patient/:id/$enable-signals`.
 
@@ -573,7 +554,6 @@ The FHIR threshold payload supports more than a simple low/high band. Use the di
 
 | Operation | Method and path |
 | --- | --- |
-| Create Patient and enroll | `POST /fhir/R4/Patient?withSignals=true` |
 | Enable Signals for an existing Patient | `POST /fhir/R4/Patient/:id/$enable-signals` |
 | Read a Patient's Signals bands | `GET /v1/signals/patients/:patientId/thresholds` |
 | Set one Signals band | `PUT /v1/signals/patients/:patientId/thresholds/:code` |

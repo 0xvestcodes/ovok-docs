@@ -419,6 +419,7 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 - [Check bulk export status](https://docs.ovok.com/primitives/check-bulk-export-status) · [AI-readable page](https://docs.ovok.com/primitives/check-bulk-export-status/llms.txt) — Poll an export status URL and retrieve the completed Bulk Data manifest.
 - [Clone a Project](https://docs.ovok.com/primitives/clone-project) · [AI-readable page](https://docs.ovok.com/primitives/clone-project/llms.txt) — Create a Project by cloning selected resources from an existing Project.
 - [Deploy a Bot](https://docs.ovok.com/primitives/deploy-bot) · [AI-readable page](https://docs.ovok.com/primitives/deploy-bot/llms.txt) — Deploy code for a stored Bot resource.
+- [Enable Signals for a Patient](https://docs.ovok.com/primitives/enable-signals-patient) · [AI-readable page](https://docs.ovok.com/primitives/enable-signals-patient/llms.txt) — Enroll an existing Ovok Patient in Signals with POST /fhir/R4/Patient/:id/$enable-signals.
 - [Execute a Bot by id](https://docs.ovok.com/primitives/execute-bot-by-id) · [AI-readable page](https://docs.ovok.com/primitives/execute-bot-by-id/llms.txt) — Run a stored Bot using its FHIR resource ID.
 - [Execute a Bot by identifier](https://docs.ovok.com/primitives/execute-bot-by-identifier) · [AI-readable page](https://docs.ovok.com/primitives/execute-bot-by-identifier/llms.txt) — Run a Bot selected by its FHIR identifier.
 - [Expand a ValueSet](https://docs.ovok.com/primitives/expand-valueset) · [AI-readable page](https://docs.ovok.com/primitives/expand-valueset/llms.txt) — Expand a FHIR ValueSet into the codes available for selection or validation.
@@ -500,4 +501,4 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 
 - [Working With AI Agents](https://docs.ovok.com/working-with-ai-agents) · [AI-readable page](https://docs.ovok.com/working-with-ai-agents/llms.txt) — Install the Ovok skill and use coding agents to design, build, and review applications on Ovok.
 
-Full bundle size: 1,835,096 characters.
+Full bundle size: 1,836,759 characters.

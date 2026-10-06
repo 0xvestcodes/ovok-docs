@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 313 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 314 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -16101,6 +16101,14 @@ Each operation has its own reference page with request parameters, cURL examples
 | [Populate a Questionnaire](/primitives/populate-questionnaire) | `POST` | `/fhir/R4/Questionnaire/:id/$populate` |
 | [Extract Observations from a QuestionnaireResponse](/primitives/extract-observations) | `POST` | `/fhir/R4/QuestionnaireResponse/:id/$extract` |
 
+## Signals operations
+
+Use this operation to enroll an existing Patient in Signals. See [Working with Signals](/signals/connected-ovok) for the full Signals workflow and related routes.
+
+| Operation | Method | Path |
+| --- | --- | --- |
+| [Enable Signals for a Patient](/primitives/enable-signals-patient) | `POST` | `/fhir/R4/Patient/:id/$enable-signals` |
+
 ## FHIR resource operations
 
 | Operation | Method | Path |
@@ -16407,6 +16415,63 @@ curl --request POST \
 | Error response | Invalid Bot configuration, unsupported runtime, or deployment failure; inspect the returned `OperationOutcome` or error details. |
 
 Only users with the required Bot administration permissions should deploy code.
+
+---
+
+# Enable Signals for a Patient
+
+Canonical page: https://docs.ovok.com/primitives/enable-signals-patient
+
+Enroll an existing Ovok Patient in Signals with POST /fhir/R4/Patient/:id/$enable-signals.
+
+Enroll an existing Patient in Signals so Ovok can forward the Patient's vital-sign data for alert evaluation. Your application calls Ovok; it does not need Signals credentials.
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/fhir/R4/Patient/:id/$enable-signals` |
+
+The unversioned and R5 aliases are `/fhir/Patient/:id/$enable-signals` and `/fhir/R5/Patient/:id/$enable-signals`.
+
+## Access requirements
+
+Send a valid bearer token. The caller needs the custom `signals_config:update` capability and Patient `update` access for the Patient in the caller's project. See [Signals route policies](/access-policies/signals) for the custom AccessPolicy rows.
+
+| Input | Description |
+| --- | --- |
+| `:id` | The Ovok Patient id. The Patient must belong to the caller's project and be accessible under its AccessPolicy. |
+| Request body | None. |
+
+## Request
+
+```bash
+curl --request POST \
+  --url 'https://api.sandbox.ovok.com/fhir/R4/Patient/3f1c2b7e-8d4a-4c1e-9b2f-6a7d5e4c3b21/$enable-signals' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}"
+```
+
+## Successful response
+
+The operation returns `200` after the Patient's Signals enrollment and required delivery setup are complete.
+
+| Response field | Type | Description |
+| --- | --- | --- |
+| `patientId` | string | Ovok Patient id supplied in the route. |
+| `signalsPatientId` | string | Patient id assigned by Signals. |
+| `enabled` | boolean | `true` when enrollment is enabled. |
+
+## Retry and failure behavior
+
+The operation is idempotent. If the Patient is already enrolled, Ovok returns the same Signals Patient id and completes any missing enrollment setup. If provisioning fails, Ovok returns `503 signals_mint_failed` and does not leave a partial enrollment; retrying the request is safe.
+
+| Status | Meaning |
+| --- | --- |
+| `401` | The access token is missing, invalid, or expired. |
+| `403` | The caller lacks `signals_config:update` or Patient `update` access. |
+| `404` | The Patient does not exist in the caller's project or is not accessible to the caller. |
+| `200` | Enrollment is complete; the response contains `patientId`, `signalsPatientId`, and `enabled: true`. |
+| `503` | Signals provisioning did not complete (`signals_mint_failed`). No partial enrollment is left behind. |
+
+For the broader enrollment, alert, and threshold workflow, see [Working with Signals as a connected part of Ovok](/signals/connected-ovok).
 
 ---
 
@@ -20225,26 +20290,7 @@ Alert objects include both `patientId` (the Ovok/Medplum Patient id) and `signal
 
 ## Enroll a Patient in Signals
 
-### Create a Patient with Signals enabled
-
-`POST /fhir/R4/Patient?withSignals=true` creates the FHIR Patient and provisions its Signals enrollment as one operation. Use this when your application creates a new Patient that should be monitored from the start. The unversioned and R5 aliases are `/fhir/Patient` and `/fhir/R5/Patient`. The query flag accepts `true` or `false`; it is `false` when omitted. Patient creation still needs the caller's normal FHIR create permission; this route does not add a separate `signals_*` capability check.
-
-```bash
-curl --request POST \
-  --url 'https://api.sandbox.ovok.com/fhir/R4/Patient?withSignals=true' \
-  --header "Authorization: Bearer ${OVOK_TOKEN}" \
-  --header 'Content-Type: application/fhir+json' \
-  --data '{
-    "resourceType": "Patient",
-    "name": [{ "family": "Muster", "given": ["Anna"] }]
-  }'
-```
-
-With `withSignals=true`, a failed Signals enrollment rolls back the Patient creation instead of leaving a half-enrolled Patient. On success, the route returns `201` with the created FHIR `Patient`, including its server-assigned `id`. Without the flag, it creates a normal Patient without enrolling it in Signals.
-
-### Enable Signals for an existing Patient
-
-#### `POST /fhir/R4/Patient/:id/$enable-signals`
+### `POST /fhir/R4/Patient/:id/$enable-signals`
 
 Use this for a Patient that already exists in the project and was created without Signals. The unversioned and R5 aliases are also available: `/fhir/Patient/:id/$enable-signals` and `/fhir/R5/Patient/:id/$enable-signals`.
 
@@ -20758,7 +20804,6 @@ The FHIR threshold payload supports more than a simple low/high band. Use the di
 
 | Operation | Method and path |
 | --- | --- |
-| Create Patient and enroll | `POST /fhir/R4/Patient?withSignals=true` |
 | Enable Signals for an existing Patient | `POST /fhir/R4/Patient/:id/$enable-signals` |
 | Read a Patient's Signals bands | `GET /v1/signals/patients/:patientId/thresholds` |
 | Set one Signals band | `PUT /v1/signals/patients/:patientId/thresholds/:code` |
