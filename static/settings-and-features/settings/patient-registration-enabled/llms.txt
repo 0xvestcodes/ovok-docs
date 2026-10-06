@@ -65,13 +65,14 @@ When [CLINICIAN_INVITE_ON_BUSINESS_EMAIL](/settings-and-features/settings/clinic
 - **Projects created with `POST /v1/slim/project/child` start with it off**, and have no default patient AccessPolicy until someone sets one.
 - **Turning it off is not enough to stop patient sign-up.** Two other routes create patients: `POST /auth/invite` (no sign-in required, while [PATIENT_INVITATION_ENABLED](/settings-and-features/settings/patient-invitation-enabled) is on) and first-time Google or Apple sign-in. Turn the invitation switch off too, and test social sign-in if your app offers it.
 - **A successful registration returns tokens even when [PATIENT_LOGIN_ENABLED](/settings-and-features/settings/patient-login-enabled) is `false`.**
-- **Social sign-up creates a patient with no AccessPolicy.** Do not rely on this switch to scope what such a patient can see.
+- **Social sign-up uses the project's default patient AccessPolicy.** Older affected social-sign-in memberships were backfilled where a usable default policy existed. Review legacy memberships in projects without a default policy before relying on patient scoping.
 - **Every error is padded to at least one second**, so do not treat a slow failure as an outage.
 
 - **A welcome email goes out only if `PATIENT_WELCOME` is mapped.** A new patient receives nothing otherwise. See [Email templates](/email-templates/template-catalogue).
 
 ## Related
 
+- [Access policies and default behavior](/access-policies/defaults)
 - [Email templates](/email-templates), for the welcome email
 - [Patient registration](/authentication/patient-registration), the flow this switch controls
 - [Set up your project](/authentication/project-setup)

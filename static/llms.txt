@@ -136,6 +136,13 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 
 ## Documentation by topic
 
+### Access Policies
+
+- [Access policies](https://docs.ovok.com/access-policies) · [AI-readable page](https://docs.ovok.com/access-policies/llms.txt) — Learn how Ovok AccessPolicies shape project membership access, how default policies are assigned, and how Signals routes use custom policy rows.
+- [Default AccessPolicies](https://docs.ovok.com/access-policies/defaults) · [AI-readable page](https://docs.ovok.com/access-policies/defaults/llms.txt) — Learn where Ovok gets the default AccessPolicy for a new patient or practitioner, which routes use it, and what defaults do not do.
+- [AccessPolicy model and membership](https://docs.ovok.com/access-policies/policy-model) · [AI-readable page](https://docs.ovok.com/access-policies/policy-model/llms.txt) — Understand AccessPolicy resource rules, interactions, criteria, and how a project membership receives policies.
+- [Signals route policies](https://docs.ovok.com/access-policies/signals) · [AI-readable page](https://docs.ovok.com/access-policies/signals/llms.txt) — Configure the custom AccessPolicy rows that authorize Ovok Signals alerts, settings, thresholds, and alert notes.
+
 ### API references
 
 - [API References](https://docs.ovok.com/api) · [AI-readable page](https://docs.ovok.com/api/llms.txt) — API reference material for the OVOK platform.
@@ -492,4 +499,4 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 
 - [Working With AI Agents](https://docs.ovok.com/working-with-ai-agents) · [AI-readable page](https://docs.ovok.com/working-with-ai-agents/llms.txt) — Install the Ovok skill and use coding agents to design, build, and review applications on Ovok.
 
-Full bundle size: 1,781,278 characters.
+Full bundle size: 1,799,115 characters.

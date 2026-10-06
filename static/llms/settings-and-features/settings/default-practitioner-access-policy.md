@@ -76,6 +76,7 @@ With [`CLINICIAN_INVITE_ON_BUSINESS_EMAIL`](/settings-and-features/settings/clin
 
 ## Related
 
+- [Access policies](/access-policies)
 - [Invite a team member](/invitations/team-members)
 - [Practitioner registration](/authentication/practitioner-registration)
 - [Set up your project](/authentication/project-setup#4-give-new-users-an-accesspolicy)

@@ -124,6 +124,7 @@ Turning a switch off stops new sign-ins. It does not end sessions that already e
 
 ## Related
 
+- [Access policies](/access-policies)
 - [Email templates](/email-templates)
 - [Settings and features](/settings-and-features)
 - [Errors and troubleshooting](/authentication/troubleshooting)

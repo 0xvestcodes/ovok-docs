@@ -72,3 +72,7 @@ This is a practical summary of public EU guidance, not a legal determination for
 ## Official intended purpose
 
 > Actimi Signals is a medical device stand alone cloud-based software intended to analyze clinical data captured by compatible medical devices or supplied by other software via the API. Based on the input, Actimi Signals generates patient-specific alerts and creates prioritized lists of patients based on pre-configured rules, using several validated algorithms, based on the recommendations of international societies, or based on a patient-specific rules set by an individual medical practitioner for a specific patient. Therefore, Actimi signals can bring to the clinician's attention those monitored patients potentially in need of clinical intervention or can be used for regular data collection, monitoring and trends reporting. Actimi Signals is not intended to directly present the output to the user, instead, it communicates the results via API and supplies them to a compatible software (i.e. software using adequate API), which can further process the data or provide a graphic user interface to a user.
+
+## Related
+
+- [Signals route policies](/access-policies/signals)
