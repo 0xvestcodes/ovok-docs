@@ -431,6 +431,52 @@ const sidebars: SidebarsConfig = {
         'guides/whole-person-wellness',
       ],
     },
+    // BEGIN @ovok/core docs (managed by the SDK sync workflow)
+    {
+      type: 'category',
+      label: '@ovok/core',
+      link: { type: 'doc', id: 'web-sdk' },
+      items: [
+        {
+          "type": "category",
+          "label": "Start here",
+          "items": [
+            "web-sdk/core/getting-started",
+            "web-sdk/core/client-configuration",
+            "web-sdk/core/react"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Build with the SDK",
+          "items": [
+            "web-sdk/core/fhir-and-observations",
+            "web-sdk/core/offline-measurements",
+            "web-sdk/core/questionnaires",
+            "web-sdk/core/authentication"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Ovok APIs",
+          "items": [
+            "web-sdk/core/platform-apis",
+            "web-sdk/core/slim-apis",
+            "web-sdk/core/signals",
+            "web-sdk/core/application-apis"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Reference",
+          "items": [
+            "web-sdk/core/api-surface",
+            "web-sdk/core/errors-and-retries"
+          ]
+        }
+      ],
+    },
+    // END @ovok/core docs
     {
       type: 'category',
       label: 'Data ingestion',
