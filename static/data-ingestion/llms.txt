@@ -9,7 +9,7 @@ Send device and connected-system data into Ovok through the OVOK IoT Service.
 
 Device and connected-system data enters Ovok through the **OVOK IoT Service** at `iot.ovok.com`. The service uses mutual TLS (mTLS) to protect the connection.
 
-IoT Service access requires the **Pro plan**. The Ovok team will help you set up the service and coordinate the connection for your project.
+The Ovok team will help you set up the service and coordinate the connection for your project.
 
 ## Data path
 

@@ -12825,7 +12825,7 @@ Send device and connected-system data into Ovok through the OVOK IoT Service.
 
 Device and connected-system data enters Ovok through the **OVOK IoT Service** at `iot.ovok.com`. The service uses mutual TLS (mTLS) to protect the connection.
 
-IoT Service access requires the **Pro plan**. The Ovok team will help you set up the service and coordinate the connection for your project.
+The Ovok team will help you set up the service and coordinate the connection for your project.
 
 ## Data path
 
@@ -12843,7 +12843,7 @@ Start with the [OVOK IoT Service](/data-ingestion/ovok-iot-service) page, then c
 
 Canonical page: https://docs.ovok.com/data-ingestion/ovok-iot-service
 
-Ingest device data through iot.ovok.com, protected by mutual TLS and available on the Pro plan.
+Ingest device data through iot.ovok.com, protected by mutual TLS with setup support from the Ovok team.
 
 Use the OVOK IoT Service to send device and connected-system data into your Ovok project.
 
@@ -12851,7 +12851,6 @@ Use the OVOK IoT Service to send device and connected-system data into your Ovok
 | --- | --- |
 | Host | `iot.ovok.com` |
 | Connection protection | Mutual TLS (mTLS): the client and service authenticate each other during the TLS connection. |
-| Plan | Pro plan required. |
 | Setup | The Ovok team will help configure the connection and set it up for your project. |
 
 ## How the service fits in
@@ -12868,9 +12867,9 @@ flowchart LR
 
 Measurements are stored in your Ovok project as FHIR data. Your application continues to use Ovok APIs to read and work with that data. For Patients enrolled in Signals, all vital-sign data Ovok receives is sent to Signals for evaluation; your application reads the resulting alert decisions through Ovok.
 
-## Plan and setup
+## Setup with the Ovok team
 
-The OVOK IoT Service requires the **Pro plan**. Contact your Ovok team to arrange onboarding. They will help with the service setup and the mTLS connection requirements for your project.
+Contact your Ovok team to arrange onboarding. They will help with the service setup and the mTLS connection requirements for your project.
 
 The IoT connection is mTLS protected. Do not treat `iot.ovok.com` as an unauthenticated public endpoint. The Ovok team will provide the project-specific connection setup; coordinate with them before sending production data.
 

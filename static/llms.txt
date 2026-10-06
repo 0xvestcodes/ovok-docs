@@ -315,7 +315,7 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 ### Data Ingestion
 
 - [Data ingestion](https://docs.ovok.com/data-ingestion) · [AI-readable page](https://docs.ovok.com/data-ingestion/llms.txt) — Send device and connected-system data into Ovok through the OVOK IoT Service.
-- [OVOK IoT Service](https://docs.ovok.com/data-ingestion/ovok-iot-service) · [AI-readable page](https://docs.ovok.com/data-ingestion/ovok-iot-service/llms.txt) — Ingest device data through iot.ovok.com, protected by mutual TLS and available on the Pro plan.
+- [OVOK IoT Service](https://docs.ovok.com/data-ingestion/ovok-iot-service) · [AI-readable page](https://docs.ovok.com/data-ingestion/ovok-iot-service/llms.txt) — Ingest device data through iot.ovok.com, protected by mutual TLS with setup support from the Ovok team.
 
 ### Email templates
 
@@ -526,4 +526,4 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 
 - [Working With AI Agents](https://docs.ovok.com/working-with-ai-agents) · [AI-readable page](https://docs.ovok.com/working-with-ai-agents/llms.txt) — Install the Ovok skill and use coding agents to design, build, and review applications on Ovok.
 
-Full bundle size: 1,852,224 characters.
+Full bundle size: 1,852,118 characters.

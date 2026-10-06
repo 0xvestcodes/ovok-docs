@@ -1,7 +1,7 @@
 ---
 title: OVOK IoT Service
 sidebar_label: OVOK IoT Service
-description: "Ingest device data through iot.ovok.com, protected by mutual TLS and available on the Pro plan."
+description: "Ingest device data through iot.ovok.com, protected by mutual TLS with setup support from the Ovok team."
 ---
 
 # OVOK IoT Service
@@ -12,7 +12,6 @@ Use the OVOK IoT Service to send device and connected-system data into your Ovok
 | --- | --- |
 | Host | `iot.ovok.com` |
 | Connection protection | Mutual TLS (mTLS): the client and service authenticate each other during the TLS connection. |
-| Plan | Pro plan required. |
 | Setup | The Ovok team will help configure the connection and set it up for your project. |
 
 ## How the service fits in
@@ -29,9 +28,9 @@ flowchart LR
 
 Measurements are stored in your Ovok project as FHIR data. Your application continues to use Ovok APIs to read and work with that data. For Patients enrolled in Signals, all vital-sign data Ovok receives is sent to Signals for evaluation; your application reads the resulting alert decisions through Ovok.
 
-## Plan and setup
+## Setup with the Ovok team
 
-The OVOK IoT Service requires the **Pro plan**. Contact your Ovok team to arrange onboarding. They will help with the service setup and the mTLS connection requirements for your project.
+Contact your Ovok team to arrange onboarding. They will help with the service setup and the mTLS connection requirements for your project.
 
 The IoT connection is mTLS protected. Do not treat `iot.ovok.com` as an unauthenticated public endpoint. The Ovok team will provide the project-specific connection setup; coordinate with them before sending production data.
 
