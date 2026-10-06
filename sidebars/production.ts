@@ -421,6 +421,7 @@ const sidebars: SidebarsConfig = {
       ],
     },
 
+
     // BEGIN @ovok/core docs (managed by the SDK sync workflow)
     {
       type: 'category',
@@ -467,6 +468,42 @@ const sidebars: SidebarsConfig = {
       ],
     },
     // END @ovok/core docs
+    // BEGIN @ovok/native docs (managed by the SDK sync workflow)
+    {
+      type: 'category',
+      label: '@ovok/native',
+      link: { type: 'doc', id: 'native-sdk' },
+      items: [
+        {
+          "type": "category",
+          "label": "Start here",
+          "items": [
+            "native-sdk/getting-started",
+            "native-sdk/app-shell"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Build native workflows",
+          "items": [
+            "native-sdk/authentication",
+            "native-sdk/bluetooth",
+            "native-sdk/health-data",
+            "native-sdk/background-sync",
+            "native-sdk/ui-and-data"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Reference",
+          "items": [
+            "native-sdk/public-api",
+            "native-sdk/troubleshooting"
+          ]
+        }
+      ],
+    },
+    // END @ovok/native docs
     {
       type: 'category',
       label: 'Guides',
