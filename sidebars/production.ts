@@ -7,6 +7,16 @@ const sidebars: SidebarsConfig = {
     'signals',
     {
       type: 'category',
+      label: 'Video calls',
+      link: { type: 'doc', id: 'video-calls' },
+      items: [
+        'video-calls/appointments',
+        'video-calls/join-access',
+        'video-calls/notifications-and-email',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Settings and features',
       link: { type: 'doc', id: 'settings-and-features' },
       items: [
