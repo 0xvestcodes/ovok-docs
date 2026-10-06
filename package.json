@@ -8,6 +8,8 @@
     "start": "npm run gen:llms && docusaurus start",
     "build": "npm run gen:llms && docusaurus build",
     "gen:llms": "node scripts/generate-llms-bundle.mjs",
+    "ontoly:build": "ontoly build . --output .ontoly --json",
+    "ontoly:analyze": "ontoly analyze . --output .ontoly --json",
     "swizzle": "docusaurus swizzle",
     "deploy": "npm run gen:llms && docusaurus deploy",
     "clear": "docusaurus clear",
@@ -29,6 +31,7 @@
     "react-dom": "^18.0.0"
   },
   "devDependencies": {
+    "@0xsarwagya/ontoly-cli": "1.3.3",
     "@docusaurus/module-type-aliases": "^3.7.0",
     "@docusaurus/tsconfig": "^3.7.0",
     "@docusaurus/types": "^3.7.0",

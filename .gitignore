@@ -17,3 +17,7 @@ build/
 # TS
 *.tsbuildinfo
 .vercel
+
+# Ontoly local software graph and analysis output
+.ontoly/
+ontoly-output/

@@ -43,6 +43,9 @@ importers:
         specifier: ^18.0.0
         version: 18.3.1(react@18.3.1)
     devDependencies:
+      '@0xsarwagya/ontoly-cli':
+        specifier: 1.3.3
+        version: 1.3.3
       '@docusaurus/module-type-aliases':
         specifier: ^3.7.0
         version: 3.10.1(@swc/core@1.15.43)(postcss@8.5.16)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -57,6 +60,107 @@ importers:
         version: 5.5.4
 
 packages:
+
+  '@0xsarwagya/ontoly-analyzers@1.3.3':
+    resolution: {integrity: sha512-smNUQjacln5HeCS4lCfxMXnaf+ULqKbN8qU6I8r9wrpnD+AJ9ciolxsmr5nv3d9PCGxKJx28x9edbJozRB/9Qw==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-cache@1.3.3':
+    resolution: {integrity: sha512-wygybAFosSW+iAa/hMswKRBTnkb4J0re31o3VSbSKECeQCr0raPwBCXlVWrB+EOjT2WxDTK1pAPTEpyMOO9gbw==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-capabilities@1.3.3':
+    resolution: {integrity: sha512-RiIdIy0AljDfebTpkMTHGp9643+Ou/PKzeRuSyEoN03TI3KTZ6kaYwU3hA6UTxwSyPsoQDNnShr+xsEKjHPo3A==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-cli@1.3.3':
+    resolution: {integrity: sha512-XOb65wFhsPU+L/otqrYMZpOxsBCQF2LIO0WSyXjYy+c8XU7lewN5/feYRVQtvDP/bnR4lJKYpBKpbxfsQGiisg==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+    hasBin: true
+
+  '@0xsarwagya/ontoly-compiler@1.3.3':
+    resolution: {integrity: sha512-51A6Jzet3LqE6AT9jTNlcsCiIgeBOjV5gmgG6tSPAykULxk9HsMV7MocpC5Ii9kEJSl3UlQVxet6eSd2HEvIpQ==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-core@1.3.3':
+    resolution: {integrity: sha512-YrgdkfsJQZDx/X8Fah0jUpyMc8D7EgS6mxW7mpYLBWEj+ucGbN8Joh1OXosht2KmmIu83jaqmgXK8JdYfsTVtQ==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-diagnostics@1.3.3':
+    resolution: {integrity: sha512-429Rp6HdBOz/7gTl9UxD0h9jd5Ko9M0kl3TLzy7EVSrd6Lf6oHw/jetWkjg6ecdP6XUn0pXRICZkD9kwZhrGbA==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-diff@1.3.3':
+    resolution: {integrity: sha512-ZTBTvfg1tg4vIpx9Ai8jePbRDQSINsO4LubIqzIlW1NuacubMduGHv//8SxFZ0eXjgQINgPwkx/YKMt7gL8Q3Q==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-enhancer-history@1.3.3':
+    resolution: {integrity: sha512-RwmJjPTuTKszZl0Vb1CBZXGygBhFydKvoooZBJPPlat36vNBv3sSASb7PTA19jgCttf/rrIppkHGXqbQNN9Q4w==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-enhancer-semantics@1.3.3':
+    resolution: {integrity: sha512-mvBZmr4yaBmSzT6K+b7VN821RQu7ddBraGkWgNfAU9AoSggfxX3Q14hLGlQ7rt7qEe1LZWqZCIIUJwXbCKVRzg==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-enhancer@1.3.3':
+    resolution: {integrity: sha512-ArVFIOcj6Xdlb40l058nw1ZMXA5rmPTggWlg/fjd857QmulaYlUpzNFBtE47gygib6E7Hi085DkLfZliR9eN1w==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-go@1.3.3':
+    resolution: {integrity: sha512-DwF/lohodWyJPIsq1rREvvIS+1NWwc0vHt24EO9oNFl2DcS5uLBMs5mFV1IxyCb0bTXt35umG41/h0cMCz7uwg==}
+    engines: {node: '>=22.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-intelligence@1.3.3':
+    resolution: {integrity: sha512-uhYt9CeyDnjeMR6hSDNmVzEWpqAnp0QOTshBaMW43EOyy5+c382DPgAAYciaO6ZacfP0boueDcipE69YkxhVOw==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-mcp@1.3.3':
+    resolution: {integrity: sha512-Az7cCa6jMGBEUT3cnBgrKCaEYJItWKjqxfYimnRwCoB3QTIruS5wQToUcTx9U7XkSlIhiJhNTKCTgx9GOvKKBg==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-parser-go@1.3.3':
+    resolution: {integrity: sha512-m/bV3mu5HaM/7YV+7kZZxRVIruk/Q3id6XeqvYWYQiTmp5aulcm6WiNXxvKr5qx8/EbD0jpziso5QXMxj+3Kug==}
+    engines: {node: '>=22.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-parser-openapi@1.3.3':
+    resolution: {integrity: sha512-6mhMnqcwDR08ILZt9td+cARm2ygjn0RFHahBcXNItqQLoWgEyusfw/vGCQqZF195O5qwCiORmAsiVrRvO84qNg==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-parser-python@1.3.3':
+    resolution: {integrity: sha512-8chiI0TOFoeArEaj1t3t2aq7t5EwQFypqndItjDTmIYV9IRidoZX/VvEJFPKgpAVZlxyJ25wdc2/aXPBVYQnaQ==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-parser-typescript@1.3.3':
+    resolution: {integrity: sha512-xFZCytvqgWmp3KtnosXhuKiRM96xDoptNssTEyBdc0Lj3aZqRrCLA316Sx8RNpj7VobZ2/h3/rz7iary+IZAlA==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-plugin-html@1.3.3':
+    resolution: {integrity: sha512-9KGx0Eqwt8cLFSjhU4sO3+kV2c2Cv7XRZ61EIJMV4J1jHcNTngel1v0rQdtKV7fqTGj7uKecg4gEVgC6BZj9vA==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-python@1.3.3':
+    resolution: {integrity: sha512-yqoCbA4wKX2QqJszhoeVWSc0o/DYEoQ43i4d8mKWAsOzPSzHDefnAzjAkbQFJF7sGj1TtkDWvYsBQxA/DTs9Bg==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-query@1.3.3':
+    resolution: {integrity: sha512-ti9Uq7X9Gv1zOwdUg6baXaPdhf7vpiOILbN0TFwMBQrB3p2XrZxx8BxaIWz9sl+meQhbZhCoOCMZsqwAV6XFHg==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-semantic-go@1.3.3':
+    resolution: {integrity: sha512-bEIejkKaM6S8QnZWDKORVeOyn3znvV0B3cf+2ZiW0u9sLp2yS1mlpJnHNlYKY/WDClAio3/eSMRe/Fy/1IXlww==}
+    engines: {node: '>=22.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-semantic-python@1.3.3':
+    resolution: {integrity: sha512-g0bCICDE/A3XrlXHGn7ubjsjF4eOAwuiueAQTfGGx6DTfVNOrk3FcE4mVd7AB+coBP/5aVnHMtmzS3XWsSo2ow==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-semantic@1.3.3':
+    resolution: {integrity: sha512-yFNzvg6kIPMasQLrsYjO1PMz1eV9+SDGmSyVWeWcdB/yqdbQUeDS/pPUH6ZJnH0b9Wqh0fMJh2apfUN82mSiYw==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
+
+  '@0xsarwagya/ontoly-typescript@1.3.3':
+    resolution: {integrity: sha512-4veQFSl1kH3Sk3uUSFNq9xD4s1UeppOat1X4EzwUxuTNXN+MGz1XZ/K6JlASbNJ4e2M77IJbEBCN5kMUs3WSHA==}
+    engines: {node: '>=20.0.0', pnpm: '>=10.0.0'}
 
   '@algolia/abtesting@1.21.2':
     resolution: {integrity: sha512-uXj0rgk30EpsKvOpuS+R+1XFDrnm56hED1Lz56e8uBkZdKCxw99LS2U8eXBqAHYU8kpkbsnV1GC8velBG070Hg==}
@@ -4459,9 +4563,17 @@ packages:
   no-case@3.0.4:
     resolution: {integrity: sha512-fgAN3jGAh+RoxUGZHTSOLJIqUc2wmoBwGR4tbpNAKmmovFoWq0OdRkb0VkldReO2a2iBT/OEulG9XSUc10r3zg==}
 
+  node-addon-api@8.9.2:
+    resolution: {integrity: sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==}
+    engines: {node: ^18 || ^20 || >= 21}
+
   node-emoji@2.2.0:
     resolution: {integrity: sha512-Z3lTE9pLaJF47NyMhd4ww1yFTAP8YhYI8SleJiHzM46Fgpm5cnNzSl9XfzFNqbaz+VlJrIj3fXQ4DeN1Rjm6cw==}
     engines: {node: '>=18'}
+
+  node-gyp-build@4.8.4:
+    resolution: {integrity: sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==}
+    hasBin: true
 
   node-releases@2.0.51:
     resolution: {integrity: sha512-wRNIrw4DmVLKQlbgOMdkMx27Wrpzes2hh5Jtbi2bjPd+4wJstWIqP5A+lscnqbm0xxmT5Bpg8Lec5ItEBwx6BQ==}
@@ -5704,6 +5816,25 @@ packages:
     peerDependencies:
       tslib: '2'
 
+  tree-sitter-go@0.25.0:
+    resolution: {integrity: sha512-APBc/Dq3xz/e35Xpkhb1blu5UgW+2E3RyGWawZSCNcbGwa7jhSQPS8KsUupuzBla8PCo8+lz9W/JDJjmfRa2tw==}
+    peerDependencies:
+      tree-sitter: ^0.25.0
+    peerDependenciesMeta:
+      tree-sitter:
+        optional: true
+
+  tree-sitter-python@0.25.0:
+    resolution: {integrity: sha512-eCmJx6zQa35GxaCtQD+wXHOhYqBxEL+bp71W/s3fcDMu06MrtzkVXR437dRrCrbrDbyLuUDJpAgycs7ncngLXw==}
+    peerDependencies:
+      tree-sitter: ^0.25.0
+    peerDependenciesMeta:
+      tree-sitter:
+        optional: true
+
+  tree-sitter@0.25.1:
+    resolution: {integrity: sha512-mrcEdkYtHfrK1A6fs3O6FxkBo0Qig5XUXqHhxUOQu0bmPo00QF4XaSx4edpazdHwxnSCjlGKGgIqWdaN4dvTLA==}
+
   trim-lines@3.0.1:
     resolution: {integrity: sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg==}
 
@@ -5745,6 +5876,11 @@ packages:
 
   typescript@5.5.4:
     resolution: {integrity: sha512-Mtq29sKDAEYP7aljRgtPOpTvOfbwRWlS6dPRzwjdE+C0R4brX/GUyhHSecbHMFLNBLcJIPt9nl9yG5TZ1weH+Q==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+  typescript@5.9.2:
+    resolution: {integrity: sha512-CWBzXQrc/qOkhidw1OzBTQuYRbfyxDXJMVJ1XNwUHGROVmuaeiEm3OslpZ1RV96d7SKKjZKrSJu3+t/xlw3R9A==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -6022,6 +6158,158 @@ packages:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
 snapshots:
+
+  '@0xsarwagya/ontoly-analyzers@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+
+  '@0xsarwagya/ontoly-cache@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+
+  '@0xsarwagya/ontoly-capabilities@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-enhancer-history': 1.3.3
+      '@0xsarwagya/ontoly-query': 1.3.3
+
+  '@0xsarwagya/ontoly-cli@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-analyzers': 1.3.3
+      '@0xsarwagya/ontoly-cache': 1.3.3
+      '@0xsarwagya/ontoly-capabilities': 1.3.3
+      '@0xsarwagya/ontoly-compiler': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-diff': 1.3.3
+      '@0xsarwagya/ontoly-enhancer': 1.3.3
+      '@0xsarwagya/ontoly-enhancer-history': 1.3.3
+      '@0xsarwagya/ontoly-enhancer-semantics': 1.3.3
+      '@0xsarwagya/ontoly-intelligence': 1.3.3
+      '@0xsarwagya/ontoly-mcp': 1.3.3
+      '@0xsarwagya/ontoly-parser-go': 1.3.3
+      '@0xsarwagya/ontoly-parser-openapi': 1.3.3
+      '@0xsarwagya/ontoly-parser-python': 1.3.3
+      '@0xsarwagya/ontoly-parser-typescript': 1.3.3
+      '@0xsarwagya/ontoly-plugin-html': 1.3.3
+      '@0xsarwagya/ontoly-query': 1.3.3
+      '@0xsarwagya/ontoly-semantic': 1.3.3
+      '@0xsarwagya/ontoly-typescript': 1.3.3
+
+  '@0xsarwagya/ontoly-compiler@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-cache': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-diagnostics': 1.3.3
+
+  '@0xsarwagya/ontoly-core@1.3.3': {}
+
+  '@0xsarwagya/ontoly-diagnostics@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+
+  '@0xsarwagya/ontoly-diff@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+
+  '@0xsarwagya/ontoly-enhancer-history@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-enhancer': 1.3.3
+
+  '@0xsarwagya/ontoly-enhancer-semantics@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-enhancer': 1.3.3
+
+  '@0xsarwagya/ontoly-enhancer@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+
+  '@0xsarwagya/ontoly-go@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+      tree-sitter: 0.25.1
+      tree-sitter-go: 0.25.0(tree-sitter@0.25.1)
+
+  '@0xsarwagya/ontoly-intelligence@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-enhancer-history': 1.3.3
+      '@0xsarwagya/ontoly-enhancer-semantics': 1.3.3
+
+  '@0xsarwagya/ontoly-mcp@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-capabilities': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-enhancer-history': 1.3.3
+      '@0xsarwagya/ontoly-intelligence': 1.3.3
+      '@0xsarwagya/ontoly-query': 1.3.3
+
+  '@0xsarwagya/ontoly-parser-go@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-compiler': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-go': 1.3.3
+      '@0xsarwagya/ontoly-semantic-go': 1.3.3
+
+  '@0xsarwagya/ontoly-parser-openapi@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-compiler': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+
+  '@0xsarwagya/ontoly-parser-python@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-compiler': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-python': 1.3.3
+      '@0xsarwagya/ontoly-semantic-python': 1.3.3
+
+  '@0xsarwagya/ontoly-parser-typescript@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-compiler': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-semantic': 1.3.3
+      '@0xsarwagya/ontoly-typescript': 1.3.3
+      typescript: 5.9.2
+
+  '@0xsarwagya/ontoly-plugin-html@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+
+  '@0xsarwagya/ontoly-python@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+      tree-sitter: 0.25.1
+      tree-sitter-python: 0.25.0(tree-sitter@0.25.1)
+
+  '@0xsarwagya/ontoly-query@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+
+  '@0xsarwagya/ontoly-semantic-go@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-compiler': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-go': 1.3.3
+      '@0xsarwagya/ontoly-semantic': 1.3.3
+
+  '@0xsarwagya/ontoly-semantic-python@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-compiler': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-python': 1.3.3
+      '@0xsarwagya/ontoly-semantic': 1.3.3
+
+  '@0xsarwagya/ontoly-semantic@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-compiler': 1.3.3
+      '@0xsarwagya/ontoly-core': 1.3.3
+      '@0xsarwagya/ontoly-typescript': 1.3.3
+
+  '@0xsarwagya/ontoly-typescript@1.3.3':
+    dependencies:
+      '@0xsarwagya/ontoly-core': 1.3.3
+      typescript: 5.9.2
 
   '@algolia/abtesting@1.21.2':
     dependencies:
@@ -11988,12 +12276,16 @@ snapshots:
       lower-case: 2.0.2
       tslib: 2.8.1
 
+  node-addon-api@8.9.2: {}
+
   node-emoji@2.2.0:
     dependencies:
       '@sindresorhus/is': 4.6.0
       char-regex: 1.0.2
       emojilib: 2.4.0
       skin-tone: 2.0.0
+
+  node-gyp-build@4.8.4: {}
 
   node-releases@2.0.51: {}
 
@@ -13382,6 +13674,25 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
+  tree-sitter-go@0.25.0(tree-sitter@0.25.1):
+    dependencies:
+      node-addon-api: 8.9.2
+      node-gyp-build: 4.8.4
+    optionalDependencies:
+      tree-sitter: 0.25.1
+
+  tree-sitter-python@0.25.0(tree-sitter@0.25.1):
+    dependencies:
+      node-addon-api: 8.9.2
+      node-gyp-build: 4.8.4
+    optionalDependencies:
+      tree-sitter: 0.25.1
+
+  tree-sitter@0.25.1:
+    dependencies:
+      node-addon-api: 8.9.2
+      node-gyp-build: 4.8.4
+
   trim-lines@3.0.1: {}
 
   trough@2.2.0: {}
@@ -13412,6 +13723,8 @@ snapshots:
       is-typedarray: 1.0.0
 
   typescript@5.5.4: {}
+
+  typescript@5.9.2: {}
 
   undici-types@8.3.0: {}
 

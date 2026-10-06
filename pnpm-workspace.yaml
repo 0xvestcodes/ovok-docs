@@ -1,6 +1,9 @@
 allowBuilds:
   '@swc/core': true
   core-js: true
+  tree-sitter: true
+  tree-sitter-go: true
+  tree-sitter-python: true
 overrides:
   webpack: 5.97.1
   webpackbar: 6.0.1
