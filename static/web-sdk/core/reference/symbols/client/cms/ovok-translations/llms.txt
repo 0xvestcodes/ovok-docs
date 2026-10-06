@@ -1,0 +1,35 @@
+# OvokTranslations
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/cms/ovok-translations
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/cms/ovok-translations.md
+
+The `translations` collection: a tree per group, named by the document's slug (\"sign-in\").
+
+The `translations` collection: a tree per group, named by the document's slug ("sign-in").
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokTranslations } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type OvokTranslations = {
+    [group: string]: OvokTranslationTree;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-react-sdk/blob/main/src/client/cms/types.ts#L65).

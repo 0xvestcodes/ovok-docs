@@ -1,0 +1,39 @@
+# SocketContextType
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/socket/socket-context-type
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/socket/socket-context-type.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { SocketContextType } from '@ovok/native/socket';
+```
+
+### TypeScript shape
+
+```ts
+type SocketContextType = {
+    socket: ReturnType<typeof io> | null;
+    isConnected: boolean;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `socket` | `ReturnType<typeof io> \| null` | — |
+| `isConnected` | `boolean` | — |
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/socket/types/socket-context-type.ts#L3).

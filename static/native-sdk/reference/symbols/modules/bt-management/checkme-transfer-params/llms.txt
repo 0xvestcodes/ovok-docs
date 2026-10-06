@@ -1,0 +1,44 @@
+# CheckmeTransferParams
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-transfer-params
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-transfer-params.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Interface
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { CheckmeTransferParams } from '@ovok/native/bt-management';
+```
+
+### TypeScript shape
+
+```ts
+interface CheckmeTransferParams {
+    write: Omit<DeviceCommand, "frame">;
+    onResult: (result: CheckmeMeasurement & {
+        caseType: CaseType;
+    }) => void;
+}
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `write` | `Omit<DeviceCommand, "frame">` | — |
+| `onResult` | `(result: CheckmeMeasurement & { caseType: CaseType; }): void` | — |
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/services/devices/checkme/checkme.sequencer.ts#L59).

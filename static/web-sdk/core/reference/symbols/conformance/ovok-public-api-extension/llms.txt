@@ -1,0 +1,29 @@
+# OVOK_PUBLIC_API_EXTENSION
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/conformance/ovok-public-api-extension
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/conformance/ovok-public-api-extension.md
+
+The extension used by ovok-core to publish non-FHIR public routes.
+
+The extension used by ovok-core to publish non-FHIR public routes.
+
+**Kind:** Constant or variable
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OVOK_PUBLIC_API_EXTENSION } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+"https://fhir.ovok.com/fhir/StructureDefinition/ovok-public-api"
+```
+
+This symbol has no call parameters.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-react-sdk/blob/main/src/conformance/capability.ts#L4).

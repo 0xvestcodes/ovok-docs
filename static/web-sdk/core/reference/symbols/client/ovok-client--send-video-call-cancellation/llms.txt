@@ -1,0 +1,40 @@
+# OvokClient.sendVideoCallCancellation
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--send-video-call-cancellation
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--send-video-call-cancellation.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+sendVideoCallCancellation(body: OvokVideoCallMailRequest): Promise<OvokVideoCallMailResponse>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `body` | `OvokVideoCallMailRequest` | — |
+
+**Returns:** `Promise<OvokVideoCallMailResponse>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-react-sdk/blob/main/src/client/experience/methods.ts#L275).

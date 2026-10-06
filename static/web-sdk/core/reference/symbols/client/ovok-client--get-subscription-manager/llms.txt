@@ -1,0 +1,39 @@
+# OvokClient.getSubscriptionManager
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--get-subscription-manager
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--get-subscription-manager.md
+
+Gets the `SubscriptionManager` for WebSocket subscriptions.
+
+Gets the `SubscriptionManager` for WebSocket subscriptions.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+getSubscriptionManager(): SubscriptionManager
+```
+
+This symbol has no call parameters.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-react-sdk/blob/main/src/client/ovok-client.ts#L248).
+### Additional notes
+
+**Category:** Subscriptions

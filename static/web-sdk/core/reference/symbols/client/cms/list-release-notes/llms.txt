@@ -1,0 +1,37 @@
+# listReleaseNotes
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/cms/list-release-notes
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/cms/list-release-notes.md
+
+Release notes, newest first unless `sort` says otherwise. Needs a session.
+
+Release notes, newest first unless `sort` says otherwise. Needs a session.
+
+**Kind:** Function
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { listReleaseNotes } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(options?: OvokCmsListOptions): Promise<OvokCmsPage>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `options` | `OvokCmsListOptions` | — |
+
+**Returns:** `Promise<OvokCmsPage>`.
+
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-react-sdk/blob/main/src/client/cms/methods.ts#L87).

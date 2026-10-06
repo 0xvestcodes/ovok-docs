@@ -5,6 +5,8 @@ description: A feature-by-feature map of the public client, React hooks, types, 
 
 # React SDK API map
 
+For a page for every exported function, hook, component, type, and public client method, browse the [complete API reference](./reference/index.mdx). This overview remains the feature map; the generated reference is the symbol-by-symbol contract.
+
 Import SDK APIs from `@ovok/core`. The package entry exposes `OvokClient`, React provider and hooks, observation services, offline queue types, conformance helpers, and typed domain APIs.
 
 ```ts

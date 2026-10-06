@@ -5,6 +5,8 @@ description: Find the public entry points, feature modules, and optional subpath
 
 # Mobile SDK API map
 
+For a page for every exported function, hook, component, type, and public class method, browse the [complete API reference](./reference/index.mdx). This overview remains the module map; the generated reference is the symbol-by-symbol contract.
+
 Import from `@ovok/native` or a documented `@ovok/native/<module>` subpath. The public export map in the installed package is the contract. Do not import from internal `src/` paths or compiled build directories.
 
 ## Root entry

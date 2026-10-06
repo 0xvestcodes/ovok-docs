@@ -1,0 +1,36 @@
+# CheckmeProDevice.connect
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pro-device--connect
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-pro-device--connect.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Class method
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { CheckmeProDevice } from '@ovok/native/bt-management';
+```
+
+### TypeScript signatures
+
+```ts
+connect(): Promise<void>
+```
+
+This symbol has no call parameters.
+
+### Class
+
+This method is available on `CheckmeProDevice`.
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/services/devices/bt-managed-device.ts#L441).

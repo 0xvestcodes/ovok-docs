@@ -1,0 +1,40 @@
+# RuntimeResult
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/runtime-result
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/runtime-result.md
+
+Typed union exposed when a host listens to every accepted device.
+
+Typed union exposed when a host listens to every accepted device.
+
+**Kind:** Type alias
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { RuntimeResult } from '@ovok/native/bt-management';
+```
+
+### TypeScript shape
+
+```ts
+type RuntimeResult = ResultCallback<DeviceKey>;
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `id` | `string` | Stable identity derived from the peripheral and recorded reading. |
+| `deviceData` | `DeviceData` | — |
+| `data` | `ResultCallbackData<T>` | — |
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L17).

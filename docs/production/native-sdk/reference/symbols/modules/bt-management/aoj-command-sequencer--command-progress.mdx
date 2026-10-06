@@ -1,0 +1,40 @@
+---
+title: "AojCommandSequencer.commandProgress"
+description: "Describes whether a frame is ignored, partial, or completes the outstanding command."
+---
+
+# AojCommandSequencer.commandProgress
+
+Describes whether a frame is ignored, partial, or completes the outstanding command.
+
+**Kind:** Class method  
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { AojCommandSequencer } from '@ovok/native/bt-management';
+```
+
+### TypeScript signatures
+
+```ts
+commandProgress(frame: readonly string[]): "ignored" | "partial" | "complete"
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `frame` | `readonly string[]` | — |
+
+**Returns:** `"ignored" | "partial" | "complete"`.
+
+### Class
+
+This method is available on `AojCommandSequencer`.
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/services/devices/aoj/aoj.command-sequencer.ts#L59).

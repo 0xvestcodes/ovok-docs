@@ -1,0 +1,44 @@
+# A606CommandSequencer.nextCommand
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/a606-command-sequencer--next-command
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/a606-command-sequencer--next-command.md
+
+Answers one complete frame.\n\nReturning `undefined` sends nothing, which is how a sequencer waits: an unidentified\ndevice is left alone rather than addressed with an opcod
+
+Answers one complete frame.
+
+Returning `undefined` sends nothing, which is how a sequencer waits: an unidentified
+device is left alone rather than addressed with an opcode that may mean something else
+on the hardware actually present.
+
+**Kind:** Class method
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { A606CommandSequencer } from '@ovok/native/bt-management';
+```
+
+### TypeScript signatures
+
+```ts
+nextCommand(frame: readonly string[]): readonly DeviceCommand[] | undefined
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `frame` | `readonly string[]` | — |
+
+**Returns:** `readonly DeviceCommand[] | undefined`.
+
+### Class
+
+This method is available on `A606CommandSequencer`.
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/services/devices/a606/a606.command-sequencer.ts#L77).

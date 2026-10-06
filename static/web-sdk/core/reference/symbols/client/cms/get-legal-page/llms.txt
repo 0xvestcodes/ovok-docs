@@ -1,0 +1,38 @@
+# getLegalPage
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/cms/get-legal-page
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/cms/get-legal-page.md
+
+A legal page (\"terms-and-conditions\", \"data-privacy\", …). Readable before sign-in with a tenant code.
+
+A legal page ("terms-and-conditions", "data-privacy", …). Readable before sign-in with a tenant code.
+
+**Kind:** Function
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { getLegalPage } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(slug: string, options?: OvokCmsOptions): Promise<OvokCmsDocument>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `slug` | `string` | — |
+| `options` | `OvokCmsOptions` | — |
+
+**Returns:** `Promise<OvokCmsDocument>`.
+
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-react-sdk/blob/main/src/client/cms/methods.ts#L78).

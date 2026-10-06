@@ -1,0 +1,34 @@
+# CustomByteOrder
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/custom-byte-order
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/custom-byte-order.md
+
+Order in which the declared byte indexes are assembled into a single value.\n\"big\" keeps the declared order, \"little\" reverses it.
+
+Order in which the declared byte indexes are assembled into a single value.
+"big" keeps the declared order, "little" reverses it.
+
+**Kind:** Type alias
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { CustomByteOrder } from '@ovok/native/bt-management';
+```
+
+### TypeScript shape
+
+```ts
+type CustomByteOrder = "big" | "little";
+```
+
+This is a type-level export; it has no call parameters.
+
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/types/custom-byte-order.ts#L5).

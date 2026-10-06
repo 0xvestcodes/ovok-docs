@@ -1,0 +1,33 @@
+# SocketProvider
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/socket/socket-provider
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/socket/socket-provider.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Function
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { SocketProvider } from '@ovok/native/socket';
+```
+
+### TypeScript signatures
+
+```ts
+({ children, onError, onConnectionError, onPing, onConnect, onDisconnect, onLogs, }: SocketProviderProps): any
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `__0` | `SocketProviderProps` | — |
+
+**Returns:** `any`.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/socket/components/socket-provider.tsx#L9).

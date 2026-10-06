@@ -1,0 +1,37 @@
+# useSignalsThresholds
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/hooks/use-signals-thresholds
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/hooks/use-signals-thresholds.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** React hook
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { useSignalsThresholds } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(patientId?: string): OvokRequestState<SignalsThresholds>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `patientId` | `string` | — |
+
+**Returns:** `OvokRequestState<SignalsThresholds>`.
+
+### Learn the workflow
+
+Continue with [React](../../../react.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-react-sdk/blob/main/src/hooks/signals-hooks.tsx#L52).

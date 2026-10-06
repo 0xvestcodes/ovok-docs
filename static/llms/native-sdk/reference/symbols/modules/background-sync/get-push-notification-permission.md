@@ -1,0 +1,33 @@
+---
+title: "getPushNotificationPermission"
+description: "Reads the current notification permission without showing a prompt."
+---
+
+# getPushNotificationPermission
+
+Reads the current notification permission without showing a prompt.
+
+**Kind:** Function  
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { getPushNotificationPermission } from '@ovok/native/background-sync';
+```
+
+### TypeScript signatures
+
+```ts
+(): Promise<PushNotificationPermissionStatus>
+```
+
+This symbol has no call parameters.
+
+### Learn the workflow
+
+Continue with [Background Sync](../../../../background-sync.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/background-sync/notifications.ts#L45).

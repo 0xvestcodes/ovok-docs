@@ -1,0 +1,48 @@
+# BackgroundSyncResult
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/background-sync-result
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/background-sync-result.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Interface
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { BackgroundSyncResult } from '@ovok/native/bt-management';
+```
+
+### TypeScript shape
+
+```ts
+interface BackgroundSyncResult<T extends DeviceKey = DeviceKey> extends ResultCallback<T> {
+    id: string;
+    queueId?: string;
+    queuedAt: string;
+    attempt: number;
+}
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `id` | `string` | Stable reading identity for idempotent delivery by the application backend. |
+| `queueId` | `string` | Optional. Queue entry identity; unlike `id`, this changes when a reading is enqueued again. |
+| `queuedAt` | `string` | — |
+| `attempt` | `number` | — |
+| `deviceData` | `DeviceData` | — |
+| `data` | `ResultCallbackData<T>` | — |
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/types/background-sync.ts#L12).

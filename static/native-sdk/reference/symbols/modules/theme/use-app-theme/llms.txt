@@ -1,0 +1,29 @@
+# useAppTheme
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/theme/use-app-theme
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/theme/use-app-theme.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** React hook
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { useAppTheme } from '@ovok/native/theme';
+```
+
+### TypeScript signatures
+
+```ts
+(): any
+```
+
+This symbol has no call parameters.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/theme/hooks/use-app-theme.ts#L6).

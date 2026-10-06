@@ -1,0 +1,53 @@
+# CheckmeProDevice
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pro-device
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-pro-device.md
+
+Viatom Checkme Pro history transfer, matching the CheckmeBleInterface in ViHealth.
+
+Viatom Checkme Pro history transfer, matching the CheckmeBleInterface in ViHealth.
+
+**Kind:** Class
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { CheckmeProDevice } from '@ovok/native/bt-management';
+```
+
+### TypeScript signatures
+
+```ts
+(device: Device, params: CreateDeviceParams<IntegratedDevices.CHECKME>): CheckmeProDevice
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `device` | `Device` | — |
+| `params` | `CreateDeviceParams<IntegratedDevices.CHECKME>` | — |
+
+**Returns:** `CheckmeProDevice`.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `id` | `string` | — |
+| `deviceData` | `DeviceData` | — |
+| `onError` | `(error: BleError \| Error \| string) => void` | Optional. — |
+| `onDeviceStatusChanged` | `(status: DeviceStatus, measurementTypeKey?: MeasurementTypeKey) => void` | Optional. — |
+| `onResult` | `(data: MeasurementWithCaseType<MeasurementTypeForDevices<[ T ]>>) => void` | Optional. — |
+| `onDeviceDisconnected` | `() => void` | Optional. — |
+| `onConnectionEvent` | `(data: DeviceConnectionEvent) => void` | Optional. — |
+| `device` | `Device` | — |
+| `destroy` | `(): void` | — |
+| `disconnect` | `(): Promise<void>` | Stops this device's subscriptions and closes its BLE connection. |
+| `connect` | `(): Promise<void>` | — |
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/services/devices/checkme/checkme.device.ts#L46).

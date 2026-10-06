@@ -1,0 +1,41 @@
+# OvokClient.updateSignalsSettings
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--update-signals-settings
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--update-signals-settings.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+updateSignalsSettings(patch: SignalsSettingsPatch, reason?: string | null): Promise<SignalsSettingsResponse>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `patch` | `SignalsSettingsPatch` | — |
+| `reason` | `string \| null` | — |
+
+**Returns:** `Promise<SignalsSettingsResponse>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-react-sdk/blob/main/src/client/signals/methods.ts#L233).

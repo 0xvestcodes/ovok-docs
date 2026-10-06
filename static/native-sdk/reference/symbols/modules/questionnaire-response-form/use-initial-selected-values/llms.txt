@@ -1,0 +1,35 @@
+# useInitialSelectedValues
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/use-initial-selected-values
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/use-initial-selected-values.md
+
+Hook to handle initializing conditional questions with default values
+
+Hook to handle initializing conditional questions with default values
+
+**Kind:** React hook
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { useInitialSelectedValues } from '@ovok/native/questionnaire-response-form';
+```
+
+### TypeScript signatures
+
+```ts
+(pages: ExtendedQuestionnaireItem[], values: QuestionnaireFormValues, setFieldValue: (field: string, value: string | boolean | null, shouldValidate?: boolean) => void): void
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `pages` | `ExtendedQuestionnaireItem[]` | — |
+| `values` | `QuestionnaireFormValues` | — |
+| `setFieldValue` | `(field: string, value: string \| boolean \| null, shouldValidate?: boolean) => void` | — |
+
+**Returns:** `void`.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/questionnaire-response-form/hooks/use-initial-selected-values.ts#L11).

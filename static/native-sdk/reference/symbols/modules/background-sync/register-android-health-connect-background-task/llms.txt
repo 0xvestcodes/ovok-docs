@@ -1,0 +1,40 @@
+# registerAndroidHealthConnectBackgroundTask
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/background-sync/register-android-health-connect-background-task
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/background-sync/register-android-health-connect-background-task.md
+
+Registers the JS entry point WorkManager invokes after process death. Call\nthis once from the app entry point, not from a screen component, so it is\nregistered before And
+
+Registers the JS entry point WorkManager invokes after process death. Call
+this once from the app entry point, not from a screen component, so it is
+registered before Android wakes the headless runtime.
+
+**Kind:** Function
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { registerAndroidHealthConnectBackgroundTask } from '@ovok/native/background-sync';
+```
+
+### TypeScript signatures
+
+```ts
+(task: AndroidHealthConnectBackgroundTask, taskName?: string): void
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `task` | `AndroidHealthConnectBackgroundTask` | — |
+| `taskName` | `string` | — |
+
+**Returns:** `void`.
+
+### Learn the workflow
+
+Continue with [Background Sync](../../../../background-sync.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/background-sync/android-background-sync.ts#L176).

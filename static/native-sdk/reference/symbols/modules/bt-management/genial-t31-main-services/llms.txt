@@ -1,0 +1,33 @@
+# genialT31MainServices
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/genial-t31-main-services
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/genial-t31-main-services.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Constant or variable
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { genialT31MainServices } from '@ovok/native/bt-management';
+```
+
+### TypeScript shape
+
+```ts
+IService[]
+```
+
+This symbol has no call parameters.
+
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/services/devices/genial-t31/genial-t31.device.ts#L47).
