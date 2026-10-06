@@ -22,7 +22,7 @@ Let people choose what they want to work on and how they want a coach involved. 
 
 ## 2. Collect data from more than one source
 
-Use [`@ovok/native`](/native-sdk) for the mobile experience and [`@ovok/core`](/web-sdk) for shared Ovok API and FHIR workflows. Combine supported device or wearable measurements with short self-reported check-ins for areas such as nutrition, stress, and recovery that may not be directly measured by a connected device.
+Build the mobile experience with your preferred application stack and use Ovok's documented APIs for shared FHIR workflows. Combine supported device or wearable measurements with short self-reported check-ins for areas such as nutrition, stress, and recovery that may not be directly measured by a connected device.
 
 Represent structured measurements as FHIR `Observation` resources and use questionnaires or equivalent structured responses for check-ins. Preserve the source, time, and context so a coach can distinguish a sensor reading from a person's reflection.
 

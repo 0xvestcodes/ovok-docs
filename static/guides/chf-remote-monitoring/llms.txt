@@ -22,7 +22,7 @@ Create an Ovok project for the service. Decide how people are enrolled, who revi
 
 ## 2. Build the patient app
 
-Use [`@ovok/native`](/native-sdk) for a React Native app and [`@ovok/core`](/web-sdk) for shared Ovok authentication, API, and data workflows. Create a focused daily flow for taking a blood pressure measurement, recording weight, and completing any symptom check-in your care team has approved.
+Use your preferred mobile and web tooling to build the patient and clinician experiences against Ovok's documented authentication, FHIR, and application APIs. Create a focused daily flow for taking a blood pressure measurement, recording weight, and completing any symptom check-in your care team has approved.
 
 Show patients whether each reading was received and when it was last synced. Make device setup, measurement instructions, and support easy to find so a missing reading can be resolved before it becomes a care-team blind spot.
 

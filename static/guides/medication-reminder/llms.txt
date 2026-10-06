@@ -24,7 +24,7 @@ Decide who enters and updates the medication plan, how a patient confirms a remi
 
 Use the appropriate medication resources for your workflow, such as `MedicationRequest` for a prescribed order and related medication information for display. Preserve the source and timing of the plan, and make changes traceable to the authorized user or system that made them.
 
-Use [`@ovok/core`](/web-sdk) for shared API and FHIR workflows. The patient-facing experience can use [`@ovok/native`](/native-sdk) when you are building with React Native.
+Build the patient-facing experience with your preferred application stack and use Ovok's documented APIs for shared authentication and FHIR workflows.
 
 ## 3. Create a patient-friendly reminder flow
 

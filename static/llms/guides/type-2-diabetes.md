@@ -22,7 +22,7 @@ Create the Ovok project and define the patient enrollment process, care-team rol
 
 ## 2. Build the mobile experience
 
-Use [`@ovok/native`](/native-sdk) to build the React Native app and [`@ovok/core`](/web-sdk) for shared Ovok API, authentication, and FHIR operations. Keep the main journey short: connect a device, take a measurement, confirm the reading arrived, and review the patient's progress over time.
+Build the patient-facing experience with your preferred application stack and use Ovok's documented APIs for authentication and FHIR operations. Keep the main journey short: connect a device, take a measurement, confirm the reading arrived, and review the patient's progress over time.
 
 Include space for the patient to record relevant context, such as a note or a care-team-approved check-in. Clearly distinguish a device measurement from information the patient entered themselves.
 
