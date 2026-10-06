@@ -13,7 +13,7 @@ This walkthrough creates an `OvokClient` and reads Ovok's FHIR capability statem
 npm install @ovok/core
 ```
 
-The package peers on Medplum's FHIR client and React hooks. If your app uses React hooks, install React as well; see [React integration](./react.mdx).
+The SDK provides a typed FHIR client and React hooks for building Ovok applications. If your app uses the React hooks, install React as well; see [React integration](./react.mdx).
 
 ## 2. Create a client
 
@@ -26,7 +26,7 @@ export const ovok = new OvokClient({
 });
 ```
 
-`baseUrl` is the API origin. `fhirUrlPath` selects the FHIR endpoint path. The client accepts the standard `MedplumClientOptions`, plus Ovok-specific options such as `socialLoginClientId` and `offlineQueue`; see [client configuration](./client-configuration.mdx).
+`baseUrl` is the API origin. `fhirUrlPath` selects the FHIR endpoint path. The client accepts standard FHIR client options, plus Ovok-specific options such as `socialLoginClientId` and `offlineQueue`; see [client configuration](./client-configuration.mdx).
 
 ## 3. Confirm the backend contract
 

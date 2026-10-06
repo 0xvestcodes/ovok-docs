@@ -5,7 +5,7 @@ description: Configure API origin, FHIR path, storage, and optional SDK capabili
 
 # Configure the client
 
-`OvokClient` extends `MedplumClient`. It accepts Medplum's client options and adds a small number of Ovok options. Keep the environment and storage choices explicit so every part of the app uses the same authenticated client.
+`OvokClient` provides the FHIR client surface used by Ovok applications, with additional options for Ovok workflows. Keep the environment and storage choices explicit so every part of the app uses the same authenticated client.
 
 ## API origin and FHIR path
 
@@ -18,13 +18,13 @@ const client = new OvokClient({
 });
 ```
 
-`baseUrl` is the API origin. `fhirUrlPath` is the FHIR path used by the inherited client. `apiUrl` is not an `OvokClient` option. Keep the trailing slash in the FHIR path as shown.
+`baseUrl` is the API origin. `fhirUrlPath` is the FHIR path used by the client. `apiUrl` is not an `OvokClient` option. Keep the trailing slash in the FHIR path as shown.
 
 Ovok's FHIR resources, search behavior, and operation availability are backend contracts. Start with [FHIR basics](https://docs.ovok.com/fhir-basics) and the [FHIR R4 reference](https://docs.ovok.com/api/fhir/r4).
 
 ## Storage and login state
 
-Pass a Medplum-compatible `storage` adapter when the application needs persistent client state. The same durable adapter is required for the optional offline measurement queue. Choose storage to match your app's security and lifecycle requirements; do not treat browser storage as a replacement for server-side access control.
+Pass a compatible `storage` adapter when the application needs persistent client state. The same durable adapter is required for the optional offline measurement queue. Choose storage to match your app's security and lifecycle requirements; do not treat browser storage as a replacement for server-side access control.
 
 ```ts
 const client = new OvokClient({
@@ -42,7 +42,7 @@ const client = new OvokClient({
 | --- | --- |
 | `socialLoginClientId` | Client identifier used by the SDK's social login methods. |
 | `offlineQueue` | Opt in to durable measurement queuing and configure retry behavior. |
-| `storage` | Medplum-compatible client storage; required when the offline queue is enabled. |
+| `storage` | Client storage adapter; required when the offline queue is enabled. |
 
 Use [authentication](./authentication.mdx) for sign-in methods, [project settings and features](https://docs.ovok.com/settings-and-features) for server-side project configuration, and [access policies](https://docs.ovok.com/access-policies) for what authenticated users may read or write.
 

@@ -13,7 +13,7 @@ The measurement queue is opt-in. When enabled, `saveMeasurement()` and `saveObse
 const client = new OvokClient({
   baseUrl: 'https://api.sandbox.ovok.com',
   fhirUrlPath: '/fhir/R4/',
-  storage, // A durable Medplum-compatible storage adapter.
+  storage, // A durable client storage adapter.
   offlineQueue: {
     enabled: true,
   },

@@ -42,7 +42,7 @@ await client.revokeSessions('other');
 await client.logout();
 ```
 
-`logout()` revokes the current server session and clears the local login even if the server cannot be reached. Token lifetimes are configured by the backend's ClientApplication. Pass Medplum's `onUnauthenticated` callback when the app needs to respond to an expired or unrecoverable session.
+`logout()` revokes the current server session and clears the local login even if the server cannot be reached. Token lifetimes are configured by the backend's ClientApplication. Pass the `onUnauthenticated` callback when the app needs to respond to an expired or unrecoverable session.
 
 ## Password reset and external providers
 
