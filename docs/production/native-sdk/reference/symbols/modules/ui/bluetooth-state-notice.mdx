@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Function  
+**Kind:** Function<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -19,14 +19,14 @@ import { BluetoothStateNotice } from '@ovok/native/ui';
 ### TypeScript signatures
 
 ```ts
-({ bleManager, requestPermission, onOpenSettings, title, copy: copyOverride, settingsAction, testID, ...uiProps }: BluetoothStateNoticeProps): any
+({ bleManager, requestPermission, onOpenSettings, title, copy: copyOverride, settingsAction, testID, ...uiProps }: BluetoothStateNoticeProps): React.JSX.Element | null
 ```
 
 | Parameter | Type | Details |
 | --- | --- | --- |
 | `__0` | `BluetoothStateNoticeProps` | — |
 
-**Returns:** `any`.
+**Returns:** `React.JSX.Element | null`.
 
 ### Learn the workflow
 
@@ -34,4 +34,4 @@ Continue with [Ui And Data](../../../../ui-and-data.mdx) for the workflow contex
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/ui/components/bluetooth-state-notice.tsx#L28).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/ui/components/bluetooth-state-notice.tsx#L28).

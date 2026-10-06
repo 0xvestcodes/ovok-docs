@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Constant or variable  
+**Kind:** Function<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -16,13 +16,17 @@ No behavioral description is attached to this declaration. The public signature,
 import { DeviceListContext } from '@ovok/native/bt-device';
 ```
 
-### TypeScript shape
+### TypeScript signatures
 
 ```ts
-any
+(props: React.ProviderProps<DeviceListContextValue | null>): React.ReactNode
 ```
 
-This symbol has no call parameters.
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `props` | `P` | — |
+
+**Returns:** `ReactNode`.
 
 ### Learn the workflow
 
@@ -30,4 +34,4 @@ Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context an
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-device/contexts/device-list-context.ts#L10).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-device/contexts/device-list-context.ts#L10).

@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Class  
+**Kind:** Class<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -44,15 +44,15 @@ import { BTManager } from '@ovok/native/bt-management';
 | `restoreDevices` | `(devices: readonly Device[]): void` | — |
 | `disconnectDevice` | `(deviceId: string): Promise<void>` | Disconnects one device so it can be rediscovered by a later advertisement. |
 | `forget` | `(deviceId: string): Promise<void>` | Disconnects one device and ignores later advertisements for this manager's lifetime. |
-| `onDeviceFound` | `(callback?: (device: BTManagedDevice<DeviceKeyOf<T>>, manager: BTManager<T>) => Promise<void>): void` | — |
+| `onDeviceFound` | `(callback?: (device: BTManagedDevice<KeyOfAccepted<T[number]>>, manager: BTManager<T>) => Promise<void>): void` | — |
 | `onError` | `(callback?: (data: ErrorCallback) => void): void` | — |
 | `onDeviceStatusChanged` | `(callback?: (data: DeviceStatusChangeCallback) => void): void` | — |
 | `onConnectionEvent` | `(callback?: (data: DeviceConnectionEvent) => void): void` | — |
-| `onResult` | `(callback?: (data: ResultCallback<DeviceKeyOf<T>>) => void): void` | — |
+| `onResult` | `(callback?: (data: ResultCallback<KeyOfAccepted<T[number]>>) => void): void` | — |
 ### Learn the workflow
 
 Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context and examples.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/services/bt-manager.ts#L70).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/bt-manager.ts#L70).

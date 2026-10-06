@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Class  
+**Kind:** Class<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -19,7 +19,7 @@ import { HealthSyncBatchError } from '@ovok/native/data-sync';
 ### TypeScript signatures
 
 ```ts
-(message: string, bundle?: any, outcome?: any): HealthSyncBatchError
+(message: string, bundle?: Bundle | undefined, outcome?: OperationOutcome | undefined): HealthSyncBatchError
 ```
 
 | Parameter | Type | Details |
@@ -43,4 +43,4 @@ Continue with [Health Data](../../../../health-data.mdx) for the workflow contex
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/data-sync/types/health-sync-batch-error.ts#L3).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/data-sync/types/health-sync-batch-error.ts#L3).

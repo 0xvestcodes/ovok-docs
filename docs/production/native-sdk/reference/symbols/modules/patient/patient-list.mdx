@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Constant or variable  
+**Kind:** Function<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -16,14 +16,18 @@ No behavioral description is attached to this declaration. The public signature,
 import { PatientList } from '@ovok/native/patient';
 ```
 
-### TypeScript shape
+### TypeScript signatures
 
 ```ts
-any
+(props: Omit<FlashListProps<Patient>, "renderItem"> & { data: Patient[]; renderItem?: ListRenderItem<Patient> | undefined; onItemPress?: ((item: Patient, index: number) => void) | undefined; } & React.RefAttributes<FlashListRef<Patient>>): React.ReactNode
 ```
 
-This symbol has no call parameters.
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `props` | `P` | — |
+
+**Returns:** `ReactNode`.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/patient/components/patient-list.tsx#L16).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/patient/components/patient-list.tsx#L16).

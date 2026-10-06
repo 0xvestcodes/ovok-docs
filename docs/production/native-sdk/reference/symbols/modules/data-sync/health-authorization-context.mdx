@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Constant or variable  
+**Kind:** Function<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -16,13 +16,17 @@ No behavioral description is attached to this declaration. The public signature,
 import { HealthAuthorizationContext } from '@ovok/native/data-sync';
 ```
 
-### TypeScript shape
+### TypeScript signatures
 
 ```ts
-any
+(props: React.ProviderProps<HealthAuthorizationValue | null>): React.ReactNode
 ```
 
-This symbol has no call parameters.
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `props` | `P` | — |
+
+**Returns:** `ReactNode`.
 
 ### Learn the workflow
 
@@ -30,4 +34,4 @@ Continue with [Health Data](../../../../health-data.mdx) for the workflow contex
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/data-sync/contexts/health-authorization-context.tsx#L22).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/data-sync/contexts/health-authorization-context.tsx#L22).

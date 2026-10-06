@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Function  
+**Kind:** Function<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -19,14 +19,14 @@ import { BTProvider } from '@ovok/native/bt-management';
 ### TypeScript signatures
 
 ```ts
-<T extends readonly AcceptedDevice[]>({ permissionFallback, gateOnPermission, onAccessPermissionChanged, ...props }: React.PropsWithChildren<BTProviderProps<T>>): any
+<T extends readonly AcceptedDevice[]>({ permissionFallback, gateOnPermission, onAccessPermissionChanged, ...props }: React.PropsWithChildren<BTProviderProps<T>>): string | number | bigint | boolean | Iterable<React.ReactNode> | Promise<AwaitedReactNode> | React.JSX.Element | null | undefined
 ```
 
 | Parameter | Type | Details |
 | --- | --- | --- |
 | `__0` | `React.PropsWithChildren<BTProviderProps<T>>` | — |
 
-**Returns:** `any`.
+**Returns:** `string | number | bigint | boolean | Iterable<React.ReactNode> | Promise<AwaitedReactNode> | React.JSX.Element | null | undefined`.
 
 ### Learn the workflow
 
@@ -34,4 +34,4 @@ Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context an
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/components/bt-provider.tsx#L11).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/components/bt-provider.tsx#L11).

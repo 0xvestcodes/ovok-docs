@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Constant or variable  
+**Kind:** Function<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -16,14 +16,18 @@ No behavioral description is attached to this declaration. The public signature,
 import { QuestionnaireForm } from '@ovok/native/questionnaire-response-form';
 ```
 
-### TypeScript shape
+### TypeScript signatures
 
 ```ts
-any
+(props: QuestionnaireFormProps): React.ReactNode
 ```
 
-This symbol has no call parameters.
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `props` | `P` | — |
+
+**Returns:** `ReactNode`.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/questionnaire-response-form/components/questionnaire-form.tsx#L59).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/components/questionnaire-form.tsx#L59).

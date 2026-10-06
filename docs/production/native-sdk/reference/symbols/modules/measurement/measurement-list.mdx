@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Function  
+**Kind:** Function<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -19,7 +19,7 @@ import { MeasurementList } from '@ovok/native/measurement';
 ### TypeScript signatures
 
 ```ts
-<TData extends DefaultData = any>(props: MeasurementListProps<TData> & { ref?: React.ForwardedRef<FlashListRef<TData>>; }): React.ReactElement
+<TData extends DefaultData = { value: string; unit: string; date: string; }>(props: MeasurementListProps<TData> & { ref?: React.ForwardedRef<FlashListRef<TData>>; }): React.ReactElement
 ```
 
 | Parameter | Type | Details |
@@ -30,4 +30,4 @@ import { MeasurementList } from '@ovok/native/measurement';
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/measurement/components/measurement-list.tsx#L63).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/measurement/components/measurement-list.tsx#L63).

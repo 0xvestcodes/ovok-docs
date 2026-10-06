@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** React hook  
+**Kind:** React hook<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -19,7 +19,7 @@ import { useBTDevice } from '@ovok/native/bt-management';
 ### TypeScript signatures
 
 ```ts
-(model: DeviceKey, { id, autoConnect, allowRawAccess }?: UseBTDeviceOptions): { model: DeviceKey; devices: RuntimeDevice[]; device: RuntimeDevice | undefined; requiresSelection: boolean; status: DeviceStatus | undefined; latestResult: RuntimeResult | undefined; results: readonly RuntimeResult[]; events: readonly DeviceConnectionEvent[]; select: any; connect: any; disconnect: any; raw: RawBluetoothAccess | undefined; }
+(model: DeviceKey, { id, autoConnect, allowRawAccess }?: UseBTDeviceOptions): { model: DeviceKey; devices: RuntimeDevice[]; device: RuntimeDevice | undefined; requiresSelection: boolean; status: DeviceStatus | undefined; latestResult: RuntimeResult | undefined; results: readonly RuntimeResult[]; events: readonly DeviceConnectionEvent[]; select: (deviceId: string) => boolean; connect: () => Promise<void>; disconnect: () => Promise<void>; raw: RawBluetoothAccess | undefined; }
 ```
 
 | Parameter | Type | Details |
@@ -27,7 +27,7 @@ import { useBTDevice } from '@ovok/native/bt-management';
 | `model` | `DeviceKey` | — |
 | `__1` | `UseBTDeviceOptions` | — |
 
-**Returns:** `{ model: DeviceKey; devices: RuntimeDevice[]; device: RuntimeDevice | undefined; requiresSelection: boolean; status: DeviceStatus | undefined; latestResult: RuntimeResult | undefined; results: readonly RuntimeResult[]; events: readonly DeviceConnectionEvent[]; select: any; connect: any; disconnect: any; raw: RawBluetoothAccess | undefined; }`.
+**Returns:** `{ model: DeviceKey; devices: RuntimeDevice[]; device: RuntimeDevice | undefined; requiresSelection: boolean; status: DeviceStatus | undefined; latestResult: RuntimeResult | undefined; results: readonly RuntimeResult[]; events: readonly DeviceConnectionEvent[]; select: (deviceId: string) => boolean; connect: () => Promise<void>; disconnect: () => Promise<void>; raw: RawBluetoothAccess | undefined; }`.
 
 ### Learn the workflow
 
@@ -35,4 +35,4 @@ Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context an
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/hooks/use-bt-device.ts#L70).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/use-bt-device.ts#L70).

@@ -7,7 +7,7 @@ description: "No behavioral description is attached to this declaration. The pub
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-**Kind:** Class method  
+**Kind:** Class method<br />
 **Package:** `@ovok/native`
 
 ### Import
@@ -19,7 +19,7 @@ import { BTManager } from '@ovok/native/bt-management';
 ### TypeScript signatures
 
 ```ts
-onDeviceFound(callback?: (device: BTManagedDevice<DeviceKeyOf<T>>, manager: BTManager<T>) => Promise<void>): void
+onDeviceFound(callback?: (device: BTManagedDevice<KeyOfAccepted<T[number]>>, manager: BTManager<T>) => Promise<void>): void
 ```
 
 | Parameter | Type | Details |
@@ -37,4 +37,4 @@ Continue with [Bluetooth](../../../../bluetooth.mdx) for the workflow context an
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/bt-management/services/bt-manager.ts#L452).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/bt-manager.ts#L452).
