@@ -18,7 +18,7 @@ Lists individual alerts newest first. Ovok filters out results for Patients the 
 | --- | --- |
 | `status` | `ACTIVE` or `RESOLVED`. `ACTIVE` means the reading still breaches; `RESOLVED` means it recovered or the alert was acknowledged. |
 | `acknowledged` | `true` or `false`. Use `false` for items that still need acknowledgement; an alert may already be `RESOLVED` while remaining unacknowledged. |
-| `patientId` | Ovok/Medplum Patient id. Requires read access to that Patient. If the Patient is not enrolled, the route returns `409 signals_patient_not_enrolled`. |
+| `patientId` | Ovok Patient ID. Requires read access to that Patient. If the Patient is not enrolled, the route returns `409 signals_patient_not_enrolled`. |
 | `codes` | Comma-separated LOINC codes. |
 | `since` | Inclusive lower bound for `createdAt`, ISO 8601 date-time with an offset. |
 | `until` | Exclusive upper bound for `createdAt`, ISO 8601 date-time with an offset. |

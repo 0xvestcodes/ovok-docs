@@ -81,7 +81,7 @@ The operation returns the `CodeSystem` resource that received the imported conce
 
 The returned `CodeSystem` is the updated resource; `concept` contains imported concepts and their properties/designations. Use the resource `url` or `id` to read it afterward.
 
-The `system`, `concept`, `property`, and `designation` inputs follow the implementation-specific import operation documented by Medplum. Ovok deployments can differ; check the deployment's API reference if the request is rejected.
+This is an implementation-specific Ovok compatibility operation, not a standard FHIR R4 operation. The `system`, `concept`, `property`, and `designation` inputs reflect the contract currently exposed by Ovok and may vary by deployment and release. Check the target environment's Ovok API reference for its advertised capabilities.
 
 ## GET: read the CodeSystem after import
 
@@ -95,4 +95,4 @@ curl --get 'https://api.sandbox.ovok.com/fhir/R4/CodeSystem' \
 
 This returns a FHIR searchset `Bundle`; its `entry[].resource` contains the matching CodeSystem. The `CodeSystem/$import` operation itself is POST-only because it changes server data.
 
-Reference: [Medplum CodeSystem `$import`](https://www.medplum.com/docs/api/fhir/operations/codesystem-import).
+Use the Ovok API reference and the target environment's CapabilityStatement to confirm that this operation is available.

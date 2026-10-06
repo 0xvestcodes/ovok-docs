@@ -43,7 +43,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/user/consents' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refused the consent write. |
+| `400` | the FHIR backend refused the consent write. |
 | `401` | The bearer token is missing or invalid. |
 | `403` | The session is not a practitioner session, has no project, or its access policy lacks one of the `Consent` interactions. |
 | `409` | The consent write lost a conflict with a concurrent write. Retry. |

@@ -16,7 +16,7 @@ description: "Get organization using Ovok’s Slim API."
 Returns one organization (a zone in the Slim dashboard) by id. Use it to show or edit a zone.
 
 **Auth:** Bearer token. The caller must be a practitioner, an admin, a super admin, or hold the "System Owner" access policy. The access policy must grant `Organization:read` (admins and super admins skip this check).
-**Scope:** The organization is read with the caller's own token, so you get any organization your Medplum access lets you read. There is no extra project check on this route.
+**Scope:** The organization is read with the caller's own token, so you get any organization your Ovok AccessPolicy lets you read. There is no extra project check on this route.
 
 ## Behaviour
 
@@ -47,6 +47,6 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/organization/3f1c2b7e-8d4a-4c1
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Organization:read`, or Medplum refuses you the organization. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Organization:read`, or the request is not authorized to read the organization. |
 | `404` | No organization with this id exists. |
 | `422` | `id` is not a UUID. |

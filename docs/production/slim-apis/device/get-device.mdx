@@ -16,7 +16,7 @@ description: "Get device using Ovok’s Slim API."
 Returns one device with its zone, location and resident assignments and its current connection status. Use it to show or edit a single device.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `Device:read`.
-**Scope:** the device is read with your token, so Medplum's access policy limits which devices you can read.
+**Scope:** the device is read with your token, so Ovok AccessPolicy limits which devices you can read.
 
 ## Behaviour
 

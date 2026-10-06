@@ -50,7 +50,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/practitioner/3f1c2b7e-8d4a-4c1
 
 | Status | Meaning |
 | --- | --- |
-| `400` | The body `id` differs from the path, the profile cannot be read, or Medplum refuses the update. |
+| `400` | The body `id` differs from the path, the profile cannot be read, or the FHIR backend refuses the update. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Practitioner:read` (plus `Practitioner:update` for someone else's profile), or the practitioner's project is outside your project tree. |
 | `404` | No practitioner with this id exists, or it has no project (someone else's profile only). |

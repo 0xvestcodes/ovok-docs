@@ -18,7 +18,7 @@ Deletes an access policy (role) of your project and detaches it from everyone wh
 
 ## Behaviour
 
-- A policy is not deleted while a holder would be left with no role (no `access` entry, not a project admin): the request answers 409 until they are moved to another role, because Medplum reads a membership with no policy as full access. Other holders are detached.
+- A policy is not deleted while a holder would be left with no role (no `access` entry, not a project admin): the request answers 409 until they are moved to another role. A membership without a policy is treated as full access. Other holders are detached.
 - You cannot delete a policy you hold yourself.
 - You cannot delete a policy held by anyone whose role ranks above yours (a project admin ranks as System Owner), since that takes their role away.
 - Detaching the members and deleting the policy commit together. Past 49 membership changes they are written in two steps.

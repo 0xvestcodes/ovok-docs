@@ -50,7 +50,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/location' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | `organizationId` names no zone you can read, or Medplum refuses the location. |
+| `400` | `organizationId` names no zone you can read, or the FHIR backend refuses the location. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Location:create` or `Device:update`, you set `projectId` without being a super admin, or the zone is outside your project, its parent or its sub-projects. |
 | `409` | Another location in the zone already has the same floor, room and bed. The body names it in `existingLocationId`. |

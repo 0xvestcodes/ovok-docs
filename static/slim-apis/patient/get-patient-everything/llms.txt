@@ -19,7 +19,7 @@ Returns a FHIR `Bundle` with the resident and every resource that references the
 ## Behaviour
 
 - Read-only.
-- The bundle is produced by Medplum and read with the caller's own token, so it contains only resources that token can read.
+- The FHIR backend produces the bundle using the caller's token, so it contains only resources that token can read.
 - The response is a raw FHIR `Bundle`, not a Slim DTO.
 
 ## Example
@@ -38,6 +38,6 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/patient/3f1c2b7e-8d4a-4c1e-9b2
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, your session has no project, Medplum refuses you the patient, or the patient is outside your project and its sub-projects. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, your session has no project, or the request is not authorized to read the Patient. |
 | `404` | No patient with this id exists. |
 | `422` | `id` is not a UUID. |

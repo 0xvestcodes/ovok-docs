@@ -107,7 +107,7 @@ A tenant-named response also carries a `Vary` header on the tenant, project, env
 
 ## Browsers and CORS
 
-For an allowed origin, Ovok's CORS policy accepts `Content-Type`, `Authorization`, `Accept-Language`, `If-Match`, `X-Medplum`, `X-Tenant-Code` and the tracing headers. **`x-api-key`, `x-ovok-tenant-code` and `x-ovok-environment` are not allowed**, so a browser must send:
+For an allowed origin, Ovok's CORS policy accepts `Content-Type`, `Authorization`, `Accept-Language`, `If-Match`, `X-Ovok`, `X-Tenant-Code` and the tracing headers. **`x-api-key`, `x-ovok-tenant-code` and `x-ovok-environment` are not allowed**, so a browser must send:
 
 - the key as `Authorization: Bearer <key>` or `?apiKey=`;
 - the tenant and environment as `?tenant=` and `?environment=`.

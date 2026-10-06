@@ -13,7 +13,7 @@ List locations in a project (admin) using Ovok’s Slim API.
 
 Lists the locations of a given project. The admin dashboard uses it to fill the location picker after you choose a project.
 
-**Auth:** Bearer token. The caller must be a Medplum project admin. Super admins without the admin role, practitioners and System Owner callers are refused. The access-policy check (`Location:search`, `Location:read`) is skipped for admins.
+**Auth:** Bearer token. The caller must be a project admin. Super admins without the admin role, practitioners and System Owner callers are refused. The access-policy check (`Location:search`, `Location:read`) is skipped for admins.
 **Scope:** The project named by the required `projectId` query parameter. The search runs with Ovok's admin client, not the caller's token.
 
 ## Behaviour
@@ -40,5 +40,5 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/location/admin/list?projectId=
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a Medplum admin. |
+| `403` | You are not a project admin. |
 | `422` | A query parameter fails validation. |

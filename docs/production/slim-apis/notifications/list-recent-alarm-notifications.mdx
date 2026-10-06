@@ -22,7 +22,7 @@ Lists the newest active device alarms and attention presses for your project. Us
 
 - Device alarms and attention presses are decided by the sending system. Ovok stores and forwards them.
 - Returns at most `count` rows (1 to 50, default 20), newest first by event time.
-- Always read from Medplum, limited to the `deviceAlarm` and `attention` types, so `warm` is `false` and `source` is `medplum`.
+- This route performs a fresh read on each request and filters to the `deviceAlarm` and `attention` types, so `warm` is always `false`.
 - `total` counts alarm rows only. It is an estimate, capped at the list result cap (1,000 by default).
 - Acknowledge a row with `PATCH /v1/slim/notifications/{id}/ack`; it then leaves this bell.
 - Out-of-bed is on `GET /v1/slim/notifications/recent/oob`, medical notifications on `GET /v1/slim/notifications/recent/medical`.
@@ -45,4 +45,4 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/recent/alarms?co
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `CommunicationRequest:read` or `CommunicationRequest:search`, your session has no project, or you cannot access the project. |
 | `422` | A query parameter fails validation. |
-| `504` | The Medplum search timed out. |
+| `504` | The FHIR search timed out. |

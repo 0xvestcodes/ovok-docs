@@ -16,7 +16,7 @@ description: "Create night report PDF using Ovok’s Slim API."
 Creates a night report PDF for one resident and stores it. Optionally emails the PDF. Use it for the report download and email feature on the dashboard.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `search` and `read` on `Patient`, `Device` and `Observation`.
-**Scope:** the caller's project (from the token). The resident is read with your token, so Medplum's access policy limits which residents you can export.
+**Scope:** the caller's project (from the token). The resident is read with your token, so Ovok AccessPolicy limits which residents you can export.
 
 ## Behaviour
 
@@ -59,4 +59,4 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/export/pdf' \
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, or you lack `search` or `read` on Patient, Device or Observation. |
 | `422` | The body fails validation. |
-| `502` | Medplum answered the read of the observations, devices or the resident's device use periods with an error, or failed to store the PDF. |
+| `502` | A FHIR read failed while collecting observations, devices or the resident's device use periods, or the PDF could not be stored. |

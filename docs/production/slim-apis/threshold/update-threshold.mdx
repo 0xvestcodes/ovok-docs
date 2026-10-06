@@ -54,7 +54,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/threshold' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Your session has no project, or Medplum refused the write. |
+| `400` | Your session has no project, or the FHIR backend refused the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, or you lack `PlanDefinition:update`. |
 | `409` | Another save of this home's limits is running (a save the gateway timed out may still be undoing), the home is moving to another Signals tenant, or a resident's or the home's own limits were saved while this one ran. Nothing was changed; read the limits, then send the save again. |

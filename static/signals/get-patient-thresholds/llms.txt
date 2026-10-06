@@ -16,7 +16,7 @@ Lists the thresholds Signals currently holds for one enrolled Patient. This is a
 | Requirement or result | Details |
 | --- | --- |
 | Access policy | `signals_config:read` and Patient `read` |
-| Input | `:patientId` is the Ovok/Medplum Patient id. No query or body. |
+| Input | `:patientId` is the Ovok Patient ID. No query or body. |
 | Success | `200` with `patientId` and a `thresholds` array |
 | `409` | `signals_patient_not_enrolled` if the Patient has no Signals enrollment. |
 | `404` | Patient does not exist, belongs to another project, or is not readable by the caller. |

@@ -56,7 +56,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/policy' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | The session carries no project or profile, or Medplum refused the write. |
+| `400` | The session carries no project or profile, or the FHIR backend refused the write. |
 | `401` | The bearer token is missing or invalid. |
 | `403` | The session is not a practitioner, admin or System Owner session, its access policy lacks a required interaction, the policy ranks above the caller, a member holds a role above the caller, or a membership to change is outside the caller's project. |
 | `409` | A membership change lost a write conflict, or the commit conflicted. |

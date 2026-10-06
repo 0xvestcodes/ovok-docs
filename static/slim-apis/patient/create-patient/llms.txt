@@ -59,7 +59,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/patient' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the write. |
+| `400` | the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Patient:create` (or `Device:update` when `deviceId` is set), you set `projectId` without being a super admin, your session has no project, or a referenced device, location or zone does not exist or is outside your project, its parent or its sub-projects. |
 | `409` | The project is moving to another Signals tenant, another write holds the Resident ID or one of the devices, or a device was reassigned while the request ran. Retry. |

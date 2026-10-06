@@ -16,7 +16,7 @@ description: "Get location using Ovok’s Slim API."
 Returns one location (room or bed) by id, with its zone, devices and resident.
 
 **Auth:** Bearer token. The caller must be a practitioner, an admin, a super admin, or hold the "System Owner" access policy. The access policy must grant `Location:read` (admins and super admins skip this check).
-**Scope:** The location is read with the caller's own token, so you get any location your Medplum access lets you read. There is no extra project check on this route.
+**Scope:** The location is read with the caller's own token, so you get any location your Ovok AccessPolicy lets you read. There is no extra project check on this route.
 
 ## Behaviour
 
@@ -53,6 +53,6 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/location/3f1c2b7e-8d4a-4c1e-9b
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Location:read`, or Medplum refuses you the location. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Location:read`, or the request is not authorized to read the location. |
 | `404` | No location with this id exists. |
 | `422` | `id` is not a UUID. |

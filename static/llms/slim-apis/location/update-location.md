@@ -65,7 +65,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/location/3f1c2b7e-8d4a-4c1e-9b
 
 | Status | Meaning |
 | --- | --- |
-| `400` | A referenced zone, device or resident does not exist, or Medplum refuses the write. |
+| `400` | A referenced zone, device or resident does not exist, or the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Location:update` or `Device:update`, the location is outside your project, or a device at the location or a referenced zone, device or resident is outside your project scope. |
 | `404` | No location with this id exists. |

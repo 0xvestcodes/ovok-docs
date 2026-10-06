@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 439 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 461 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -12249,7 +12249,7 @@ A tenant-named response also carries a `Vary` header on the tenant, project, env
 
 ## Browsers and CORS
 
-For an allowed origin, Ovok's CORS policy accepts `Content-Type`, `Authorization`, `Accept-Language`, `If-Match`, `X-Medplum`, `X-Tenant-Code` and the tracing headers. **`x-api-key`, `x-ovok-tenant-code` and `x-ovok-environment` are not allowed**, so a browser must send:
+For an allowed origin, Ovok's CORS policy accepts `Content-Type`, `Authorization`, `Accept-Language`, `If-Match`, `X-Ovok`, `X-Tenant-Code` and the tracing headers. **`x-api-key`, `x-ovok-tenant-code` and `x-ovok-environment` are not allowed**, so a browser must send:
 
 - the key as `Authorization: Bearer <key>` or `?apiKey=`;
 - the tenant and environment as `?tenant=` and `?environment=`.
@@ -16122,17 +16122,552 @@ These routes handle practitioner memberships only; another type answers `400`.
 
 ---
 
-# Native SDK
+# Build native apps with Ovok
 
 Canonical page: https://docs.ovok.com/native-sdk
 
-Build React Native applications with the Ovok native SDK.
+A practical guide to the @ovok/native React Native SDK.
 
-Build React Native experiences with `@ovok/native`.
+`@ovok/native` gives a React Native application Ovok-branded screens and native integrations for Bluetooth devices, Apple HealthKit, and Android Health Connect. Pair it with [`@ovok/core`](https://docs.ovok.com/web-sdk) for the authenticated client and backend APIs.
 
-The SDK includes reusable components and modules for sign-in, measurement capture, patient diaries, Bluetooth device workflows, and data synchronization. Use it to shape mobile workflows around the way patients collect and review their health data.
+The SDK supplies components and native integration primitives. Your app still owns its navigation, project configuration, permission explanations, and decisions about when collected data is shared.
 
-Pair it with Ovok's APIs to send readings into your application workflow and build a native experience around your product.
+## Choose a starting point
+
+| If you need to… | Start here |
+| --- | --- |
+| Install the packages and run a native build | [Get started](/native-sdk/getting-started) |
+| Set up the client, theme, and providers | [Compose the app shell](/native-sdk/app-shell) |
+| Add sign-in and account screens | [Authentication](/native-sdk/authentication) |
+| Connect a Bluetooth device | [Bluetooth](/native-sdk/bluetooth) |
+| Import health data with user permission | [Health data](/native-sdk/health-data) |
+| Deliver readings when the app is in the background | [Background work](/native-sdk/background-sync) |
+| Find exports and package entry points | [API map](/native-sdk/public-api) |
+
+## Start with the platform guides
+
+Before building a clinical workflow, review Ovok’s [FHIR basics](https://docs.ovok.com/fhir-basics), [authentication](https://docs.ovok.com/authentication), [access policies](https://docs.ovok.com/access-policies), and [settings and features](https://docs.ovok.com/settings-and-features). These describe server behavior that a mobile client cannot replace.
+
+For device-to-platform ingestion, see [OVOK IoT](https://docs.ovok.com/data-ingestion/ovok-iot-service). For alert workflows, read [Signals](https://docs.ovok.com/signals). The native SDK’s health import and Bluetooth features are application integrations; they do not decide clinical significance or bypass the project’s server-side rules.
+
+---
+
+# App shell and providers
+
+Canonical page: https://docs.ovok.com/native-sdk/app-shell
+
+Compose the Ovok client, native theme, and screen providers.
+
+The native package does not provide a single catch-all provider. The app creates the client with `@ovok/core`, then composes the providers required by its screens.
+
+## Recommended order
+
+The example app mounts providers in this order:
+
+1. `KeyboardProvider`
+2. `OvokProvider` from `@ovok/core`
+3. `ThemeProvider` from `@ovok/native`
+4. `BottomSheetModalProvider` when screens use bottom sheets
+5. The navigation theme provider
+6. Navigation and screens
+
+Call `initializeOvokNativeRuntime` once during app startup, before constructing the client. Keep startup initialization outside React render. Provider order does not replace that step.
+
+```tsx
+import { OvokClient, OvokProvider } from '@ovok/core';
+import {
+  DEFAULT_COLORS,
+  DEFAULT_MULTIPLIERS,
+  ExpoClientStorage,
+  initializeOvokNativeRuntime,
+  ThemeProvider as OvokThemeProvider,
+} from '@ovok/native';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { Stack } from 'expo-router';
+
+initializeOvokNativeRuntime();
+
+const client = new OvokClient({
+  storage: new ExpoClientStorage(),
+  baseUrl: process.env.EXPO_PUBLIC_OVOK_BASE_URL,
+  fhirUrlPath: '/fhir',
+});
+
+export default function RootLayout() {
+  return (
+    <KeyboardProvider>
+      <OvokProvider client={client}>
+        <OvokThemeProvider
+          theme={{
+            colors: DEFAULT_COLORS,
+            dark: false,
+            spacingMultiplier: DEFAULT_MULTIPLIERS.spacing,
+            borderRadiusMultiplier: DEFAULT_MULTIPLIERS.borderRadius,
+          }}
+        >
+          <BottomSheetModalProvider>
+            <Stack />
+          </BottomSheetModalProvider>
+        </OvokThemeProvider>
+      </OvokProvider>
+    </KeyboardProvider>
+  );
+}
+```
+
+Mount `BottomSheetModalProvider` only when the app uses bottom-sheet components. The SDK uses the provider but does not re-export it.
+
+## Theme and navigation
+
+The native `ThemeProvider` accepts `colors`, `dark`, `spacingMultiplier`, and `borderRadiusMultiplier`. Its components read the theme through the SDK theme hook. React Navigation has a separate theme contract; map the same brand colors into the navigation theme explicitly.
+
+The provider loads the bundled font before rendering its children. Account for its loading state in the app’s launch experience.
+
+## Context-dependent features
+
+Authentication screens, patient and observation components, health-data import, socket hooks, questionnaire submission helpers, and Bluetooth result persistence expect the active client context. If a screen renders without data, check provider order, login state, and selected patient before changing the component props.
+
+---
+
+# Authentication screens
+
+Canonical page: https://docs.ovok.com/native-sdk/authentication
+
+Use native sign-in, registration, and account components with the Ovok client.
+
+Native authentication components are UI for the flows exposed by `@ovok/core`. Mount them below `OvokProvider`, then let the host app handle navigation and presentation. The server remains responsible for identity, project membership, login policy, and access decisions.
+
+For project configuration and flow prerequisites, start with [Ovok authentication](https://docs.ovok.com/authentication). Read [access policies](https://docs.ovok.com/access-policies) for what a signed-in user may access; hiding a screen in the app is not authorization.
+
+## Available components
+
+| Export | Use |
+| --- | --- |
+| `SignIn` | Composable email and social sign-in screen |
+| `Register` | Registration screen and form |
+| `ResetPassword` | Password recovery screen |
+| `ProfileForm` | Profile editing form |
+| `LogoutButton` | Sign out through the active client |
+| `DeleteAccountButton` | Request account deletion through the active client |
+| `SessionList` and `useSession` | Show sessions and manage revocation |
+| `useRateLimitCooldown` | Read the cooldown state for a custom form |
+
+## Sign-in form
+
+```tsx
+import { SignIn } from '@ovok/native';
+
+export function LoginScreen() {
+  return (
+    <SignIn>
+      <SignIn.Header>
+        <SignIn.Header.Title />
+      </SignIn.Header>
+      <SignIn.EmailForm
+        loginType="Patient"
+        tenantCode={tenantCode}
+        onSuccess={handleAuthenticated}
+        onError={handleError}
+      >
+        <SignIn.EmailForm.Inputs />
+        <SignIn.EmailForm.SigninButton />
+      </SignIn.EmailForm>
+    </SignIn>
+  );
+}
+```
+
+`onSuccess` is the point to navigate or refresh app state. Keep `onError` connected to the app’s logging and user-message policy.
+
+## Multi-factor and registration steps
+
+A password login can return a multi-factor step rather than a completed session. Use the form’s built-in verification field and do not navigate until authentication succeeds. Registration can also return a next step, such as an invitation flow. Handle the returned step explicitly; do not assume every registration response contains a session.
+
+Registration availability depends on project settings and access-policy configuration. Review [practitioner registration](https://docs.ovok.com/authentication/practitioner-registration) and the relevant [settings](https://docs.ovok.com/settings-and-features) before exposing the flow.
+
+## Social sign-in
+
+Google and Apple sign-in require their native packages and build-time configuration. Keep provider secrets on a trusted server and expose only the app’s public client identifiers. Apple sign-in is available on iOS. Rebuild the native client after changing a config plugin.
+
+## Session and errors
+
+The native UI does not replace backend session rules. Use the client’s session APIs for revocation and logout, and handle rate limits as a wait state rather than inviting rapid retries. Keep registration error messages neutral where the backend intentionally avoids disclosing whether an account exists.
+
+---
+
+# Background work
+
+Canonical page: https://docs.ovok.com/native-sdk/background-sync
+
+Understand queued Bluetooth results and scheduled health imports.
+
+The SDK has separate background paths for Bluetooth result delivery, Android Health Connect import, and Apple HealthKit observer delivery. They have different permissions, persistence needs, and operating-system limits.
+
+## Bluetooth result delivery
+
+Enable `backgroundSync` on `BTProvider` and provide durable storage plus an `onResult` callback. The SDK stores a result before delivery and removes it after the callback resolves. Delivery is at least once, so use the stable result `id` as an idempotency key when saving it.
+
+Do not use in-memory storage for readings that must survive process death. The queue can contain large ECG results; choose storage with enough capacity and a deletion/retention policy appropriate for health data.
+
+```tsx
+import { createFileQueueStorage } from '@ovok/native/bt-management';
+
+<BTProvider
+  bleManager={bleManager}
+  acceptedDevices={acceptedDevices}
+  backgroundSync={{
+    enabled: true,
+    storage: createFileQueueStorage(),
+    restoreStateIdentifier: 'com.example.app.bluetooth',
+    onResult: async (result) => saveMeasurement(result),
+    maxRetries: 3,
+    retryBackoffMs: 30_000,
+  }}
+/>
+```
+
+The host app remains responsible for authentication and uploading queued results. A background service does not preserve the React tree or restore a signed-in client for you.
+
+## Android Health Connect scheduling
+
+Scheduled import uses a headless task and WorkManager; it is separate from Bluetooth background delivery. Register a task that restores the client, patient identity, and mapping, then schedule it using the background-sync subpath. Android may defer work to meet system constraints, so an interval is not an exact execution time.
+
+The minimum WorkManager interval is 15 minutes. Cancel scheduled work when the user disables the feature. Request Health Connect’s background-read permission separately from foreground read permission.
+
+## iOS restoration and HealthKit delivery
+
+iOS controls when Bluetooth restoration and HealthKit observer work can run. Keep the restoration identifier stable and configure required background modes and service UUIDs. These settings allow the operating system to relaunch eligible work; they do not guarantee continuous scanning or immediate delivery.
+
+## Before shipping
+
+- Test with the app backgrounded, terminated, and relaunched on real devices.
+- Test denied and revoked permissions, disconnected networks, retries, and exhausted queue items.
+- Ensure the receiving API deduplicates by result ID.
+- Explain background activity and notifications to the person using the app.
+- Review the platform's background-work and store policies for each permission requested.
+
+---
+
+# Bluetooth devices
+
+Canonical page: https://docs.ovok.com/native-sdk/bluetooth
+
+Discover BLE devices and receive decoded readings in a native app.
+
+The app owns the BLE manager and the SDK provider owns the scan and managed-device lifecycle for the screen where it is mounted. Use one long-lived manager per flow; creating one during render can cause competing scans and interfere with operating-system restoration.
+
+## Connect a built-in device
+
+```tsx
+import { BleManager } from 'react-native-ble-plx';
+import { BTProvider, IntegratedDevices } from '@ovok/native/bt-management';
+
+const bleManager = new BleManager();
+const acceptedDevices = [IntegratedDevices.BP2] as const;
+
+export function DeviceScreen() {
+  return (
+    <BTProvider
+      bleManager={bleManager}
+      acceptedDevices={acceptedDevices}
+      onDeviceFound={async (device) => device.connect()}
+      onDeviceStatusChanged={({ deviceData, status }) => {
+        updateDeviceStatus(deviceData.name, status);
+      }}
+      onResult={({ id, deviceData, data }) => {
+        saveReading({ id, deviceData, data });
+      }}
+      onError={({ deviceData, error }) => {
+        reportDeviceError(deviceData?.name, error);
+      }}
+    >
+      <DeviceFlow />
+    </BTProvider>
+  );
+}
+```
+
+The host app requests and explains Bluetooth permission through the operating system. The SDK reports discovery, connection status, readings, and errors through provider callbacks.
+
+## Discovery lifecycle
+
+The provider checks permission, waits for Bluetooth to be available, scans for accepted declarations, wraps matches as managed devices, and stops its scan when it unmounts. `onResult` receives decoded measurement data. Use its stable `id` when making a queued or retried write idempotent.
+
+Pairing, battery, and history-transfer details arrive as connection events; they are not additional device-status values. Derive any richer screen state in the host app.
+
+## Device catalog and custom declarations
+
+Use `SUPPORTED_DEVICES` to show the catalog and its localized labels, images, credits, measurement types, and ready-to-use declarations. Use `SUPPORTED_ACCEPTED_DEVICES` when the app intentionally accepts every catalog declaration. A display entry itself is not an `acceptedDevices` value.
+
+For a supported peripheral that is not in the catalog, the Bluetooth module exposes `defineCustomDevice` and types for its name matcher, services, fields, frames, and commands. Keep declaration IDs unique and stable, and validate the protocol against the actual device before shipping it.
+
+## Permissions and background scans
+
+Bluetooth permissions and background modes are configured at native build time. Declare only the capabilities the app needs, rebuild after changing native configuration, and test on physical devices. Background scanning is subject to iOS and Android scheduling and radio behavior; it is not a guarantee of continuous execution. See [background work](./background-sync.mdx) for durable result delivery and platform constraints.
+
+---
+
+# Get started
+
+Canonical page: https://docs.ovok.com/native-sdk/getting-started
+
+Install @ovok/native and bring up a native Ovok application.
+
+This guide sets up the SDK in an Expo or React Native application. The examples use the sandbox API; keep environment URLs and client identifiers in your app’s configuration rather than in source control.
+
+## 1. Install the SDK
+
+```bash
+npm install @ovok/native @ovok/core
+```
+
+Install the peer packages for the native features you import. Use `npx expo install` for Expo-managed dependencies so Expo selects compatible versions. The root entry covers shared UI, authentication, and Bluetooth management; optional features such as Health data, PDF, and background services have dedicated subpath imports. See the [API map](./public-api.mdx).
+
+## 2. Build a native development client
+
+`@ovok/native` uses native modules and cannot run those integrations in stock Expo Go. Configure only the plugins and permissions needed by your app, then build the native projects:
+
+```bash
+npx expo prebuild
+npx expo run:ios
+npx expo run:android
+```
+
+Rebuild the development client after adding a native dependency or changing its config plugin. Review generated entitlements and Android permissions before shipping.
+
+## 3. Create the Ovok client
+
+```tsx
+import { OvokClient, OvokProvider } from '@ovok/core';
+import { ExpoClientStorage, initializeOvokNativeRuntime } from '@ovok/native';
+import type { PropsWithChildren } from 'react';
+
+initializeOvokNativeRuntime();
+
+const client = new OvokClient({
+  baseUrl: 'https://api.sandbox.ovok.com',
+  fhirUrlPath: '/fhir',
+  storage: new ExpoClientStorage(),
+});
+
+export function AppProviders({ children }: PropsWithChildren) {
+  return <OvokProvider client={client}>{children}</OvokProvider>;
+}
+```
+
+The client and provider come from `@ovok/core`; `ExpoClientStorage` is a native storage adapter. See the [`@ovok/core` guide](https://docs.ovok.com/web-sdk) for client options and backend APIs, and [App shell](./app-shell.mdx) for the full provider order.
+
+## 4. Add a screen
+
+For example, compose the sign-in form from the native package:
+
+```tsx
+import { SignIn } from '@ovok/native';
+
+export function LoginScreen() {
+  return (
+    <SignIn>
+      <SignIn.Header>
+        <SignIn.Header.Title />
+      </SignIn.Header>
+      <SignIn.EmailForm
+        loginType="Patient"
+        tenantCode={process.env.EXPO_PUBLIC_TENANT_CODE}
+        onSuccess={handleAuthenticated}
+        onError={handleSignInError}
+      >
+        <SignIn.EmailForm.Inputs />
+        <SignIn.EmailForm.SigninButton />
+      </SignIn.EmailForm>
+    </SignIn>
+  );
+}
+```
+
+The host app owns the success navigation and error presentation. Review [authentication](./authentication.mdx) before enabling registration or social sign-in.
+
+## 5. Test on a device
+
+Use a physical iOS or Android device for Bluetooth and health-platform flows. Test permission denial, app restart, sign-out, and loss of connectivity as well as the happy path. Platform permissions and background scheduling are controlled by the operating system; a successful build alone does not confirm those flows.
+
+---
+
+# Health data import
+
+Canonical page: https://docs.ovok.com/native-sdk/health-data
+
+Request permission and import selected Apple HealthKit or Android Health Connect records.
+
+The `@ovok/native/data-sync` subpath provides authorization components and import components for Apple HealthKit and Android Health Connect. Import is opt-in: the app chooses which data types to read, explains the permission request, and handles authorization state.
+
+Health import uses the active `OvokClient` and patient profile from `@ovok/core`. It does not choose a patient, persist credentials for the app, or replace project access rules.
+
+## Map source records
+
+`dataToSync` maps an Ovok measurement key to one or more platform identifiers and an Observation code. Set the terminology system explicitly when the code belongs to one; do not infer a code system from the shape of the code.
+
+```ts
+import { HKQuantityTypeIdentifier } from '@kingstinct/react-native-healthkit';
+
+const dataToSync = {
+  bodyWeight: {
+    typeIdentifiers: [
+      {
+        typeIdentifier: HKQuantityTypeIdentifier.bodyMass,
+        code: '29463-7',
+        system: 'http://loinc.org',
+      },
+    ],
+    minDate: new Date('2026-01-01T00:00:00.000Z'),
+  },
+};
+```
+
+Use HealthKit identifiers on iOS and Health Connect record types on Android. The app remains responsible for declaring and requesting the matching read permissions.
+
+## Compose authorization and sync
+
+```tsx
+import { DataSync } from '@ovok/native/data-sync';
+
+export function HealthImport() {
+  return (
+    <DataSync.AppleHealthAuthorizationProvider
+      readIdentifiers={iosReadIdentifiers}
+      onAuthorizationStatusChange={setAuthorization}
+      fallback={<LoadingState />}
+    >
+      <DataSync.AppleHealthSync
+        dataToSync={iosDataToSync}
+        chunkSize={500}
+        onProgress={setProgress}
+        onError={setError}
+      />
+    </DataSync.AppleHealthAuthorizationProvider>
+  );
+}
+```
+
+Use the Android authorization and sync components for Health Connect. Each platform requires its own identifier types and native permission declarations; do not reuse the iOS mapping on Android without adapting it.
+
+## Import behavior to plan for
+
+- `minDate` sets the initial read boundary. Later imports use server watermarks to avoid rereading the same history unnecessarily.
+- Daily totals and summaries can omit the current day while its total is still changing.
+- Session records such as sleep and workouts are represented as separate observations.
+- Platform source details are retained when available; unsupported record shapes may require an explicit application mapping.
+- A permission result is a UI state, not proof that records exist on the device.
+
+Health records are sensitive. Request only the data the feature needs, explain the purpose, and provide a clear way to stop importing. See [FHIR basics](https://docs.ovok.com/fhir-basics) for how Ovok represents observations.
+
+---
+
+# API map
+
+Canonical page: https://docs.ovok.com/native-sdk/public-api
+
+Find the public package entries for @ovok/native.
+
+Import from `@ovok/native` or a public `@ovok/native/<module>` subpath. Do not import from the repository’s `src/` tree or generated build output.
+
+## Root entry
+
+The root entry includes the shared application components and Bluetooth management surface.
+
+| Area | Examples |
+| --- | --- |
+| Authentication | `SignIn`, `Register`, `ResetPassword`, `ProfileForm`, session helpers |
+| Bluetooth | `BTProvider`, `BTManager`, device hooks, device types, and protocol helpers |
+| Patient and clinical UI | Patient, measurement, observation detail, and questionnaire components |
+| Shared UI | Theme, tiles, tabs, content, journal, diary, and language switching |
+| Runtime support | `initializeOvokNativeRuntime`, native storage, crypto, and socket setup helpers |
+
+## Optional subpaths
+
+| Import path | Primary surface |
+| --- | --- |
+| `@ovok/native/background-sync` | Android services, scheduling, persistence, and notifications |
+| `@ovok/native/breathing-exercise` | Breathing exercise UI and hooks |
+| `@ovok/native/bt-device` | Device catalog, lists, images, and manuals |
+| `@ovok/native/bt-device-instructions` | Device instruction and manual viewer |
+| `@ovok/native/data-sync` | Apple HealthKit and Android Health Connect import |
+| `@ovok/native/image` | Optimized remote image helpers |
+| `@ovok/native/pdf` | Native PDF viewer |
+| `@ovok/native/picker-sheet` | Bottom-sheet and wheel picker |
+| `@ovok/native/socket` | Socket connection provider and hooks |
+| `@ovok/native/ui` | Composable health-flow UI, charts, and slots |
+
+The root barrel intentionally does not export every optional integration. Use a feature’s public subpath and install its peer packages, especially for native modules.
+
+## Related API references
+
+- [`@ovok/core` SDK guide](https://docs.ovok.com/web-sdk) for the client and backend APIs.
+- [FHIR R4 resources](https://docs.ovok.com/api/fhir/r4) for resource operations.
+- [FHIR basics](https://docs.ovok.com/fhir-basics) for resources, references, and coded values.
+- [Authentication](https://docs.ovok.com/authentication) and [access policies](https://docs.ovok.com/access-policies) for server-side identity and authorization.
+
+---
+
+# Troubleshooting
+
+Canonical page: https://docs.ovok.com/native-sdk/troubleshooting
+
+Diagnose common native SDK setup, permission, and delivery problems.
+
+## Native module is missing
+
+The Bluetooth and health integrations need a native development build. Install the peer package, configure its Expo plugin, run a native build, and install that build on the device. A JavaScript reload does not add a newly configured native module to an existing binary.
+
+## A component renders without client data
+
+Confirm that it is below `OvokProvider`, that the app has an active login and selected patient where required, and that the expected project settings are enabled. A UI component does not grant backend access; inspect the server’s access-policy response.
+
+## Bluetooth discovery is empty
+
+Check the device’s advertised name and service UUID, Bluetooth permission, powered-on state, and `acceptedDevices` declaration. On iOS, the model name can arrive through local-name advertisement data before a name is available. Test discovery on a physical device.
+
+## Health import returns no records
+
+Confirm that the app requested permission for the exact platform identifiers in `dataToSync`, that the user granted access, and that matching records exist in the source platform. HealthKit identifiers and Health Connect record types are different and cannot be interchanged.
+
+## Background results arrive late or more than once
+
+The operating system controls execution timing. Use durable queue storage and deduplicate writes by the result’s stable `id`. Restore the client and patient identity in headless work; the SDK does not serialize an authenticated client for background use.
+
+## Sign-in or API calls are rejected
+
+Check the selected API environment, tenant code, active session, and project configuration. Read [authentication](https://docs.ovok.com/authentication), [access policies](https://docs.ovok.com/access-policies), and [settings and features](https://docs.ovok.com/settings-and-features). Keep the app’s error boundary and request diagnostics free of patient identifiers and credentials.
+
+---
+
+# UI and data modules
+
+Canonical page: https://docs.ovok.com/native-sdk/ui-and-data
+
+Choose native SDK modules for healthcare screens and workflows.
+
+The package combines reusable UI with typed native integrations. Use a root import for common screens and a subpath for optional features so an app loads only the integrations it needs.
+
+| Module | Typical use |
+| --- | --- |
+| Authentication | Sign-in, registration, password reset, profile, and session UI |
+| Bluetooth | Device discovery, pairing, measurement callbacks, and device controls |
+| Patient and measurement | Patient cards, measurement lists, and observation details |
+| Questionnaire response form | Render and submit questionnaire responses |
+| Theme and tile | Consistent tokens, theme-aware components, and workflow cards |
+| Content and journal | Content, diary, and journal experiences |
+| Data sync | HealthKit and Health Connect authorization and import |
+| Background sync | Durable Bluetooth delivery and scheduled Android work |
+| UI integrations | Composable flows such as manual entry and health import cards |
+| PDF and image | Native PDF viewing and optimized remote images |
+| Socket | Realtime connection components and hooks |
+
+Many screens use the client, active patient, or theme from their provider context. Mount the app shell before rendering them and use the documented public subpaths listed in the [API map](./public-api.mdx).
+
+## Keep clinical behavior on the server
+
+The native components present and collect information; the Ovok APIs store FHIR resources and enforce project permissions. If an app shows Signals alerts, follows a clinical pathway, or grants access to patient data, use the backend contracts and your product’s intended purpose. Read [Signals](https://docs.ovok.com/signals), [access policies](https://docs.ovok.com/access-policies), and [settings and features](https://docs.ovok.com/settings-and-features) before implementing those flows.
 
 ---
 
@@ -17331,7 +17866,7 @@ The operation returns the `CodeSystem` resource that received the imported conce
 
 The returned `CodeSystem` is the updated resource; `concept` contains imported concepts and their properties/designations. Use the resource `url` or `id` to read it afterward.
 
-The `system`, `concept`, `property`, and `designation` inputs follow the implementation-specific import operation documented by Medplum. Ovok deployments can differ; check the deployment's API reference if the request is rejected.
+This is an implementation-specific Ovok compatibility operation, not a standard FHIR R4 operation. The `system`, `concept`, `property`, and `designation` inputs reflect the contract currently exposed by Ovok and may vary by deployment and release. Check the target environment's Ovok API reference for its advertised capabilities.
 
 ## GET: read the CodeSystem after import
 
@@ -17345,7 +17880,7 @@ curl --get 'https://api.sandbox.ovok.com/fhir/R4/CodeSystem' \
 
 This returns a FHIR searchset `Bundle`; its `entry[].resource` contains the matching CodeSystem. The `CodeSystem/$import` operation itself is POST-only because it changes server data.
 
-Reference: [Medplum CodeSystem `$import`](https://www.medplum.com/docs/api/fhir/operations/codesystem-import).
+Use the Ovok API reference and the target environment's CapabilityStatement to confirm that this operation is available.
 
 ---
 
@@ -20737,7 +21272,7 @@ Use this for a Patient that already exists in the project and was created withou
 | Requirement | Details |
 | --- | --- |
 | Access policy | `signals_config:update` and Patient `update` |
-| Request | No body; `:id` is the Ovok/Medplum Patient id |
+| Request | No body; `:id` is the Ovok Patient ID |
 | Success | `200`; returns `patientId`, `signalsPatientId`, and `enabled: true` |
 | Retry behavior | Idempotent. If the Patient is already enrolled, Ovok returns the same Signals id and completes any missing enrollment setup. |
 | Failure | `403` for missing permission; `404` when the Patient cannot be found in the caller's project; `503 signals_mint_failed` if provisioning does not complete. A failed operation leaves no partial enrollment, so retrying is safe. |
@@ -20798,7 +21333,7 @@ Lists the thresholds Signals currently holds for one enrolled Patient. This is a
 | Requirement or result | Details |
 | --- | --- |
 | Access policy | `signals_config:read` and Patient `read` |
-| Input | `:patientId` is the Ovok/Medplum Patient id. No query or body. |
+| Input | `:patientId` is the Ovok Patient ID. No query or body. |
 | Success | `200` with `patientId` and a `thresholds` array |
 | `409` | `signals_patient_not_enrolled` if the Patient has no Signals enrollment. |
 | `404` | Patient does not exist, belongs to another project, or is not readable by the caller. |
@@ -21031,7 +21566,7 @@ Lists individual alerts newest first. Ovok filters out results for Patients the 
 | --- | --- |
 | `status` | `ACTIVE` or `RESOLVED`. `ACTIVE` means the reading still breaches; `RESOLVED` means it recovered or the alert was acknowledged. |
 | `acknowledged` | `true` or `false`. Use `false` for items that still need acknowledgement; an alert may already be `RESOLVED` while remaining unacknowledged. |
-| `patientId` | Ovok/Medplum Patient id. Requires read access to that Patient. If the Patient is not enrolled, the route returns `409 signals_patient_not_enrolled`. |
+| `patientId` | Ovok Patient ID. Requires read access to that Patient. If the Patient is not enrolled, the route returns `409 signals_patient_not_enrolled`. |
 | `codes` | Comma-separated LOINC codes. |
 | `since` | Inclusive lower bound for `createdAt`, ISO 8601 date-time with an offset. |
 | `until` | Exclusive upper bound for `createdAt`, ISO 8601 date-time with an offset. |
@@ -21133,7 +21668,7 @@ Sets one absolute band directly in Signals for one Patient. It creates or replac
 | --- | --- |
 | Access policy | `signals_config:update` and Patient `update`; a change that makes alerts less likely also needs `signals_silence:update`. |
 | Caller profile | A person profile is required so Ovok can record the change. A `ClientApplication` or Bot cannot perform this write. |
-| `:patientId` | Ovok/Medplum Patient id. |
+| `:patientId` | Ovok Patient ID. |
 | `:code` | 1–64 letters, digits, `.`, `_`, or `-`; must start with a letter or digit. Examples include `8867-4`, `131328`, and `PI`. |
 | Body | `low` and `high` are finite numbers or `null`; at least one must be non-null, and when both are numbers `low` must be less than `high`. `reason` is required in the body and can be `null` unless the change loosens the band. |
 
@@ -21591,7 +22126,7 @@ Get device using Ovok’s Slim API.
 Returns one device with its zone, location and resident assignments and its current connection status. Use it to show or edit a single device.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `Device:read`.
-**Scope:** the device is read with your token, so Medplum's access policy limits which devices you can read.
+**Scope:** the device is read with your token, so Ovok AccessPolicy limits which devices you can read.
 
 ## Behaviour
 
@@ -21989,7 +22524,7 @@ Create night report PDF using Ovok’s Slim API.
 Creates a night report PDF for one resident and stores it. Optionally emails the PDF. Use it for the report download and email feature on the dashboard.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `search` and `read` on `Patient`, `Device` and `Observation`.
-**Scope:** the caller's project (from the token). The resident is read with your token, so Medplum's access policy limits which residents you can export.
+**Scope:** the caller's project (from the token). The resident is read with your token, so Ovok AccessPolicy limits which residents you can export.
 
 ## Behaviour
 
@@ -22032,7 +22567,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/export/pdf' \
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, or you lack `search` or `read` on Patient, Device or Observation. |
 | `422` | The body fails validation. |
-| `502` | Medplum answered the read of the observations, devices or the resident's device use periods with an error, or failed to store the PDF. |
+| `502` | A FHIR read failed while collecting observations, devices or the resident's device use periods, or the PDF could not be stored. |
 
 ---
 
@@ -22054,10 +22589,10 @@ Returns the health of the Slim API and the systems it depends on. Use it for upt
 
 ## Behaviour
 
-- `status` is `healthy` when both Medplum and Redis are up, `degraded` when one is down, and `unhealthy` when both are down. The route still answers `200` in every case, so read `status`, not the HTTP code.
-- `externalSystems.medplum` and `externalSystems.redis` hold each system's own status and, when available, its version, memory and connection figures. `responseTimeMs` is the time Medplum took to answer its health check.
+- `status` is `healthy` when the FHIR store and Redis are available, `degraded` when one is unavailable, and `unhealthy` when both are unavailable. The route still answers `200` in every case, so read `status`, not the HTTP code.
+- `externalSystems.fhirStore` and `externalSystems.redis` hold each system's status and, when available, its version, memory and connection figures. `responseTimeMs` is how long the FHIR-store health check took.
 - `cache` holds hit, miss and error counts of the application cache since the process started.
-- `ovok`, `system` and the Medplum `serverMetrics` come from the monitoring system, from the last 5 minutes. They are left out when monitoring is not configured or does not answer.
+- `ovok`, `system` and `serverMetrics` contain monitoring data from the last 5 minutes. They are left out when monitoring is not configured or does not answer.
 - `uptimeSeconds` is the time since this process started. `version` is `null` when the deployment does not set one.
 
 ## Example
@@ -22181,7 +22716,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/location' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | `organizationId` names no zone you can read, or Medplum refuses the location. |
+| `400` | `organizationId` names no zone you can read, or the FHIR backend refuses the location. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Location:create` or `Device:update`, you set `projectId` without being a super admin, or the zone is outside your project, its parent or its sub-projects. |
 | `409` | Another location in the zone already has the same floor, room and bed. The body names it in `existingLocationId`. |
@@ -22203,7 +22738,7 @@ Create location in a project (admin) using Ovok’s Slim API.
 
 Creates a location in a given project. The admin dashboard uses it during device assignment, when the right room does not exist yet.
 
-**Auth:** Bearer token. The caller must be a Medplum project admin. Super admins without the admin role, practitioners and System Owner callers are refused. The access-policy check (`Location:create`) is skipped for admins.
+**Auth:** Bearer token. The caller must be a project admin. Super admins without the admin role, practitioners and System Owner callers are refused. The access-policy check (`Location:create`) is skipped for admins.
 **Scope:** The project named by `projectId` in the body. The location is created with Ovok's admin client and stamped with that project.
 
 ## Behaviour
@@ -22236,9 +22771,9 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/location/admin' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the location. |
+| `400` | the FHIR backend refuses the location. |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a Medplum admin. |
+| `403` | You are not a project admin. |
 | `422` | The body fails validation. |
 
 ---
@@ -22257,7 +22792,7 @@ Delete location using Ovok’s Slim API.
 
 Deletes a location that has no devices attached.
 
-**Auth:** Bearer token. The caller must be a Medplum project admin or super admin. The access policy must grant `Location:delete` and `Device:update` (admins and super admins skip the access-policy check, so in practice only the admin role matters).
+**Auth:** Bearer token. The caller must be a project admin or super admin. The access policy must grant `Location:delete` and `Device:update` (admins and super admins skip the access-policy check, so in practice only the admin role matters).
 **Scope:** The location must belong to the caller's project (from the token).
 
 ## Behaviour
@@ -22283,7 +22818,7 @@ curl -X DELETE 'https://api.sandbox.ovok.com/v1/slim/location/3f1c2b7e-8d4a-4c1e
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the delete. |
+| `400` | the FHIR backend refuses the delete. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not an admin or super admin, you lack `Location:delete` or `Device:update`, or the location does not exist or is outside your project. |
 | `409` | Another write holds the location. Retry. |
@@ -22306,7 +22841,7 @@ Get location using Ovok’s Slim API.
 Returns one location (room or bed) by id, with its zone, devices and resident.
 
 **Auth:** Bearer token. The caller must be a practitioner, an admin, a super admin, or hold the "System Owner" access policy. The access policy must grant `Location:read` (admins and super admins skip this check).
-**Scope:** The location is read with the caller's own token, so you get any location your Medplum access lets you read. There is no extra project check on this route.
+**Scope:** The location is read with the caller's own token, so you get any location your Ovok AccessPolicy lets you read. There is no extra project check on this route.
 
 ## Behaviour
 
@@ -22343,7 +22878,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/location/3f1c2b7e-8d4a-4c1e-9b
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Location:read`, or Medplum refuses you the location. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Location:read`, or the request is not authorized to read the location. |
 | `404` | No location with this id exists. |
 | `422` | `id` is not a UUID. |
 
@@ -22469,7 +23004,7 @@ List locations in a project (admin) using Ovok’s Slim API.
 
 Lists the locations of a given project. The admin dashboard uses it to fill the location picker after you choose a project.
 
-**Auth:** Bearer token. The caller must be a Medplum project admin. Super admins without the admin role, practitioners and System Owner callers are refused. The access-policy check (`Location:search`, `Location:read`) is skipped for admins.
+**Auth:** Bearer token. The caller must be a project admin. Super admins without the admin role, practitioners and System Owner callers are refused. The access-policy check (`Location:search`, `Location:read`) is skipped for admins.
 **Scope:** The project named by the required `projectId` query parameter. The search runs with Ovok's admin client, not the caller's token.
 
 ## Behaviour
@@ -22496,7 +23031,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/location/admin/list?projectId=
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a Medplum admin. |
+| `403` | You are not a project admin. |
 | `422` | A query parameter fails validation. |
 
 ---
@@ -22565,7 +23100,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/location/3f1c2b7e-8d4a-4c1e-9b
 
 | Status | Meaning |
 | --- | --- |
-| `400` | A referenced zone, device or resident does not exist, or Medplum refuses the write. |
+| `400` | A referenced zone, device or resident does not exist, or the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Location:update` or `Device:update`, the location is outside your project, or a device at the location or a referenced zone, device or resident is outside your project scope. |
 | `404` | No location with this id exists. |
@@ -22615,7 +23150,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/medical/3f1c2b7e
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You lack `Patient:read`, `Device:read` or `Location:read`. |
 | `404` | The notification or note does not exist, or belongs to another project or another kind. |
-| `504` | The note search in Medplum timed out. |
+| `504` | The FHIR search for notification notes timed out. |
 
 ---
 
@@ -22659,7 +23194,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/raw-alerts/3f1c2
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You lack `Patient:read`. |
 | `404` | The alert is not in your project, or you cannot read its resident. |
-| `504` | The note search in Medplum timed out. |
+| `504` | The FHIR search for alert notes timed out. |
 
 ---
 
@@ -22754,7 +23289,7 @@ curl -X PATCH 'https://api.sandbox.ovok.com/v1/slim/notifications/3f1c2b7e-8d4a-
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, your session has no project, Medplum denies you reading the notification, or the notification is not in your project or carries no project. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, your session has no project, the FHIR backend denies access to the notification, or the notification is not in your project or carries no project. |
 | `404` | No notification with this id exists. |
 | `409` | The notification kept changing and all three write attempts lost the race. Re-read it and call again. |
 | `422` | `id` is not a UUID. |
@@ -22802,7 +23337,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/alarms/3f1c2b7e-
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You lack `CommunicationRequest:read` or `CommunicationRequest:search`. |
 | `404` | The notification or note does not exist, or belongs to another project or another kind. |
-| `504` | The note search in Medplum timed out. |
+| `504` | The FHIR search for notification notes timed out. |
 
 ---
 
@@ -22847,7 +23382,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/oob/3f1c2b7e-8d4
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You lack `CommunicationRequest:read` or `CommunicationRequest:search`. |
 | `404` | The notification or note does not exist, or belongs to another project or another kind. |
-| `504` | The note search in Medplum timed out. |
+| `504` | The FHIR search for notification notes timed out. |
 
 ---
 
@@ -23088,7 +23623,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/alarms?type=devi
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `CommunicationRequest:read`, `CommunicationRequest:search` or `Observation:read`, your session has no project, or you cannot access the project. |
 | `422` | A query parameter fails validation. |
-| `504` | A Medplum notification search timed out. |
+| `504` | A FHIR notification search timed out. |
 
 ---
 
@@ -23116,7 +23651,7 @@ Lists your project's medical notifications (heart rate, respiratory rate and oth
 - Use `episode.id` with `GET /v1/slim/notifications/medical/{episodeId}` to get the full value history.
 - `episode.firedBand` is the band the episode was judged under: the band Signals recorded when it fired, or else the band rebuilt from Signals' configuration history at the episode's trigger version. It is not the resident's current band, so editing a threshold does not change past rows. `min` and `max` are each nullable (a band can be one-sided). `firedBand` is `null` when the band cannot be established; that never fails the read.
 - Filters: `status` (`OPEN` or `CLOSED`, both when omitted), `since` (episodes opened at or after this ISO 8601 instant), `acknowledged` (`true`, `1` or `yes` for acknowledged only; any other value for unacknowledged only; both when omitted).
-- `patient` narrows the feed to one resident, by Medplum `Patient.id` (the `carehub.patientId` a row returns). It does not change the project scope. A resident who cannot be resolved, or who is in another project, answers 404 rather than an unfiltered page.
+- `patient` narrows the feed to one resident, by Ovok `Patient.id` (the `carehub.patientId` a row returns). It does not change the project scope. A resident who cannot be resolved, or who is in another project, answers 404 rather than an unfiltered page.
 - `codes` narrows the feed to these LOINC codes, comma separated, at most 32 (for example `8867-4,9279-1`). Perfusion index is `PI`. Signals applies the filter. Out-of-bed is never in this feed.
 - Paging: `limit` is 1 to 200 (default 50). Pass the previous page's `nextCursor` as `cursor`. Page until `nextCursor` is `null`, not until a short page arrives: rows whose resident cannot be resolved into your project are dropped after Signals counted them.
 - A resident with no Signals project stamp matches no project and does not appear.
@@ -23193,7 +23728,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/oob?status=activ
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `CommunicationRequest:read`, `CommunicationRequest:search` or `Observation:read`, your session has no project, or you cannot access the project. |
 | `422` | A query parameter fails validation. |
-| `504` | A Medplum notification search timed out. |
+| `504` | A FHIR notification search timed out. |
 
 ---
 
@@ -23218,7 +23753,7 @@ Lists the newest active device alarms and attention presses for your project. Us
 
 - Device alarms and attention presses are decided by the sending system. Ovok stores and forwards them.
 - Returns at most `count` rows (1 to 50, default 20), newest first by event time.
-- Always read from Medplum, limited to the `deviceAlarm` and `attention` types, so `warm` is `false` and `source` is `medplum`.
+- This route performs a fresh read on each request and filters to the `deviceAlarm` and `attention` types, so `warm` is always `false`.
 - `total` counts alarm rows only. It is an estimate, capped at the list result cap (1,000 by default).
 - Acknowledge a row with `PATCH /v1/slim/notifications/{id}/ack`; it then leaves this bell.
 - Out-of-bed is on `GET /v1/slim/notifications/recent/oob`, medical notifications on `GET /v1/slim/notifications/recent/medical`.
@@ -23241,7 +23776,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/recent/alarms?co
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `CommunicationRequest:read` or `CommunicationRequest:search`, your session has no project, or you cannot access the project. |
 | `422` | A query parameter fails validation. |
-| `504` | The Medplum search timed out. |
+| `504` | The FHIR search timed out. |
 
 ---
 
@@ -23314,9 +23849,9 @@ Lists the newest active notifications stored as CommunicationRequests for your p
 ## Behaviour
 
 - Returns at most `count` rows (1 to 50, default 20), newest first by event time.
-- Rows come from a Redis copy of the active notifications when that copy is enabled and loaded, and from a Medplum search otherwise. `warm` is `true` and `source` is `redis` for the first case; `warm` is `false` and `source` is `medplum` for the second. A cold read also starts loading the Redis copy in the background, so a later call can be warm.
-- The Medplum search returns `active` notifications updated within the last year.
-- `total` counts the active notifications the source knows about, capped at the list result cap (1,000 by default). From Medplum it is an estimate.
+- Warm responses use the notification projection. Cold responses read current notifications and start loading the projection in the background; `warm` indicates which path served the request.
+- The FHIR search returns `active` notifications updated within the last year.
+- `total` counts active notifications up to the configured result cap (1,000 by default). Counts from a cold read are estimates.
 - Rows whose notification type cannot be resolved are left out.
 - Medical notifications (heart rate, respiratory rate and other vitals) are decided by Signals and served by `GET /v1/slim/notifications/recent/medical`. To show one type only, use `GET /v1/slim/notifications/recent/oob` or `GET /v1/slim/notifications/recent/alarms`.
 
@@ -23338,7 +23873,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/recent?count=20'
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `CommunicationRequest:read` or `CommunicationRequest:search`, your session has no project, or you cannot access the project. |
 | `422` | A query parameter fails validation. |
-| `504` | The Medplum search on the fallback path timed out. |
+| `504` | The FHIR search on the fallback path timed out. |
 
 ---
 
@@ -23363,8 +23898,8 @@ Lists the newest active out-of-bed notifications for your project. Use it for an
 
 - Out-of-bed is evaluated and recorded by Ovok, as CommunicationRequests. Medical notifications are not here: read `GET /v1/slim/notifications/recent/medical` for those, so one event is never counted by both bells.
 - Returns at most `count` rows (1 to 50, default 20), newest first by event time.
-- Rows come from a Redis copy of the active out-of-bed notifications when that copy is enabled, loaded, and known to hold every out-of-bed row. Otherwise they come from a Medplum search limited to out-of-bed, so the bell never under-reports. `warm` and `source` (`redis` or `medplum`) say which happened.
-- `total` counts out-of-bed rows only, so a "9+" badge counts what the list shows. From Medplum it is an estimate, capped at the list result cap (1,000 by default).
+- A warm response uses the complete notification projection when available. Otherwise, Ovok performs a search limited to out-of-bed notifications so the list does not omit them; `warm` indicates which path served the request.
+- `total` counts out-of-bed notifications only, so a "9+" badge matches the list. Counts from a fallback read are estimates, capped at the configured result cap (1,000 by default).
 - An episode that has ended but has not been acknowledged stays active, and so stays in this bell, until someone acknowledges it with `PATCH /v1/slim/notifications/{id}/ack`.
 
 ## Example
@@ -23385,7 +23920,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/recent/oob?count
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `CommunicationRequest:read` or `CommunicationRequest:search`, your session has no project, or you cannot access the project. |
 | `422` | A query parameter fails validation. |
-| `504` | The Medplum search on the fallback path timed out. |
+| `504` | The FHIR search on the fallback path timed out. |
 
 ---
 
@@ -23484,10 +24019,10 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/organization' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | The parent organization does not exist, or Medplum refuses the write. |
+| `400` | The parent organization does not exist, or the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Organization:create`, you set `projectId` without being a super admin, or the parent organization is not in your project. |
-| `409` | Another write holds the parent organization, or Medplum reports a write conflict. Retry. |
+| `409` | Another write holds the parent organization, or the FHIR backend reports a write conflict. Retry. |
 | `422` | The body or `projectId` fails validation, `projectId` names no project, or another organization has the same name. |
 
 ---
@@ -23535,7 +24070,7 @@ curl -X DELETE 'https://api.sandbox.ovok.com/v1/slim/organization/3f1c2b7e-8d4a-
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the write. |
+| `400` | the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Organization:delete` or `Device:update`, or the organization does not exist or is outside your project. |
 | `409` | A resource in the zone changed while the request ran. Retry. |
@@ -23558,7 +24093,7 @@ Get organization using Ovok’s Slim API.
 Returns one organization (a zone in the Slim dashboard) by id. Use it to show or edit a zone.
 
 **Auth:** Bearer token. The caller must be a practitioner, an admin, a super admin, or hold the "System Owner" access policy. The access policy must grant `Organization:read` (admins and super admins skip this check).
-**Scope:** The organization is read with the caller's own token, so you get any organization your Medplum access lets you read. There is no extra project check on this route.
+**Scope:** The organization is read with the caller's own token, so you get any organization your Ovok AccessPolicy lets you read. There is no extra project check on this route.
 
 ## Behaviour
 
@@ -23589,7 +24124,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/organization/3f1c2b7e-8d4a-4c1
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Organization:read`, or Medplum refuses you the organization. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Organization:read`, or the request is not authorized to read the organization. |
 | `404` | No organization with this id exists. |
 | `422` | `id` is not a UUID. |
 
@@ -23642,10 +24177,10 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/organization/3f1c2b7e-8d4a-4c1
 
 | Status | Meaning |
 | --- | --- |
-| `400` | The parent organization does not exist, the new parent would create a cycle in the zone tree, or Medplum refuses the write. |
+| `400` | The parent organization does not exist, the new parent would create a cycle in the zone tree, or the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Organization:update`, the organization does not exist or is outside your project, or the parent organization is not in your project. |
-| `409` | Another write holds the organization or its parent, or Medplum reports a write conflict. Retry. |
+| `409` | Another write holds the organization or its parent, or the FHIR backend reports a write conflict. Retry. |
 | `422` | The body or `id` fails validation, or another organization has the same name. |
 
 ---
@@ -23765,7 +24300,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/patient' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the write. |
+| `400` | the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Patient:create` (or `Device:update` when `deviceId` is set), you set `projectId` without being a super admin, your session has no project, or a referenced device, location or zone does not exist or is outside your project, its parent or its sub-projects. |
 | `409` | The project is moving to another Signals tenant, another write holds the Resident ID or one of the devices, or a device was reassigned while the request ran. Retry. |
@@ -23815,7 +24350,7 @@ curl -X DELETE 'https://api.sandbox.ovok.com/v1/slim/patient/3f1c2b7e-8d4a-4c1e-
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the delete. |
+| `400` | the FHIR backend refuses the delete. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Patient:delete` or `Device:update`, or the patient is outside your project. |
 | `404` | No patient with this id exists. |
@@ -23839,7 +24374,7 @@ Get patient using Ovok’s Slim API.
 Returns one resident (patient) by id, with their names, resident state and current placement. The response is the shape `PUT /v1/slim/patient/{id}` accepts back.
 
 **Auth:** Bearer token. The caller must be a practitioner, an admin, a super admin, or hold the "System Owner" access policy. The access policy must grant `Patient:read` (admins and super admins skip this check).
-**Scope:** The resident is read with the caller's own token, so you get any patient your Medplum access lets you read. There is no extra project check on this route.
+**Scope:** The resident is read with the caller's own token, so you get any patient your Ovok AccessPolicy lets you read. There is no extra project check on this route.
 
 ## Behaviour
 
@@ -23865,7 +24400,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/patient/3f1c2b7e-8d4a-4c1e-9b2
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, or Medplum refuses you the patient. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, or the request is not authorized to read the Patient. |
 | `404` | No patient with this id exists. |
 | `422` | `id` is not a UUID. |
 
@@ -23935,7 +24470,7 @@ Returns a FHIR `Bundle` with the resident and every resource that references the
 ## Behaviour
 
 - Read-only.
-- The bundle is produced by Medplum and read with the caller's own token, so it contains only resources that token can read.
+- The FHIR backend produces the bundle using the caller's token, so it contains only resources that token can read.
 - The response is a raw FHIR `Bundle`, not a Slim DTO.
 
 ## Example
@@ -23954,7 +24489,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/patient/3f1c2b7e-8d4a-4c1e-9b2
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, your session has no project, Medplum refuses you the patient, or the patient is outside your project and its sub-projects. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, your session has no project, or the request is not authorized to read the Patient. |
 | `404` | No patient with this id exists. |
 | `422` | `id` is not a UUID. |
 
@@ -24076,7 +24611,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/patient/3f1c2b7e-8d4a-4c1e-9b2
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the write. |
+| `400` | the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Patient:update` (or `Device:update` when the device assignment changes), the patient is outside your project, or a referenced device, location or zone does not exist or is outside your project, its parent or its sub-projects. |
 | `404` | No patient with this id exists. |
@@ -24139,7 +24674,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/policy' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | The session carries no project or profile, or Medplum refused the write. |
+| `400` | The session carries no project or profile, or the FHIR backend refused the write. |
 | `401` | The bearer token is missing or invalid. |
 | `403` | The session is not a practitioner, admin or System Owner session, its access policy lacks a required interaction, the policy ranks above the caller, a member holds a role above the caller, or a membership to change is outside the caller's project. |
 | `409` | A membership change lost a write conflict, or the commit conflicted. |
@@ -24166,7 +24701,7 @@ Deletes an access policy (role) of your project and detaches it from everyone wh
 
 ## Behaviour
 
-- A policy is not deleted while a holder would be left with no role (no `access` entry, not a project admin): the request answers 409 until they are moved to another role, because Medplum reads a membership with no policy as full access. Other holders are detached.
+- A policy is not deleted while a holder would be left with no role (no `access` entry, not a project admin): the request answers 409 until they are moved to another role. A membership without a policy is treated as full access. Other holders are detached.
 - You cannot delete a policy you hold yourself.
 - You cannot delete a policy held by anyone whose role ranks above yours (a project admin ranks as System Owner), since that takes their role away.
 - Detaching the members and deleting the policy commit together. Past 49 membership changes they are written in two steps.
@@ -24311,7 +24846,7 @@ Replaces an access policy (role) of your project and sets exactly which practiti
 - You cannot add or remove a member whose current role ranks above yours. A member ranks as every policy their membership holds now (`accessPolicy` and any `access` entries), each ranked by its name. A project admin (`admin: true`) ranks as System Owner.
 - `members` is the complete list of holders, as references such as `Practitioner/<id>`:
   - a listed member's membership in your project now points to this policy, replacing the one it held;
-  - a current holder not listed loses the policy. Medplum reads a membership with no policy as full access, so if that would leave them with none (no `access` entries, not a project admin), the request answers 409: move them to another role first;
+  - a current holder not listed loses the policy. A membership without a policy is treated as full access, so if that would leave them with none (no `access` entries, not a project admin), the request answers 409: move them to another role first;
   - you cannot remove yourself.
 - The policy and the membership changes commit together. Past 49 membership changes they are written in two steps.
 - The updated policy is then copied by name into each direct child project, also when it was renamed. A failed copy does not fail the request.
@@ -24342,7 +24877,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/policy/3f1c2b7e-8d4a-4c1e-9b2f
 
 | Status | Meaning |
 | --- | --- |
-| `400` | `policy.id` differs from the path, you would remove yourself, the session carries no project or profile, or Medplum refused the write. |
+| `400` | `policy.id` differs from the path, you would remove yourself, the session carries no project or profile, or the FHIR backend refused the write. |
 | `401` | The bearer token is missing or invalid. |
 | `403` | The session is not a practitioner, admin or System Owner session, its access policy lacks `Practitioner:create`, the policy is not in the caller's project, the policy ranks above the caller before or after the change, or a member added or removed holds a role above the caller. |
 | `404` | No access policy has this id. |
@@ -24443,7 +24978,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/practitioner/3f1c2b7e-8d4a-4c1
 
 | Status | Meaning |
 | --- | --- |
-| `400` | The body `id` differs from the path, the profile cannot be read, or Medplum refuses the update. |
+| `400` | The body `id` differs from the path, the profile cannot be read, or the FHIR backend refuses the update. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Practitioner:read` (plus `Practitioner:update` for someone else's profile), or the practitioner's project is outside your project tree. |
 | `404` | No practitioner with this id exists, or it has no project (someone else's profile only). |
@@ -25234,7 +25769,7 @@ Get sleep statistics using Ovok’s Slim API.
 Returns a resident's sleep statistics for one night, grouped by device, with each metric compared against the average of the preceding nights. Use it for the sleep detail view.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `Observation:read` and `Observation:search`.
-**Scope:** the caller's project (from the token). Sleep data is read with your token, so Medplum's access policy limits what you see.
+**Scope:** the caller's project (from the token). Sleep data is read with your token, so Ovok AccessPolicy limits what you see.
 
 ## Behaviour
 
@@ -25268,7 +25803,7 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/sleep/statistics?patientId=3f1
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, or you lack `Observation:read` or `Observation:search`. |
 | `422` | A query parameter fails validation. |
-| `502` | Medplum returned an error for the sleep data query. |
+| `502` | the FHIR backend returned an error for the sleep data query. |
 
 ---
 
@@ -25856,7 +26391,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/threshold' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Your session has no project, or Medplum refused the write. |
+| `400` | Your session has no project, or the FHIR backend refused the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, or you lack `PlanDefinition:update`. |
 | `409` | Another save of this home's limits is running (a save the gateway timed out may still be undoing), the home is moving to another Signals tenant, or a resident's or the home's own limits were saved while this one ran. Nothing was changed; read the limits, then send the save again. |
@@ -25878,7 +26413,7 @@ Get realtime trends graphs using Ovok’s Slim API.
 
 [Authentication](/authentication) · [Access policies](/access-policies)
 
-Returns the same trend data as `GET /v1/slim/trends/graphs`, in the same shape, but read from the resident's readings in Signals instead of from Medplum Observations. Use it for the recent, live part of a chart.
+Returns the same trend data as `GET /v1/slim/trends/graphs`, in the same shape, but read from the resident's readings in Signals instead of from FHIR Observations. Use it for the recent, live part of a chart.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `Organization:read`, `Device:read`, `Patient:read` and `DocumentReference:read`.
 **Scope:** the resident must be in the caller's project or one of its sub-projects (not its parent). A resident outside that scope answers `404`, the same as one that does not exist.
@@ -25951,7 +26486,7 @@ Get trends graphs using Ovok’s Slim API.
 Returns a resident's heart rate and respiratory rate over a date range, grouped by graph type and device, with threshold and baseline values and summary statistics. Use it to draw the trend charts. For live readings from the last day, use `GET /v1/slim/trends/realtime`.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `Organization:read`, `Device:read`, `Patient:read` and `DocumentReference:read`.
-**Scope:** the caller's project (from the token). Observations are read with your token, so Medplum's access policy limits what you see.
+**Scope:** the caller's project (from the token). Observations are read with your token, so Ovok AccessPolicy limits what you see.
 
 ## Behaviour
 
@@ -25961,7 +26496,7 @@ Returns a resident's heart rate and respiratory rate over a date range, grouped 
 - A range of one day or less is an in-day chart: 30-second points across the 24 hours that start at 09:00 local time on `startDate`. `endDate` only decides which kind of chart you get. In-day points come from batch readings only.
 - Before a night's recording is picked, both charts drop the readings and sleep statistics that end outside the resident's use periods of their device, as `GET /v1/slim/sleep/statistics` does. So a previous resident's night that ended before the device was handed over, but reached Ovok after it and was stored under this resident, is not charted. A resident with no device use history keeps all of them.
 - Once a resident has any use period, this also drops the readings of a device with no period of theirs, and those from before a device's earliest period. A device assigned before use periods were recorded gets its first one on its next edit in Ovok, starting at the Device's last write before that edit, so its readings from before then are not charted. Each device whose readings in a request all drop is counted in the `sleep.device_use_device_dropped` metric and logged at most once a minute.
-- The use periods are read on every uncached call. When Medplum answers that read with an error, the route answers `502` rather than chart a night it cannot check; when the request itself fails, the route fails with Medplum's status, or `500`.
+- The use periods are read on every uncached call. If the FHIR store returns an error for that read, the route answers `502` rather than chart a night it cannot check. If the request fails before a response is received, the route returns the FHIR store's status or `500`.
 - When a night (the calendar day its recordings end on, in the project's time zone) has several sleep recordings left, both charts show only the readings of the one whose sleep statistics were written last (latest `meta.lastUpdated`): its heart and respiratory rate statistics, matched by the recording's exact period, and its batch readings, matched by their start (below). That is the rule `GET /v1/slim/sleep/statistics` uses. A night with no sleep statistics goes by its heart and respiratory rate statistics' write times. A night with one recording left, a night with batch readings only, and a night none of whose readings belongs to the chosen recording are charted with all the readings left. Readings with no end time cannot be put on a night, so neither rule applies to them: they are always charted.
 - Sleep statistics are read over the chart's range, which ends at 09:00 local time on its last day, so a recording that starts later that day is not weighed.
 - A batch block is matched by its start, because Sleepiz ends one up to about ten minutes before its recording: it belongs to the recording that starts at the same instant and ends at or after it, at most 15 minutes later, the earliest such end when two recordings share the start. A batch block that starts at any other time belongs to no recording, so on a night with several recordings it is dropped: a chosen recording whose only heart rate reading is a batch block that starts after the recording shows no heart rate for that night, while its respiratory rate still shows.
@@ -25992,7 +26527,7 @@ The response is grouped by graph type and then by device key. Each device entry 
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, or you lack `Organization:read`, `Device:read`, `Patient:read` or `DocumentReference:read`. |
 | `422` | A query parameter fails validation, or `startDate` is after `endDate`. |
-| `502` | Medplum answered the read of the resident's device use periods with an error. |
+| `502` | The FHIR store returned an error while reading the resident's device use periods. |
 
 ---
 
@@ -26227,7 +26762,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/user/terms-and-conditions-con
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refused the consent write. |
+| `400` | the FHIR backend refused the consent write. |
 | `401` | The bearer token is missing or invalid. |
 | `403` | The session is not a practitioner session, has no project, or its access policy lacks one of the `Consent` interactions. |
 | `409` | The consent write lost a conflict with a concurrent write. Retry. |
@@ -26278,7 +26813,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/user/consents' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refused the consent write. |
+| `400` | the FHIR backend refused the consent write. |
 | `401` | The bearer token is missing or invalid. |
 | `403` | The session is not a practitioner session, has no project, or its access policy lacks one of the `Consent` interactions. |
 | `409` | The consent write lost a conflict with a concurrent write. Retry. |
@@ -26999,17 +27534,613 @@ All three routes require a bearer token and the same Practitioner, project admin
 
 ---
 
-# Web SDK
+# Ovok TypeScript SDK
 
 Canonical page: https://docs.ovok.com/web-sdk
 
-Build web applications with the Ovok core SDK.
+Build web and server applications with the typed Ovok client and React hooks.
 
-Build web applications against Ovok with `@ovok/core`.
+# Build with `@ovok/core`
 
-The SDK provides a client for Ovok APIs, shared helpers for authentication and FHIR data, and measurement utilities for working with observations. It also supports an optional offline measurement queue for applications that need to handle interrupted connectivity.
+`@ovok/core` is the TypeScript SDK for applications built on Ovok. It combines the inherited FHIR client with typed helpers for authentication, measurements, questionnaires, project APIs, Slim, Signals, and other application workflows.
 
-Use it to connect your web application's workflows to Ovok while keeping measurement and observation handling consistent across the product.
+This SDK guide focuses on how to use the package. For backend concepts and configuration, use the [Ovok platform documentation](https://docs.ovok.com/).
+
+## Choose a starting point
+
+| If you need to… | Start here |
+| --- | --- |
+| Install the SDK and make a first request | [Get started](/web-sdk/core/getting-started) |
+| Configure the API host, FHIR version, and storage | [Configure the client](/web-sdk/core/client-configuration) |
+| Use the provider and React hooks | [React integration](/web-sdk/core/react) |
+| Save clinical measurements | [FHIR and observations](/web-sdk/core/fhir-and-observations) |
+| Queue measurement writes while offline | [Offline measurements](/web-sdk/core/offline-measurements) |
+| Use authentication and account flows | [Authentication](/web-sdk/core/authentication) |
+| Find a typed API by domain | [SDK surface](/web-sdk/core/api-surface) |
+
+## The SDK and the platform
+
+Your application uses the SDK to call Ovok. Ovok remains responsible for server-side authentication, project boundaries, access policies, feature gates, and FHIR behavior. A typed client method does not grant a caller permission to use its backend route.
+
+For platform fundamentals, continue with [FHIR basics](https://docs.ovok.com/fhir-basics), [authentication](https://docs.ovok.com/authentication), [access policies](https://docs.ovok.com/access-policies), and [settings and features](https://docs.ovok.com/settings-and-features).
+
+## SDK package
+
+```bash
+npm install @ovok/core
+```
+
+The public package entry exports `OvokClient`, the React provider and hooks, observation utilities, offline queue types, and domain-specific API types. See the [SDK surface](/web-sdk/core/api-surface) for the main entry points.
+
+---
+
+# SDK surface
+
+Canonical page: https://docs.ovok.com/web-sdk/core/api-surface
+
+Find the public entry points and API groups exported by @ovok/core.
+
+Import public APIs from `@ovok/core`. The main entry point exports the client, hooks, types, observation utilities, capability requirements, and error helpers.
+
+| Area | Examples |
+| --- | --- |
+| Client | `OvokClient`, `getCapabilityStatement()`, `getPublicApiEndpoints()` |
+| Authentication | login, registration, social login, MFA, password recovery, session management |
+| FHIR and observations | observation builders, measurement services, latest-observation helpers, transaction writes |
+| Questionnaires | populate, extract, and submit response workflows |
+| Offline | `OfflineMeasurementQueueOptions`, `OfflineMeasurementFlushResult`, `flushOfflineMeasurementQueue()` |
+| Platform | project settings and features, memberships, locales, localization |
+| Patient APIs | profile, dashboard, measurements, devices, notifications, care plans, scheduling |
+| Slim | patient, device, telemetry, notification, alarm, and history workflows |
+| Signals | enrollment, thresholds, alert episodes, raw alerts, notes, settings |
+| Application APIs | CMS, email templates, consent, documents, invitations, video calls, AI, and bots |
+| Conformance | `OVOK_CORE_REQUIREMENTS`, `OVOK_CORE_API_REQUIREMENTS` |
+| Errors | Ovok API errors, rate limits, sign-in-required, Signals errors |
+
+Types are the source of truth for parameters and return values. Use IDE autocomplete or the declarations shipped in `dist` when a method's complete signature matters. The backend route contract and prerequisites belong to the [Ovok docs](https://docs.ovok.com/).
+
+## Check compatibility
+
+The SDK exports FHIR capability and ordinary HTTP API requirements separately. A FHIR `CapabilityStatement` does not describe every non-FHIR endpoint. Compare the connected server's advertised capability with the SDK workflow you plan to use; roll out the backend release before depending on new routes.
+
+## Not included
+
+The package intentionally does not define a billing contract. Avoid assuming that a nearby console feature implies a corresponding SDK method.
+
+---
+
+# Application APIs
+
+Canonical page: https://docs.ovok.com/web-sdk/core/application-apis
+
+Use typed SDK APIs for content, documents, email templates, video calls, consent, AI, and invitations.
+
+Beyond FHIR, `OvokClient` exposes typed helpers for application workflows. The project must be configured for each backend capability, and authenticated calls are still subject to project access policy.
+
+| Domain | SDK surface | Ovok documentation |
+| --- | --- | --- |
+| CMS and published content | CMS document reads, legal pages, release notes, translations | [CMS](https://docs.ovok.com/cms) |
+| Email template catalog | `getEmailTemplates()`, `useEmailTemplates()` | [Email templates](https://docs.ovok.com/email-templates) |
+| Video calls | Appointment creation, access, and appointment listing | [Video calls](https://docs.ovok.com/video-calls) |
+| Consent and documents | Consent signatures and document upload/download helpers | [FHIR and primitives](https://docs.ovok.com/primitives) |
+| Invitations and sharing | Patient/practitioner invites and patient sharing | [Invitations](https://docs.ovok.com/invitations) |
+| AI and translation | AI chat, AI FHIR search, text translation | [Working with AI agents](https://docs.ovok.com/working-with-ai-agents) |
+| Bots | Execute a bot through the supported SDK method | [Ovok primitives](https://docs.ovok.com/primitives) |
+
+Read the linked backend guide before designing a flow. It explains prerequisites, feature flags, project settings, route behavior, and server-side authorization that the SDK types cannot express on their own.
+
+Billing is not part of the current `@ovok/core` contract. Do not build billing flows against guessed methods or routes.
+
+---
+
+# Authentication
+
+Canonical page: https://docs.ovok.com/web-sdk/core/authentication
+
+Use SDK sign-in flows while keeping identity, session, and authorization behavior server controlled.
+
+The SDK provides typed methods for password login, registration, password recovery, social login, multi-factor verification, and session management. The backend remains authoritative for identity, authentication policy, project membership, and access.
+
+For required project setup and end-user flows, follow [Ovok Authentication](https://docs.ovok.com/authentication). For what an authenticated user may do, read [Access policies](https://docs.ovok.com/access-policies); a client-side route guard is not a substitute for backend authorization.
+
+## Sign-in and multi-factor verification
+
+`login()` can return either an authenticated response or an MFA continuation. Handle the discriminant before treating the result as a completed session:
+
+```ts
+const result = await client.login(loginBody);
+
+if ('nextStep' in result && result.nextStep === 'mfa') {
+  const authenticated = await result.verify(oneTimeCode);
+  await client.setActiveLogin(authenticated);
+} else {
+  await client.setActiveLogin(result);
+}
+```
+
+Use the account's supported MFA method and show a clear retry path for an invalid or expired code. The server controls the allowed login methods and token lifetimes.
+
+## Registration is a multi-step flow
+
+`register()` may return a clinician-invite step when project configuration routes a registration through an invitation. `registerPractitioner()` is a separate practitioner self-registration method. Inspect the result before setting the active login; do not assume every registration response contains tokens.
+
+Registration availability depends on project settings and the default practitioner access policy. Read [project settings](https://docs.ovok.com/settings-and-features) and the [practitioner registration guide](https://docs.ovok.com/authentication/practitioner-registration) before enabling the flow.
+
+When the backend intentionally uses a uniform “registration failed” result for an existing account, keep the UI message neutral. Do not reveal whether an email address has an account.
+
+## Session lifecycle
+
+```ts
+const sessions = await client.getSessions();
+await client.revokeSessions('other');
+await client.logout();
+```
+
+`logout()` revokes the current server session and clears the local login even if the server cannot be reached. Token lifetimes are configured by the backend's ClientApplication. Pass the `onUnauthenticated` callback when the app needs to respond to an expired or unrecoverable session.
+
+## Password reset and external providers
+
+The SDK includes methods for starting and completing password recovery, changing a password, and signing in with Google or Apple. Provider configuration and project requirements live in [Ovok Authentication](https://docs.ovok.com/authentication); keep provider secrets on a trusted server and only expose the client identifier intended for the app.
+
+## Errors and throttling
+
+Authentication requests can be rate limited. Use `isRateLimitError(error)` and `retryAfterMs` to show a wait message. Use `readOvokError(error)` for stable status, code, and field errors; avoid branching on backend prose.
+
+---
+
+# Configure the client
+
+Canonical page: https://docs.ovok.com/web-sdk/core/client-configuration
+
+Configure API origin, FHIR path, storage, and optional SDK capabilities.
+
+`OvokClient` provides the FHIR client surface used by Ovok applications, with additional options for Ovok workflows. Keep the environment and storage choices explicit so every part of the app uses the same authenticated client.
+
+## API origin and FHIR path
+
+```ts
+import { OvokClient } from '@ovok/core';
+
+const client = new OvokClient({
+  baseUrl: 'https://api.sandbox.ovok.com',
+  fhirUrlPath: '/fhir/R4/',
+});
+```
+
+`baseUrl` is the API origin. `fhirUrlPath` is the FHIR path used by the client. `apiUrl` is not an `OvokClient` option. Keep the trailing slash in the FHIR path as shown.
+
+Ovok's FHIR resources, search behavior, and operation availability are backend contracts. Start with [FHIR basics](https://docs.ovok.com/fhir-basics) and the [FHIR R4 reference](https://docs.ovok.com/api/fhir/r4).
+
+## Storage and login state
+
+Pass a compatible `storage` adapter when the application needs persistent client state. The same durable adapter is required for the optional offline measurement queue. Choose storage to match your app's security and lifecycle requirements; do not treat browser storage as a replacement for server-side access control.
+
+```ts
+const client = new OvokClient({
+  baseUrl: 'https://api.sandbox.ovok.com',
+  fhirUrlPath: '/fhir/R4/',
+  storage,
+});
+```
+
+`storage` above is the adapter your application provides. See [offline measurements](./offline-measurements.mdx) before enabling queued writes.
+
+## Optional client options
+
+| Option | Purpose |
+| --- | --- |
+| `socialLoginClientId` | Client identifier used by the SDK's social login methods. |
+| `offlineQueue` | Opt in to durable measurement queuing and configure retry behavior. |
+| `storage` | Client storage adapter; required when the offline queue is enabled. |
+
+Use [authentication](./authentication.mdx) for sign-in methods, [project settings and features](https://docs.ovok.com/settings-and-features) for server-side project configuration, and [access policies](https://docs.ovok.com/access-policies) for what authenticated users may read or write.
+
+## Discover the selected environment
+
+```ts
+const statement = await client.getCapabilityStatement('R4');
+const endpoints = await client.getPublicApiEndpoints('R4');
+```
+
+Use these calls during development or diagnostics to inspect what the connected server advertises. They do not replace backend authorization checks, and they do not guarantee that a feature is enabled for a particular project.
+
+---
+
+# Errors and retries
+
+Canonical page: https://docs.ovok.com/web-sdk/core/errors-and-retries
+
+Handle typed Ovok errors, throttling, and transient failures without parsing message text.
+
+The SDK maps several backend responses into typed errors. Use the exported type guards and structured fields so UI behavior does not depend on wording that can change.
+
+| Error helper | Use |
+| --- | --- |
+| `readOvokError(error)` | Read Ovok status, stable code, message, and field errors from an API error. |
+| `isRateLimitError(error)` | Detect throttling and read `retryAfterMs`. |
+| `isSignInRequiredError(error)` | Detect an operation the SDK rejected before making a request because the user is signed out. |
+| `isSignalsError(error)` | Read a structured error from a Signals integration call. |
+| `isRegistrationFailed(error)` | Show the neutral registration failure state defined by the backend contract. |
+
+## Retry only transient outcomes
+
+Before retrying, classify the failure:
+
+1. **Authentication or authorization:** restore a valid session or fix project membership/AccessPolicy. Do not retry automatically.
+2. **Validation:** show the relevant field errors and let the user correct the input.
+3. **Rate limit:** wait for `retryAfterMs`, then offer a deliberate retry.
+4. **Temporary network or service failure:** use a bounded retry with backoff where the workflow is safe to repeat.
+
+Measurement writes use conditional creates to make retries idempotent. The offline queue already tracks retries. Avoid layering a second unbounded retry loop over either mechanism.
+
+For FHIR status codes and operation behavior, consult the relevant page in the [Ovok FHIR API reference](https://docs.ovok.com/api/fhir/r4) and the related backend guide. For authorization failures, start with [Access policies](https://docs.ovok.com/access-policies).
+
+---
+
+# FHIR and observations
+
+Canonical page: https://docs.ovok.com/web-sdk/core/fhir-and-observations
+
+Use the inherited FHIR client and typed measurement helpers to work with clinical observations.
+
+Ovok stores clinical data as FHIR resources. `OvokClient` provides FHIR resource operations alongside Ovok-specific helpers for common workflows.
+
+Start with [FHIR basics](https://docs.ovok.com/fhir-basics) for resources, references, identifiers, and coded values. Use the [FHIR R4 reference](https://docs.ovok.com/api/fhir/r4) for resource operations and the [FHIR elements reference](https://docs.ovok.com/fhir-elements) for element definitions.
+
+## Save a measurement
+
+The measurement API converts a typed measurement into FHIR `Observation` resources and saves them through a transaction:
+
+```ts
+import { MeasurementTypeKey } from '@ovok/core';
+
+const result = await client.saveMeasurement({
+  patientId: 'patient-id',
+  measurement: {
+    measurementTypeKey: MeasurementTypeKey.temperature,
+    bodyTemp: 36.5,
+  },
+});
+
+if (result.status === 'saved') {
+  // The backend accepted the transaction bundle.
+}
+```
+
+`saveObservations(observations)` is available when the app already has FHIR Observation resources. The write uses conditional creates with stable identifiers, so repeating an equivalent request does not create a duplicate. When an offline queue is enabled, the return value can be `queued`; see [offline measurements](./offline-measurements.mdx).
+
+The SDK exports measurement types and services for blood pressure, blood glucose, pulse oximetry, temperature, weight, ECG, sleep, respiratory rate, step count, and other supported measurements. Use the exported TypeScript types rather than constructing vendor-specific payloads yourself.
+
+## Read observations
+
+The client exposes `getLatestObservationsByCodes()` for a resource-oriented read and patient helpers such as `getPatientLatestObservations()` for the patient API. These methods return FHIR resources from the backend; the SDK does not reinterpret clinical values or decide whether a result is clinically significant.
+
+## Keep device ingestion separate
+
+This SDK is not the transport for sensor-to-platform ingestion. Device readings enter Ovok through the configured ingestion path, including the [OVOK IoT service](https://docs.ovok.com/data-ingestion/ovok-iot-service) when that path applies. The SDK is for the application-facing APIs.
+
+For alerts and thresholds, see [Signals](./signals.mdx). For end-to-end sample workflows, browse the [Ovok guides](https://docs.ovok.com/guides).
+
+---
+
+# Get started
+
+Canonical page: https://docs.ovok.com/web-sdk/core/getting-started
+
+Install @ovok/core, configure an Ovok client, and check the backend capabilities.
+
+This walkthrough creates an `OvokClient` and reads Ovok's FHIR capability statement. It confirms that the client can reach the selected API environment before you build an application flow.
+
+## 1. Install
+
+```bash
+npm install @ovok/core
+```
+
+The SDK provides a typed FHIR client and React hooks for building Ovok applications. If your app uses the React hooks, install React as well; see [React integration](./react.mdx).
+
+## 2. Create a client
+
+```ts
+import { OvokClient } from '@ovok/core';
+
+export const ovok = new OvokClient({
+  baseUrl: 'https://api.sandbox.ovok.com',
+  fhirUrlPath: '/fhir/R4/',
+});
+```
+
+`baseUrl` is the API origin. `fhirUrlPath` selects the FHIR endpoint path. The client accepts standard FHIR client options, plus Ovok-specific options such as `socialLoginClientId` and `offlineQueue`; see [client configuration](./client-configuration.mdx).
+
+## 3. Confirm the backend contract
+
+```ts
+const capabilityStatement = await ovok.getCapabilityStatement();
+const publicEndpoints = await ovok.getPublicApiEndpoints();
+```
+
+The capability statement describes the FHIR operations exposed by the server. `getPublicApiEndpoints()` extracts Ovok's published non-FHIR endpoints from that statement. Both methods default to FHIR R4 and accept `R4` or `R5`.
+
+Read [FHIR resources and operations](https://docs.ovok.com/api/fhir/r4) for the backend API reference. A method may require a backend release that is newer than the SDK package; capability discovery helps you confirm what the selected environment publishes.
+
+## 4. Continue with an application flow
+
+Choose a flow based on the product you are building:
+
+- [Add React hooks](./react.mdx) for client-rendered UI.
+- [Save observations](./fhir-and-observations.mdx) for health measurements.
+- [Add sign-in](./authentication.mdx) and read the [authentication guide](https://docs.ovok.com/authentication).
+- [Build against Slim APIs](./slim-apis.mdx) for typed operational views.
+
+The sandbox is for development. Use the production API only after you have configured the production project and verified the matching backend contracts.
+
+---
+
+# Offline measurements
+
+Canonical page: https://docs.ovok.com/web-sdk/core/offline-measurements
+
+Opt in to a durable queue for measurement writes and flush it when connectivity returns.
+
+The measurement queue is opt-in. When enabled, `saveMeasurement()` and `saveObservations()` persist their transaction entries through the configured client storage adapter and try to send them. If a write is still pending, the method returns a queue id so the host app can report that state.
+
+## Enable the queue
+
+```ts
+const client = new OvokClient({
+  baseUrl: 'https://api.sandbox.ovok.com',
+  fhirUrlPath: '/fhir/R4/',
+  storage, // A durable client storage adapter.
+  offlineQueue: {
+    enabled: true,
+  },
+});
+```
+
+The queue requires durable storage. Without it, enabling the queue fails instead of silently storing clinical data in memory.
+
+## Handle the save result
+
+```ts
+const result = await client.saveMeasurement(measurementInput);
+
+if (result.status === 'saved') {
+  showSaved();
+} else {
+  showWaitingToSync(result.queueId);
+}
+```
+
+When the device reconnects or the app resumes, flush pending entries:
+
+```ts
+const flush = await client.flushOfflineMeasurementQueue();
+// flush.saved, flush.queued, flush.exhausted, flush.attempted
+```
+
+The host app owns connectivity and resume listeners. The SDK does not start background work by itself.
+
+## Retry behavior
+
+The queue uses stable identifiers and conditional Observation creates so a retry after a timeout or process restart does not create a second copy of the same reading. Retry counts and backoff can be configured with `maxRetries`, `retryBackoffMs`, and `maxRetryBackoffMs`. Keep retries bounded and surface entries that have exhausted their attempts for support or reconciliation.
+
+Use `flushOfflineMeasurementQueue({ includeExhausted: true, resetExhausted: true })` only when the app has an explicit recovery action. A routine reconnect should use the default flush options.
+
+Queued records contain health data. Select storage, backup, device sharing, and deletion behavior for the app's privacy requirements. Review the project's security requirements alongside [FHIR basics](https://docs.ovok.com/fhir-basics) and [authentication](https://docs.ovok.com/authentication).
+
+---
+
+# Projects and platform APIs
+
+Canonical page: https://docs.ovok.com/web-sdk/core/platform-apis
+
+Use typed SDK methods for projects, project members, settings, features, and localization.
+
+The SDK exposes typed helpers for project setup and administration. The server enforces project membership and admin permissions on every request. A hidden button or client-side check does not secure an operation.
+
+## Projects and memberships
+
+The client includes methods to list and bootstrap projects, read the current tenant code, list project members, invite members, update member admin status, and remove a member. These are authenticated project operations; link each UI action to the correct project context and handle authorization errors from the server.
+
+## Features and settings are different
+
+Use `getProjectFeatures()` and `updateProjectFeatures()` for project capabilities. Updating features replaces the full list, so read the current list, apply the intended change, then submit the complete list.
+
+Use `getProjectSettings()` and the setting update methods for named project rules. Boolean settings and text values use different methods; text values can be cleared with `null`.
+
+```ts
+import { OVOK_PROJECT_FEATURE_VALUES } from '@ovok/core';
+
+const { features } = await client.getProjectFeatures();
+const enabled = new Set(features);
+const nextFeatures = OVOK_PROJECT_FEATURE_VALUES.filter((feature) =>
+  enabled.has(feature),
+);
+if (!enabled.has('bots')) nextFeatures.push('bots');
+await client.updateProjectFeatures(nextFeatures);
+
+await client.updateProjectSetting('PATIENT_LOGIN_ENABLED', true);
+await client.updateProjectTextSetting(
+  'PATIENT_APP_URL',
+  'https://your-allowlisted-app.example',
+);
+```
+
+Replace the example app URL with an origin allowed for the project. An arbitrary URL may be rejected by the backend.
+
+Do not confuse a setting with an AccessPolicy: settings control whether a flow is available, while an AccessPolicy defines what an authenticated principal can access. See [Settings and features](https://docs.ovok.com/settings-and-features) and [Access policies](https://docs.ovok.com/access-policies).
+
+## Localization
+
+The client provides locale discovery and update methods, localization reads and writes, and I18next document methods. These APIs manage project content; they do not translate content automatically unless a separate translation workflow is invoked.
+
+## Backend compatibility
+
+Some methods require a specific Ovok backend release. Deploy the matching backend before exposing a new SDK workflow. Use [capability discovery](./getting-started.mdx#3-confirm-the-backend-contract) and the [FHIR API reference](https://docs.ovok.com/api/fhir/r4) to check the connected environment.
+
+---
+
+# Questionnaire workflows
+
+Canonical page: https://docs.ovok.com/web-sdk/core/questionnaires
+
+Populate a questionnaire and submit responses with extracted observations.
+
+The SDK wraps Ovok's Questionnaire operations and helps keep a response and its extracted clinical observations in one workflow.
+
+## Populate a response
+
+```ts
+const response = await client.populateQuestionnaire(questionnaireId);
+```
+
+The operation asks the backend to prefill a response for the authenticated patient. The patient, project, and access policy determine which data can be used. See [Populate a Questionnaire](https://docs.ovok.com/primitives/populate-questionnaire) for request and response details.
+
+## Submit the response and observations
+
+```ts
+const result = await client.submitQuestionnaireResponse(
+  questionnaireResponse,
+  observations,
+);
+```
+
+Use this helper when the app has a QuestionnaireResponse plus Observation resources represented by its answers. The SDK submits the related writes as one transaction so the response and extracted observations do not drift apart after a partial save.
+
+## Extract from a saved response
+
+```ts
+const observations = await client.extractQuestionnaireObservations(responseId);
+```
+
+Extraction returns the Observation resources derived by the backend from the saved response. See [Extract a QuestionnaireResponse](https://docs.ovok.com/primitives/extract-observations) for the operation's behavior and returned FHIR resources.
+
+Use the [FHIR reference](https://docs.ovok.com/api/fhir/r4) for resource shapes and [FHIR elements](https://docs.ovok.com/fhir-elements) for the fields used by your questionnaire.
+
+---
+
+# React integration
+
+Canonical page: https://docs.ovok.com/web-sdk/core/react
+
+Provide one OvokClient to a React tree and use typed hooks in client components.
+
+The package exports `OvokProvider` and hooks from its public entry point. Create one client for the app's environment and provide it to the component tree that uses Ovok hooks.
+
+```tsx
+'use client';
+
+import { OvokClient, OvokProvider } from '@ovok/core';
+import { useState, type PropsWithChildren } from 'react';
+
+export function AppProviders({ children }: PropsWithChildren) {
+  const [client] = useState(
+    () =>
+      new OvokClient({
+        baseUrl: 'https://api.sandbox.ovok.com',
+        fhirUrlPath: '/fhir/R4/',
+      }),
+  );
+
+  return <OvokProvider client={client}>{children}</OvokProvider>;
+}
+```
+
+Hooks can then access the same instance:
+
+```tsx
+'use client';
+
+import { useSlimPatients } from '@ovok/core';
+
+export function PatientList() {
+  const { data, loading, error, reload } = useSlimPatients({
+    residentState: 'active',
+  });
+
+  if (loading) return <p>Loading patients…</p>;
+  if (error) return <button onClick={reload}>Try again</button>;
+
+  return <p>{data?.resources.length ?? 0} patients</p>;
+}
+```
+
+`useClient()` returns the `OvokClient` supplied to the provider. Request hooks expose `data`, `loading`, `error`, and `reload`; mutation hooks expose `data`, `loading`, `error`, `mutate`, and `reset`. Use the client directly when a hook does not match the interaction.
+
+Create an authenticated client in the right lifecycle scope. In a server-rendered application, never share one user session through a module-global client across requests. Keep per-user server clients request-scoped; use a provider instance for the browser app.
+
+## Server and client components
+
+`OvokClient` itself does not depend on React. The provider and hooks do, so use them from a client component in frameworks that separate server and client component graphs. Keep credentials and server-only configuration out of browser code.
+
+For platform authorization, role assignment, or project scoping, use the backend's [access policy documentation](https://docs.ovok.com/access-policies); the provider only supplies a client and does not grant access.
+
+## Common hooks
+
+| Need | Hook examples |
+| --- | --- |
+| Access the client | `useClient` |
+| Read project configuration | `useProjectSettings`, `useProjectFeatures` |
+| Load Slim data | `useSlimPatients`, `useSlimDevices`, `useSlimNotifications` |
+| Save measurements | `useSaveMeasurement` |
+| Work with patient FHIR data | `usePatientDashboard`, `usePatientMeasurementHistory`, `usePatientQuestionnaires` |
+| Read Signals data | `useSignalsAlerts`, `useSignalsThresholds` |
+| Read CMS and email configuration | `useCmsDocuments`, `useEmailTemplates` |
+
+See the [SDK surface](./api-surface.mdx) for the module map and [Ovok's guides](https://docs.ovok.com/guides) for complete product workflows.
+
+---
+
+# Signals integration
+
+Canonical page: https://docs.ovok.com/web-sdk/core/signals
+
+Use the SDK's Signals methods for enrollment, thresholds, alerts, and tenant settings.
+
+The SDK provides typed methods and hooks for patient enrollment, thresholds, alert episodes, raw alerts, alert notes, and Signals settings. Ovok and Signals own the server-side evaluation workflow; the SDK presents the supported application API.
+
+```ts
+const enabled = await client.enableSignalsForPatient(patientId);
+const thresholds = await client.getSignalsThresholds(patientId);
+const alerts = await client.listSignalsAlerts({ status: 'OPEN', limit: 25 });
+
+if (alerts.items[0]) {
+  await client.acknowledgeSignalsAlert(alerts.items[0].id);
+}
+```
+
+Use `editable` and `source` on threshold results to decide which controls to show. The server remains responsible for permission checks. When changing or removing a threshold, follow the documented reason requirements and let the backend return authoritative validation errors.
+
+## Observations and forwarding
+
+Continue writing clinical measurements through the SDK's Observation or measurement APIs. For patients enrolled in Signals, Ovok forwards eligible readings according to the documented forwarding behavior. Do not infer which measurement codes are forwarded or create a second, direct submission path. Check the current [Signals integration guide](https://docs.ovok.com/signals/connected-ovok) and [data ingestion guide](https://docs.ovok.com/data-ingestion) for the current behavior.
+
+The SDK's Signals methods are for the connected Signals workflows; they do not turn the SDK into a medical device or determine an integrator's regulatory position. For intended purpose and product context, follow [Working with Signals](https://docs.ovok.com/signals).
+
+## Errors
+
+Signals operations may reject with `SignalsError`. Use `isSignalsError(error)` and inspect its structured fields (`status`, `code`, and field errors) to choose a retry or user message. Do not retry every failure: permission and validation errors need a different response from temporary service failures.
+
+---
+
+# Slim APIs
+
+Canonical page: https://docs.ovok.com/web-sdk/core/slim-apis
+
+Use the typed Slim client for operational patient, device, telemetry, and notification workflows.
+
+Slim is Ovok's dashboard-facing API for care operations. The SDK exposes typed client methods and React hooks for patients, devices, telemetry, alarms, and notifications. Use Slim when the application needs these operational views; use FHIR resources for clinical records and standard interoperability.
+
+```ts
+const patients = await client.listSlimPatients({ residentState: 'active' });
+const devices = await client.listSlimDevices();
+const currentTelemetry = await client.getSlimDeviceTelemetry(deviceId);
+const recentNotifications = await client.getRecentSlimNotifications(10);
+```
+
+The exact query and response types are exported from `@ovok/core`; check them in your editor rather than treating examples as exhaustive. Slim requests still use the authenticated project's AccessPolicy and server-side feature gates.
+
+For the route model, supported workflows, and API-specific details, use the [Slim APIs documentation](https://docs.ovok.com/slim-apis). The SDK does not replace the backend's authorization or ingestion services.
 
 ---
 

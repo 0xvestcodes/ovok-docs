@@ -2216,12 +2216,93 @@
     },
     {
       "path": "/native-sdk",
-      "title": "Native SDK",
-      "description": "Build React Native applications with the Ovok native SDK.",
+      "title": "Build native apps with Ovok",
+      "description": "A practical guide to the @ovok/native React Native SDK.",
       "section": "Native SDK",
       "canonicalUrl": "https://docs.ovok.com/native-sdk",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/llms.txt"
+    },
+    {
+      "path": "/native-sdk/app-shell",
+      "title": "App shell and providers",
+      "description": "Compose the Ovok client, native theme, and screen providers.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/app-shell",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/app-shell.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/app-shell/llms.txt"
+    },
+    {
+      "path": "/native-sdk/authentication",
+      "title": "Authentication screens",
+      "description": "Use native sign-in, registration, and account components with the Ovok client.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/authentication",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/authentication.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/authentication/llms.txt"
+    },
+    {
+      "path": "/native-sdk/background-sync",
+      "title": "Background work",
+      "description": "Understand queued Bluetooth results and scheduled health imports.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/background-sync",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/background-sync.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/background-sync/llms.txt"
+    },
+    {
+      "path": "/native-sdk/bluetooth",
+      "title": "Bluetooth devices",
+      "description": "Discover BLE devices and receive decoded readings in a native app.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/bluetooth",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/bluetooth.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/bluetooth/llms.txt"
+    },
+    {
+      "path": "/native-sdk/getting-started",
+      "title": "Get started",
+      "description": "Install @ovok/native and bring up a native Ovok application.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/getting-started",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/getting-started.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/getting-started/llms.txt"
+    },
+    {
+      "path": "/native-sdk/health-data",
+      "title": "Health data import",
+      "description": "Request permission and import selected Apple HealthKit or Android Health Connect records.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/health-data",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/health-data.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/health-data/llms.txt"
+    },
+    {
+      "path": "/native-sdk/public-api",
+      "title": "API map",
+      "description": "Find the public package entries for @ovok/native.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/public-api",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/public-api.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/public-api/llms.txt"
+    },
+    {
+      "path": "/native-sdk/troubleshooting",
+      "title": "Troubleshooting",
+      "description": "Diagnose common native SDK setup, permission, and delivery problems.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/troubleshooting",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/troubleshooting.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/troubleshooting/llms.txt"
+    },
+    {
+      "path": "/native-sdk/ui-and-data",
+      "title": "UI and data modules",
+      "description": "Choose native SDK modules for healthcare screens and workflows.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/ui-and-data",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/ui-and-data.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/ui-and-data/llms.txt"
     },
     {
       "path": "/primitives",
@@ -3935,12 +4016,129 @@
     },
     {
       "path": "/web-sdk",
-      "title": "Web SDK",
-      "description": "Build web applications with the Ovok core SDK.",
+      "title": "Ovok TypeScript SDK",
+      "description": "Build web and server applications with the typed Ovok client and React hooks.",
       "section": "Web SDK",
       "canonicalUrl": "https://docs.ovok.com/web-sdk",
       "markdownUrl": "https://docs.ovok.com/llms/web-sdk.md",
       "llmsUrl": "https://docs.ovok.com/web-sdk/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/api-surface",
+      "title": "SDK surface",
+      "description": "Find the public entry points and API groups exported by @ovok/core.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/api-surface",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/api-surface.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/api-surface/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/application-apis",
+      "title": "Application APIs",
+      "description": "Use typed SDK APIs for content, documents, email templates, video calls, consent, AI, and invitations.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/application-apis",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/application-apis.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/application-apis/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/authentication",
+      "title": "Authentication",
+      "description": "Use SDK sign-in flows while keeping identity, session, and authorization behavior server controlled.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/authentication",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/authentication.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/authentication/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/client-configuration",
+      "title": "Configure the client",
+      "description": "Configure API origin, FHIR path, storage, and optional SDK capabilities.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/client-configuration",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/client-configuration.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/client-configuration/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/errors-and-retries",
+      "title": "Errors and retries",
+      "description": "Handle typed Ovok errors, throttling, and transient failures without parsing message text.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/errors-and-retries",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/errors-and-retries.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/errors-and-retries/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/fhir-and-observations",
+      "title": "FHIR and observations",
+      "description": "Use the inherited FHIR client and typed measurement helpers to work with clinical observations.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/fhir-and-observations",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/fhir-and-observations.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/fhir-and-observations/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/getting-started",
+      "title": "Get started",
+      "description": "Install @ovok/core, configure an Ovok client, and check the backend capabilities.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/getting-started",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/getting-started.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/getting-started/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/offline-measurements",
+      "title": "Offline measurements",
+      "description": "Opt in to a durable queue for measurement writes and flush it when connectivity returns.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/offline-measurements",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/offline-measurements.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/offline-measurements/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/platform-apis",
+      "title": "Projects and platform APIs",
+      "description": "Use typed SDK methods for projects, project members, settings, features, and localization.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/platform-apis",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/platform-apis.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/platform-apis/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/questionnaires",
+      "title": "Questionnaire workflows",
+      "description": "Populate a questionnaire and submit responses with extracted observations.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/questionnaires",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/questionnaires.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/questionnaires/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/react",
+      "title": "React integration",
+      "description": "Provide one OvokClient to a React tree and use typed hooks in client components.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/react",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/react.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/react/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/signals",
+      "title": "Signals integration",
+      "description": "Use the SDK's Signals methods for enrollment, thresholds, alerts, and tenant settings.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/signals",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/signals.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/signals/llms.txt"
+    },
+    {
+      "path": "/web-sdk/core/slim-apis",
+      "title": "Slim APIs",
+      "description": "Use the typed Slim client for operational patient, device, telemetry, and notification workflows.",
+      "section": "Web SDK",
+      "canonicalUrl": "https://docs.ovok.com/web-sdk/core/slim-apis",
+      "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/slim-apis.md",
+      "llmsUrl": "https://docs.ovok.com/web-sdk/core/slim-apis/llms.txt"
     },
     {
       "path": "/working-with-ai-agents",

@@ -20,8 +20,8 @@ Lists the newest active out-of-bed notifications for your project. Use it for an
 
 - Out-of-bed is evaluated and recorded by Ovok, as CommunicationRequests. Medical notifications are not here: read `GET /v1/slim/notifications/recent/medical` for those, so one event is never counted by both bells.
 - Returns at most `count` rows (1 to 50, default 20), newest first by event time.
-- Rows come from a Redis copy of the active out-of-bed notifications when that copy is enabled, loaded, and known to hold every out-of-bed row. Otherwise they come from a Medplum search limited to out-of-bed, so the bell never under-reports. `warm` and `source` (`redis` or `medplum`) say which happened.
-- `total` counts out-of-bed rows only, so a "9+" badge counts what the list shows. From Medplum it is an estimate, capped at the list result cap (1,000 by default).
+- A warm response uses the complete notification projection when available. Otherwise, Ovok performs a search limited to out-of-bed notifications so the list does not omit them; `warm` indicates which path served the request.
+- `total` counts out-of-bed notifications only, so a "9+" badge matches the list. Counts from a fallback read are estimates, capped at the configured result cap (1,000 by default).
 - An episode that has ended but has not been acknowledged stays active, and so stays in this bell, until someone acknowledges it with `PATCH /v1/slim/notifications/{id}/ack`.
 
 ## Example
@@ -42,4 +42,4 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/recent/oob?count
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `CommunicationRequest:read` or `CommunicationRequest:search`, your session has no project, or you cannot access the project. |
 | `422` | A query parameter fails validation. |
-| `504` | The Medplum search on the fallback path timed out. |
+| `504` | The FHIR search on the fallback path timed out. |

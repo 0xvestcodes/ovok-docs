@@ -14,7 +14,7 @@ Get sleep statistics using Ovok’s Slim API.
 Returns a resident's sleep statistics for one night, grouped by device, with each metric compared against the average of the preceding nights. Use it for the sleep detail view.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `Observation:read` and `Observation:search`.
-**Scope:** the caller's project (from the token). Sleep data is read with your token, so Medplum's access policy limits what you see.
+**Scope:** the caller's project (from the token). Sleep data is read with your token, so Ovok AccessPolicy limits what you see.
 
 ## Behaviour
 
@@ -48,4 +48,4 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/sleep/statistics?patientId=3f1
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, or you lack `Observation:read` or `Observation:search`. |
 | `422` | A query parameter fails validation. |
-| `502` | Medplum returned an error for the sleep data query. |
+| `502` | the FHIR backend returned an error for the sleep data query. |

@@ -16,7 +16,7 @@ Use this for a Patient that already exists in the project and was created withou
 | Requirement | Details |
 | --- | --- |
 | Access policy | `signals_config:update` and Patient `update` |
-| Request | No body; `:id` is the Ovok/Medplum Patient id |
+| Request | No body; `:id` is the Ovok Patient ID |
 | Success | `200`; returns `patientId`, `signalsPatientId`, and `enabled: true` |
 | Retry behavior | Idempotent. If the Patient is already enrolled, Ovok returns the same Signals id and completes any missing enrollment setup. |
 | Failure | `403` for missing permission; `404` when the Patient cannot be found in the caller's project; `503 signals_mint_failed` if provisioning does not complete. A failed operation leaves no partial enrollment, so retrying is safe. |
