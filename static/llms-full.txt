@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 334 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 336 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -12812,6 +12812,73 @@ Ovok also has a localisation API of its own, under `/localization/` and `/locale
 - [List the items of a collection](/cms/list-collection-items)
 - [CMS](/cms)
 - [Authentication](/authentication)
+
+---
+
+# Data ingestion
+
+Canonical page: https://docs.ovok.com/data-ingestion
+
+Send device and connected-system data into Ovok through the OVOK IoT Service.
+
+# Ingesting data into Ovok
+
+Device and connected-system data enters Ovok through the **OVOK IoT Service** at `iot.ovok.com`. The service uses mutual TLS (mTLS) to protect the connection.
+
+IoT Service access requires the **Pro plan**. The Ovok team will help you set up the service and coordinate the connection for your project.
+
+## Data path
+
+1. A connected device or system sends data through the OVOK IoT Service.
+2. Ovok associates and stores the data in your project as FHIR resources.
+3. Your application reads the data through Ovok APIs. For Patients enrolled in Signals, Ovok also forwards all vital-sign data to Signals for evaluation.
+
+## Get set up
+
+Start with the [OVOK IoT Service](/data-ingestion/ovok-iot-service) page, then contact your Ovok team to plan and complete the setup. They will guide the connection requirements and help configure the service for your project.
+
+---
+
+# OVOK IoT Service
+
+Canonical page: https://docs.ovok.com/data-ingestion/ovok-iot-service
+
+Ingest device data through iot.ovok.com, protected by mutual TLS and available on the Pro plan.
+
+Use the OVOK IoT Service to send device and connected-system data into your Ovok project.
+
+| Service detail | Information |
+| --- | --- |
+| Host | `iot.ovok.com` |
+| Connection protection | Mutual TLS (mTLS): the client and service authenticate each other during the TLS connection. |
+| Plan | Pro plan required. |
+| Setup | The Ovok team will help configure the connection and set it up for your project. |
+
+## How the service fits in
+
+```mermaid
+flowchart LR
+  Device[Device or connected system] --> IoT[OVOK IoT Service<br/>iot.ovok.com · mTLS]
+  IoT --> Ovok[Your Ovok project]
+  Ovok --> FHIR[FHIR resources]
+  FHIR --> App[Your application]
+  Ovok --> Signals[Signals evaluation<br/>for enrolled Patients]
+  Signals --> App
+```
+
+Measurements are stored in your Ovok project as FHIR data. Your application continues to use Ovok APIs to read and work with that data. For Patients enrolled in Signals, all vital-sign data Ovok receives is sent to Signals for evaluation; your application reads the resulting alert decisions through Ovok.
+
+## Plan and setup
+
+The OVOK IoT Service requires the **Pro plan**. Contact your Ovok team to arrange onboarding. They will help with the service setup and the mTLS connection requirements for your project.
+
+The IoT connection is mTLS protected. Do not treat `iot.ovok.com` as an unauthenticated public endpoint. The Ovok team will provide the project-specific connection setup; coordinate with them before sending production data.
+
+## What to discuss with the Ovok team
+
+Bring the details of the devices or systems you want to connect and the Ovok project that should receive their data. The team can then work with you on the connection and confirm the project-specific setup.
+
+For the overall ingestion flow, see [Data ingestion](/data-ingestion). For Signals enrollment and alert APIs, see [Working with Signals as a connected part of Ovok](/signals/connected-ovok).
 
 ---
 

@@ -164,6 +164,8 @@
   "/cms/list-collection-items",
   "/cms/list-content-type-items",
   "/cms/use-ovok-cms-with-i18n",
+  "/data-ingestion",
+  "/data-ingestion/ovok-iot-service",
   "/email-templates",
   "/email-templates/map-templates",
   "/email-templates/set-up-email",

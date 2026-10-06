@@ -4,6 +4,12 @@ const sidebars: SidebarsConfig = {
   docs: [
     'intro',
     'fhir-basics',
+    {
+      type: 'category',
+      label: 'Data ingestion',
+      link: { type: 'doc', id: 'data-ingestion' },
+      items: ['data-ingestion/ovok-iot-service'],
+    },
     'working-with-ai-agents',
     {
       type: 'category',
