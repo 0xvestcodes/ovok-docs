@@ -6868,6 +6868,24 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/progress-bar/progress-bar-props/llms.txt"
     },
     {
+      "path": "/native-sdk/reference/symbols/modules/progress-ring/progress-ring",
+      "title": "ProgressRing",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/progress-ring/progress-ring",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/progress-ring/progress-ring.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/progress-ring/progress-ring/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/progress-ring/progress-ring-props",
+      "title": "ProgressRingProps",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/progress-ring/progress-ring-props",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/progress-ring/progress-ring-props.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/progress-ring/progress-ring-props/llms.txt"
+    },
+    {
       "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/extended-questionnaire-item",
       "title": "ExtendedQuestionnaireItem",
       "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",

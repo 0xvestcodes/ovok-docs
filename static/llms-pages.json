@@ -761,6 +761,8 @@
   "/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker",
   "/native-sdk/reference/symbols/modules/progress-bar/progress-bar",
   "/native-sdk/reference/symbols/modules/progress-bar/progress-bar-props",
+  "/native-sdk/reference/symbols/modules/progress-ring/progress-ring",
+  "/native-sdk/reference/symbols/modules/progress-ring/progress-ring-props",
   "/native-sdk/reference/symbols/modules/questionnaire-response-form/extended-questionnaire-item",
   "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form",
   "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form-context",

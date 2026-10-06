@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 1723 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 1725 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -16745,7 +16745,7 @@ Canonical page: https://docs.ovok.com/native-sdk/reference/index
 
 Generated reference for every SDK-owned public export and public class method.
 
-This reference is generated from the package root and every published module entrypoint for `@ovok/native`. It covers 505 exported symbols and 87 public class methods, including hooks, functions, components, classes, types, constants, and enums.
+This reference is generated from the package root and every published module entrypoint for `@ovok/native`. It covers 507 exported symbols and 87 public class methods, including hooks, functions, components, classes, types, constants, and enums.
 
 Each symbol page includes its import path, TypeScript contract, parameter and return types where applicable, declaration comments, public members, and a link to its source declaration. The navigation groups pages by module and source domain.
 
@@ -37989,6 +37989,92 @@ This is a type-level export; it has no call parameters.
 ### Source
 
 [View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/progress-bar/types/progress-bar-props.ts#L4).
+
+---
+
+# ProgressRing
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/progress-ring/progress-ring
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Function
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { ProgressRing } from '@ovok/native/progress-ring';
+```
+
+### TypeScript signatures
+
+```ts
+({ progress, size, strokeWidth, color, trackColor, children, onPress, style, ...props }: ProgressRingProps): any
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `__0` | `ProgressRingProps` | — |
+
+**Returns:** `any`.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/progress-ring/components/progress-ring.tsx#L8).
+
+---
+
+# ProgressRingProps
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/progress-ring/progress-ring-props
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { ProgressRingProps } from '@ovok/native/progress-ring';
+```
+
+### TypeScript shape
+
+```ts
+type ProgressRingProps = Omit<PressableProps, "accessibilityRole" | "accessibilityValue" | "children" | "style"> & {
+    progress?: number | null;
+    size?: number;
+    strokeWidth?: number;
+    color?: string;
+    trackColor?: string;
+    children?: ReactNode;
+    style?: StyleProp<ViewStyle>;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `progress` | `number \| null` | Optional. — |
+| `size` | `number` | Optional. — |
+| `strokeWidth` | `number` | Optional. — |
+| `color` | `string` | Optional. — |
+| `trackColor` | `string` | Optional. — |
+| `children` | `ReactNode` | Optional. — |
+| `style` | `StyleProp<ViewStyle>` | Optional. — |
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-native-sdk/blob/main/src/modules/progress-ring/types/progress-ring-props.ts#L4).
 
 ---
 
