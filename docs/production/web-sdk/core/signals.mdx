@@ -1,30 +1,59 @@
 ---
 title: Signals integration
-description: Use the SDK's Signals methods for enrollment, thresholds, alerts, and tenant settings.
+description: Enroll patients, configure thresholds, review alert episodes, and handle structured Signals errors.
 ---
 
 # Signals integration
 
-The SDK provides typed methods and hooks for patient enrollment, thresholds, alert episodes, raw alerts, alert notes, and Signals settings. Ovok and Signals own the server-side evaluation workflow; the SDK presents the supported application API.
+The React SDK exposes Ovok's connected Signals workflows: patient enrollment, thresholds, alert episodes, raw alerts, acknowledgement, notes, and project-level integration settings. The SDK is the application client; the backend and Signals service own the configured evaluation and result flow.
+
+Read [Working with Signals](https://docs.ovok.com/signals/connected-ovok) for the end-to-end contract, and the [Signals API](https://docs.ovok.com/signals) for route details, prerequisites, and returned data.
+
+## Enrollment, settings, and thresholds
+
+| Workflow | Client methods | React hooks |
+| --- | --- | --- |
+| Enable a patient for Signals | `enableSignalsForPatient()` | `useEnableSignalsForPatient()` |
+| Read and update integration settings | `getSignalsSettings()`, `updateSignalsSettings()` | `useSignalsSettings()`, `useUpdateSignalsSettings()` |
+| Read thresholds | `getSignalsThresholds()` | `useSignalsThresholds()` |
+| Create, update, or remove thresholds | `setSignalsThreshold()`, `removeSignalsThreshold()` | `useSetSignalsThreshold()`, `useRemoveSignalsThreshold()` |
+| Review unconfirmed limits | `listUnconfirmedLimits()`, `repushUnconfirmedLimits()` | `useUnconfirmedLimits()`, `useRepushUnconfirmedLimits()` |
+
+Read the threshold before rendering an edit control. The response describes which values are editable and where they came from. Do not assume that a threshold exists, is editable, or can be deleted because the UI has a control for it. Let the server validate the change and surface its structured response.
+
+## Alert episodes and raw alerts
+
+Episode and raw-alert APIs represent different views. Use the episode endpoints for the alert lifecycle shown to the user; use raw-alert methods only when the documented workflow needs the underlying alert items.
+
+The client methods include listing and reading alerts, acknowledging an episode or raw alert, and listing/creating/updating/deleting notes attached to the supported alert type. Keep a stable alert identifier in route state, refresh after acknowledgement, and distinguish an acknowledged alert from one whose clinical follow-up is complete.
+
+## Example: review and acknowledge an alert
 
 ```ts
-const enabled = await client.enableSignalsForPatient(patientId);
-const thresholds = await client.getSignalsThresholds(patientId);
-const alerts = await client.listSignalsAlerts({ status: 'OPEN', limit: 25 });
+const page = await client.listSignalsAlerts({
+  status: 'OPEN',
+  limit: 25,
+});
 
-if (alerts.items[0]) {
-  await client.acknowledgeSignalsAlert(alerts.items[0].id);
+const alert = page.items[0];
+if (alert) {
+  const detail = await client.getSignalsAlert(alert.id);
+  await client.acknowledgeSignalsAlert(detail.id);
 }
 ```
 
-Use `editable` and `source` on threshold results to decide which controls to show. The server remains responsible for permission checks. When changing or removing a threshold, follow the documented reason requirements and let the backend return authoritative validation errors.
+Use exact filter names, paging fields, and response shapes from the installed declarations. In React, prefer `useSignalsAlerts()`, `useSignalsAlert()`, and `useAcknowledgeSignalsAlert()` when their request/mutation lifecycle matches the screen.
 
-## Observations and forwarding
+## Vital data and forwarding
 
-Continue writing clinical measurements through the SDK's Observation or measurement APIs. For patients enrolled in Signals, Ovok forwards eligible readings according to the documented forwarding behavior. Do not infer which measurement codes are forwarded or create a second, direct submission path. Check the current [Signals integration guide](https://docs.ovok.com/signals/connected-ovok) and [data ingestion guide](https://docs.ovok.com/data-ingestion) for the current behavior.
+Keep writing and reading measurements through the documented Ovok data path. For patients enrolled in Signals, Ovok forwards eligible readings according to the current documented forwarding behavior. Do not infer which codes or device measurements are eligible from the SDK's measurement enum or create a parallel forwarding path.
 
-The SDK's Signals methods are for the connected Signals workflows; they do not turn the SDK into a medical device or determine an integrator's regulatory position. For intended purpose and product context, follow [Working with Signals](https://docs.ovok.com/signals).
+Review the current [Signals integration guide](https://docs.ovok.com/signals/connected-ovok) together with [Data ingestion](https://docs.ovok.com/data-ingestion). Those backend pages are authoritative when forwarding rules evolve.
 
-## Errors
+## Structured errors and retries
 
-Signals operations may reject with `SignalsError`. Use `isSignalsError(error)` and inspect its structured fields (`status`, `code`, and field errors) to choose a retry or user message. Do not retry every failure: permission and validation errors need a different response from temporary service failures.
+Signals operations can return `SignalsError`. Use `isSignalsError(error)` and its structured fields to distinguish service, validation, authorization, and throttling outcomes. Do not retry permission or validation failures automatically. Use bounded backoff only for retryable transport/service failures and make UI state clear when a request is still pending.
+
+## Product and regulatory boundary
+
+The SDK provides API calls and UI state. It does not determine whether an application is a medical device, define an integrator's intended purpose, or replace the product's regulatory assessment. For the service's intended purpose, status, and integrator considerations, use the dedicated [Signals documentation](https://docs.ovok.com/signals).

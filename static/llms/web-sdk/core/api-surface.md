@@ -1,33 +1,71 @@
 ---
-title: SDK surface
-description: Find the public entry points and API groups exported by @ovok/core.
+title: React SDK API map
+description: A feature-by-feature map of the public client, React hooks, types, and platform references.
 ---
 
-# SDK surface
+# React SDK API map
 
-Import public APIs from `@ovok/core`. The main entry point exports the client, hooks, types, observation utilities, capability requirements, and error helpers.
+Import SDK APIs from `@ovok/core`. The package entry exposes `OvokClient`, React provider and hooks, observation services, offline queue types, conformance helpers, and typed domain APIs.
 
-| Area | Examples |
+```ts
+import {
+  MeasurementTypeKey,
+  OvokClient,
+  OvokProvider,
+  useClient,
+  useSaveMeasurement,
+} from '@ovok/core';
+```
+
+## Feature map
+
+| Feature | Client surface | React surface | Guidance |
+| --- | --- | --- | --- |
+| Client and conformance | `getCapabilityStatement()`, `getPublicApiEndpoints()` | `useCapabilityStatement()`, `usePublicApiEndpoints()` | [Get started](./getting-started.mdx) |
+| Authentication | `login()`, `googleLogin()`, `appleLogin()`, `register()`, `registerPractitioner()`, password recovery, session methods | Account/auth hooks and client methods | [Authentication](./authentication.mdx) |
+| FHIR data | Standard resource reads, searches, writes and transactions | `useObservations()`, patient resource hooks | [FHIR and observations](./fhir-and-observations.mdx) |
+| Measurement services | `generateObservationBodiesByMeasurement()`, `saveMeasurement()`, `saveObservations()`, `getLatestObservationsByCodes()` | `useSaveMeasurement()`, `useUrineTests()`, `useEcgRecording()` | [Measurements](./fhir-and-observations.mdx) |
+| Offline measurements | Queue options, result types, `flushOfflineMeasurementQueue()` | Use the client from your connectivity/resume handler | [Offline measurements](./offline-measurements.mdx) |
+| Questionnaires | Populate, submit, extract, and transaction helpers | Patient questionnaire and extraction hooks | [Questionnaires](./questionnaires.mdx) |
+| Projects and settings | Project creation/bootstrap, membership, feature and setting methods | Project, locale and setting hooks | [Platform APIs](./platform-apis.mdx) |
+| Slim operations | Patient/device lists, telemetry, live devices, notifications and alarms | `useSlimPatients()`, `useSlimDevices()`, telemetry and notification hooks | [Slim APIs](./slim-apis.mdx) |
+| Signals | Enrollment, thresholds, alerts, acknowledgement, notes and settings | `useSignalsAlerts()`, threshold and mutation hooks | [Signals](./signals.mdx) |
+| Patient workflows | Profile, dashboard, measurements, devices, schedules, slots, appointments, care plans, notices and questionnaires | `usePatientDashboard()` and patient hooks | [FHIR and observations](./fhir-and-observations.mdx) |
+| Application experience | CMS, consent, documents, content, invites, video calls, translation and chat | CMS, email, invitation, consent, document and video hooks | [Application APIs](./application-apis.mdx) |
+| Sharing and collaboration | Patient-sharing invitations, redemption, settings and revocation; change history and notification notes | Sharing, change-history, and notes hooks | [Application APIs](./application-apis.mdx) |
+| Errors | Ovok, rate-limit, sign-in-required, registration and Signals error helpers | Handle errors at request boundaries | [Errors and retries](./errors-and-retries.mdx) |
+
+## Common React hooks
+
+| Hook group | Examples |
 | --- | --- |
-| Client | `OvokClient`, `getCapabilityStatement()`, `getPublicApiEndpoints()` |
-| Authentication | login, registration, social login, MFA, password recovery, session management |
-| FHIR and observations | observation builders, measurement services, latest-observation helpers, transaction writes |
-| Questionnaires | populate, extract, and submit response workflows |
-| Offline | `OfflineMeasurementQueueOptions`, `OfflineMeasurementFlushResult`, `flushOfflineMeasurementQueue()` |
-| Platform | project settings and features, memberships, locales, localization |
-| Patient APIs | profile, dashboard, measurements, devices, notifications, care plans, scheduling |
-| Slim | patient, device, telemetry, notification, alarm, and history workflows |
-| Signals | enrollment, thresholds, alert episodes, raw alerts, notes, settings |
-| Application APIs | CMS, email templates, consent, documents, invitations, video calls, AI, and bots |
-| Conformance | `OVOK_CORE_REQUIREMENTS`, `OVOK_CORE_API_REQUIREMENTS` |
-| Errors | Ovok API errors, rate limits, sign-in-required, Signals errors |
+| Client context | `useClient()` |
+| Request/mutation primitives | `useOvokRequest()`, `useOvokMutation()` |
+| Project | `useAdministeredProjects()`, `useProjectSettings()`, `useProjectFeatures()` |
+| Patient | `useCurrentPatientProfile()`, `usePatientDashboard()`, `usePatientMeasurementHistory()`, `usePatientQuestionnaires()` |
+| Slim | `useSlimPatients()`, `useSlimDevices()`, `useSlimDeviceTelemetry()`, `useSlimNotifications()` |
+| Signals and notes | `useSignalsAlerts()`, `useSignalsThresholds()`, `useSignalsAlertNotes()` |
+| Content and app experience | `useCmsDocuments()`, `useContent()`, `useDocuments()`, `useEmailTemplates()`, `useVideoCallAppointments()` |
+| Sharing and consent | `usePatientSharing()`, `useConsentSignature()`, `useSetMedicalConsent()` |
 
-Types are the source of truth for parameters and return values. Use IDE autocomplete or the declarations shipped in `dist` when a method's complete signature matters. The backend route contract and prerequisites belong to the [Ovok docs](https://docs.ovok.com/).
+## Client-only methods and hook coverage
 
-## Check compatibility
+The client has the broadest surface. A workflow may have a client method but no dedicated hook; call the method through `useClient()` inside a React component or from the framework-independent client where appropriate. Hooks are convenience wrappers for request state and cache invalidation, not a separate backend contract.
 
-The SDK exports FHIR capability and ordinary HTTP API requirements separately. A FHIR `CapabilityStatement` does not describe every non-FHIR endpoint. Compare the connected server's advertised capability with the SDK workflow you plan to use; roll out the backend release before depending on new routes.
+## Capability discovery
 
-## Not included
+`getCapabilityStatement('R4' | 'R5')` reads the selected FHIR capability statement. `getPublicApiEndpoints()` extracts Ovok's published non-FHIR routes from that statement. These calls help verify what an environment advertises; they do not prove that a project feature is enabled or that an individual can access a route.
 
-The package intentionally does not define a billing contract. Avoid assuming that a nearby console feature implies a corresponding SDK method.
+The package exports `OVOK_CORE_REQUIREMENTS` and `OVOK_CORE_API_REQUIREMENTS` for conformance checks. FHIR operations and non-FHIR routes are separate contracts, so inspect both when validating a deployment.
+
+## Version and authorization boundaries
+
+- Match the SDK package version to the server release that supports the method or route.
+- Use the installed TypeScript declarations as the source of truth for parameters and response types.
+- Expect server-side authorization, project settings, and feature gates to reject a request even when the SDK call compiles.
+- Do not infer clinical meaning from a successful data read. The SDK transports and shapes application data; the application and clinical workflow define how it is presented.
+- Use the backend documentation for route prerequisites, security, request/response details, and release compatibility.
+
+## Explicitly out of scope
+
+The current package does not define a billing API. Do not infer billing methods from the management console or invent endpoints.

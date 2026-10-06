@@ -85,11 +85,11 @@ Start with your data, explore the RPM App, then build the application your produ
 
 Start with the care journey: who uses the app, which measurements they record or review, and what should happen after a reading arrives. Ovok’s SDKs help carry that workflow from the data model into each application.
 
-### [`@ovok/core`](/web-sdk)
+### [React SDK](/web-sdk)
 
 Use [`@ovok/core`](/web-sdk) to connect your application to Ovok. It provides a client and shared helpers for authentication, FHIR resources, measurements, and saving observations. Keep measurement logic consistent while your app works with Ovok APIs.
 
-### [`@ovok/native`](/native-sdk)
+### [Mobile SDK](/native-sdk)
 
 Use [`@ovok/native`](/native-sdk) to build React Native experiences. Its components and modules support sign-in, measurement capture, patient diaries, Bluetooth device workflows, and data synchronization.
 
@@ -97,13 +97,13 @@ Use [`@ovok/native`](/native-sdk) to build React Native experiences. Its compone
 
 1. Map the journey from sign-in to measurement review.
 2. Define the FHIR data your app needs and the actions each reading should support.
-3. Use [`@ovok/core`](/web-sdk) for Ovok data and API operations; add [`@ovok/native`](/native-sdk) for mobile screens and device workflows.
+3. Use the [React SDK](/web-sdk) for Ovok data and API operations; add the [Mobile SDK](/native-sdk) for mobile screens and device workflows.
 
 ## Build On Ovok
 
 Build the digital health experience your product needs on a shared FHIR foundation. Ovok can support different kinds of applications, from condition-focused remote monitoring for CHF and type 2 diabetes to medication reminders and whole-person wellness. Pair patient-facing mobile experiences with clinician dashboards, and shape the workflows around your service.
 
-Use [`@ovok/native`](/native-sdk) for React Native experiences and [`@ovok/core`](/web-sdk) for shared Ovok API and data workflows. Start with the walkthroughs, then adapt the patterns to your product:
+Use the [Mobile SDK](/native-sdk) for React Native experiences and the [React SDK](/web-sdk) for shared Ovok API and data workflows. Start with the walkthroughs, then adapt the patterns to your product:
 
 - [Guides](/guides) — Explore step-by-step guidance for planning and building with Ovok.
 - [Example guides](/guides#example-guides) — Follow complete app examples for remote monitoring, medication reminders, diabetes care, and wellness.

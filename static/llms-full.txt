@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 461 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 462 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -87,11 +87,11 @@ Start with your data, explore the RPM App, then build the application your produ
 
 Start with the care journey: who uses the app, which measurements they record or review, and what should happen after a reading arrives. Ovok’s SDKs help carry that workflow from the data model into each application.
 
-### [`@ovok/core`](/web-sdk)
+### [React SDK](/web-sdk)
 
 Use [`@ovok/core`](/web-sdk) to connect your application to Ovok. It provides a client and shared helpers for authentication, FHIR resources, measurements, and saving observations. Keep measurement logic consistent while your app works with Ovok APIs.
 
-### [`@ovok/native`](/native-sdk)
+### [Mobile SDK](/native-sdk)
 
 Use [`@ovok/native`](/native-sdk) to build React Native experiences. Its components and modules support sign-in, measurement capture, patient diaries, Bluetooth device workflows, and data synchronization.
 
@@ -99,13 +99,13 @@ Use [`@ovok/native`](/native-sdk) to build React Native experiences. Its compone
 
 1. Map the journey from sign-in to measurement review.
 2. Define the FHIR data your app needs and the actions each reading should support.
-3. Use [`@ovok/core`](/web-sdk) for Ovok data and API operations; add [`@ovok/native`](/native-sdk) for mobile screens and device workflows.
+3. Use the [React SDK](/web-sdk) for Ovok data and API operations; add the [Mobile SDK](/native-sdk) for mobile screens and device workflows.
 
 ## Build On Ovok
 
 Build the digital health experience your product needs on a shared FHIR foundation. Ovok can support different kinds of applications, from condition-focused remote monitoring for CHF and type 2 diabetes to medication reminders and whole-person wellness. Pair patient-facing mobile experiences with clinician dashboards, and shape the workflows around your service.
 
-Use [`@ovok/native`](/native-sdk) for React Native experiences and [`@ovok/core`](/web-sdk) for shared Ovok API and data workflows. Start with the walkthroughs, then adapt the patterns to your product:
+Use the [Mobile SDK](/native-sdk) for React Native experiences and the [React SDK](/web-sdk) for shared Ovok API and data workflows. Start with the walkthroughs, then adapt the patterns to your product:
 
 - [Guides](/guides) — Explore step-by-step guidance for planning and building with Ovok.
 - [Example guides](/guides#example-guides) — Follow complete app examples for remote monitoring, medication reminders, diabetes care, and wellness.
@@ -12693,7 +12693,7 @@ async function loadCmsTranslations(i18n: any, tenant: string, language: string) 
 Call it at start-up, and again when the user changes language.
 
 </TabItem>
-<TabItem value="web" label="Web SDK">
+<TabItem value="web" label="React SDK">
 
 `useTranslations` loads the groups for the current language and returns the tree. Add it to i18next as a bundle.
 
@@ -12734,7 +12734,7 @@ Render `<CmsTranslations />` inside your `OvokProvider`.
 `useTranslations` returns `{ data, loading, error, reload }`. A change to another CMS language refetches; a change from `de-DE` to `de-CH` does not, because both read `de`.
 
 </TabItem>
-<TabItem value="native" label="Native SDK">
+<TabItem value="native" label="Mobile SDK">
 
 `useCmsTranslations` loads the groups and merges them into the i18next instance your app already uses. Call it once, near the root.
 
@@ -16122,33 +16122,53 @@ These routes handle practitioner memberships only; another type answers `400`.
 
 ---
 
-# Build native apps with Ovok
+# Mobile SDK
 
 Canonical page: https://docs.ovok.com/native-sdk
 
-A practical guide to the @ovok/native React Native SDK.
+Build Ovok mobile applications with native React Native screens, Bluetooth integrations, health import, and background delivery.
 
-`@ovok/native` gives a React Native application Ovok-branded screens and native integrations for Bluetooth devices, Apple HealthKit, and Android Health Connect. Pair it with [`@ovok/core`](https://docs.ovok.com/web-sdk) for the authenticated client and backend APIs.
+The **Mobile SDK** is Ovok's React Native toolkit. Install it as `@ovok/native`; the package name remains the same in npm, imports, and peer dependency declarations.
 
-The SDK supplies components and native integration primitives. Your app still owns its navigation, project configuration, permission explanations, and decisions about when collected data is shared.
+It supplies reusable mobile screens and native integrations for authentication, Bluetooth measurement capture, health-platform imports, file and PDF viewing, app content, and shared UI. Pair it with the [React SDK](https://docs.ovok.com/web-sdk), which provides `OvokClient` and the backend API methods.
 
-## Choose a starting point
+```bash
+npm install @ovok/native @ovok/core
+```
 
-| If you need to… | Start here |
+## Feature map
+
+| Build this part of your mobile app | Mobile SDK capabilities | Start here |
+| --- | --- | --- |
+| App bootstrap and shared UI | Runtime initialization, native storage, client/theme providers, navigation-ready components | [Get started](/native-sdk/getting-started), [App shell](/native-sdk/app-shell) |
+| Identity | Sign-in, registration, reset password, profile, sessions, logout, account deletion | [Authentication](/native-sdk/authentication) |
+| Connected device workflows | BLE discovery, pairing, decoded measurements, device catalog, custom device declarations, instructions | [Bluetooth](/native-sdk/bluetooth), [Device catalog](/native-sdk/device-catalog) |
+| Health-platform import | Apple HealthKit and Android Health Connect permissions and record import | [Health data](/native-sdk/health-data) |
+| Resilient delivery | Durable Bluetooth result queue, Android scheduled health import, iOS restoration and observer delivery | [Background work](/native-sdk/background-sync) |
+| Patient and clinical UI | Patient/profile cards, measurement and Observation details, questionnaires, journal, diary, content, chart and workflow slots | [UI and data modules](/native-sdk/ui-and-data) |
+| Optional native modules | PDF, remote images, pickers, breathing exercises, sockets, Bluetooth device instructions | [API map](/native-sdk/public-api) |
+| Diagnosis and recovery | Native build, permissions, discovery, Health data, and background-delivery troubleshooting | [Troubleshooting](/native-sdk/troubleshooting) |
+
+## Know which package owns each job
+
+| Need | Package |
 | --- | --- |
-| Install the packages and run a native build | [Get started](/native-sdk/getting-started) |
-| Set up the client, theme, and providers | [Compose the app shell](/native-sdk/app-shell) |
-| Add sign-in and account screens | [Authentication](/native-sdk/authentication) |
-| Connect a Bluetooth device | [Bluetooth](/native-sdk/bluetooth) |
-| Import health data with user permission | [Health data](/native-sdk/health-data) |
-| Deliver readings when the app is in the background | [Background work](/native-sdk/background-sync) |
-| Find exports and package entry points | [API map](/native-sdk/public-api) |
+| Ovok API client, authentication requests, FHIR and application APIs | [React SDK](https://docs.ovok.com/web-sdk), installed as `@ovok/core` |
+| React Native screens, BLE, HealthKit/Health Connect, and mobile-specific UI | Mobile SDK, installed as `@ovok/native` |
+| Server-side identity, project scope, access policies, settings, feature gates and FHIR behavior | Ovok backend |
 
-## Start with the platform guides
+The mobile components do not establish authorization on their own. The backend checks the signed-in identity, project membership, access policy, settings, and enabled features on each request.
 
-Before building a clinical workflow, review Ovok’s [FHIR basics](https://docs.ovok.com/fhir-basics), [authentication](https://docs.ovok.com/authentication), [access policies](https://docs.ovok.com/access-policies), and [settings and features](https://docs.ovok.com/settings-and-features). These describe server behavior that a mobile client cannot replace.
+## Before implementing a clinical flow
 
-For device-to-platform ingestion, see [OVOK IoT](https://docs.ovok.com/data-ingestion/ovok-iot-service). For alert workflows, read [Signals](https://docs.ovok.com/signals). The native SDK’s health import and Bluetooth features are application integrations; they do not decide clinical significance or bypass the project’s server-side rules.
+Review the matching platform documentation first:
+
+- [FHIR basics](https://docs.ovok.com/fhir-basics) and [FHIR R4](https://docs.ovok.com/api/fhir/r4) for resource shape and server operations.
+- [Authentication](https://docs.ovok.com/authentication), [Access Policies](https://docs.ovok.com/access-policies), and [Settings and features](https://docs.ovok.com/settings-and-features) for identity and access boundaries.
+- [Signals](https://docs.ovok.com/signals) for alert workflow and intended product behavior.
+- [OVOK IoT](https://docs.ovok.com/data-ingestion/ovok-iot-service) when readings are ingested through the platform service.
+
+The Mobile SDK's Bluetooth and health-import modules collect or import records on a device. They do not decide clinical significance, guarantee a background execution time, or replace the project's server-side ingestion and authorization rules.
 
 ---
 
@@ -16408,6 +16428,106 @@ Bluetooth permissions and background modes are configured at native build time. 
 
 ---
 
+# Bluetooth device catalog
+
+Canonical page: https://docs.ovok.com/native-sdk/device-catalog
+
+Review the mobile SDK's built-in Bluetooth profiles, supported measurements, product imagery, and image credits.
+
+The Mobile SDK includes Bluetooth declarations and protocol handlers for the device families below. The list reflects the package's built-in declarations at the time this documentation was prepared; use `SUPPORTED_DEVICES` and `SUPPORTED_ACCEPTED_DEVICES` from the installed release as the runtime source of truth.
+
+A catalog display record is not automatically a usable BLE profile. The runtime list only includes entries with an accepted-device declaration. Additional image/catalog metadata may be present for devices that do not have a ready built-in decoder. Confirm the exact profile, advertised name, firmware, and measurement type for the release you ship.
+
+## Built-in catalog
+
+| Device or family | Measurements exposed by the built-in profile | Product image and credit |
+| --- | --- | --- |
+| Viatom BP2 | Blood pressure and ECG | <img alt="Viatom BP2 blood-pressure monitor" src="https://static.wixstatic.com/media/34caa4_9f911afc220e4832a17af0b44e515915~mv2.jpg/v1/crop/x_0,y_2,w_380,h_380/fill/w_532,h_532,al_c,lg_1,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/BP2.jpg" width="88" /> [Viatom product image](https://www.viatomtech.com/blood-pressure-monitor) |
+| Viatom F4 / Lescale family | Body weight; supported scale aliases are matched by the package | <img alt="Viatom F4 scale" src="https://static.wixstatic.com/media/5118d8_190c0d815e2445b28baa9ca15cbb71fc~mv2.png/v1/fill/w_608,h_608,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/F4%20body%20scale.png" width="88" /> [Viatom product image](https://www.viatomtech.com/bodyscale) |
+| Viatom OxySmart / PC60WF | Oxygen saturation and pulse rate | <img alt="Viatom pulse oximeter" src="https://static.wixstatic.com/media/5118d8_5424b9d2006a4e918e2f9afc2f038f37~mv2.png/v1/fill/w_492,h_492,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/O2ring_edited_edited_edited.png" width="88" /> [Viatom product image](https://www.viatomtech.com/pulse-oximeter) |
+| Contec BC401 / BC01 | Uric-acid result from the supported strip-reading workflow | <img alt="Contec BC401 handheld analyzer" src="/img/sdk/mobile/devices/bc401.png" width="88" /> [Contec official product page](https://contechealth.com/collections/hot-sales/products/contec-bc401-handheld-urine-analyzer-11-parameter-600pcs-test-strip-bluetooth) |
+| HARTMANN Veroval duo control | Blood pressure | <img alt="Veroval duo control monitor" src="https://img.hartmann.info/cdn-cgi/image/width%3D412%2Cheight%3D412%2Cquality%3D95%2Cfit%3Dcrop%2Cgravity%3Dauto/product/44853_4K.jpg" width="88" /> [HARTMANN product page](https://www.hartmann.info/en-za/products/diagnostics/blood-pressure-monitors/upper-arm-products/veroval%C2%AE-duo-control) |
+| HARTMANN Veroval ECG | ECG and blood pressure | <img alt="Veroval ECG monitor" src="https://img.hartmann.info/cdn-cgi/image/width%3D412%2Cheight%3D412%2Cquality%3D95%2Cfit%3Dcrop%2Cgravity%3Dauto/product/46955_4K.jpg" width="88" /> [HARTMANN product page](https://www.hartmann.info/es-es/productos/monitorizaci%C3%B3n/electrocardiograma/veroval%C2%AE-ecg) |
+| Veroval compact+ BPU26 | Blood pressure | <img alt="Veroval BPU26 monitor" src="https://cdn.hartmann.info/product/40938_43.jpg" width="88" /> [HARTMANN product page](https://www.hartmann.info/en/products/diagnostics/blood-pressure-monitors/upper-arm-products/veroval%C2%AE-compact-%2C-pl-%2C-upper-arm-blood-pressure-monitor) |
+| Veroval compact+ BPW26 | Blood pressure | <img alt="Veroval BPW26 monitor" src="https://cdn.hartmann.info/product/40385_43.jpg" width="88" /> [HARTMANN product page](https://www.hartmann.info/en/products/diagnostics/blood-pressure-monitors/wrist-products/veroval%C2%AE-compact-%2C-pl-%2C-wrist-blood-pressure-monitor) |
+| Veroval Fusion | Blood pressure | <img alt="Veroval Fusion monitor" src="https://cdn.hartmann.info/product/130436_43.jpg" width="88" /> [HARTMANN product page](https://www.hartmann.info/en/products/diagnostics/blood-pressure-monitors/upper-arm-products/veroval%C2%AE-fusion-wireless-upper-arm-blood-pressure-monitor) |
+| Veroval Activity tracker | Step count and heart rate | <img alt="Veroval Activity app artwork" src="https://image-eo.winudf.com/v2/image/aW5mby52ZXJvdmFsLm1lZGkuY29ubmVjdF9pY29uXzE1MzUwMTcwMDVfMDYx/icon.png?w=360&fakeurl=1" width="88" /> [Veroval app artwork](https://apkpure.net/veroval%C2%AE-medi-connect/info.veroval.medi.connect); protocol based on HARTMANN integration materials |
+| Trasense S9 (SH09) | Step count and heart rate | <img alt="Generic illustration of a smartwatch" src="/img/sdk/mobile/devices/trasense-s9-illustration.svg" width="88" /> Original OVOK SDK illustration; generic smartwatch artwork, not a manufacturer product photo |
+| boso medicus system | Blood pressure | <img alt="boso medicus system monitor" src="https://www.boso.de/fileadmin/_processed_/0/b/csm_medicus_system_1019_9ce057ffcc.png" width="88" /> [boso product page](https://www.boso.de/en/products-for-home-users/blood-pressure-instruments/boso-medicus-system) |
+| visomat comfort soft BT | Blood pressure | <img alt="visomat comfort soft BT monitor" src="https://www.visomat.de/wp-content/uploads/2023/10/prd_slider_comfort-soft-BT.jpg" width="88" /> [visomat product page](https://www.visomat.de/produkte/comfort-soft-bt/) |
+| cyclotest mySense | Body temperature | <img alt="cyclotest mySense thermometer" src="https://www.cyclotest.de/wp-content/uploads/cyclotest-mysense-basalthermometer-app-unfruchtbar-flex.png" width="88" /> [cyclotest product page](https://www.cyclotest.de/produkt/cyclotest-mysense-basalthermometer/) |
+| AOJ-20A | Body temperature | <img alt="AOJ thermometer" src="https://static.wixstatic.com/media/34caa4_2b929fc2abc847bba39252b6e2a12a93~mv2.jpg/v1/fill/w_540,h_540,al_c,lg_1,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/AOJ.jpg" width="88" /> [Viatom thermometer product page](https://www.viatomtech.com/thermometer) |
+| Checkme family | Depending on model: ECG, heart rate, oxygen saturation, blood pressure, and temperature | <img alt="Viatom Checkme monitor" src="https://static.wixstatic.com/media/5118d8_c08c5dadeeda4abaa01d032d342b6404~mv2.png/v1/fill/w_304,h_304,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/new-lite-2.png" width="88" /> [Viatom Checkme product page](https://www.viatomtech.com/vital-signs-monitor) |
+| BBSM BS1 sleep clip | Baby-sleep measurement profile | <img alt="Baby Sleep Clip" src="/img/sdk/mobile/devices/baby-sleep-clip.jpg" width="88" /> [Manufacturer product photo in FCC filing](https://fccid.io/2ADXK-1671/External-Photos/External-Photos-8307483.pdf) |
+| Viatom BP2A / BP2T / BP2W | Blood pressure; BP2W also includes ECG in its profile | <img alt="Viatom blood-pressure monitor" src="https://static.wixstatic.com/media/34caa4_9f911afc220e4832a17af0b44e515915~mv2.jpg/v1/crop/x_0,y_2,w_380,h_380/fill/w_532,h_532,al_c,lg_1,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/BP2.jpg" width="88" /> [Viatom product image](https://www.viatomtech.com/blood-pressure-monitor) |
+| Viatom BP3 family | Blood pressure; ECG data is exposed for supported models BP3F and HDM3G | <img alt="Viatom BP3 monitor" src="https://static.wixstatic.com/media/c3f028_2bf2ec93f3284fff868b2786a64bc8cc~mv2.jpg/v1/fill/w_2500,h_1666,al_c/c3f028_2bf2ec93f3284fff868b2786a64bc8cc~mv2.jpg" width="88" /> [Viatom product image](https://www.viatomtech.com/upper-arm-desk-blood-pressure-monitor) |
+| Viatom O2Ring / Oxyfit / KidsO2 / BabyO2 family | Oxygen saturation and pulse rate | <img alt="Viatom O2Ring oximeter" src="https://static.wixstatic.com/media/5118d8_5424b9d2006a4e918e2f9afc2f038f37~mv2.png/v1/fill/w_492,h_492,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/O2ring_edited_edited_edited.png" width="88" /> [Viatom product image](https://www.viatomtech.com/pulse-oximeter) |
+| Viatom ER1 / ER2 / ER3 recorders | ECG and heart rate; VBeat exposes heart rate only | <img alt="Viatom ECG recorder" src="https://static.wixstatic.com/media/c3f028_1cde982861754abaab00abbaae81a697~mv2.png/v1/fill/w_586,h_586,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/ER1-LW.png" width="88" /> [Viatom ECG product image](https://www.viatomtech.com/ecg-ekg-monitor) |
+| Viatom Lepod / LepodPro | ECG, heart rate, oxygen saturation, respiratory rate, and temperature | <img alt="Viatom ECG recorder" src="https://static.wixstatic.com/media/c3f028_1cde982861754abaab00abbaae81a697~mv2.png/v1/fill/w_586,h_586,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/ER1-LW.png" width="88" /> [Viatom ECG product image](https://www.viatomtech.com/ecg-ekg-monitor) |
+| TaiDoc TD4216 | Blood glucose | <img alt="TaiDoc blood-glucose meter" src="/img/sdk/mobile/devices/taidoctd4216.png" width="88" /> [TaiDoc product catalogue](https://taidoc.com/downloads/) |
+| GlucoCheck Gold | Blood glucose | <img alt="GlucoCheck meter" src="/img/sdk/mobile/devices/glucocheck.png" width="88" /> SDK-bundled catalog image; source credit is not further identified by SDK metadata |
+| TeleBGM Gen1 BLE | Blood glucose | <img alt="Bluetooth blood-glucose meter" src="/img/sdk/mobile/devices/bgm.jpg" width="88" /> [TaiDoc product catalogue](https://taidoc.com/downloads/) |
+| Bluetooth SIG blood-pressure devices | Blood pressure through the standard profile | <img alt="Bluetooth SIG logo" src="/img/sdk/mobile/devices/bluetooth-sig.svg" width="88" /> [Bluetooth SIG brand assets](https://www.bluetooth.com/media/) |
+| Bluetooth SIG thermometers | Body temperature through the standard profile | <img alt="Bluetooth SIG logo" src="/img/sdk/mobile/devices/bluetooth-sig.svg" width="88" /> [Bluetooth SIG brand assets](https://www.bluetooth.com/media/) |
+| Bluetooth SIG weight scales | Body weight through the standard profile | <img alt="Bluetooth SIG logo" src="/img/sdk/mobile/devices/bluetooth-sig.svg" width="88" /> [Bluetooth SIG brand assets](https://www.bluetooth.com/media/) |
+| Bluetooth SIG pulse oximeters | Oxygen saturation and pulse rate through the standard profile | <img alt="Bluetooth SIG logo" src="/img/sdk/mobile/devices/bluetooth-sig.svg" width="88" /> [Bluetooth SIG brand assets](https://www.bluetooth.com/media/) |
+| Bluetooth SIG heart-rate monitors | Heart rate through the standard profile | <img alt="Bluetooth SIG logo" src="/img/sdk/mobile/devices/bluetooth-sig.svg" width="88" /> [Bluetooth SIG brand assets](https://www.bluetooth.com/media/) |
+
+## Additional BLE aliases in the package
+
+Some supported families are matched by the device's BLE advertised name. The package currently includes these supported matcher groups; model and firmware behavior can differ within a family, so verify the precise declaration shipped in your installed version.
+
+| Family | Advertised model names or aliases |
+| --- | --- |
+| Bluetooth SIG standard profiles | Device name is supplied by the app when constructing the standard declaration; the five profile types are listed above. |
+| Scale profiles | `F4`, `S5`, `Lescale F3`, `Lescale F4P`, `Lescale P3`, `F8`, `F5`; the runtime display catalog groups supported scales by family. |
+| BP2 monitors | `BP2`, `BP2A`, `BP2T`, `BP2W`, `BP2V`, `LP-BP2W`, `BP2A Nexus`, `N9+BP2`, `Aura_BP2`. |
+| BP3 monitor range | `BP3`, `BP3-B`, `BP3-C1`, `BP3-C2`, `BP3A`, `BP3B`, `BP3C`, `BP3D`, `BP3E`, `BP3F`, `BP3G`, `BP3H`, `BP3K`, `BP3L`, `BP3Z`, `HDM3D`, `HDM3G`. |
+| TMB monitor range | `BP3-B`, `BP3-C1`, `BP3-C2`, `BP2A Nexus`, `BP4 Flex`, `TMB-2288`, `TMB_2088`. |
+| ECG recorders | ER1 family: `ER1`, `ER1-H`, `ER1-L`, `ER1-S`, `ER1-SP`, `ER1-W`, `ER1S`, `HHM1`, `VBeat`, `Cardio AI`; ER2 family: `ER2`, `ER2-S`, `HHM2`, `HHM3`, `LP ER2`, `DuoEK`, `CMTouch`, `EM-B`, `EM-W`; ER3 family: `ER3`, `M5`, `M12`. |
+| Oximeter aliases | `BabyO2`, `BBSM S1`, `BBSM S2`, `CMRing`, `KidsO2`, `KidsO2-WPS`, `O2 Intg`, `O2`, `O2BAND`, `O2M-WPS`, `O2M`, `O2NCI`, `O2R WAVE`, `O2RMed S`, `O2Ring`, `O2Ring S`, `O2Ring SC`, `O2Ring SF`, `O2Ring SP`, `O2Ring-RE`, `O2RingF`, `Oxyfit`, `Oxyfit-WPS`, `OxyRing`, `Oxylink`, `SleepO2`, `SleepU`, `OxyU`, `OxyU SE`, `SI PO2`, `WearO2`. |
+| PC60FW oximeter models | `PC-66B`, `PC-60F_SN`, `POD-1_SN`, `POD-1W-WU`, `S5W_SN`, `S5W-VU`, `PO6B-WE`, `PC-60NW_SN`, `PC-60NW_BLE`, `POD-2B_SN`, `PC-60NW-1_SN`, `PF-10`, `PF-10AW`, `PF-10AW1`, `PF-10BW`, `PF-10BW1`, `S6W`, `S6W1`, `PF-20`, `PF-20AW`, `PF-20B`, `S7W`, `S7BW`, `PC-60NW`, `PC66B-VE`, `KS-60FW`. |
+| Checkme and related monitors | `Checkme`, `Pulsebit`, `Checkme EX`, `CheckmeLE`, `Checkme lite A`, `BUZUD-CML`, `PC80B`, `PC80B-BLE`, `PC80B_BLE:`, `Checkme Pod`, `Checkme Pod-WPS`, `AP-20`, `AP-20-WPS`, `PC-68B`, `SP-20`, `SP-20-BLE`, `SP-20-WPS`, `PF10AW-ME`, `SA10AW-PU`, `PF10BW-VE`, `PC-100`. Returned measurement types vary by exact profile. |
+| Multi-parameter monitors | `PC_300SNT`, `PC_300SNT-BLE`, `GM_300SNT`, `GM_300SNT-BLE`, `PC-200`, `PC-200-BLE`, `QC-200`. |
+| Other named profiles | `BBSM BS1`, `BBSM S3`, `BPW1`, `WBP-02`, `BPM-188`, `PM10`, `Genial-T31`, `ZH-SG-A606`, `LPM311`, `R20`, `R200`, `VTM 20F`, `PoctorM3102`, `Bioland-BGM`, `cyclotest mySense`, `AOJ-20A`. |
+
+The optional catalog module also has display metadata for products that do not currently produce a runtime-ready accepted profile in this package version. Their presence in a chooser or catalog component is not a promise that the SDK decodes their data.
+
+| Catalog metadata entry | Image | Image credit | Runtime note |
+| --- | --- | --- | --- |
+| Andesfit TEMP | <img alt="Andesfit thermometer catalog image" src="/img/sdk/mobile/devices/andesfitb33a.png" width="88" /> | SDK-bundled catalog image; original source is not identified in the SDK metadata | Display metadata only |
+| FORA IR20 | <img alt="FORA IR20 thermometer catalog image" src="/img/sdk/mobile/devices/forair20.png" width="88" /> | [FORA official support](https://foracare.com/support/) | Display metadata only |
+| FORA W550 | <img alt="FORA W550 scale catalog image" src="/img/sdk/mobile/devices/foraw550.png" width="88" /> | [FORA official support](https://foracare.com/support/) | Display metadata only |
+| cosinuss° Two | <img alt="cosinuss° Two catalog image" src="/img/sdk/mobile/devices/cosinuss.png" width="88" /> | [cosinuss° official product page](https://www.cosinuss.com/en/products/in-ear-sensors/one/) | Display metadata only |
+| cosinuss° c-med° alpha | <img alt="cosinuss° c-med° alpha catalog image" src="/img/sdk/mobile/devices/cosinuss.png" width="88" /> | [cosinuss° official product page](https://www.cosinuss.com/en/products/in-ear-sensors/one/) | Display metadata only |
+| Transtek GBS-2012-B | <img alt="Transtek scale catalog image" src="/img/sdk/mobile/devices/telerpm.png" width="88" /> | [Transtek official product page](https://www.transtekmed.com/product/transtek-body-scale-gbs-2012-b1) | Display metadata only |
+| TaiDoc TD1107 | <img alt="TaiDoc catalog image" src="/img/sdk/mobile/devices/taidoctd1107.png" width="88" /> | [TaiDoc product catalogue](https://taidoc.com/downloads/) | Display metadata only |
+| Pulmo80B | <img alt="Pulmo80B catalog image" src="/img/sdk/mobile/devices/sp80b.png" width="88" /> | SDK-bundled catalog image; original source is not identified in the SDK metadata | Display metadata only |
+| AliveCor KardiaMobile | <img alt="KardiaMobile catalog image" src="/img/sdk/mobile/devices/alivecor.png" width="88" /> | [AliveCor official product page](https://www.alivecor.com/kardiamobile) | Display metadata only |
+
+Do not interpret a display entry, product photo, or Bluetooth advertisement match as confirmation that the measurement protocol is implemented. Check the actual runtime arrays and test the target model before presenting it as supported.
+
+## Add a supported peripheral
+
+Use the public device declaration helpers for one of two cases:
+
+1. Pass a built-in `IntegratedDevices` declaration or an item from `SUPPORTED_ACCEPTED_DEVICES` to `BTProvider`.
+2. Define a custom device only after validating its advertisement matcher, GATT services, notifications, frame format, measurement mapping, and disconnect behavior against the hardware.
+
+Use [Bluetooth workflows](./bluetooth.mdx) for discovery and result delivery. If readings must reach Ovok while an app is backgrounded, add durable delivery and deduplicate by the result ID.
+
+## Measurement scope
+
+Device declarations describe decoded data shapes, not clinical interpretation. The app should preserve units, effective time, device provenance, and quality flags exposed by the measurement. The server's FHIR and Signals behavior is defined by the Ovok project configuration and backend contracts.
+
+## Image credits and usage
+
+Product photos and marks belong to their respective manufacturers or standards bodies. Credits link to the source metadata used by the SDK catalog. A few catalog images are bundled in the SDK; where its source metadata does not identify an original publisher, this page says so rather than guessing. The Trasense illustration is original generic OVOK artwork and is not a product photograph.
+
+Images are shown to identify a device family. They do not imply endorsement, regulatory status, compatibility with every firmware revision, or clinical validation.
+
+---
+
 # Get started
 
 Canonical page: https://docs.ovok.com/native-sdk/getting-started
@@ -16456,7 +16576,7 @@ export function AppProviders({ children }: PropsWithChildren) {
 }
 ```
 
-The client and provider come from `@ovok/core`; `ExpoClientStorage` is a native storage adapter. See the [`@ovok/core` guide](https://docs.ovok.com/web-sdk) for client options and backend APIs, and [App shell](./app-shell.mdx) for the full provider order.
+The client and provider come from `@ovok/core`; `ExpoClientStorage` is a native storage adapter. See the [React SDK guide](https://docs.ovok.com/web-sdk) for client options and backend APIs, and [App shell](./app-shell.mdx) for the full provider order.
 
 ## 4. Add a screen
 
@@ -16563,49 +16683,57 @@ Health records are sensitive. Request only the data the feature needs, explain t
 
 ---
 
-# API map
+# Mobile SDK API map
 
 Canonical page: https://docs.ovok.com/native-sdk/public-api
 
-Find the public package entries for @ovok/native.
+Find the public entry points, feature modules, and optional subpaths exported by @ovok/native.
 
-Import from `@ovok/native` or a public `@ovok/native/<module>` subpath. Do not import from the repository’s `src/` tree or generated build output.
+Import from `@ovok/native` or a documented `@ovok/native/<module>` subpath. The public export map in the installed package is the contract. Do not import from internal `src/` paths or compiled build directories.
 
 ## Root entry
 
-The root entry includes the shared application components and Bluetooth management surface.
-
-| Area | Examples |
-| --- | --- |
-| Authentication | `SignIn`, `Register`, `ResetPassword`, `ProfileForm`, session helpers |
-| Bluetooth | `BTProvider`, `BTManager`, device hooks, device types, and protocol helpers |
-| Patient and clinical UI | Patient, measurement, observation detail, and questionnaire components |
-| Shared UI | Theme, tiles, tabs, content, journal, diary, and language switching |
-| Runtime support | `initializeOvokNativeRuntime`, native storage, crypto, and socket setup helpers |
+| Feature area | Typical exports | What it is for |
+| --- | --- | --- |
+| Account UI | `SignIn`, `Register`, `ResetPassword`, `ProfileForm`, `LogoutButton`, `DeleteAccountButton`, session hooks | Native identity and account screens backed by the React SDK client |
+| Bluetooth runtime | `BTProvider`, `BTManager`, device hooks, accepted-device types and built-in declarations | Discovery, connection lifecycle, measurement decoding and device state |
+| Patient and clinical UI | Patient, measurement, Observation detail, and questionnaire response components | Present and capture application data |
+| Shared presentation | Theme, tiles, tabs, progress, diary, journal, content cards, and language switcher | Reusable user-facing building blocks |
+| Native bootstrap | `initializeOvokNativeRuntime`, `ExpoClientStorage`, crypto and socket setup helpers | Prepare runtime APIs and provide durable client storage |
 
 ## Optional subpaths
 
-| Import path | Primary surface |
-| --- | --- |
-| `@ovok/native/background-sync` | Android services, scheduling, persistence, and notifications |
-| `@ovok/native/breathing-exercise` | Breathing exercise UI and hooks |
-| `@ovok/native/bt-device` | Device catalog, lists, images, and manuals |
-| `@ovok/native/bt-device-instructions` | Device instruction and manual viewer |
-| `@ovok/native/data-sync` | Apple HealthKit and Android Health Connect import |
-| `@ovok/native/image` | Optimized remote image helpers |
-| `@ovok/native/pdf` | Native PDF viewer |
-| `@ovok/native/picker-sheet` | Bottom-sheet and wheel picker |
-| `@ovok/native/socket` | Socket connection provider and hooks |
-| `@ovok/native/ui` | Composable health-flow UI, charts, and slots |
+| Import path | Feature | Notes |
+| --- | --- | --- |
+| `@ovok/native/background-sync` | Background work, persistence, Android WorkManager tasks, notification helpers | Background execution is constrained by OS policy; the app restores identity and context. |
+| `@ovok/native/breathing-exercise` | Breathing exercise screen and hooks | UI module; app owns clinical program selection. |
+| `@ovok/native/bt-device` | Supported-device catalog, images, device list and hooks | See [Device catalog](./device-catalog.mdx) for supported-profile distinctions and image credits. |
+| `@ovok/native/bt-device-instructions` | Device instruction and manual viewer | Check whether the selected device has a manual URL in its catalog entry. |
+| `@ovok/native/data-sync` | HealthKit and Health Connect permission and import components | Platform-specific permissions and record identifiers are not interchangeable. |
+| `@ovok/native/image` | Optimized remote image helpers | Use for remote product/content imagery rather than bypassing the host app's image policy. |
+| `@ovok/native/pdf` | Native PDF viewer | Requires native PDF peer dependencies and a development build. |
+| `@ovok/native/picker-sheet` | Picker sheet and wheel selection controls | Optional bottom-sheet integration may need a host provider. |
+| `@ovok/native/socket` | Socket provider, connection hooks, and event helpers | Connect only after restoring the correct client/session lifecycle. |
+| `@ovok/native/ui` | Composable app-flow UI, charts, manual-entry and health-import integrations | Components depend on the contexts documented by the exported API. |
 
-The root barrel intentionally does not export every optional integration. Use a feature’s public subpath and install its peer packages, especially for native modules.
+## Install only the modules you use
 
-## Related API references
+Many modules depend on native peer packages such as the BLE manager, HealthKit/Health Connect bridges, secure storage, PDF support, image rendering, or bottom-sheet UI. Install versions compatible with the React Native/Expo version in your application. With Expo, prefer `npx expo install` so the selected native versions match the project.
 
-- [`@ovok/core` SDK guide](https://docs.ovok.com/web-sdk) for the client and backend APIs.
-- [FHIR R4 resources](https://docs.ovok.com/api/fhir/r4) for resource operations.
-- [FHIR basics](https://docs.ovok.com/fhir-basics) for resources, references, and coded values.
-- [Authentication](https://docs.ovok.com/authentication) and [access policies](https://docs.ovok.com/access-policies) for server-side identity and authorization.
+After changing native dependencies, plugins, permissions, entitlements, or service declarations, rebuild and reinstall the native development client. A JavaScript refresh cannot add native code to an existing binary.
+
+## Runtime and provider dependencies
+
+Call `initializeOvokNativeRuntime()` once during startup before creating the client. Provide one `OvokClient` from `@ovok/core` through `OvokProvider`, then mount the SDK theme and any optional providers used by the selected screens. See [App shell](./app-shell.mdx).
+
+The UI modules provide building blocks; the application decides navigation, patient selection, permission education, request-state presentation, and how a clinical workflow is presented to the user.
+
+## Related Ovok references
+
+- [React SDK](https://docs.ovok.com/web-sdk) for client configuration and backend calls.
+- [FHIR R4 resources](https://docs.ovok.com/api/fhir/r4) and [FHIR basics](https://docs.ovok.com/fhir-basics) for data contracts.
+- [Authentication](https://docs.ovok.com/authentication), [Access Policies](https://docs.ovok.com/access-policies), and [Settings and features](https://docs.ovok.com/settings-and-features) for server-side controls.
+- [Signals](https://docs.ovok.com/signals) for connected alert workflows.
 
 ---
 
@@ -16645,29 +16773,65 @@ Check the selected API environment, tenant code, active session, and project con
 
 Canonical page: https://docs.ovok.com/native-sdk/ui-and-data
 
-Choose native SDK modules for healthcare screens and workflows.
+Compose patient-facing mobile screens, measurement workflows, device flows, and data visualization.
 
-The package combines reusable UI with typed native integrations. Use a root import for common screens and a subpath for optional features so an app loads only the integrations it needs.
+The Mobile SDK gives you composable screens and workflow components rather than a fixed application shell. The app owns navigation, patient selection, copy, permission explanations, and the product workflow. Reuse a component where it fits; compose the exported pieces or build a custom screen when the product needs a different interaction.
 
-| Module | Typical use |
+## Root UI modules
+
+| Module | What it provides | Use it for |
+| --- | --- | --- |
+| Authentication | Sign-in, registration, password reset, profile, session and account actions | Native user identity screens backed by the active client |
+| Patient | Patient and profile UI | Patient-facing profile and patient context |
+| Measurement | Measurement input and presentation components | Capture and present values with the correct units and state |
+| Observation detail | Observation summaries and details | Inspect saved FHIR observation data |
+| Questionnaire response form | Form components and hooks | Render questionnaire answers and submit responses |
+| Bluetooth management | Pairing and device-flow components | Guide discovery and connection around the Bluetooth provider |
+| Content and CMS | Content cards, lists, details and CMS helpers | Read and present configured app content |
+| Diary and journal | Daily record and question/answer experiences | Collect and display patient-entered context |
+| Theme, tile, tab and progress | Theme context and reusable visual primitives | Keep screens consistent while composing custom flows |
+| Language switcher | Locale selection UI | Let the user choose among configured application languages |
+
+## Composable workflow components
+
+The `@ovok/native/ui` subpath exports higher-level building blocks:
+
+| Component | Role in the flow |
 | --- | --- |
-| Authentication | Sign-in, registration, password reset, profile, and session UI |
-| Bluetooth | Device discovery, pairing, measurement callbacks, and device controls |
-| Patient and measurement | Patient cards, measurement lists, and observation details |
-| Questionnaire response form | Render and submit questionnaire responses |
-| Theme and tile | Consistent tokens, theme-aware components, and workflow cards |
-| Content and journal | Content, diary, and journal experiences |
-| Data sync | HealthKit and Health Connect authorization and import |
-| Background sync | Durable Bluetooth delivery and scheduled Android work |
-| UI integrations | Composable flows such as manual entry and health import cards |
-| PDF and image | Native PDF viewing and optimized remote images |
-| Socket | Realtime connection components and hooks |
+| `ManualEntryForm` | Capture a value manually when there is no device reading |
+| `SupportedDevicesCatalogList` | Show device catalog entries with localized names, images, and available details |
+| `BluetoothStateNotice` | Explain that Bluetooth is unavailable or needs attention |
+| `PairingFlow`, `NearbyDevicePrompt` | Guide the user through discovery and pairing |
+| `EcgStripViewer` | Render ECG waveform data |
+| `UrineTestResult` | Present supported urine-test results |
+| `HealthImportCard` | Start or summarize a HealthKit/Health Connect import |
+| `BackgroundSyncSetting` | Let the user manage the supported background-sync preference |
+| `MeasurementTrendChart` | Display a measurement trend |
+| `Calendar`, `PeriodCalendar` | Calendar-based selection and period tracking |
 
-Many screens use the client, active patient, or theme from their provider context. Mount the app shell before rendering them and use the documented public subpaths listed in the [API map](./public-api.mdx).
+Read [Bluetooth](./bluetooth.mdx), [Health data](./health-data.mdx), and [Background work](./background-sync.mdx) for the native permissions and data lifecycle behind these components.
 
-## Keep clinical behavior on the server
+## Optional UI subpaths
 
-The native components present and collect information; the Ovok APIs store FHIR resources and enforce project permissions. If an app shows Signals alerts, follows a clinical pathway, or grants access to patient data, use the backend contracts and your product’s intended purpose. Read [Signals](https://docs.ovok.com/signals), [access policies](https://docs.ovok.com/access-policies), and [settings and features](https://docs.ovok.com/settings-and-features) before implementing those flows.
+Keep optional native integrations on their package subpaths so Metro only resolves their peer dependencies when your app uses them:
+
+- `@ovok/native/ui` for composable health workflow components and chart UI.
+- `@ovok/native/data-sync` for HealthKit and Health Connect authorization/import.
+- `@ovok/native/background-sync` for durable BLE delivery and scheduled Android work.
+- `@ovok/native/bt-device` and `@ovok/native/bt-device-instructions` for the catalog and manuals.
+- `@ovok/native/pdf`, `@ovok/native/image`, `@ovok/native/picker-sheet`, `@ovok/native/socket`, and `@ovok/native/breathing-exercise` for optional presentation/runtime features.
+
+The [API map](./public-api.mdx) lists each import path and its responsibilities. Follow its peer dependency notes when installing.
+
+## Context and data flow
+
+Screens that access Ovok data expect the provider setup from [App shell](./app-shell.mdx). Some also require an authenticated client and a selected patient. Bluetooth components additionally require the provider to own an active BLE manager; health import components require platform-specific authorization; socket features require a lifecycle-aware connection.
+
+A component can request or display data, but the Ovok backend decides whether the current principal may access it. Keep access checks on the server and handle rejected requests as an application state.
+
+## Clinical display and responsibility
+
+Render the returned units, effective time, source, and status faithfully. Do not silently relabel units, treat missing values as zero, or infer an alert from a reading. If the app displays Signals results or supports a clinical workflow, read the backend [Signals](https://docs.ovok.com/signals), [Access Policies](https://docs.ovok.com/access-policies), and [Settings and features](https://docs.ovok.com/settings-and-features) documentation before choosing the UI behavior.
 
 ---
 
@@ -27534,78 +27698,141 @@ All three routes require a bearer token and the same Practitioner, project admin
 
 ---
 
-# Ovok TypeScript SDK
+# React SDK
 
 Canonical page: https://docs.ovok.com/web-sdk
 
-Build web and server applications with the typed Ovok client and React hooks.
+Build Ovok web applications with the React SDK, typed FHIR workflows, and reusable hooks.
 
-# Build with `@ovok/core`
+The React SDK is the web application toolkit for Ovok. Install it as `@ovok/core`: the package name stays stable in package managers and imports, while **React SDK** is the name used in the Ovok documentation and navigation.
 
-`@ovok/core` is the TypeScript SDK for applications built on Ovok. It combines the inherited FHIR client with typed helpers for authentication, measurements, questionnaires, project APIs, Slim, Signals, and other application workflows.
-
-This SDK guide focuses on how to use the package. For backend concepts and configuration, use the [Ovok platform documentation](https://docs.ovok.com/).
-
-## Choose a starting point
-
-| If you need to… | Start here |
-| --- | --- |
-| Install the SDK and make a first request | [Get started](/web-sdk/core/getting-started) |
-| Configure the API host, FHIR version, and storage | [Configure the client](/web-sdk/core/client-configuration) |
-| Use the provider and React hooks | [React integration](/web-sdk/core/react) |
-| Save clinical measurements | [FHIR and observations](/web-sdk/core/fhir-and-observations) |
-| Queue measurement writes while offline | [Offline measurements](/web-sdk/core/offline-measurements) |
-| Use authentication and account flows | [Authentication](/web-sdk/core/authentication) |
-| Find a typed API by domain | [SDK surface](/web-sdk/core/api-surface) |
-
-## The SDK and the platform
-
-Your application uses the SDK to call Ovok. Ovok remains responsible for server-side authentication, project boundaries, access policies, feature gates, and FHIR behavior. A typed client method does not grant a caller permission to use its backend route.
-
-For platform fundamentals, continue with [FHIR basics](https://docs.ovok.com/fhir-basics), [authentication](https://docs.ovok.com/authentication), [access policies](https://docs.ovok.com/access-policies), and [settings and features](https://docs.ovok.com/settings-and-features).
-
-## SDK package
+The SDK combines a framework-independent `OvokClient` with React providers and hooks. Use the client in React, server-side jobs, or other TypeScript code; use the provider and hooks where your UI needs request state and cache-aware interactions.
 
 ```bash
 npm install @ovok/core
 ```
 
-The public package entry exports `OvokClient`, the React provider and hooks, observation utilities, offline queue types, and domain-specific API types. See the [SDK surface](/web-sdk/core/api-surface) for the main entry points.
+```ts
+import { OvokClient } from '@ovok/core';
+
+export const ovok = new OvokClient({
+  baseUrl: 'https://api.sandbox.ovok.com',
+  fhirUrlPath: '/fhir/R4/',
+});
+```
+
+## What the SDK covers
+
+| Build this part of your product | SDK capabilities | Start here |
+| --- | --- | --- |
+| Identity and account lifecycle | Password and social sign-in, registration, MFA continuation, password recovery, session listing and revocation | [Authentication](/web-sdk/core/authentication) |
+| Clinical records | FHIR reads and writes, typed Observation generation, latest readings, questionnaire populate/submit/extract | [FHIR and observations](/web-sdk/core/fhir-and-observations), [Questionnaires](/web-sdk/core/questionnaires) |
+| Resilient measurement capture | Optional durable queue, conditional Observation writes, reconnect flush and retry controls | [Offline measurements](/web-sdk/core/offline-measurements) |
+| Remote-monitoring operations | Patient/device lists, telemetry, alarms, notifications, threshold settings and trends | [Slim APIs](/web-sdk/core/slim-apis) |
+| Connected alert workflows | Patient enrollment, thresholds, alert episodes, raw alerts, notes and integration settings | [Signals](/web-sdk/core/signals) |
+| Project administration | Projects, membership, invitations, feature switches, settings, localization and tenant context | [Projects and platform APIs](/web-sdk/core/platform-apis) |
+| Application experiences | CMS content, email template metadata, files and consent, patient sharing, video calls, bots, translation and AI workflows | [Application APIs](/web-sdk/core/application-apis) |
+| React UI state | One shared client, request/mutation hooks, patient and Signals hooks, CMS and application hooks | [React integration](/web-sdk/core/react) |
+
+## How to think about the boundary
+
+The SDK is a client for Ovok's published API. The server remains authoritative for identity, project membership, access policies, feature availability, data validation, and clinical workflows. A method or hook being present in TypeScript does not mean that a project has enabled its corresponding feature or that the current user is authorized.
+
+Before implementing a flow, check the matching platform page:
+
+- [FHIR basics](https://docs.ovok.com/fhir-basics) and [FHIR R4 resources](https://docs.ovok.com/api/fhir/r4) for resource shapes and server operations.
+- [Authentication](https://docs.ovok.com/authentication) and [Access Policies](https://docs.ovok.com/access-policies) for sign-in and authorization.
+- [Settings and features](https://docs.ovok.com/settings-and-features) for project prerequisites and switches.
+- [Signals](https://docs.ovok.com/signals) for connected alert behavior and product context.
+- [Guides](https://docs.ovok.com/guides) for end-to-end application workflows.
+
+## Choose a starting point
+
+| You want to… | Read |
+| --- | --- |
+| Make a first authenticated or public request | [Get started](/web-sdk/core/getting-started) |
+| Select an environment and storage adapter | [Configure the client](/web-sdk/core/client-configuration) |
+| Provide the client to React components | [React integration](/web-sdk/core/react) |
+| Save a reading and represent it as an Observation | [FHIR and observations](/web-sdk/core/fhir-and-observations) |
+| Queue writes through temporary network loss | [Offline measurements](/web-sdk/core/offline-measurements) |
+| Build clinical questionnaires | [Questionnaire workflows](/web-sdk/core/questionnaires) |
+| Find a method, hook, or type by feature | [API map](/web-sdk/core/api-surface) |
+| Handle validation, throttling, and transient errors | [Errors and retries](/web-sdk/core/errors-and-retries) |
+
+The [API map](/web-sdk/core/api-surface) describes the feature surface. Use the declarations installed with your package for exact argument and result types because those can evolve with each release.
 
 ---
 
-# SDK surface
+# React SDK API map
 
 Canonical page: https://docs.ovok.com/web-sdk/core/api-surface
 
-Find the public entry points and API groups exported by @ovok/core.
+A feature-by-feature map of the public client, React hooks, types, and platform references.
 
-Import public APIs from `@ovok/core`. The main entry point exports the client, hooks, types, observation utilities, capability requirements, and error helpers.
+Import SDK APIs from `@ovok/core`. The package entry exposes `OvokClient`, React provider and hooks, observation services, offline queue types, conformance helpers, and typed domain APIs.
 
-| Area | Examples |
+```ts
+import {
+  MeasurementTypeKey,
+  OvokClient,
+  OvokProvider,
+  useClient,
+  useSaveMeasurement,
+} from '@ovok/core';
+```
+
+## Feature map
+
+| Feature | Client surface | React surface | Guidance |
+| --- | --- | --- | --- |
+| Client and conformance | `getCapabilityStatement()`, `getPublicApiEndpoints()` | `useCapabilityStatement()`, `usePublicApiEndpoints()` | [Get started](./getting-started.mdx) |
+| Authentication | `login()`, `googleLogin()`, `appleLogin()`, `register()`, `registerPractitioner()`, password recovery, session methods | Account/auth hooks and client methods | [Authentication](./authentication.mdx) |
+| FHIR data | Standard resource reads, searches, writes and transactions | `useObservations()`, patient resource hooks | [FHIR and observations](./fhir-and-observations.mdx) |
+| Measurement services | `generateObservationBodiesByMeasurement()`, `saveMeasurement()`, `saveObservations()`, `getLatestObservationsByCodes()` | `useSaveMeasurement()`, `useUrineTests()`, `useEcgRecording()` | [Measurements](./fhir-and-observations.mdx) |
+| Offline measurements | Queue options, result types, `flushOfflineMeasurementQueue()` | Use the client from your connectivity/resume handler | [Offline measurements](./offline-measurements.mdx) |
+| Questionnaires | Populate, submit, extract, and transaction helpers | Patient questionnaire and extraction hooks | [Questionnaires](./questionnaires.mdx) |
+| Projects and settings | Project creation/bootstrap, membership, feature and setting methods | Project, locale and setting hooks | [Platform APIs](./platform-apis.mdx) |
+| Slim operations | Patient/device lists, telemetry, live devices, notifications and alarms | `useSlimPatients()`, `useSlimDevices()`, telemetry and notification hooks | [Slim APIs](./slim-apis.mdx) |
+| Signals | Enrollment, thresholds, alerts, acknowledgement, notes and settings | `useSignalsAlerts()`, threshold and mutation hooks | [Signals](./signals.mdx) |
+| Patient workflows | Profile, dashboard, measurements, devices, schedules, slots, appointments, care plans, notices and questionnaires | `usePatientDashboard()` and patient hooks | [FHIR and observations](./fhir-and-observations.mdx) |
+| Application experience | CMS, consent, documents, content, invites, video calls, translation and chat | CMS, email, invitation, consent, document and video hooks | [Application APIs](./application-apis.mdx) |
+| Sharing and collaboration | Patient-sharing invitations, redemption, settings and revocation; change history and notification notes | Sharing, change-history, and notes hooks | [Application APIs](./application-apis.mdx) |
+| Errors | Ovok, rate-limit, sign-in-required, registration and Signals error helpers | Handle errors at request boundaries | [Errors and retries](./errors-and-retries.mdx) |
+
+## Common React hooks
+
+| Hook group | Examples |
 | --- | --- |
-| Client | `OvokClient`, `getCapabilityStatement()`, `getPublicApiEndpoints()` |
-| Authentication | login, registration, social login, MFA, password recovery, session management |
-| FHIR and observations | observation builders, measurement services, latest-observation helpers, transaction writes |
-| Questionnaires | populate, extract, and submit response workflows |
-| Offline | `OfflineMeasurementQueueOptions`, `OfflineMeasurementFlushResult`, `flushOfflineMeasurementQueue()` |
-| Platform | project settings and features, memberships, locales, localization |
-| Patient APIs | profile, dashboard, measurements, devices, notifications, care plans, scheduling |
-| Slim | patient, device, telemetry, notification, alarm, and history workflows |
-| Signals | enrollment, thresholds, alert episodes, raw alerts, notes, settings |
-| Application APIs | CMS, email templates, consent, documents, invitations, video calls, AI, and bots |
-| Conformance | `OVOK_CORE_REQUIREMENTS`, `OVOK_CORE_API_REQUIREMENTS` |
-| Errors | Ovok API errors, rate limits, sign-in-required, Signals errors |
+| Client context | `useClient()` |
+| Request/mutation primitives | `useOvokRequest()`, `useOvokMutation()` |
+| Project | `useAdministeredProjects()`, `useProjectSettings()`, `useProjectFeatures()` |
+| Patient | `useCurrentPatientProfile()`, `usePatientDashboard()`, `usePatientMeasurementHistory()`, `usePatientQuestionnaires()` |
+| Slim | `useSlimPatients()`, `useSlimDevices()`, `useSlimDeviceTelemetry()`, `useSlimNotifications()` |
+| Signals and notes | `useSignalsAlerts()`, `useSignalsThresholds()`, `useSignalsAlertNotes()` |
+| Content and app experience | `useCmsDocuments()`, `useContent()`, `useDocuments()`, `useEmailTemplates()`, `useVideoCallAppointments()` |
+| Sharing and consent | `usePatientSharing()`, `useConsentSignature()`, `useSetMedicalConsent()` |
 
-Types are the source of truth for parameters and return values. Use IDE autocomplete or the declarations shipped in `dist` when a method's complete signature matters. The backend route contract and prerequisites belong to the [Ovok docs](https://docs.ovok.com/).
+## Client-only methods and hook coverage
 
-## Check compatibility
+The client has the broadest surface. A workflow may have a client method but no dedicated hook; call the method through `useClient()` inside a React component or from the framework-independent client where appropriate. Hooks are convenience wrappers for request state and cache invalidation, not a separate backend contract.
 
-The SDK exports FHIR capability and ordinary HTTP API requirements separately. A FHIR `CapabilityStatement` does not describe every non-FHIR endpoint. Compare the connected server's advertised capability with the SDK workflow you plan to use; roll out the backend release before depending on new routes.
+## Capability discovery
 
-## Not included
+`getCapabilityStatement('R4' | 'R5')` reads the selected FHIR capability statement. `getPublicApiEndpoints()` extracts Ovok's published non-FHIR routes from that statement. These calls help verify what an environment advertises; they do not prove that a project feature is enabled or that an individual can access a route.
 
-The package intentionally does not define a billing contract. Avoid assuming that a nearby console feature implies a corresponding SDK method.
+The package exports `OVOK_CORE_REQUIREMENTS` and `OVOK_CORE_API_REQUIREMENTS` for conformance checks. FHIR operations and non-FHIR routes are separate contracts, so inspect both when validating a deployment.
+
+## Version and authorization boundaries
+
+- Match the SDK package version to the server release that supports the method or route.
+- Use the installed TypeScript declarations as the source of truth for parameters and response types.
+- Expect server-side authorization, project settings, and feature gates to reject a request even when the SDK call compiles.
+- Do not infer clinical meaning from a successful data read. The SDK transports and shapes application data; the application and clinical workflow define how it is presented.
+- Use the backend documentation for route prerequisites, security, request/response details, and release compatibility.
+
+## Explicitly out of scope
+
+The current package does not define a billing API. Do not infer billing methods from the management console or invent endpoints.
 
 ---
 
@@ -27613,23 +27840,42 @@ The package intentionally does not define a billing contract. Avoid assuming tha
 
 Canonical page: https://docs.ovok.com/web-sdk/core/application-apis
 
-Use typed SDK APIs for content, documents, email templates, video calls, consent, AI, and invitations.
+Build content, consent, document, invite, video, AI, sharing, and collaboration experiences.
 
-Beyond FHIR, `OvokClient` exposes typed helpers for application workflows. The project must be configured for each backend capability, and authenticated calls are still subject to project access policy.
+The React SDK includes application-level APIs alongside FHIR and remote-monitoring operations. These helpers cover the workflows an application needs around clinical records: content, consent, files, invitations, communications, and user-facing experiences.
 
-| Domain | SDK surface | Ovok documentation |
-| --- | --- | --- |
-| CMS and published content | CMS document reads, legal pages, release notes, translations | [CMS](https://docs.ovok.com/cms) |
-| Email template catalog | `getEmailTemplates()`, `useEmailTemplates()` | [Email templates](https://docs.ovok.com/email-templates) |
-| Video calls | Appointment creation, access, and appointment listing | [Video calls](https://docs.ovok.com/video-calls) |
-| Consent and documents | Consent signatures and document upload/download helpers | [FHIR and primitives](https://docs.ovok.com/primitives) |
-| Invitations and sharing | Patient/practitioner invites and patient sharing | [Invitations](https://docs.ovok.com/invitations) |
-| AI and translation | AI chat, AI FHIR search, text translation | [Working with AI agents](https://docs.ovok.com/working-with-ai-agents) |
-| Bots | Execute a bot through the supported SDK method | [Ovok primitives](https://docs.ovok.com/primitives) |
+A helper does not bypass project configuration or authorization. Check the linked backend guide before building the UI, and handle structured errors as part of each flow.
 
-Read the linked backend guide before designing a flow. It explains prerequisites, feature flags, project settings, route behavior, and server-side authorization that the SDK types cannot express on their own.
+## Application feature inventory
 
-Billing is not part of the current `@ovok/core` contract. Do not build billing flows against guessed methods or routes.
+| Domain | What the SDK supports | Main client methods / hooks | Backend guide |
+| --- | --- | --- | --- |
+| CMS and public content | Read a document by collection and slug, list paginated documents, load legal pages, release notes, and translations | `getCmsDocument()`, `listCmsDocuments()`, `getLegalPage()`, `listReleaseNotes()`, `getTranslations()`; `useCmsDocuments()`, `useTranslations()` | [CMS](https://docs.ovok.com/cms) |
+| Email template catalog | Read configured email-template metadata for a project | `getEmailTemplates()`; `useEmailTemplates()` | [Email templates](https://docs.ovok.com/email-templates) |
+| Consent | Read or record legal and medical consent; request an e-signature workflow | `getLegalConsent()`, `setLegalConsent()`, `getMedicalConsent()`, `setMedicalConsent()`, `requestConsentSignature()`; `useConsentSignature()` | [Consent and documents](https://docs.ovok.com/primitives) |
+| Documents | Start uploads, list documents, get private or public download URLs, update metadata, replace, and delete | `createDocumentUpload()`, `listDocuments()`, `getDocumentDownloadUrl()`, `updateDocumentMetadata()`, `deleteDocument()`; `useDocuments()` | [Documents](https://docs.ovok.com/primitives) |
+| Invitations | Invite a patient or practitioner and accept the matching invitation | `invitePatient()`, `invitePractitioner()`, `acceptInvite()`, `parseAcceptInviteLink()`; invite hooks | [Authentication and invitations](https://docs.ovok.com/authentication) |
+| Patient sharing | Create, redeem, list, update settings for, and revoke patient sharing grants | `createPatientSharingInvite()`, `redeemPatientSharingInvite()`, `listPatientSharing()`, `getPatientSharingSettings()`, `updatePatientSharingSettings()`, `revokePatientSharing()`; sharing hooks | [FHIR consent and sharing](https://docs.ovok.com/fhir-basics) |
+| Video calls | Manage appointments, issue participant access, and send call lifecycle notifications | `createVideoCallAppointment()`, `listVideoCallAppointments()`, `createVideoCallUserAccess()`, `createVideoCallGuestAccess()`; video hooks | [Video calls](https://docs.ovok.com/video-calls) |
+| Content management | Search, create, update, delete, and copy content where the project route permits it | `searchContent()`, `getContent()`, `createContent()`, `updateContent()`, `deleteContent()`, `copyContentFromParent()` | [CMS](https://docs.ovok.com/cms) |
+| AI experiences | Create chat sessions and messages, list session history, translate text, and run FHIR search helpers | AI session methods, `searchAIFhir()`, `translate()` | [Build with AI](https://docs.ovok.com/working-with-ai-agents) |
+| Bots | Execute an Ovok Bot through the supported client method | `executeBot()` | [Ovok primitives](https://docs.ovok.com/primitives) |
+| Notifications and notes | Read operational notifications and add or maintain notes where allowed; inspect Signals alert notes | Notification methods and notification hooks | [Slim APIs](https://docs.ovok.com/slim-apis), [Signals](https://docs.ovok.com/signals) |
+| Change history | Query the project's exposed change-history feed | `listChangeHistory()`; `useChangeHistory()` | [Access policies](https://docs.ovok.com/access-policies) |
+
+## Build complete flows, not isolated buttons
+
+A good application flow handles the full lifecycle: prerequisites, loading state, input validation, success, failure, retry, and follow-up navigation. For example, an upload flow should create the upload intent, transfer the file, confirm the resulting record, and then request a download URL under the correct identity. Do not treat a pre-signed URL as a permanent public link.
+
+For consent or sharing, separate the user's choice from the server's authoritative record. Show which person is acting, what scope is being granted, and how a grant can be reviewed or revoked. The server checks permissions and project configuration on every request.
+
+## Framework-independent use
+
+The client methods can be called without React. In a React application, hooks expose request state and mutation actions; see [React integration](./react.mdx). Keep all signed-in operations scoped to the active user's client and project.
+
+## Not a billing contract
+
+The package does not currently expose billing APIs. Billing should be implemented against a documented platform contract when one exists, not inferred from nearby console workflows.
 
 ---
 
@@ -27781,45 +28027,102 @@ For FHIR status codes and operation behavior, consult the relevant page in the [
 
 Canonical page: https://docs.ovok.com/web-sdk/core/fhir-and-observations
 
-Use the inherited FHIR client and typed measurement helpers to work with clinical observations.
+Use FHIR resource methods and typed measurement services to create and query clinical observations.
 
-Ovok stores clinical data as FHIR resources. `OvokClient` provides FHIR resource operations alongside Ovok-specific helpers for common workflows.
+Ovok stores clinical records as FHIR resources. The React SDK gives you both the general FHIR resource interface and typed helpers for common measurement workflows.
 
-Start with [FHIR basics](https://docs.ovok.com/fhir-basics) for resources, references, identifiers, and coded values. Use the [FHIR R4 reference](https://docs.ovok.com/api/fhir/r4) for resource operations and the [FHIR elements reference](https://docs.ovok.com/fhir-elements) for element definitions.
+Use [FHIR basics](https://docs.ovok.com/fhir-basics) to learn Resources, References, identifiers, terminology, and coding. Use the [FHIR R4 resource reference](https://docs.ovok.com/api/fhir/r4) for route operations and element details. The SDK's helpers use server-supported FHIR behavior; they do not replace a FHIR contract.
 
-## Save a measurement
+## Pick the right write path
 
-The measurement API converts a typed measurement into FHIR `Observation` resources and saves them through a transaction:
+| You have… | Use… | Result |
+| --- | --- | --- |
+| A measurement value in the SDK's typed shape | `saveMeasurement()` | The SDK generates one or more Observation resources and sends them in a transaction. |
+| Complete Observation resources already built by your application | `saveObservations()` | The SDK links related observations and performs conditional transaction creates. |
+| A resource or search workflow outside measurement helpers | Standard FHIR client methods | Work with FHIR resource types directly using their standard resource shape. |
+| A reading captured without connectivity | The optional offline queue | Store a durable queue entry and flush it when the host application detects connectivity or resume. |
+
+## Save a typed measurement
 
 ```ts
 import { MeasurementTypeKey } from '@ovok/core';
 
 const result = await client.saveMeasurement({
   patientId: 'patient-id',
+  effectiveDateTime: new Date(),
+  device: {
+    reference: 'Device/device-id',
+    display: 'Home blood-pressure monitor',
+  },
   measurement: {
-    measurementTypeKey: MeasurementTypeKey.temperature,
-    bodyTemp: 36.5,
+    measurementTypeKey: MeasurementTypeKey.bloodPressure,
+    systolic: 128,
+    diastolic: 82,
+    pulse: 68,
   },
 });
 
 if (result.status === 'saved') {
-  // The backend accepted the transaction bundle.
+  // The server accepted the FHIR transaction.
+} else {
+  // The durable offline queue accepted the entry for later delivery.
+  console.info(result.queueId);
 }
 ```
 
-`saveObservations(observations)` is available when the app already has FHIR Observation resources. The write uses conditional creates with stable identifiers, so repeating an equivalent request does not create a duplicate. When an offline queue is enabled, the return value can be `queued`; see [offline measurements](./offline-measurements.mdx).
+The example shows the shape of a call; use your installed declarations for the exact measurement type fields. When `patientId` is omitted, the SDK resolves the current profile and uses its resource reference. For an application that captures readings for a clinician-managed patient, pass the intended patient explicitly and let the server verify access.
 
-The SDK exports measurement types and services for blood pressure, blood glucose, pulse oximetry, temperature, weight, ECG, sleep, respiratory rate, step count, and other supported measurements. Use the exported TypeScript types rather than constructing vendor-specific payloads yourself.
+## Supported measurement types
 
-## Read observations
+The exported `MeasurementTypeKey` enum currently includes:
 
-The client exposes `getLatestObservationsByCodes()` for a resource-oriented read and patient helpers such as `getPatientLatestObservations()` for the patient API. These methods return FHIR resources from the backend; the SDK does not reinterpret clinical values or decide whether a result is clinically significant.
+| Type | Meaning |
+| --- | --- |
+| `bloodPressure` | Systolic and diastolic pressure, with optional pulse values |
+| `bloodGlucose` | Blood glucose readings |
+| `ecg` | ECG waveform or ECG-derived record |
+| `bloodOxygenPulseRate` | Oxygen saturation and pulse-rate data |
+| `bodyWeight` | Body weight |
+| `temperature` | Body temperature |
+| `heartRate`, `heartRateVariability`, `restingHeartRate`, `walkingHeartRateAverage` | Heart-rate measures and derived metrics |
+| `respiratoryRate`, `respiratoryTherapy` | Respiratory rate and therapy data |
+| `stepCount`, `vo2Max` | Activity and fitness measures |
+| `urineAnalysis`, `uricAcid` | Urine analytes and uric-acid measurements; `uricAcid` is deprecated in favor of `urineAnalysis` |
+| `lipidPanel`, `spirometryPanel` | Multi-component lab or lung-function results |
+| `babySleep`, `cosinussMultiParam` | Specialized sleep and multi-parameter readings |
+| `symptomQuestionnaire`, `photoUpload` | Questionnaire-linked symptom and image workflows |
 
-## Keep device ingestion separate
+The enum describes SDK measurement categories. The corresponding FHIR Observation coding and value structure depend on the measurement service. Do not send a category as if it were a code system value.
 
-This SDK is not the transport for sensor-to-platform ingestion. Device readings enter Ovok through the configured ingestion path, including the [OVOK IoT service](https://docs.ovok.com/data-ingestion/ovok-iot-service) when that path applies. The SDK is for the application-facing APIs.
+## Transaction behavior and safe retries
 
-For alerts and thresholds, see [Signals](./signals.mdx). For end-to-end sample workflows, browse the [Ovok guides](https://docs.ovok.com/guides).
+`saveMeasurement()` builds the Observation resources and delegates to `saveObservations()`. Related records are written in a FHIR transaction. The SDK uses conditional creates and stable identifiers to make a repeated submission safe against duplicate readings when the backend supports that request.
+
+The response is a discriminated union:
+
+- `{ status: 'saved', response }` means the transaction response arrived.
+- `{ status: 'queued', queueId }` means the offline queue took responsibility for a later attempt; it is not yet a server-confirmed save.
+
+Do not show a queued reading as “synced.” Keep a pending state until the flush result confirms success. See [Offline measurements](./offline-measurements.mdx) for persistence and retry handling.
+
+## Read measurements
+
+Use `getLatestObservationsByCodes()` for a code-based last-observation query, or use patient-oriented methods such as `getPatientLatestObservations()` and `listPatientMeasurementHistory()` when you need a product-shaped view.
+
+```ts
+const latest = await client.getLatestObservationsByCodes({
+  patientId: 'patient-id',
+  codes: ['8867-4', '9279-1'],
+});
+```
+
+The response contains FHIR Observation resources. Values can appear in quantities, components, sampled data, or coded values; render based on the actual profile and coding rather than assuming every Observation has `valueQuantity`.
+
+## Device provenance and ingestion
+
+The optional `device` input associates a measurement with a FHIR Device reference. This describes provenance; it does not connect to the device or ingest its Bluetooth data. Sensor readings enter through the configured platform ingestion path, such as [OVOK IoT](https://docs.ovok.com/data-ingestion/ovok-iot-service). The Mobile SDK covers in-app Bluetooth device workflows.
+
+For alert workflows, submit supported clinical data through the documented Ovok path and read the current [Signals forwarding behavior](https://docs.ovok.com/signals/connected-ovok). Do not infer which measurements are eligible from the measurement enum.
 
 ---
 
@@ -27934,49 +28237,59 @@ Queued records contain health data. Select storage, backup, device sharing, and 
 
 Canonical page: https://docs.ovok.com/web-sdk/core/platform-apis
 
-Use typed SDK methods for projects, project members, settings, features, and localization.
+Set up projects, manage project membership, configure features and settings, and manage localization.
 
-The SDK exposes typed helpers for project setup and administration. The server enforces project membership and admin permissions on every request. A hidden button or client-side check does not secure an operation.
+The React SDK includes typed calls for project onboarding and selected project administration. These methods are useful in an account console or onboarding flow, but the server remains authoritative for the caller's project role and permissions.
 
-## Projects and memberships
+## Project and membership lifecycle
 
-The client includes methods to list and bootstrap projects, read the current tenant code, list project members, invite members, update member admin status, and remove a member. These are authenticated project operations; link each UI action to the correct project context and handle authorization errors from the server.
+| Operation | SDK method | Typical use |
+| --- | --- | --- |
+| Read accounts and selectable projects | `getAccounts()`, `listAdministeredProjects()` | Let an administrator choose a project they can administer |
+| Create and initialize a project | `createProject()`, `bootstrapProject()` | Create the project and apply initial setup |
+| Read the active tenant code | `getProjectTenantCode()` | Populate a tenant-aware sign-in or app URL flow |
+| List members | `listProjectMembers()` | Render the project membership table |
+| Invite a member | `inviteProjectMember()` | Start an invitation flow for an eligible admin |
+| Change membership status | `updateProjectMember()`, `removeProjectMember()` | Maintain access through the backend lifecycle |
 
-## Features and settings are different
+A client-side admin screen should treat each operation as a request, not as proof that the user is an administrator. Handle `401`, `403`, conflict, and validation responses in the UI and refresh the membership view after a successful change.
 
-Use `getProjectFeatures()` and `updateProjectFeatures()` for project capabilities. Updating features replaces the full list, so read the current list, apply the intended change, then submit the complete list.
+## Features and settings are separate controls
 
-Use `getProjectSettings()` and the setting update methods for named project rules. Boolean settings and text values use different methods; text values can be cleared with `null`.
+A feature is a project capability. A setting is a project rule or value. Use the matching API; a setting is not a substitute for a capability switch, and neither is a user permission.
+
+| Need | SDK methods | Semantics |
+| --- | --- | --- |
+| Read or replace project features | `getProjectFeatures()`, `updateProjectFeatures()` | The write replaces the full feature list. Read current features, modify the set, then submit the entire intended list. |
+| Read all project settings | `getProjectSettings()` | Read the project settings map, including defaults and unset values represented by the server. |
+| Set a boolean setting | `updateProjectSetting(key, value)` | Write one setting key. |
+| Set or clear a text setting | `updateProjectTextSetting(key, value)` | Write a text value or send `null` to clear it. |
 
 ```ts
-import { OVOK_PROJECT_FEATURE_VALUES } from '@ovok/core';
-
 const { features } = await client.getProjectFeatures();
-const enabled = new Set(features);
-const nextFeatures = OVOK_PROJECT_FEATURE_VALUES.filter((feature) =>
-  enabled.has(feature),
-);
-if (!enabled.has('bots')) nextFeatures.push('bots');
-await client.updateProjectFeatures(nextFeatures);
+const next = new Set(features);
+
+next.add('bots');
+await client.updateProjectFeatures([...next]);
 
 await client.updateProjectSetting('PATIENT_LOGIN_ENABLED', true);
 await client.updateProjectTextSetting(
   'PATIENT_APP_URL',
-  'https://your-allowlisted-app.example',
+  'https://patient.example',
 );
 ```
 
-Replace the example app URL with an origin allowed for the project. An arbitrary URL may be rejected by the backend.
-
-Do not confuse a setting with an AccessPolicy: settings control whether a flow is available, while an AccessPolicy defines what an authenticated principal can access. See [Settings and features](https://docs.ovok.com/settings-and-features) and [Access policies](https://docs.ovok.com/access-policies).
+The sample URL is illustrative. Project URL allowlists and setting prerequisites are enforced by the server. Before exposing controls, read [Settings and features](https://docs.ovok.com/settings-and-features), including each key's unset behavior and dependencies.
 
 ## Localization
 
-The client provides locale discovery and update methods, localization reads and writes, and I18next document methods. These APIs manage project content; they do not translate content automatically unless a separate translation workflow is invoked.
+Project localization methods include locale discovery and updates, translation records, and I18next document reads/writes. The SDK transports the project content; it does not automatically translate text just because a locale is configured.
 
-## Backend compatibility
+Use `getLocales()` to discover configured locales, `listLocalizations()` or `getLocalization()` for localization content, and the update/delete methods to maintain a record. `getI18nextDocument()` and `updateI18nextDocument()` work with the project document format used by I18next-based apps. For client-side React integration, see the locale hooks in [React integration](./react.mdx).
 
-Some methods require a specific Ovok backend release. Deploy the matching backend before exposing a new SDK workflow. Use [capability discovery](./getting-started.mdx#3-confirm-the-backend-contract) and the [FHIR API reference](https://docs.ovok.com/api/fhir/r4) to check the connected environment.
+## Tenant and deployment boundaries
+
+Projects, nested project scope, tenant identity, allowed app URLs, and membership are platform contracts. Keep project selection explicit in admin experiences and avoid caching a project's settings across account changes. Use [Authentication](https://docs.ovok.com/authentication), [Access Policies](https://docs.ovok.com/access-policies), and [Settings and features](https://docs.ovok.com/settings-and-features) to design the complete authorization and configuration flow.
 
 ---
 
@@ -28095,31 +28408,60 @@ See the [SDK surface](./api-surface.mdx) for the module map and [Ovok's guides](
 
 Canonical page: https://docs.ovok.com/web-sdk/core/signals
 
-Use the SDK's Signals methods for enrollment, thresholds, alerts, and tenant settings.
+Enroll patients, configure thresholds, review alert episodes, and handle structured Signals errors.
 
-The SDK provides typed methods and hooks for patient enrollment, thresholds, alert episodes, raw alerts, alert notes, and Signals settings. Ovok and Signals own the server-side evaluation workflow; the SDK presents the supported application API.
+The React SDK exposes Ovok's connected Signals workflows: patient enrollment, thresholds, alert episodes, raw alerts, acknowledgement, notes, and project-level integration settings. The SDK is the application client; the backend and Signals service own the configured evaluation and result flow.
+
+Read [Working with Signals](https://docs.ovok.com/signals/connected-ovok) for the end-to-end contract, and the [Signals API](https://docs.ovok.com/signals) for route details, prerequisites, and returned data.
+
+## Enrollment, settings, and thresholds
+
+| Workflow | Client methods | React hooks |
+| --- | --- | --- |
+| Enable a patient for Signals | `enableSignalsForPatient()` | `useEnableSignalsForPatient()` |
+| Read and update integration settings | `getSignalsSettings()`, `updateSignalsSettings()` | `useSignalsSettings()`, `useUpdateSignalsSettings()` |
+| Read thresholds | `getSignalsThresholds()` | `useSignalsThresholds()` |
+| Create, update, or remove thresholds | `setSignalsThreshold()`, `removeSignalsThreshold()` | `useSetSignalsThreshold()`, `useRemoveSignalsThreshold()` |
+| Review unconfirmed limits | `listUnconfirmedLimits()`, `repushUnconfirmedLimits()` | `useUnconfirmedLimits()`, `useRepushUnconfirmedLimits()` |
+
+Read the threshold before rendering an edit control. The response describes which values are editable and where they came from. Do not assume that a threshold exists, is editable, or can be deleted because the UI has a control for it. Let the server validate the change and surface its structured response.
+
+## Alert episodes and raw alerts
+
+Episode and raw-alert APIs represent different views. Use the episode endpoints for the alert lifecycle shown to the user; use raw-alert methods only when the documented workflow needs the underlying alert items.
+
+The client methods include listing and reading alerts, acknowledging an episode or raw alert, and listing/creating/updating/deleting notes attached to the supported alert type. Keep a stable alert identifier in route state, refresh after acknowledgement, and distinguish an acknowledged alert from one whose clinical follow-up is complete.
+
+## Example: review and acknowledge an alert
 
 ```ts
-const enabled = await client.enableSignalsForPatient(patientId);
-const thresholds = await client.getSignalsThresholds(patientId);
-const alerts = await client.listSignalsAlerts({ status: 'OPEN', limit: 25 });
+const page = await client.listSignalsAlerts({
+  status: 'OPEN',
+  limit: 25,
+});
 
-if (alerts.items[0]) {
-  await client.acknowledgeSignalsAlert(alerts.items[0].id);
+const alert = page.items[0];
+if (alert) {
+  const detail = await client.getSignalsAlert(alert.id);
+  await client.acknowledgeSignalsAlert(detail.id);
 }
 ```
 
-Use `editable` and `source` on threshold results to decide which controls to show. The server remains responsible for permission checks. When changing or removing a threshold, follow the documented reason requirements and let the backend return authoritative validation errors.
+Use exact filter names, paging fields, and response shapes from the installed declarations. In React, prefer `useSignalsAlerts()`, `useSignalsAlert()`, and `useAcknowledgeSignalsAlert()` when their request/mutation lifecycle matches the screen.
 
-## Observations and forwarding
+## Vital data and forwarding
 
-Continue writing clinical measurements through the SDK's Observation or measurement APIs. For patients enrolled in Signals, Ovok forwards eligible readings according to the documented forwarding behavior. Do not infer which measurement codes are forwarded or create a second, direct submission path. Check the current [Signals integration guide](https://docs.ovok.com/signals/connected-ovok) and [data ingestion guide](https://docs.ovok.com/data-ingestion) for the current behavior.
+Keep writing and reading measurements through the documented Ovok data path. For patients enrolled in Signals, Ovok forwards eligible readings according to the current documented forwarding behavior. Do not infer which codes or device measurements are eligible from the SDK's measurement enum or create a parallel forwarding path.
 
-The SDK's Signals methods are for the connected Signals workflows; they do not turn the SDK into a medical device or determine an integrator's regulatory position. For intended purpose and product context, follow [Working with Signals](https://docs.ovok.com/signals).
+Review the current [Signals integration guide](https://docs.ovok.com/signals/connected-ovok) together with [Data ingestion](https://docs.ovok.com/data-ingestion). Those backend pages are authoritative when forwarding rules evolve.
 
-## Errors
+## Structured errors and retries
 
-Signals operations may reject with `SignalsError`. Use `isSignalsError(error)` and inspect its structured fields (`status`, `code`, and field errors) to choose a retry or user message. Do not retry every failure: permission and validation errors need a different response from temporary service failures.
+Signals operations can return `SignalsError`. Use `isSignalsError(error)` and its structured fields to distinguish service, validation, authorization, and throttling outcomes. Do not retry permission or validation failures automatically. Use bounded backoff only for retryable transport/service failures and make UI state clear when a request is still pending.
+
+## Product and regulatory boundary
+
+The SDK provides API calls and UI state. It does not determine whether an application is a medical device, define an integrator's intended purpose, or replace the product's regulatory assessment. For the service's intended purpose, status, and integrator considerations, use the dedicated [Signals documentation](https://docs.ovok.com/signals).
 
 ---
 
@@ -28127,20 +28469,52 @@ Signals operations may reject with `SignalsError`. Use `isSignalsError(error)` a
 
 Canonical page: https://docs.ovok.com/web-sdk/core/slim-apis
 
-Use the typed Slim client for operational patient, device, telemetry, and notification workflows.
+Use typed remote-monitoring operations for patient, device, telemetry, notification, trend, and location workflows.
 
-Slim is Ovok's dashboard-facing API for care operations. The SDK exposes typed client methods and React hooks for patients, devices, telemetry, alarms, and notifications. Use Slim when the application needs these operational views; use FHIR resources for clinical records and standard interoperability.
+Slim is Ovok's dashboard-oriented API for care operations. The React SDK exposes its operational data as typed client methods and hooks. Use FHIR resources for standard clinical records and interoperation; use Slim when an application needs the prepared monitoring views and actions described in the [Slim API reference](https://docs.ovok.com/slim-apis).
+
+## Capability areas
+
+| Capability | Representative client methods | What the methods support |
+| --- | --- | --- |
+| Patient operations | `listSlimPatients()`, `getSlimPatient()`, `getSlimPatientEverything()`, `getSlimPatientCurrentVitals()`, `createSlimPatient()`, `updateSlimPatient()`, `deleteSlimPatient()` | Patient list/detail and selected care operations |
+| Device inventory | `listSlimDevices()`, `getSlimDevice()`, `createSlimDevice()`, `updateSlimDevice()`, `deleteSlimDevice()`, `assignSlimDeviceToProject()` | Device inventory and project assignment |
+| Live data | `listSlimLiveDevices()`, `listSlimLiveTelemetry()`, `getSlimDeviceTelemetry()`, `getSlimDeviceSleepStatus()` | Current/live readings, per-device telemetry and sleep status |
+| Observation indexes | `listSlimEffectiveObservationIds()`, `listSlimLastObservationIds()`, device-specific ID methods | Resolve the effective or latest Observation identifiers for supported views |
+| Notices and alarm actions | `listSlimAlarms()`, `acknowledgeSlimAlarm()`, `listSlimOutOfBedNotifications()`, medical-notification methods | Read operational notices and acknowledge supported items |
+| Thresholds and account context | Slim threshold v2 methods, unconfirmed limits and repush methods | Load or update threshold data when the project and user can perform the operation |
+| Trends and reporting | Vitals trends, sleep statistics, patient PDF export | Render longitudinal views and export the supported report |
+| Locations and zones | Location and zone list/detail/create/update/delete methods; zone device counts | Organize operational devices and care areas |
+
+Use the [API map](./api-surface.mdx) for the top-level feature grouping and installed TypeScript declarations for precise query and response types. Slim response types are not interchangeable with raw FHIR resources.
+
+## Read data and drive the UI from server state
 
 ```ts
-const patients = await client.listSlimPatients({ residentState: 'active' });
+const page = await client.listSlimPatients({ residentState: 'active' });
 const devices = await client.listSlimDevices();
-const currentTelemetry = await client.getSlimDeviceTelemetry(deviceId);
-const recentNotifications = await client.getRecentSlimNotifications(10);
+const telemetry = await client.getSlimDeviceTelemetry(deviceId);
+const alarms = await client.listSlimAlarms({ limit: 25 });
 ```
 
-The exact query and response types are exported from `@ovok/core`; check them in your editor rather than treating examples as exhaustive. Slim requests still use the authenticated project's AccessPolicy and server-side feature gates.
+A successful request confirms that the server returned the current view for this request. It does not mean the data is real-time, clinically reviewed, or safe to present without context. Include the response timestamp, units, patient identity, and empty/stale states where the response contract supplies them.
 
-For the route model, supported workflows, and API-specific details, use the [Slim APIs documentation](https://docs.ovok.com/slim-apis). The SDK does not replace the backend's authorization or ingestion services.
+## Use the more specific notification methods
+
+The broad `listSlimNotifications()` method is deprecated in favor of dedicated notification and alarm methods. Prefer the method that matches the interaction:
+
+- Use alarm methods for alarm lists and acknowledgement.
+- Use out-of-bed notification methods for those events.
+- Use medical notification methods for clinical notices.
+- Use recent-list helpers only when the UI explicitly needs the short recent view.
+
+Keep acknowledgement separate from the clinical response to an event. Acknowledging a notice records a workflow action; it does not alter the underlying measurement or establish that an intervention happened.
+
+## Authorization and configuration
+
+Slim calls use the signed-in identity and project context. The backend checks AccessPolicy, membership, features, settings, and workflow-specific restrictions. A screen that is hidden in the UI is not an access boundary.
+
+Before releasing an operations dashboard, verify the required [Access Policies](https://docs.ovok.com/access-policies), [Settings and features](https://docs.ovok.com/settings-and-features), and server route behavior. Use the backend reference for pagination, query operators, status transitions, and response envelopes.
 
 ---
 
@@ -28235,7 +28609,7 @@ You can ask the agent to explain or plan a workflow before it edits files. For e
 For a feature that uses Ovok, work through these steps with the agent:
 
 1. **Map the user journey.** Identify the actors, project, records, and actions. Decide what the patient, practitioner, and application can each do.
-2. **Confirm the Ovok contract.** Have the agent find the exact docs for [authentication](/authentication), [Access policies](/access-policies), [settings and features](/settings-and-features), [FHIR basics](/fhir-basics), [FHIR R4 resources](/api/fhir/r4), [Ovok primitives](/primitives), [Slim APIs](/slim-apis), [Data ingestion](/data-ingestion), and the [Web SDK](/web-sdk) or [Native SDK](/native-sdk), as relevant. Authorization should be designed early: confirm both the authenticated identity and the AccessPolicy requirements for each operation. Ask it to distinguish standard FHIR behavior from Ovok-specific operations and to verify request, response, and error details.
+2. **Confirm the Ovok contract.** Have the agent find the exact docs for [authentication](/authentication), [Access policies](/access-policies), [settings and features](/settings-and-features), [FHIR basics](/fhir-basics), [FHIR R4 resources](/api/fhir/r4), [Ovok primitives](/primitives), [Slim APIs](/slim-apis), [Data ingestion](/data-ingestion), and the [React SDK](/web-sdk) or [Mobile SDK](/native-sdk), as relevant. Authorization should be designed early: confirm both the authenticated identity and the AccessPolicy requirements for each operation. Ask it to distinguish standard FHIR behavior from Ovok-specific operations and to verify request, response, and error details.
 3. **Check project setup.** Identify required feature switches, settings, access policies, app URLs, and other prerequisites. The skill warns about common configuration traps: for example, a feature-list `PATCH` replaces the complete list, an unset setting may behave differently from the value returned by `GET`, and a setting does not replace an access policy.
 4. **Separate Console work from code.** Project creation and administration—settings, email templates, CMS content, billing, memberships, and access configuration—belong in the [OVOK Console](https://ovok.com/console). FHIR requests and application behavior belong in your application code through documented APIs or SDKs. Ask the agent to list Console steps separately from code changes.
 5. **Implement against the existing application.** Keep patient and project scope explicit. Put credentials on the server where required. Use the sandbox for example requests and test data; do not put production tokens or real patient data in prompts, fixtures, or logs.

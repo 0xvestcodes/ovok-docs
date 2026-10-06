@@ -1,28 +1,48 @@
 ---
-title: Build native apps with Ovok
-description: A practical guide to the @ovok/native React Native SDK.
+title: Mobile SDK
+description: Build Ovok mobile applications with native React Native screens, Bluetooth integrations, health import, and background delivery.
 ---
 
-# Build native apps with Ovok
+# Mobile SDK
 
-`@ovok/native` gives a React Native application Ovok-branded screens and native integrations for Bluetooth devices, Apple HealthKit, and Android Health Connect. Pair it with [`@ovok/core`](https://docs.ovok.com/web-sdk) for the authenticated client and backend APIs.
+The **Mobile SDK** is Ovok's React Native toolkit. Install it as `@ovok/native`; the package name remains the same in npm, imports, and peer dependency declarations.
 
-The SDK supplies components and native integration primitives. Your app still owns its navigation, project configuration, permission explanations, and decisions about when collected data is shared.
+It supplies reusable mobile screens and native integrations for authentication, Bluetooth measurement capture, health-platform imports, file and PDF viewing, app content, and shared UI. Pair it with the [React SDK](https://docs.ovok.com/web-sdk), which provides `OvokClient` and the backend API methods.
 
-## Choose a starting point
+```bash
+npm install @ovok/native @ovok/core
+```
 
-| If you need to… | Start here |
+## Feature map
+
+| Build this part of your mobile app | Mobile SDK capabilities | Start here |
+| --- | --- | --- |
+| App bootstrap and shared UI | Runtime initialization, native storage, client/theme providers, navigation-ready components | [Get started](/native-sdk/getting-started), [App shell](/native-sdk/app-shell) |
+| Identity | Sign-in, registration, reset password, profile, sessions, logout, account deletion | [Authentication](/native-sdk/authentication) |
+| Connected device workflows | BLE discovery, pairing, decoded measurements, device catalog, custom device declarations, instructions | [Bluetooth](/native-sdk/bluetooth), [Device catalog](/native-sdk/device-catalog) |
+| Health-platform import | Apple HealthKit and Android Health Connect permissions and record import | [Health data](/native-sdk/health-data) |
+| Resilient delivery | Durable Bluetooth result queue, Android scheduled health import, iOS restoration and observer delivery | [Background work](/native-sdk/background-sync) |
+| Patient and clinical UI | Patient/profile cards, measurement and Observation details, questionnaires, journal, diary, content, chart and workflow slots | [UI and data modules](/native-sdk/ui-and-data) |
+| Optional native modules | PDF, remote images, pickers, breathing exercises, sockets, Bluetooth device instructions | [API map](/native-sdk/public-api) |
+| Diagnosis and recovery | Native build, permissions, discovery, Health data, and background-delivery troubleshooting | [Troubleshooting](/native-sdk/troubleshooting) |
+
+## Know which package owns each job
+
+| Need | Package |
 | --- | --- |
-| Install the packages and run a native build | [Get started](/native-sdk/getting-started) |
-| Set up the client, theme, and providers | [Compose the app shell](/native-sdk/app-shell) |
-| Add sign-in and account screens | [Authentication](/native-sdk/authentication) |
-| Connect a Bluetooth device | [Bluetooth](/native-sdk/bluetooth) |
-| Import health data with user permission | [Health data](/native-sdk/health-data) |
-| Deliver readings when the app is in the background | [Background work](/native-sdk/background-sync) |
-| Find exports and package entry points | [API map](/native-sdk/public-api) |
+| Ovok API client, authentication requests, FHIR and application APIs | [React SDK](https://docs.ovok.com/web-sdk), installed as `@ovok/core` |
+| React Native screens, BLE, HealthKit/Health Connect, and mobile-specific UI | Mobile SDK, installed as `@ovok/native` |
+| Server-side identity, project scope, access policies, settings, feature gates and FHIR behavior | Ovok backend |
 
-## Start with the platform guides
+The mobile components do not establish authorization on their own. The backend checks the signed-in identity, project membership, access policy, settings, and enabled features on each request.
 
-Before building a clinical workflow, review Ovok’s [FHIR basics](https://docs.ovok.com/fhir-basics), [authentication](https://docs.ovok.com/authentication), [access policies](https://docs.ovok.com/access-policies), and [settings and features](https://docs.ovok.com/settings-and-features). These describe server behavior that a mobile client cannot replace.
+## Before implementing a clinical flow
 
-For device-to-platform ingestion, see [OVOK IoT](https://docs.ovok.com/data-ingestion/ovok-iot-service). For alert workflows, read [Signals](https://docs.ovok.com/signals). The native SDK’s health import and Bluetooth features are application integrations; they do not decide clinical significance or bypass the project’s server-side rules.
+Review the matching platform documentation first:
+
+- [FHIR basics](https://docs.ovok.com/fhir-basics) and [FHIR R4](https://docs.ovok.com/api/fhir/r4) for resource shape and server operations.
+- [Authentication](https://docs.ovok.com/authentication), [Access Policies](https://docs.ovok.com/access-policies), and [Settings and features](https://docs.ovok.com/settings-and-features) for identity and access boundaries.
+- [Signals](https://docs.ovok.com/signals) for alert workflow and intended product behavior.
+- [OVOK IoT](https://docs.ovok.com/data-ingestion/ovok-iot-service) when readings are ingested through the platform service.
+
+The Mobile SDK's Bluetooth and health-import modules collect or import records on a device. They do not decide clinical significance, guarantee a background execution time, or replace the project's server-side ingestion and authorization rules.

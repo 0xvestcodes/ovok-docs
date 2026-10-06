@@ -47,7 +47,7 @@ export function AppProviders({ children }: PropsWithChildren) {
 }
 ```
 
-The client and provider come from `@ovok/core`; `ExpoClientStorage` is a native storage adapter. See the [`@ovok/core` guide](https://docs.ovok.com/web-sdk) for client options and backend APIs, and [App shell](./app-shell.mdx) for the full provider order.
+The client and provider come from `@ovok/core`; `ExpoClientStorage` is a native storage adapter. See the [React SDK guide](https://docs.ovok.com/web-sdk) for client options and backend APIs, and [App shell](./app-shell.mdx) for the full provider order.
 
 ## 4. Add a screen
 

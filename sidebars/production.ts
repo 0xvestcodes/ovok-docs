@@ -422,10 +422,22 @@ const sidebars: SidebarsConfig = {
     },
 
 
+
+
+
+
+
+
+
+
+
+
+
+
     // BEGIN @ovok/core docs (managed by the SDK sync workflow)
     {
       type: 'category',
-      label: '@ovok/core',
+      label: 'React SDK',
       link: { type: 'doc', id: 'web-sdk' },
       items: [
         {
@@ -471,7 +483,7 @@ const sidebars: SidebarsConfig = {
     // BEGIN @ovok/native docs (managed by the SDK sync workflow)
     {
       type: 'category',
-      label: '@ovok/native',
+      label: 'Mobile SDK',
       link: { type: 'doc', id: 'native-sdk' },
       items: [
         {
@@ -488,6 +500,7 @@ const sidebars: SidebarsConfig = {
           "items": [
             "native-sdk/authentication",
             "native-sdk/bluetooth",
+            "native-sdk/device-catalog",
             "native-sdk/health-data",
             "native-sdk/background-sync",
             "native-sdk/ui-and-data"

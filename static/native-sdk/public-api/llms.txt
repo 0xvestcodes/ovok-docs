@@ -1,44 +1,52 @@
-# API map
+# Mobile SDK API map
 
 Canonical page: https://docs.ovok.com/native-sdk/public-api
 Source Markdown: https://docs.ovok.com/llms/native-sdk/public-api.md
 
-Find the public package entries for @ovok/native.
+Find the public entry points, feature modules, and optional subpaths exported by @ovok/native.
 
-Import from `@ovok/native` or a public `@ovok/native/<module>` subpath. Do not import from the repository’s `src/` tree or generated build output.
+Import from `@ovok/native` or a documented `@ovok/native/<module>` subpath. The public export map in the installed package is the contract. Do not import from internal `src/` paths or compiled build directories.
 
 ## Root entry
 
-The root entry includes the shared application components and Bluetooth management surface.
-
-| Area | Examples |
-| --- | --- |
-| Authentication | `SignIn`, `Register`, `ResetPassword`, `ProfileForm`, session helpers |
-| Bluetooth | `BTProvider`, `BTManager`, device hooks, device types, and protocol helpers |
-| Patient and clinical UI | Patient, measurement, observation detail, and questionnaire components |
-| Shared UI | Theme, tiles, tabs, content, journal, diary, and language switching |
-| Runtime support | `initializeOvokNativeRuntime`, native storage, crypto, and socket setup helpers |
+| Feature area | Typical exports | What it is for |
+| --- | --- | --- |
+| Account UI | `SignIn`, `Register`, `ResetPassword`, `ProfileForm`, `LogoutButton`, `DeleteAccountButton`, session hooks | Native identity and account screens backed by the React SDK client |
+| Bluetooth runtime | `BTProvider`, `BTManager`, device hooks, accepted-device types and built-in declarations | Discovery, connection lifecycle, measurement decoding and device state |
+| Patient and clinical UI | Patient, measurement, Observation detail, and questionnaire response components | Present and capture application data |
+| Shared presentation | Theme, tiles, tabs, progress, diary, journal, content cards, and language switcher | Reusable user-facing building blocks |
+| Native bootstrap | `initializeOvokNativeRuntime`, `ExpoClientStorage`, crypto and socket setup helpers | Prepare runtime APIs and provide durable client storage |
 
 ## Optional subpaths
 
-| Import path | Primary surface |
-| --- | --- |
-| `@ovok/native/background-sync` | Android services, scheduling, persistence, and notifications |
-| `@ovok/native/breathing-exercise` | Breathing exercise UI and hooks |
-| `@ovok/native/bt-device` | Device catalog, lists, images, and manuals |
-| `@ovok/native/bt-device-instructions` | Device instruction and manual viewer |
-| `@ovok/native/data-sync` | Apple HealthKit and Android Health Connect import |
-| `@ovok/native/image` | Optimized remote image helpers |
-| `@ovok/native/pdf` | Native PDF viewer |
-| `@ovok/native/picker-sheet` | Bottom-sheet and wheel picker |
-| `@ovok/native/socket` | Socket connection provider and hooks |
-| `@ovok/native/ui` | Composable health-flow UI, charts, and slots |
+| Import path | Feature | Notes |
+| --- | --- | --- |
+| `@ovok/native/background-sync` | Background work, persistence, Android WorkManager tasks, notification helpers | Background execution is constrained by OS policy; the app restores identity and context. |
+| `@ovok/native/breathing-exercise` | Breathing exercise screen and hooks | UI module; app owns clinical program selection. |
+| `@ovok/native/bt-device` | Supported-device catalog, images, device list and hooks | See [Device catalog](./device-catalog.mdx) for supported-profile distinctions and image credits. |
+| `@ovok/native/bt-device-instructions` | Device instruction and manual viewer | Check whether the selected device has a manual URL in its catalog entry. |
+| `@ovok/native/data-sync` | HealthKit and Health Connect permission and import components | Platform-specific permissions and record identifiers are not interchangeable. |
+| `@ovok/native/image` | Optimized remote image helpers | Use for remote product/content imagery rather than bypassing the host app's image policy. |
+| `@ovok/native/pdf` | Native PDF viewer | Requires native PDF peer dependencies and a development build. |
+| `@ovok/native/picker-sheet` | Picker sheet and wheel selection controls | Optional bottom-sheet integration may need a host provider. |
+| `@ovok/native/socket` | Socket provider, connection hooks, and event helpers | Connect only after restoring the correct client/session lifecycle. |
+| `@ovok/native/ui` | Composable app-flow UI, charts, manual-entry and health-import integrations | Components depend on the contexts documented by the exported API. |
 
-The root barrel intentionally does not export every optional integration. Use a feature’s public subpath and install its peer packages, especially for native modules.
+## Install only the modules you use
 
-## Related API references
+Many modules depend on native peer packages such as the BLE manager, HealthKit/Health Connect bridges, secure storage, PDF support, image rendering, or bottom-sheet UI. Install versions compatible with the React Native/Expo version in your application. With Expo, prefer `npx expo install` so the selected native versions match the project.
 
-- [`@ovok/core` SDK guide](https://docs.ovok.com/web-sdk) for the client and backend APIs.
-- [FHIR R4 resources](https://docs.ovok.com/api/fhir/r4) for resource operations.
-- [FHIR basics](https://docs.ovok.com/fhir-basics) for resources, references, and coded values.
-- [Authentication](https://docs.ovok.com/authentication) and [access policies](https://docs.ovok.com/access-policies) for server-side identity and authorization.
+After changing native dependencies, plugins, permissions, entitlements, or service declarations, rebuild and reinstall the native development client. A JavaScript refresh cannot add native code to an existing binary.
+
+## Runtime and provider dependencies
+
+Call `initializeOvokNativeRuntime()` once during startup before creating the client. Provide one `OvokClient` from `@ovok/core` through `OvokProvider`, then mount the SDK theme and any optional providers used by the selected screens. See [App shell](./app-shell.mdx).
+
+The UI modules provide building blocks; the application decides navigation, patient selection, permission education, request-state presentation, and how a clinical workflow is presented to the user.
+
+## Related Ovok references
+
+- [React SDK](https://docs.ovok.com/web-sdk) for client configuration and backend calls.
+- [FHIR R4 resources](https://docs.ovok.com/api/fhir/r4) and [FHIR basics](https://docs.ovok.com/fhir-basics) for data contracts.
+- [Authentication](https://docs.ovok.com/authentication), [Access Policies](https://docs.ovok.com/access-policies), and [Settings and features](https://docs.ovok.com/settings-and-features) for server-side controls.
+- [Signals](https://docs.ovok.com/signals) for connected alert workflows.

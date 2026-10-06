@@ -1,48 +1,58 @@
 ---
 title: Projects and platform APIs
-description: Use typed SDK methods for projects, project members, settings, features, and localization.
+description: Set up projects, manage project membership, configure features and settings, and manage localization.
 ---
 
 # Projects and platform APIs
 
-The SDK exposes typed helpers for project setup and administration. The server enforces project membership and admin permissions on every request. A hidden button or client-side check does not secure an operation.
+The React SDK includes typed calls for project onboarding and selected project administration. These methods are useful in an account console or onboarding flow, but the server remains authoritative for the caller's project role and permissions.
 
-## Projects and memberships
+## Project and membership lifecycle
 
-The client includes methods to list and bootstrap projects, read the current tenant code, list project members, invite members, update member admin status, and remove a member. These are authenticated project operations; link each UI action to the correct project context and handle authorization errors from the server.
+| Operation | SDK method | Typical use |
+| --- | --- | --- |
+| Read accounts and selectable projects | `getAccounts()`, `listAdministeredProjects()` | Let an administrator choose a project they can administer |
+| Create and initialize a project | `createProject()`, `bootstrapProject()` | Create the project and apply initial setup |
+| Read the active tenant code | `getProjectTenantCode()` | Populate a tenant-aware sign-in or app URL flow |
+| List members | `listProjectMembers()` | Render the project membership table |
+| Invite a member | `inviteProjectMember()` | Start an invitation flow for an eligible admin |
+| Change membership status | `updateProjectMember()`, `removeProjectMember()` | Maintain access through the backend lifecycle |
 
-## Features and settings are different
+A client-side admin screen should treat each operation as a request, not as proof that the user is an administrator. Handle `401`, `403`, conflict, and validation responses in the UI and refresh the membership view after a successful change.
 
-Use `getProjectFeatures()` and `updateProjectFeatures()` for project capabilities. Updating features replaces the full list, so read the current list, apply the intended change, then submit the complete list.
+## Features and settings are separate controls
 
-Use `getProjectSettings()` and the setting update methods for named project rules. Boolean settings and text values use different methods; text values can be cleared with `null`.
+A feature is a project capability. A setting is a project rule or value. Use the matching API; a setting is not a substitute for a capability switch, and neither is a user permission.
+
+| Need | SDK methods | Semantics |
+| --- | --- | --- |
+| Read or replace project features | `getProjectFeatures()`, `updateProjectFeatures()` | The write replaces the full feature list. Read current features, modify the set, then submit the entire intended list. |
+| Read all project settings | `getProjectSettings()` | Read the project settings map, including defaults and unset values represented by the server. |
+| Set a boolean setting | `updateProjectSetting(key, value)` | Write one setting key. |
+| Set or clear a text setting | `updateProjectTextSetting(key, value)` | Write a text value or send `null` to clear it. |
 
 ```ts
-import { OVOK_PROJECT_FEATURE_VALUES } from '@ovok/core';
-
 const { features } = await client.getProjectFeatures();
-const enabled = new Set(features);
-const nextFeatures = OVOK_PROJECT_FEATURE_VALUES.filter((feature) =>
-  enabled.has(feature),
-);
-if (!enabled.has('bots')) nextFeatures.push('bots');
-await client.updateProjectFeatures(nextFeatures);
+const next = new Set(features);
+
+next.add('bots');
+await client.updateProjectFeatures([...next]);
 
 await client.updateProjectSetting('PATIENT_LOGIN_ENABLED', true);
 await client.updateProjectTextSetting(
   'PATIENT_APP_URL',
-  'https://your-allowlisted-app.example',
+  'https://patient.example',
 );
 ```
 
-Replace the example app URL with an origin allowed for the project. An arbitrary URL may be rejected by the backend.
-
-Do not confuse a setting with an AccessPolicy: settings control whether a flow is available, while an AccessPolicy defines what an authenticated principal can access. See [Settings and features](https://docs.ovok.com/settings-and-features) and [Access policies](https://docs.ovok.com/access-policies).
+The sample URL is illustrative. Project URL allowlists and setting prerequisites are enforced by the server. Before exposing controls, read [Settings and features](https://docs.ovok.com/settings-and-features), including each key's unset behavior and dependencies.
 
 ## Localization
 
-The client provides locale discovery and update methods, localization reads and writes, and I18next document methods. These APIs manage project content; they do not translate content automatically unless a separate translation workflow is invoked.
+Project localization methods include locale discovery and updates, translation records, and I18next document reads/writes. The SDK transports the project content; it does not automatically translate text just because a locale is configured.
 
-## Backend compatibility
+Use `getLocales()` to discover configured locales, `listLocalizations()` or `getLocalization()` for localization content, and the update/delete methods to maintain a record. `getI18nextDocument()` and `updateI18nextDocument()` work with the project document format used by I18next-based apps. For client-side React integration, see the locale hooks in [React integration](./react.mdx).
 
-Some methods require a specific Ovok backend release. Deploy the matching backend before exposing a new SDK workflow. Use [capability discovery](./getting-started.mdx#3-confirm-the-backend-contract) and the [FHIR API reference](https://docs.ovok.com/api/fhir/r4) to check the connected environment.
+## Tenant and deployment boundaries
+
+Projects, nested project scope, tenant identity, allowed app URLs, and membership are platform contracts. Keep project selection explicit in admin experiences and avoid caching a project's settings across account changes. Use [Authentication](https://docs.ovok.com/authentication), [Access Policies](https://docs.ovok.com/access-policies), and [Settings and features](https://docs.ovok.com/settings-and-features) to design the complete authorization and configuration flow.

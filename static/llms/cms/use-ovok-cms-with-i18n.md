@@ -131,7 +131,7 @@ async function loadCmsTranslations(i18n: any, tenant: string, language: string) 
 Call it at start-up, and again when the user changes language.
 
 </TabItem>
-<TabItem value="web" label="Web SDK">
+<TabItem value="web" label="React SDK">
 
 `useTranslations` loads the groups for the current language and returns the tree. Add it to i18next as a bundle.
 
@@ -172,7 +172,7 @@ Render `<CmsTranslations />` inside your `OvokProvider`.
 `useTranslations` returns `{ data, loading, error, reload }`. A change to another CMS language refetches; a change from `de-DE` to `de-CH` does not, because both read `de`.
 
 </TabItem>
-<TabItem value="native" label="Native SDK">
+<TabItem value="native" label="Mobile SDK">
 
 `useCmsTranslations` loads the groups and merges them into the i18next instance your app already uses. Call it once, near the root.
 

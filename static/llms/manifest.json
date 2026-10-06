@@ -2216,8 +2216,8 @@
     },
     {
       "path": "/native-sdk",
-      "title": "Build native apps with Ovok",
-      "description": "A practical guide to the @ovok/native React Native SDK.",
+      "title": "Mobile SDK",
+      "description": "Build Ovok mobile applications with native React Native screens, Bluetooth integrations, health import, and background delivery.",
       "section": "Native SDK",
       "canonicalUrl": "https://docs.ovok.com/native-sdk",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk.md",
@@ -2260,6 +2260,15 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/bluetooth/llms.txt"
     },
     {
+      "path": "/native-sdk/device-catalog",
+      "title": "Bluetooth device catalog",
+      "description": "Review the mobile SDK's built-in Bluetooth profiles, supported measurements, product imagery, and image credits.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/device-catalog",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/device-catalog.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/device-catalog/llms.txt"
+    },
+    {
       "path": "/native-sdk/getting-started",
       "title": "Get started",
       "description": "Install @ovok/native and bring up a native Ovok application.",
@@ -2279,8 +2288,8 @@
     },
     {
       "path": "/native-sdk/public-api",
-      "title": "API map",
-      "description": "Find the public package entries for @ovok/native.",
+      "title": "Mobile SDK API map",
+      "description": "Find the public entry points, feature modules, and optional subpaths exported by @ovok/native.",
       "section": "Native SDK",
       "canonicalUrl": "https://docs.ovok.com/native-sdk/public-api",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/public-api.md",
@@ -2298,7 +2307,7 @@
     {
       "path": "/native-sdk/ui-and-data",
       "title": "UI and data modules",
-      "description": "Choose native SDK modules for healthcare screens and workflows.",
+      "description": "Compose patient-facing mobile screens, measurement workflows, device flows, and data visualization.",
       "section": "Native SDK",
       "canonicalUrl": "https://docs.ovok.com/native-sdk/ui-and-data",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/ui-and-data.md",
@@ -4016,8 +4025,8 @@
     },
     {
       "path": "/web-sdk",
-      "title": "Ovok TypeScript SDK",
-      "description": "Build web and server applications with the typed Ovok client and React hooks.",
+      "title": "React SDK",
+      "description": "Build Ovok web applications with the React SDK, typed FHIR workflows, and reusable hooks.",
       "section": "Web SDK",
       "canonicalUrl": "https://docs.ovok.com/web-sdk",
       "markdownUrl": "https://docs.ovok.com/llms/web-sdk.md",
@@ -4025,8 +4034,8 @@
     },
     {
       "path": "/web-sdk/core/api-surface",
-      "title": "SDK surface",
-      "description": "Find the public entry points and API groups exported by @ovok/core.",
+      "title": "React SDK API map",
+      "description": "A feature-by-feature map of the public client, React hooks, types, and platform references.",
       "section": "Web SDK",
       "canonicalUrl": "https://docs.ovok.com/web-sdk/core/api-surface",
       "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/api-surface.md",
@@ -4035,7 +4044,7 @@
     {
       "path": "/web-sdk/core/application-apis",
       "title": "Application APIs",
-      "description": "Use typed SDK APIs for content, documents, email templates, video calls, consent, AI, and invitations.",
+      "description": "Build content, consent, document, invite, video, AI, sharing, and collaboration experiences.",
       "section": "Web SDK",
       "canonicalUrl": "https://docs.ovok.com/web-sdk/core/application-apis",
       "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/application-apis.md",
@@ -4071,7 +4080,7 @@
     {
       "path": "/web-sdk/core/fhir-and-observations",
       "title": "FHIR and observations",
-      "description": "Use the inherited FHIR client and typed measurement helpers to work with clinical observations.",
+      "description": "Use FHIR resource methods and typed measurement services to create and query clinical observations.",
       "section": "Web SDK",
       "canonicalUrl": "https://docs.ovok.com/web-sdk/core/fhir-and-observations",
       "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/fhir-and-observations.md",
@@ -4098,7 +4107,7 @@
     {
       "path": "/web-sdk/core/platform-apis",
       "title": "Projects and platform APIs",
-      "description": "Use typed SDK methods for projects, project members, settings, features, and localization.",
+      "description": "Set up projects, manage project membership, configure features and settings, and manage localization.",
       "section": "Web SDK",
       "canonicalUrl": "https://docs.ovok.com/web-sdk/core/platform-apis",
       "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/platform-apis.md",
@@ -4125,7 +4134,7 @@
     {
       "path": "/web-sdk/core/signals",
       "title": "Signals integration",
-      "description": "Use the SDK's Signals methods for enrollment, thresholds, alerts, and tenant settings.",
+      "description": "Enroll patients, configure thresholds, review alert episodes, and handle structured Signals errors.",
       "section": "Web SDK",
       "canonicalUrl": "https://docs.ovok.com/web-sdk/core/signals",
       "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/signals.md",
@@ -4134,7 +4143,7 @@
     {
       "path": "/web-sdk/core/slim-apis",
       "title": "Slim APIs",
-      "description": "Use the typed Slim client for operational patient, device, telemetry, and notification workflows.",
+      "description": "Use typed remote-monitoring operations for patient, device, telemetry, notification, trend, and location workflows.",
       "section": "Web SDK",
       "canonicalUrl": "https://docs.ovok.com/web-sdk/core/slim-apis",
       "markdownUrl": "https://docs.ovok.com/llms/web-sdk/core/slim-apis.md",

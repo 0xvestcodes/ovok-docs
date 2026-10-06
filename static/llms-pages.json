@@ -249,6 +249,7 @@
   "/native-sdk/authentication",
   "/native-sdk/background-sync",
   "/native-sdk/bluetooth",
+  "/native-sdk/device-catalog",
   "/native-sdk/getting-started",
   "/native-sdk/health-data",
   "/native-sdk/public-api",
