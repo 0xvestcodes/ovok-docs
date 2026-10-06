@@ -480,7 +480,27 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 ### Signals
 
 - [Signals](https://docs.ovok.com/signals) · [AI-readable page](https://docs.ovok.com/signals/llms.txt) — Understand Actimi Signals, its role alongside Ovok, and its MDR Class IIa status.
-- [Working with Signals as a connected part of Ovok](https://docs.ovok.com/signals/connected-ovok) · [AI-readable page](https://docs.ovok.com/signals/connected-ovok/llms.txt) — Integrate Actimi Signals through Ovok: enroll patients, manage thresholds, read and acknowledge alerts, add notes, and configure a Signals tenant.
+- [Acknowledge a Signals alert episode](https://docs.ovok.com/signals/acknowledge-alert-episode) · [AI-readable page](https://docs.ovok.com/signals/acknowledge-alert-episode/llms.txt) — Acknowledge and close one Signals alert episode.
+- [Acknowledge a Signals raw alert](https://docs.ovok.com/signals/acknowledge-raw-alert) · [AI-readable page](https://docs.ovok.com/signals/acknowledge-raw-alert/llms.txt) — Acknowledge and resolve one individual Signals alert.
+- [Working with Signals as a connected part of Ovok](https://docs.ovok.com/signals/connected-ovok) · [AI-readable page](https://docs.ovok.com/signals/connected-ovok/llms.txt) — Integrate Actimi Signals through Ovok: understand the data flow, shared access requirements, and find each API operation.
+- [Add a note to a Signals episode](https://docs.ovok.com/signals/create-alert-episode-note) · [AI-readable page](https://docs.ovok.com/signals/create-alert-episode-note/llms.txt) — Add a practitioner note to a Signals alert episode.
+- [Add a note to a Signals raw alert](https://docs.ovok.com/signals/create-raw-alert-note) · [AI-readable page](https://docs.ovok.com/signals/create-raw-alert-note/llms.txt) — Add a practitioner note to one Signals raw alert.
+- [Delete a Signals note](https://docs.ovok.com/signals/delete-alert-note) · [AI-readable page](https://docs.ovok.com/signals/delete-alert-note/llms.txt) — Remove a note from the active Signals note feed while retaining its clinical history.
+- [Remove a Patient’s Signals threshold](https://docs.ovok.com/signals/delete-patient-threshold) · [AI-readable page](https://docs.ovok.com/signals/delete-patient-threshold/llms.txt) — Remove one Signals alert band for a Patient.
+- [Edit a Signals note](https://docs.ovok.com/signals/edit-alert-note) · [AI-readable page](https://docs.ovok.com/signals/edit-alert-note/llms.txt) — Replace the text of a Signals note with PATCH.
+- [Enable Signals for a Patient](https://docs.ovok.com/signals/enable-signals-patient) · [AI-readable page](https://docs.ovok.com/signals/enable-signals-patient/llms.txt) — Enroll an existing Ovok Patient in Signals through the Patient enable-signals operation.
+- [Read a Signals alert episode](https://docs.ovok.com/signals/get-alert-episode) · [AI-readable page](https://docs.ovok.com/signals/get-alert-episode/llms.txt) — Read one Signals alert episode and its readings.
+- [Read a Patient’s Signals thresholds](https://docs.ovok.com/signals/get-patient-thresholds) · [AI-readable page](https://docs.ovok.com/signals/get-patient-thresholds/llms.txt) — Read the Signals alert bands currently held for an enrolled Patient.
+- [Read a Signals raw alert](https://docs.ovok.com/signals/get-raw-alert) · [AI-readable page](https://docs.ovok.com/signals/get-raw-alert/llms.txt) — Read one individual Signals alert.
+- [Read project Signals settings](https://docs.ovok.com/signals/get-signals-settings) · [AI-readable page](https://docs.ovok.com/signals/get-signals-settings/llms.txt) — Read the Signals settings that apply to the caller’s project.
+- [List notes on a Signals episode](https://docs.ovok.com/signals/list-alert-episode-notes) · [AI-readable page](https://docs.ovok.com/signals/list-alert-episode-notes/llms.txt) — List notes associated with a Signals episode, including notes written on its raw alerts.
+- [List Signals alert episodes](https://docs.ovok.com/signals/list-alert-episodes) · [AI-readable page](https://docs.ovok.com/signals/list-alert-episodes/llms.txt) — List the project’s Signals alert episodes with filters and cursor pagination.
+- [List notes on a Signals raw alert](https://docs.ovok.com/signals/list-raw-alert-notes) · [AI-readable page](https://docs.ovok.com/signals/list-raw-alert-notes/llms.txt) — List notes attached to one Signals raw alert.
+- [List Signals raw alerts](https://docs.ovok.com/signals/list-raw-alerts) · [AI-readable page](https://docs.ovok.com/signals/list-raw-alerts/llms.txt) — List individual Signals alerts, including filters and cursor pagination.
+- [Replace a Signals note](https://docs.ovok.com/signals/replace-alert-note) · [AI-readable page](https://docs.ovok.com/signals/replace-alert-note/llms.txt) — Replace the text of a Signals note with PUT.
+- [Save an Ovok Patient threshold configuration](https://docs.ovok.com/signals/save-patient-threshold-config) · [AI-readable page](https://docs.ovok.com/signals/save-patient-threshold-config/llms.txt) — Save Ovok’s Patient threshold model and optionally push it to Signals.
+- [Set a Patient’s Signals threshold](https://docs.ovok.com/signals/set-patient-threshold) · [AI-readable page](https://docs.ovok.com/signals/set-patient-threshold/llms.txt) — Create or replace one absolute Signals threshold band for a Patient.
+- [Change project Signals settings](https://docs.ovok.com/signals/update-signals-settings) · [AI-readable page](https://docs.ovok.com/signals/update-signals-settings/llms.txt) — Change settings for the project’s own Signals tenant.
 
 ### Start here
 
@@ -501,4 +521,4 @@ Use the official HL7 FHIR specification to look up resources and data patterns, 
 
 - [Working With AI Agents](https://docs.ovok.com/working-with-ai-agents) · [AI-readable page](https://docs.ovok.com/working-with-ai-agents/llms.txt) — Install the Ovok skill and use coding agents to design, build, and review applications on Ovok.
 
-Full bundle size: 1,836,759 characters.
+Full bundle size: 1,849,073 characters.

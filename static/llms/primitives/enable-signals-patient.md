@@ -53,4 +53,4 @@ The operation is idempotent. If the Patient is already enrolled, Ovok returns th
 | `200` | Enrollment is complete; the response contains `patientId`, `signalsPatientId`, and `enabled: true`. |
 | `503` | Signals provisioning did not complete (`signals_mint_failed`). No partial enrollment is left behind. |
 
-For the broader enrollment, alert, and threshold workflow, see [Working with Signals as a connected part of Ovok](/signals/connected-ovok).
+For this operation in the Signals API sidebar, see [Enable Signals for a Patient](/signals/enable-signals-patient). For the broader enrollment, alert, and threshold workflow, see [Working with Signals as a connected part of Ovok](/signals/connected-ovok).
