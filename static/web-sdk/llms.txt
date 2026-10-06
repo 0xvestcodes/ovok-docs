@@ -1,0 +1,12 @@
+# Web SDK
+
+Canonical page: https://docs.ovok.com/web-sdk
+Source Markdown: https://docs.ovok.com/llms/web-sdk.md
+
+Build web applications with the Ovok core SDK.
+
+Build web applications against Ovok with `@ovok/core`.
+
+The SDK provides a client for Ovok APIs, shared helpers for authentication and FHIR data, and measurement utilities for working with observations. It also supports an optional offline measurement queue for applications that need to handle interrupted connectivity.
+
+Use it to connect your web application's workflows to Ovok while keeping measurement and observation handling consistent across the product.

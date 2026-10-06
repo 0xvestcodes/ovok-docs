@@ -36,9 +36,21 @@ Ovok provides:
 - **A FHIR data layer** — Work with patient, device, and observation data through standard FHIR APIs, alongside focused operations for common monitoring workflows.
 - **Device connectivity** — Bring readings from supported blood-pressure monitors, sleep radars, SpO₂ monitors, urine analysers, wearables, and other devices into your application. Access current telemetry and reading history through the API.
 - **Care operations** — Organize work across projects and sub-projects, and support patient management, thresholds, live readings, and trends.
-- **Alert handling** — All vital-sign data is sent to Signals for alert evaluation; resulting decisions are surfaced through Ovok.
+- **Alert handling** — For products using [Signals](/signals), all vital-sign data is sent for alert evaluation; resulting decisions are surfaced through Ovok.
 
 Your team builds the medical application. Ovok provides the backend APIs and services behind it.
+
+## How the pieces fit together
+
+```mermaid
+flowchart LR
+  devices[Supported devices] -->|Measurements| ovok[Ovok FHIR layer]
+  ovok -->|Vital-sign data| signals[Actimi Signals]
+  signals -->|Alert decisions| ovok
+  ovok -->|FHIR data and decisions| app[Your app]
+```
+
+When a product uses Signals, Ovok stores connected-device data as FHIR resources, sends all vital-sign data for alert evaluation, and makes the resulting decisions available to your app. Non-clinical products can opt out; see [Signals](/signals) for details.
 
 ## Get Started
 

@@ -53,6 +53,16 @@ npx skills ls
 
 The skill source is in the [Actimi/ovok-landing repository](https://github.com/Actimi/ovok-landing/tree/main/skills/ovok). After installing it, open your application repository in the agent. Skills-enabled agents may select it automatically for relevant work; you can also ask explicitly: “Use the `ovok` skill for this task.”
 
+## Give the agent the right docs
+
+Ovok Docs publishes Markdown for AI tools alongside each rendered page:
+
+- Start with the [docs index for AI agents](/llms.txt). It explains how the docs are organized and links to every page.
+- For a focused task, give the agent the page-specific Markdown URL, such as [FHIR Basics](/fhir-basics/llms.txt) or [Settings and features](/settings-and-features/llms.txt). The same pattern works for every docs page: `/path/to/page/llms.txt`.
+- For broad discovery, use the [complete docs bundle](/llms-full.txt). It contains the full documentation and is large; for most implementation tasks, the index and a few relevant pages are easier for an agent to work with.
+
+For example, you can ask: “Read the Ovok docs index, then fetch the page-specific Markdown for authentication, FHIR resources, and settings that apply to this workflow. Use those docs as the source of truth and cite the relevant pages in your plan.”
+
 ## Give the agent enough context
 
 “Build something with Ovok” leaves important decisions open. Describe the product workflow and the people who will use it. Include:

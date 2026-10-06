@@ -1,0 +1,12 @@
+# API References
+
+Canonical page: https://docs.ovok.com/api
+Source Markdown: https://docs.ovok.com/llms/api.md
+
+API reference material for the OVOK platform.
+
+Browse FHIR resources and their standard interactions, elements, search parameters, and maturity levels.
+
+## FHIR resources
+
+[Explore FHIR resources](/api/fhir/r4) generated from the official HL7 FHIR R4 core definitions. For reusable primitive and complex data types, see [FHIR Elements](/fhir-elements).

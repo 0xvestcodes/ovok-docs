@@ -38,7 +38,7 @@ Build a dashboard for the care team to review patient enrollment, recent blood p
 
 ## 5. Route vital data through Signals
 
-Vital-sign data is sent to Signals for alert evaluation. Ovok surfaces the resulting alert decisions so the care workflow can present them to the appropriate clinician. Configure thresholds and response procedures with the clinical team; this guide does not prescribe values or treatment actions.
+Vital-sign data is sent to [Signals](/signals) for alert evaluation. Ovok surfaces the resulting alert decisions so the care workflow can present them to the appropriate clinician. Configure thresholds and response procedures with the clinical team; this guide does not prescribe values or treatment actions.
 
 ## 6. Validate the end-to-end journey
 
