@@ -39,4 +39,4 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/raw-alerts/3f1c2
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You lack `Patient:read`. |
 | `404` | The alert is not in your project, or you cannot read its resident. |
-| `504` | The note search in Medplum timed out. |
+| `504` | The FHIR search for alert notes timed out. |

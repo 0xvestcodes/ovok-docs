@@ -48,4 +48,4 @@ curl -X GET 'https://api.sandbox.ovok.com/v1/slim/notifications/oob?status=activ
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `CommunicationRequest:read`, `CommunicationRequest:search` or `Observation:read`, your session has no project, or you cannot access the project. |
 | `422` | A query parameter fails validation. |
-| `504` | A Medplum notification search timed out. |
+| `504` | A FHIR notification search timed out. |

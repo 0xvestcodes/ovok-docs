@@ -65,7 +65,7 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/patient/3f1c2b7e-8d4a-4c1e-9b2
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the write. |
+| `400` | the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Patient:update` (or `Device:update` when the device assignment changes), the patient is outside your project, or a referenced device, location or zone does not exist or is outside your project, its parent or its sub-projects. |
 | `404` | No patient with this id exists. |

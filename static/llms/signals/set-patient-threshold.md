@@ -18,7 +18,7 @@ Sets one absolute band directly in Signals for one Patient. It creates or replac
 | --- | --- |
 | Access policy | `signals_config:update` and Patient `update`; a change that makes alerts less likely also needs `signals_silence:update`. |
 | Caller profile | A person profile is required so Ovok can record the change. A `ClientApplication` or Bot cannot perform this write. |
-| `:patientId` | Ovok/Medplum Patient id. |
+| `:patientId` | Ovok Patient ID. |
 | `:code` | 1–64 letters, digits, `.`, `_`, or `-`; must start with a letter or digit. Examples include `8867-4`, `131328`, and `PI`. |
 | Body | `low` and `high` are finite numbers or `null`; at least one must be non-null, and when both are numbers `low` must be less than `high`. `reason` is required in the body and can be `null` unless the change loosens the band. |
 

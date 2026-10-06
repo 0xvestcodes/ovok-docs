@@ -46,8 +46,8 @@ curl -X PUT 'https://api.sandbox.ovok.com/v1/slim/organization/3f1c2b7e-8d4a-4c1
 
 | Status | Meaning |
 | --- | --- |
-| `400` | The parent organization does not exist, the new parent would create a cycle in the zone tree, or Medplum refuses the write. |
+| `400` | The parent organization does not exist, the new parent would create a cycle in the zone tree, or the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Organization:update`, the organization does not exist or is outside your project, or the parent organization is not in your project. |
-| `409` | Another write holds the organization or its parent, or Medplum reports a write conflict. Retry. |
+| `409` | Another write holds the organization or its parent, or the FHIR backend reports a write conflict. Retry. |
 | `422` | The body or `id` fails validation, or another organization has the same name. |

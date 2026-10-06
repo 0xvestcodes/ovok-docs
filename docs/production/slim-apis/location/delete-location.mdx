@@ -15,7 +15,7 @@ description: "Delete location using Ovok’s Slim API."
 
 Deletes a location that has no devices attached.
 
-**Auth:** Bearer token. The caller must be a Medplum project admin or super admin. The access policy must grant `Location:delete` and `Device:update` (admins and super admins skip the access-policy check, so in practice only the admin role matters).
+**Auth:** Bearer token. The caller must be a project admin or super admin. The access policy must grant `Location:delete` and `Device:update` (admins and super admins skip the access-policy check, so in practice only the admin role matters).
 **Scope:** The location must belong to the caller's project (from the token).
 
 ## Behaviour
@@ -41,7 +41,7 @@ curl -X DELETE 'https://api.sandbox.ovok.com/v1/slim/location/3f1c2b7e-8d4a-4c1e
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the delete. |
+| `400` | the FHIR backend refuses the delete. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not an admin or super admin, you lack `Location:delete` or `Device:update`, or the location does not exist or is outside your project. |
 | `409` | Another write holds the location. Retry. |

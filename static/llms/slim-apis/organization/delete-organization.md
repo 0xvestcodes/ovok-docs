@@ -44,7 +44,7 @@ curl -X DELETE 'https://api.sandbox.ovok.com/v1/slim/organization/3f1c2b7e-8d4a-
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the write. |
+| `400` | the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Organization:delete` or `Device:update`, or the organization does not exist or is outside your project. |
 | `409` | A resource in the zone changed while the request ran. Retry. |

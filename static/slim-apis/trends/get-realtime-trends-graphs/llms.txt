@@ -11,7 +11,7 @@ Get realtime trends graphs using Ovok’s Slim API.
 
 [Authentication](/authentication) · [Access policies](/access-policies)
 
-Returns the same trend data as `GET /v1/slim/trends/graphs`, in the same shape, but read from the resident's readings in Signals instead of from Medplum Observations. Use it for the recent, live part of a chart.
+Returns the same trend data as `GET /v1/slim/trends/graphs`, in the same shape, but read from the resident's readings in Signals instead of from FHIR Observations. Use it for the recent, live part of a chart.
 
 **Auth:** bearer token. The caller must be a practitioner, an admin or a System Owner, and needs `Organization:read`, `Device:read`, `Patient:read` and `DocumentReference:read`.
 **Scope:** the resident must be in the caller's project or one of its sub-projects (not its parent). A resident outside that scope answers `404`, the same as one that does not exist.

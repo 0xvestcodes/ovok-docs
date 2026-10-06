@@ -13,7 +13,7 @@ Create location in a project (admin) using Ovok’s Slim API.
 
 Creates a location in a given project. The admin dashboard uses it during device assignment, when the right room does not exist yet.
 
-**Auth:** Bearer token. The caller must be a Medplum project admin. Super admins without the admin role, practitioners and System Owner callers are refused. The access-policy check (`Location:create`) is skipped for admins.
+**Auth:** Bearer token. The caller must be a project admin. Super admins without the admin role, practitioners and System Owner callers are refused. The access-policy check (`Location:create`) is skipped for admins.
 **Scope:** The project named by `projectId` in the body. The location is created with Ovok's admin client and stamped with that project.
 
 ## Behaviour
@@ -46,7 +46,7 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/location/admin' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Medplum refuses the location. |
+| `400` | the FHIR backend refuses the location. |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a Medplum admin. |
+| `403` | You are not a project admin. |
 | `422` | The body fails validation. |

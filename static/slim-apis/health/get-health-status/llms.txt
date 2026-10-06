@@ -17,10 +17,10 @@ Returns the health of the Slim API and the systems it depends on. Use it for upt
 
 ## Behaviour
 
-- `status` is `healthy` when both Medplum and Redis are up, `degraded` when one is down, and `unhealthy` when both are down. The route still answers `200` in every case, so read `status`, not the HTTP code.
-- `externalSystems.medplum` and `externalSystems.redis` hold each system's own status and, when available, its version, memory and connection figures. `responseTimeMs` is the time Medplum took to answer its health check.
+- `status` is `healthy` when the FHIR store and Redis are available, `degraded` when one is unavailable, and `unhealthy` when both are unavailable. The route still answers `200` in every case, so read `status`, not the HTTP code.
+- `externalSystems.fhirStore` and `externalSystems.redis` hold each system's status and, when available, its version, memory and connection figures. `responseTimeMs` is how long the FHIR-store health check took.
 - `cache` holds hit, miss and error counts of the application cache since the process started.
-- `ovok`, `system` and the Medplum `serverMetrics` come from the monitoring system, from the last 5 minutes. They are left out when monitoring is not configured or does not answer.
+- `ovok`, `system` and `serverMetrics` contain monitoring data from the last 5 minutes. They are left out when monitoring is not configured or does not answer.
 - `uptimeSeconds` is the time since this process started. `version` is `null` when the deployment does not set one.
 
 ## Example

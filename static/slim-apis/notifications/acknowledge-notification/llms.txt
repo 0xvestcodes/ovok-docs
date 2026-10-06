@@ -42,7 +42,7 @@ curl -X PATCH 'https://api.sandbox.ovok.com/v1/slim/notifications/3f1c2b7e-8d4a-
 | Status | Meaning |
 | --- | --- |
 | `401` | Bearer token is missing, invalid or expired. |
-| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, your session has no project, Medplum denies you reading the notification, or the notification is not in your project or carries no project. |
+| `403` | You are not a practitioner, admin or System Owner, you lack `Patient:read`, your session has no project, the FHIR backend denies access to the notification, or the notification is not in your project or carries no project. |
 | `404` | No notification with this id exists. |
 | `409` | The notification kept changing and all three write attempts lost the race. Re-read it and call again. |
 | `422` | `id` is not a UUID. |

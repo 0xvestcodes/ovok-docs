@@ -48,8 +48,8 @@ curl -X POST 'https://api.sandbox.ovok.com/v1/slim/organization' \
 
 | Status | Meaning |
 | --- | --- |
-| `400` | The parent organization does not exist, or Medplum refuses the write. |
+| `400` | The parent organization does not exist, or the FHIR backend refuses the write. |
 | `401` | Bearer token is missing, invalid or expired. |
 | `403` | You are not a practitioner, admin or System Owner, you lack `Organization:create`, you set `projectId` without being a super admin, or the parent organization is not in your project. |
-| `409` | Another write holds the parent organization, or Medplum reports a write conflict. Retry. |
+| `409` | Another write holds the parent organization, or the FHIR backend reports a write conflict. Retry. |
 | `422` | The body or `projectId` fails validation, `projectId` names no project, or another organization has the same name. |
