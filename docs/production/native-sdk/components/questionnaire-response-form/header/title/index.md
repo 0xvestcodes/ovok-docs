@@ -10,9 +10,9 @@ The `QuestionnaireHeader.Title` component automatically displays the questionnai
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import { Questionnaire } from "@medplum/fhirtypes";
+import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
 
-const questionnaire: Questionnaire = {
+const questionnaire: QuestionnaireFormProps["questionnaire"] = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header", // it will be displayed in the header

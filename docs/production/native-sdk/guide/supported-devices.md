@@ -5,7 +5,7 @@ description: Complete list of devices in the @ovok/native Bluetooth catalog.
 
 # Supported Bluetooth devices
 
-This page lists all **189** entries in the `SUPPORTED_DEVICES` catalog for `@ovok/native` **1.10.5**. Each row has at least one `acceptedDevices` declaration and can be used to configure Bluetooth discovery.
+This page lists all **189** entries in the maintained `SUPPORTED_DEVICES` catalog for `@ovok/native`. Each row has at least one `acceptedDevices` declaration and can be used to configure Bluetooth discovery.
 
 Use the [device catalog guide](/native-sdk/guide/device-catalog) to display an entry and pass its accepted-device declarations to `BTProvider`. A family entry may cover multiple model-specific declarations, and family and model entries can both appear when the SDK exposes both choices.
 

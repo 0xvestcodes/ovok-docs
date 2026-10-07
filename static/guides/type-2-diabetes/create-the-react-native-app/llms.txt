@@ -18,7 +18,7 @@ An Expo Router application that compiles for iOS and Android and contains the na
 - A physical phone for BLE discovery and measurement tests.
 - The [Native SDK installation guide](/native-sdk/guide/installation) for version-specific compatibility notes.
 
-The package versions below match the source checked for this tutorial: `@ovok/core` 0.4.27 and `@ovok/native` 1.10.5. Keep your lockfile and check peer compatibility when upgrading.
+The minimum Ovok SDK versions validated for this tutorial are `@ovok/core` 0.4.27 and `@ovok/native` 1.10.6. Keep your lockfile and check peer compatibility when upgrading.
 
 ## The implementation
 
@@ -27,7 +27,7 @@ The package versions below match the source checked for this tutorial: `@ovok/co
 ```bash
 npx create-expo-app@latest ovok-findrisc --template tabs
 cd ovok-findrisc
-npm install @ovok/core@^0.4.27 @ovok/native@^1.10.5 i18next react-i18next
+npm install @ovok/core@^0.4.27 @ovok/native@^1.10.6 i18next react-i18next
 npx expo install react-native-ble-plx react-native-permissions expo-secure-store expo-crypto expo-standard-web-crypto expo-dev-client expo-constants expo-router react-native-gesture-handler react-native-keyboard-controller react-native-paper react-native-safe-area-context react-native-svg expo-build-properties @react-native-async-storage/async-storage
 npm install --save-dev jest-expo @types/jest
 ```

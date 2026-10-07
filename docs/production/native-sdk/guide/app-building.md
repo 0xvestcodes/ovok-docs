@@ -251,9 +251,9 @@ handlers.
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import type { Questionnaire } from "@medplum/fhirtypes";
+import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
 
-export function IntakeRoute({ questionnaire }: { questionnaire: Questionnaire }) {
+export function IntakeRoute({ questionnaire }: Pick<QuestionnaireFormProps, "questionnaire">) {
   return (
     <QuestionnaireForm
       questionnaire={questionnaire}

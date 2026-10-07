@@ -19,12 +19,12 @@ An Expo Router app that compiles for iOS and Android and has the native modules 
 
 ## The implementation
 
-Create an Expo tabs app and install the current Ovok packages. The versions below match the package releases checked for this tutorial; use the Native SDK installation guide if its compatibility matrix has moved since then.
+Create an Expo tabs app and install the Ovok packages. The minimum versions validated for this tutorial are `@ovok/core` 0.4.27 and `@ovok/native` 1.10.6; use the Native SDK installation guide for platform compatibility requirements.
 
 ```bash
 npx create-expo-app@latest ovok-medication-reminder --template tabs
 cd ovok-medication-reminder
-npm install @ovok/core@^0.4.27 @ovok/native@^1.10.5 formik yup i18next react-i18next
+npm install @ovok/core@^0.4.27 @ovok/native@^1.10.6 formik yup i18next react-i18next
 npm install iconsax-react-nativejs
 npx expo install @expo-google-fonts/dm-sans @gorhom/bottom-sheet react-native-ble-plx react-native-permissions react-native-reanimated expo-notifications expo-sqlite expo-secure-store expo-crypto expo-standard-web-crypto expo-dev-client expo-constants @react-native-community/netinfo react-native-safe-area-context react-native-gesture-handler react-native-keyboard-controller react-native-paper react-native-svg
 ```

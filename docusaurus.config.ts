@@ -18,7 +18,7 @@ const config: Config = {
   organizationName: 'Actimi',
   projectName: 'ovok-docs',
 
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
 
   // Rspack-based build + SWC for transforms + Lightning CSS. Cuts cold
   // route compilation from ~10s to ~1s with 270+ MDX files in the tree.
@@ -31,7 +31,7 @@ const config: Config = {
 
   markdown: {
     hooks: {
-      onBrokenMarkdownLinks: 'warn',
+      onBrokenMarkdownLinks: 'throw',
     },
     mermaid: true,
   },

@@ -16859,11 +16859,11 @@ Create an Expo Router tabs project and install the two Ovok packages:
 ~~~bash
 npx create-expo-app@latest ovok-bp-rpm --template tabs
 cd ovok-bp-rpm
-npm install @ovok/core@^0.4.27 @ovok/native@^1.10.5 formik yup i18next react-i18next
+npm install @ovok/core@^0.4.27 @ovok/native@^1.10.6 formik yup i18next react-i18next
 npx expo install react-native-ble-plx react-native-permissions expo-secure-store expo-crypto expo-standard-web-crypto expo-dev-client expo-constants react-native-gesture-handler react-native-keyboard-controller react-native-paper react-native-safe-area-context react-native-svg @expo-google-fonts/dm-sans expo-build-properties
 ~~~
 
-The versions shown match the current SDK sources checked for this tutorial. Keep your lockfile and verify peer compatibility when either package releases a new version. Expo installs should use <code>npx expo install</code> so the native packages match your Expo SDK. The authentication forms also use Formik and Yup, while localization uses i18next and react-i18next.
+The minimum Ovok SDK versions validated for this tutorial are `@ovok/core` 0.4.27 and `@ovok/native` 1.10.6. Keep your lockfile and verify peer compatibility when upgrading. Expo installs should use <code>npx expo install</code> so native packages match your Expo SDK. The authentication forms also use Formik and Yup, while localization uses i18next and react-i18next.
 
 ### Bootstrap the Ovok runtime before Expo Router
 
@@ -17986,12 +17986,12 @@ An Expo Router app that compiles for iOS and Android and has the native modules 
 
 ## The implementation
 
-Create an Expo tabs app and install the current Ovok packages. The versions below match the package releases checked for this tutorial; use the Native SDK installation guide if its compatibility matrix has moved since then.
+Create an Expo tabs app and install the Ovok packages. The minimum versions validated for this tutorial are `@ovok/core` 0.4.27 and `@ovok/native` 1.10.6; use the Native SDK installation guide for platform compatibility requirements.
 
 ```bash
 npx create-expo-app@latest ovok-medication-reminder --template tabs
 cd ovok-medication-reminder
-npm install @ovok/core@^0.4.27 @ovok/native@^1.10.5 formik yup i18next react-i18next
+npm install @ovok/core@^0.4.27 @ovok/native@^1.10.6 formik yup i18next react-i18next
 npm install iconsax-react-nativejs
 npx expo install @expo-google-fonts/dm-sans @gorhom/bottom-sheet react-native-ble-plx react-native-permissions react-native-reanimated expo-notifications expo-sqlite expo-secure-store expo-crypto expo-standard-web-crypto expo-dev-client expo-constants @react-native-community/netinfo react-native-safe-area-context react-native-gesture-handler react-native-keyboard-controller react-native-paper react-native-svg
 ```
@@ -21220,7 +21220,7 @@ An Expo Router application that compiles for iOS and Android and contains the na
 - A physical phone for BLE discovery and measurement tests.
 - The [Native SDK installation guide](/native-sdk/guide/installation) for version-specific compatibility notes.
 
-The package versions below match the source checked for this tutorial: `@ovok/core` 0.4.27 and `@ovok/native` 1.10.5. Keep your lockfile and check peer compatibility when upgrading.
+The minimum Ovok SDK versions validated for this tutorial are `@ovok/core` 0.4.27 and `@ovok/native` 1.10.6. Keep your lockfile and check peer compatibility when upgrading.
 
 ## The implementation
 
@@ -21229,7 +21229,7 @@ The package versions below match the source checked for this tutorial: `@ovok/co
 ```bash
 npx create-expo-app@latest ovok-findrisc --template tabs
 cd ovok-findrisc
-npm install @ovok/core@^0.4.27 @ovok/native@^1.10.5 i18next react-i18next
+npm install @ovok/core@^0.4.27 @ovok/native@^1.10.6 i18next react-i18next
 npx expo install react-native-ble-plx react-native-permissions expo-secure-store expo-crypto expo-standard-web-crypto expo-dev-client expo-constants expo-router react-native-gesture-handler react-native-keyboard-controller react-native-paper react-native-safe-area-context react-native-svg expo-build-properties @react-native-async-storage/async-storage
 npm install --save-dev jest-expo @types/jest
 ```
@@ -35411,7 +35411,7 @@ The Patient module offers healthcare-specific components for displaying patient 
 The Patient module follows the SDK's compound component pattern:
 
 - **Compound Structure**: `PatientCard` serves as the main container with composable sub-components
-- **FHIR Integration**: Direct compatibility with `@medplum/fhirtypes` Patient resources
+- **FHIR Integration**: Works directly with FHIR Patient resources
 - **Flexible Composition**: Mix and match components based on specific healthcare workflows
 - **Performance Optimized**: Efficient rendering for large patient directories
 
@@ -35771,11 +35771,11 @@ High-performance patient directory component built on [FlashList](https://shopif
 
 ```typescript
 import { PatientList } from "@ovok/native";
-import { Patient } from "@medplum/fhirtypes";
+import type { PatientListProps } from "@ovok/native/patient";
 import * as React from "react";
 import { Alert } from "react-native";
 
-const patients: Patient[] = [
+const patients: PatientListProps["data"] = [
   {
     id: "1",
     name: [{ given: ["John"], family: "Doe" }],
@@ -35854,7 +35854,7 @@ SDK-specific `estimatedItemSize` prop.
 
 ### FHIR Integration
 
-- Direct compatibility with `@medplum/fhirtypes` Patient resources
+- Accepts FHIR Patient resources through the component's `data` prop
 - Handles optional FHIR fields gracefully
 - Supports various patient data completeness levels
 
@@ -36712,9 +36712,8 @@ of the app or `expo-router/entry` can evaluate SDK modules before the initialize
 
 | Export | Purpose |
 | --- | --- |
-| `polyfillOvokWebAPIs` | Installs the web APIs required by the mobile Medplum/Ovok client |
-| `cleanupMedplumWebAPIs` | Removes the installed polyfills for tests or controlled teardown |
-| `cleanupOvokNativeRuntime` | Preferred alias for `cleanupMedplumWebAPIs` |
+| `polyfillOvokWebAPIs` | Installs the web APIs required by the Ovok mobile client |
+| `cleanupOvokNativeRuntime` | Removes the installed polyfills for tests or controlled teardown |
 | `ExpoClientStorage` | Client storage implementation backed by Expo storage primitives |
 | `ExtendedExpoCrypto` | Expo-compatible crypto implementation |
 | `IExpoClientStorage` | Storage adapter type |
@@ -36723,11 +36722,9 @@ of the app or `expo-router/entry` can evaluate SDK modules before the initialize
 
 Call `polyfillOvokWebAPIs` once from the application entry point, before importing
 the app module, creating, or using `OvokClient`. Do not call it during render or
-once per screen. The former
-`polyfillMedplumWebAPIs` and `initializeOvokNativeRuntime` names remain available as
-deprecated aliases; use `polyfillOvokWebAPIs` for new code. Use
-`cleanupMedplumWebAPIs` or its `cleanupOvokNativeRuntime` alias only when a test or
-controlled runtime teardown needs to remove the globals.
+once per screen. Legacy initializer aliases remain available for compatibility;
+use `polyfillOvokWebAPIs` for new code. Use `cleanupOvokNativeRuntime` only when a
+test or controlled runtime teardown needs to remove the globals.
 
 ## Storage and credentials
 
@@ -37060,9 +37057,9 @@ The header component system consists of a main container and specialized sub-com
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import { Questionnaire } from "@medplum/fhirtypes";
+import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
 
-const questionnaire: Questionnaire = {
+const questionnaire: QuestionnaireFormProps["questionnaire"] = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header",
@@ -37124,9 +37121,9 @@ The `QuestionnaireHeader.Subtitle` component automatically displays progress inf
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import { Questionnaire } from "@medplum/fhirtypes";
+import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
 
-const questionnaire: Questionnaire = {
+const questionnaire: QuestionnaireFormProps["questionnaire"] = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header",
@@ -37205,9 +37202,9 @@ The `QuestionnaireHeader.Title` component automatically displays the questionnai
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import { Questionnaire } from "@medplum/fhirtypes";
+import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
 
-const questionnaire: Questionnaire = {
+const questionnaire: QuestionnaireFormProps["questionnaire"] = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header", // it will be displayed in the header
@@ -40864,9 +40861,9 @@ handlers.
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import type { Questionnaire } from "@medplum/fhirtypes";
+import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
 
-export function IntakeRoute({ questionnaire }: { questionnaire: Questionnaire }) {
+export function IntakeRoute({ questionnaire }: Pick<QuestionnaireFormProps, "questionnaire">) {
   return (
     <QuestionnaireForm
       questionnaire={questionnaire}
@@ -42630,7 +42627,7 @@ const client = new OvokClient({
 });
 ~~~
 
-Mount `OvokProvider` near the app root. The [Quick start](/native-sdk/quick-start) shows a complete app shell and sign-in route. The package also exports `cleanupMedplumWebAPIs`, `ExtendedExpoCrypto`, and `initWebSocketManager` for explicit cleanup, crypto, and WebSocket setup.
+Mount `OvokProvider` near the app root. The [Quick start](/native-sdk/quick-start) shows a complete app shell and sign-in route. The package also exports `cleanupOvokNativeRuntime`, `ExtendedExpoCrypto`, and `initWebSocketManager` for explicit cleanup, crypto, and WebSocket setup.
 
 ## Check the native configuration
 
@@ -43036,7 +43033,7 @@ before copying the example.
 - Bluetooth Low Energy discovery, device protocols, measurement decoding, and device UI.
 - Apple HealthKit and Android Health Connect authorization and import components.
 - Background Bluetooth and Health Connect orchestration.
-- Expo/Medplum polyfills used by the mobile client.
+- Expo runtime polyfills used by the mobile client.
 
 The package has two import layers. The root import contains the shared application
 surface and Bluetooth management. Optional integrations are published as subpaths so
@@ -43351,7 +43348,7 @@ see [App UI](/native-sdk/guide/ui-modules) and [Reusable flows](/native-sdk/guid
 
 The package root also exports runtime helpers from `polyfills`, including
 `polyfillOvokWebAPIs`, `ExpoClientStorage`, `ExtendedExpoCrypto`,
-`cleanupMedplumWebAPIs`, and `initWebSocketManager`. The dedicated
+`cleanupOvokNativeRuntime`, and `initWebSocketManager`. The dedicated
 `@ovok/native/polyfills` subpath loads only this module, so app entry code can
 initialize the runtime before importing the app or other SDK modules. See
 [Polyfills and runtime setup](/native-sdk/components/polyfills) for the Expo Router entry
@@ -43910,7 +43907,7 @@ Canonical page: https://docs.ovok.com/native-sdk/guide/supported-devices
 
 Complete list of devices in the @ovok/native Bluetooth catalog.
 
-This page lists all **189** entries in the `SUPPORTED_DEVICES` catalog for `@ovok/native` **1.10.5**. Each row has at least one `acceptedDevices` declaration and can be used to configure Bluetooth discovery.
+This page lists all **189** entries in the maintained `SUPPORTED_DEVICES` catalog for `@ovok/native`. Each row has at least one `acceptedDevices` declaration and can be used to configure Bluetooth discovery.
 
 Use the [device catalog guide](/native-sdk/guide/device-catalog) to display an entry and pass its accepted-device declarations to `BTProvider`. A family entry may cover multiple model-specific declarations, and family and model entries can both appear when the SDK exposes both choices.
 
@@ -44467,7 +44464,7 @@ truth for:
 - peer dependencies and native config plugins;
 - iOS Bluetooth, HealthKit, Apple Sign-In, and background requirements;
 - Android Bluetooth, foreground service, Health Connect, and notification permissions;
-- Medplum polyfill initialization;
+- Ovok runtime polyfill initialization;
 - native build and verification steps.
 
 After setup, use [App shell and providers](/native-sdk/guide/app-shell) before adding screens.

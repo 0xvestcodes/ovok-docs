@@ -13,7 +13,7 @@ truth for:
 - peer dependencies and native config plugins;
 - iOS Bluetooth, HealthKit, Apple Sign-In, and background requirements;
 - Android Bluetooth, foreground service, Health Connect, and notification permissions;
-- Medplum polyfill initialization;
+- Ovok runtime polyfill initialization;
 - native build and verification steps.
 
 After setup, use [App shell and providers](/native-sdk/guide/app-shell) before adding screens.

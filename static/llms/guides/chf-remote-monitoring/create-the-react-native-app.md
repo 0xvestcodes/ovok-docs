@@ -25,11 +25,11 @@ Create an Expo Router tabs project and install the two Ovok packages:
 ~~~bash
 npx create-expo-app@latest ovok-bp-rpm --template tabs
 cd ovok-bp-rpm
-npm install @ovok/core@^0.4.27 @ovok/native@^1.10.5 formik yup i18next react-i18next
+npm install @ovok/core@^0.4.27 @ovok/native@^1.10.6 formik yup i18next react-i18next
 npx expo install react-native-ble-plx react-native-permissions expo-secure-store expo-crypto expo-standard-web-crypto expo-dev-client expo-constants react-native-gesture-handler react-native-keyboard-controller react-native-paper react-native-safe-area-context react-native-svg @expo-google-fonts/dm-sans expo-build-properties
 ~~~
 
-The versions shown match the current SDK sources checked for this tutorial. Keep your lockfile and verify peer compatibility when either package releases a new version. Expo installs should use <code>npx expo install</code> so the native packages match your Expo SDK. The authentication forms also use Formik and Yup, while localization uses i18next and react-i18next.
+The minimum Ovok SDK versions validated for this tutorial are `@ovok/core` 0.4.27 and `@ovok/native` 1.10.6. Keep your lockfile and verify peer compatibility when upgrading. Expo installs should use <code>npx expo install</code> so native packages match your Expo SDK. The authentication forms also use Formik and Yup, while localization uses i18next and react-i18next.
 
 ### Bootstrap the Ovok runtime before Expo Router
 
