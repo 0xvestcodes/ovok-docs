@@ -1,0 +1,33 @@
+---
+title: "usePatientNotifications"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# usePatientNotifications
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** React hook  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { usePatientNotifications } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(params?: OvokPatientResourceQuery): OvokRequestState<OvokPatientNotification[]>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `params` | `OvokPatientResourceQuery` | — |
+
+**Returns:** `OvokRequestState<OvokPatientNotification[]>`.
+
+### Learn the workflow
+
+Continue with [React](../../../react.mdx) for the workflow context and examples.

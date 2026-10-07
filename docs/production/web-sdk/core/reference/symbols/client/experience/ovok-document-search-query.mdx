@@ -1,0 +1,40 @@
+---
+title: "OvokDocumentSearchQuery"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokDocumentSearchQuery
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokDocumentSearchQuery } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type OvokDocumentSearchQuery = {
+    _count?: number;
+    _offset?: number;
+    _sort?: string;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `_count` | `number` | Optional. — |
+| `_offset` | `number` | Optional. — |
+| `_sort` | `string` | Optional. — |
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.

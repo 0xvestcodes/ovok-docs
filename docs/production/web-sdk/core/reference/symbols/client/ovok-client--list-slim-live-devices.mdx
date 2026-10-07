@@ -1,0 +1,36 @@
+---
+title: "OvokClient.listSlimLiveDevices"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokClient.listSlimLiveDevices
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+listSlimLiveDevices(params?: SlimLiveQuery): Promise<SlimPage<Record<string, unknown>>>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `params` | `SlimLiveQuery` | — |
+
+**Returns:** `Promise<SlimPage<Record<string, unknown>>>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

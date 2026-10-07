@@ -1,0 +1,37 @@
+---
+title: "OvokClient.sendChatMessage"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokClient.sendChatMessage
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+sendChatMessage(sessionId: string, body: OvokChatMessageInput): Promise<OvokChatMessage>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `sessionId` | `string` | — |
+| `body` | `OvokChatMessageInput` | — |
+
+**Returns:** `Promise<OvokChatMessage>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

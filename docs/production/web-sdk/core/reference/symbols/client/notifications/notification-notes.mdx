@@ -1,0 +1,38 @@
+---
+title: "NotificationNotes"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# NotificationNotes
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { NotificationNotes } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type NotificationNotes = {
+    total: number;
+    resources: NotificationNote[];
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `total` | `number` | — |
+| `resources` | `NotificationNote[]` | — |
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.

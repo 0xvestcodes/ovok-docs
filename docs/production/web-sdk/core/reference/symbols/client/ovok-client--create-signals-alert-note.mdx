@@ -1,0 +1,37 @@
+---
+title: "OvokClient.createSignalsAlertNote"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokClient.createSignalsAlertNote
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+createSignalsAlertNote(episodeId: string, body: { text: string; }): Promise<NotificationNote>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `episodeId` | `string` | — |
+| `body` | `{ text: string; }` | — |
+
+**Returns:** `Promise<NotificationNote>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

@@ -472,6 +472,153 @@ const sidebars: SidebarsConfig = {
 
 
 
+    // BEGIN @ovok/core docs (managed by the SDK sync workflow)
+    {
+      type: 'category',
+      label: 'React SDK',
+      link: { type: 'doc', id: 'web-sdk' },
+      items: [
+        {
+          "type": "category",
+          "label": "Start here",
+          "items": [
+            "web-sdk/core/getting-started",
+            "web-sdk/core/client-configuration",
+            "web-sdk/core/compatibility"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Accounts and authentication",
+          "items": [
+            "web-sdk/core/accounts-and-authentication",
+            "web-sdk/core/authentication",
+            {
+              "type": "category",
+              "label": "Authentication guides",
+              "items": [
+                "web-sdk/core/authentication/sign-in",
+                "web-sdk/core/authentication/registration",
+                "web-sdk/core/authentication/passwords-and-sessions",
+                "web-sdk/core/authentication/social-sign-in",
+                "web-sdk/core/authentication/account-deletion"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "React applications",
+          "items": [
+            "web-sdk/core/react-applications",
+            "web-sdk/core/react",
+            {
+              "type": "category",
+              "label": "Hook guides",
+              "items": [
+                "web-sdk/core/hooks/use-client",
+                "web-sdk/core/hooks/use-observations",
+                "web-sdk/core/hooks/use-save-measurement",
+                "web-sdk/core/hooks/use-ecg-recording",
+                "web-sdk/core/hooks/use-urine-tests"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Build with the SDK",
+          "items": [
+            "web-sdk/core/fhir-and-observations",
+            "web-sdk/core/offline-measurements",
+            "web-sdk/core/questionnaires",
+            "web-sdk/core/measurements-and-health-data",
+            "web-sdk/core/offline-measurement-saves",
+            {
+              "type": "category",
+              "label": "Measurement types",
+              "items": [
+                "web-sdk/core/measurements/blood-glucose",
+                "web-sdk/core/measurements/blood-pressure",
+                "web-sdk/core/measurements/ecg",
+                "web-sdk/core/measurements/blood-oxygen-pulse-rate",
+                "web-sdk/core/measurements/body-weight",
+                "web-sdk/core/measurements/body-temperature",
+                "web-sdk/core/measurements/cosinuss-multi-param",
+                "web-sdk/core/measurements/urine-analysis",
+                "web-sdk/core/measurements/uric-acid",
+                "web-sdk/core/measurements/lipid-panel",
+                "web-sdk/core/measurements/respiratory-therapy",
+                "web-sdk/core/measurements/baby-sleep",
+                "web-sdk/core/measurements/heart-rate",
+                "web-sdk/core/measurements/heart-rate-variability",
+                "web-sdk/core/measurements/respiratory-rate",
+                "web-sdk/core/measurements/vo2-max",
+                "web-sdk/core/measurements/photo-upload",
+                "web-sdk/core/measurements/spirometry-panel",
+                "web-sdk/core/measurements/step-count",
+                "web-sdk/core/measurements/resting-heart-rate",
+                "web-sdk/core/measurements/walking-heart-rate-average",
+                "web-sdk/core/measurements/symptom-questionnaire"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Integrations",
+          "items": [
+            "web-sdk/core/integrations/ai-chat-sessions",
+            "web-sdk/core/integrations/ai-assisted-fhir-search",
+            "web-sdk/core/integrations/bots",
+            "web-sdk/core/integrations/questionnaire-responses"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "CMS",
+          "items": [
+            "web-sdk/core/cms/overview",
+            "web-sdk/core/cms/list-collection-items",
+            "web-sdk/core/cms/get-collection-item",
+            "web-sdk/core/cms/legal-pages",
+            "web-sdk/core/cms/release-notes",
+            "web-sdk/core/cms/list-content-type-items",
+            "web-sdk/core/cms/use-cms-with-i18next"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Ovok APIs",
+          "items": [
+            "web-sdk/core/platform-apis",
+            "web-sdk/core/slim-apis",
+            "web-sdk/core/signals",
+            "web-sdk/core/application-apis"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Reference",
+          "items": [
+            "web-sdk/core/api-surface",
+            "web-sdk/core/errors-and-retries",
+            "web-sdk/core/reference/index",
+            {
+              "type": "category",
+              "label": "Public API symbols",
+              "items": [
+                {
+                  "type": "autogenerated",
+                  "dirName": "web-sdk/core/reference/symbols"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+    },
+    // END @ovok/core docs
     {
       type: 'category',
       label: 'Guides',
