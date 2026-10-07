@@ -17,7 +17,7 @@ exported by `src/index.tsx` and `package.json`.
 | Install, compatibility, and runtime setup | [Installation](/native-sdk/guide/installation) · [App shell](/native-sdk/guide/app-shell) | [Polyfills](/native-sdk/components/polyfills) · [Theme](/native-sdk/components/theme) |
 | Authentication and session UI | [Authentication](/native-sdk/guide/authentication) | [Auth components](/native-sdk/components/auth) |
 | Bluetooth connection and measurement | [Bluetooth](/native-sdk/guide/bluetooth) | [Bluetooth management](/native-sdk/components/bt-management) · [Device UI](/native-sdk/components/bt-device) · [Device manuals](/native-sdk/components/bt-device-instructions) |
-| Device catalog and supported hardware | [Device catalog](/native-sdk/guide/device-catalog) | [Catalog and device references](/native-sdk/components/bt-device) |
+| Device catalog and supported hardware | [Device catalog](/native-sdk/guide/device-catalog) · [All supported devices](/native-sdk/guide/supported-devices) | [Catalog and device references](/native-sdk/components/bt-device) |
 | Bluetooth and Android background delivery | [Background sync](/native-sdk/guide/background-sync) | [Background sync APIs](/native-sdk/components/background-sync) |
 | HealthKit and Health Connect | [Health data](/native-sdk/guide/health-data) | [Health sync components](/native-sdk/components/data-sync) |
 | Measurement field semantics | [Measurement field catalog](/native-sdk/guide/measurement-field-catalog) | [Measurement components](/native-sdk/components/measurement) |

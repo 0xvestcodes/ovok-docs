@@ -8,6 +8,8 @@ sidebar_position: 8
 
 The device catalog joins display metadata with the Bluetooth declarations the SDK can use. Import it from `@ovok/native/bt-device`:
 
+For the complete current model list, see [all supported Bluetooth devices](/native-sdk/guide/supported-devices).
+
 ~~~tsx
 import {
   SUPPORTED_DEVICES,

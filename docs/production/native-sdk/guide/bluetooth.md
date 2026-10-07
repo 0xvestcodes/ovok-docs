@@ -12,7 +12,7 @@ Use the Bluetooth module to discover supported BLE devices, connect to them, and
 
 - Follow [Installation and native setup](/native-sdk/guide/installation) to install native peers and configure platform permissions.
 - Test on a physical iOS or Android device. Simulators do not reproduce the full BLE scan, permission, and pairing path.
-- Decide which device models the app will support. Start with the SDK's [supported device catalog](/native-sdk/components/bt-management/supported-devices); use [custom device declarations](/native-sdk/components/bt-management/custom-devices) only when the SDK does not already implement the protocol.
+- Decide which device models the app will support. Review [all supported Bluetooth devices](/native-sdk/guide/supported-devices) and the [supported device catalog](/native-sdk/components/bt-management/supported-devices); use [custom device declarations](/native-sdk/components/bt-management/custom-devices) only when the SDK does not already implement the protocol.
 
 ## 1. Create a long-lived BLE manager
 
