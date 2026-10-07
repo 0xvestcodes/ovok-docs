@@ -81,6 +81,7 @@ export function SaveHeartRateButton() {
 
 ## Related pages
 
+- [Generated API reference](../reference/symbols/hooks/use-save-measurement.mdx) for the save input and result types.
 - [React applications](../react-applications.md)
 - [useClient](use-client.md)
 - [Offline measurement saves](../offline-measurement-saves.md)

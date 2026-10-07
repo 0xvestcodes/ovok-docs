@@ -10,9 +10,9 @@ Render the component below `OvokProvider` and keep it in a client-side React com
 
 | Input | Required | What it does |
 | --- | --- | --- |
-| `id` | No | Narrows the fetched ECG observations to the observation with this ID and related observations whose IDs begin with this ID followed by a hyphen. |
+| `id` | No | Targets an ECG Observation lookup and a related-resource search through FHIR's `has-member` parameter. |
 
-The hook does not accept patient or date filters. The optional ID is applied to observations after the ECG search. When a screen needs patient or period filters, use [useObservations](use-observations.md) with the ECG measurement category.
+The hook does not accept patient or date filters. Without an ID, it searches ECG observations. With an ID, it performs two searches in parallel: one for the ECG observation with that ID, and one using FHIR's `has-member` search parameter to retrieve related observations. When a screen needs patient or period filters, use [useObservations](use-observations.md) with the ECG measurement category.
 
 ## Return value
 
@@ -27,7 +27,7 @@ The hook does not return a separate `observations` field. Use `measurements` for
 
 ## How the ID filter works
 
-An ECG recording may be represented by a main observation and related observations. With no `id`, the hook maps from all ECG observations returned by the search. With an `id`, it keeps the exact matching observation and the related observations identified by the ID prefix, then maps those into a recording.
+An ECG recording may be represented by a main ECG observation and related observations. With no `id`, the hook maps the returned ECG observations. With an `id`, it combines the matching observation and resources found through the `has-member` search, then maps those resources into a recording. The server search and mapper determine which related resources are returned; the hook does not apply a patient or time filter.
 
 The hook returns one mapped recording. If the selected observations do not produce a recording, `recording` is `undefined`; render that state separately from loading and error states.
 
@@ -55,6 +55,7 @@ export function EcgSummary({ observationId }: { observationId?: string }) {
 
 ## Related pages
 
+- [Generated API reference](../reference/symbols/hooks/use-ecg-recording.mdx) for the recording and search state types.
 - [React applications](../react-applications.md)
 - [useObservations](use-observations.md)
 - [useSaveMeasurement](use-save-measurement.md)

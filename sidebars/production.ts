@@ -497,6 +497,8 @@ const sidebars: SidebarsConfig = {
 
 
 
+
+
     // BEGIN @ovok/core docs (managed by the SDK sync workflow)
     {
       type: 'category',
@@ -541,11 +543,171 @@ const sidebars: SidebarsConfig = {
               "type": "category",
               "label": "Hook guides",
               "items": [
-                "web-sdk/core/hooks/use-client",
-                "web-sdk/core/hooks/use-observations",
-                "web-sdk/core/hooks/use-save-measurement",
-                "web-sdk/core/hooks/use-ecg-recording",
-                "web-sdk/core/hooks/use-urine-tests"
+                "web-sdk/core/hooks/index",
+                {
+                  "type": "category",
+                  "label": "Core and request state",
+                  "items": [
+                    "web-sdk/core/hooks/use-client",
+                    "web-sdk/core/hooks/use-ovok-mutation",
+                    "web-sdk/core/hooks/use-ovok-request"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Accounts and authentication",
+                  "items": [
+                    "web-sdk/core/hooks/use-accept-invite",
+                    "web-sdk/core/hooks/use-change-history",
+                    "web-sdk/core/hooks/use-invite-patient",
+                    "web-sdk/core/hooks/use-invite-practitioner",
+                    "web-sdk/core/hooks/use-legal-consent",
+                    "web-sdk/core/hooks/use-medical-consent",
+                    "web-sdk/core/hooks/use-repush-unconfirmed-limits",
+                    "web-sdk/core/hooks/use-set-legal-consent",
+                    "web-sdk/core/hooks/use-set-medical-consent",
+                    "web-sdk/core/hooks/use-unconfirmed-limits"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "CMS and localization",
+                  "items": [
+                    "web-sdk/core/hooks/use-cms-document",
+                    "web-sdk/core/hooks/use-cms-documents",
+                    "web-sdk/core/hooks/use-i18next-document",
+                    "web-sdk/core/hooks/use-legal-page",
+                    "web-sdk/core/hooks/use-locales",
+                    "web-sdk/core/hooks/use-localizations",
+                    "web-sdk/core/hooks/use-release-notes",
+                    "web-sdk/core/hooks/use-translations",
+                    "web-sdk/core/hooks/use-update-i18next-document",
+                    "web-sdk/core/hooks/use-update-localization",
+                    "web-sdk/core/hooks/use-update-project-text-setting"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Patient data and questionnaires",
+                  "items": [
+                    "web-sdk/core/hooks/use-current-patient-profile",
+                    "web-sdk/core/hooks/use-extract-questionnaire-observations",
+                    "web-sdk/core/hooks/use-patient-appointments",
+                    "web-sdk/core/hooks/use-patient-care-plans",
+                    "web-sdk/core/hooks/use-patient-dashboard",
+                    "web-sdk/core/hooks/use-patient-device-telemetry-history",
+                    "web-sdk/core/hooks/use-patient-device-telemetry",
+                    "web-sdk/core/hooks/use-patient-devices",
+                    "web-sdk/core/hooks/use-patient-latest-observations",
+                    "web-sdk/core/hooks/use-patient-measurement-history",
+                    "web-sdk/core/hooks/use-patient-measurement",
+                    "web-sdk/core/hooks/use-patient-notifications",
+                    "web-sdk/core/hooks/use-patient-questionnaire-responses",
+                    "web-sdk/core/hooks/use-patient-questionnaires",
+                    "web-sdk/core/hooks/use-patient-schedules",
+                    "web-sdk/core/hooks/use-patient-slots",
+                    "web-sdk/core/hooks/use-populate-questionnaire",
+                    "web-sdk/core/hooks/use-submit-questionnaire-response"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Measurements and health data",
+                  "items": [
+                    "web-sdk/core/hooks/use-ecg-recording",
+                    "web-sdk/core/hooks/use-observations",
+                    "web-sdk/core/hooks/use-save-measurement",
+                    "web-sdk/core/hooks/use-urine-tests"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Patient sharing",
+                  "items": [
+                    "web-sdk/core/hooks/use-create-patient-sharing-invite",
+                    "web-sdk/core/hooks/use-patient-sharing-settings",
+                    "web-sdk/core/hooks/use-patient-sharing",
+                    "web-sdk/core/hooks/use-redeem-patient-sharing-invite",
+                    "web-sdk/core/hooks/use-revoke-patient-sharing",
+                    "web-sdk/core/hooks/use-update-patient-sharing-settings"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Content and video",
+                  "items": [
+                    "web-sdk/core/hooks/use-consent-signature",
+                    "web-sdk/core/hooks/use-content",
+                    "web-sdk/core/hooks/use-create-video-call-appointment",
+                    "web-sdk/core/hooks/use-create-video-call-user-access",
+                    "web-sdk/core/hooks/use-documents",
+                    "web-sdk/core/hooks/use-email-templates",
+                    "web-sdk/core/hooks/use-video-call-access",
+                    "web-sdk/core/hooks/use-video-call-appointments"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Notifications",
+                  "items": [
+                    "web-sdk/core/hooks/use-create-notification-note",
+                    "web-sdk/core/hooks/use-create-signals-alert-note",
+                    "web-sdk/core/hooks/use-create-signals-raw-alert-note",
+                    "web-sdk/core/hooks/use-delete-notification-note",
+                    "web-sdk/core/hooks/use-delete-signals-note",
+                    "web-sdk/core/hooks/use-notification-notes",
+                    "web-sdk/core/hooks/use-recent-alarms",
+                    "web-sdk/core/hooks/use-recent-out-of-bed",
+                    "web-sdk/core/hooks/use-recent-slim-notifications",
+                    "web-sdk/core/hooks/use-signals-alert-notes",
+                    "web-sdk/core/hooks/use-signals-raw-alert-notes",
+                    "web-sdk/core/hooks/use-slim-alarms",
+                    "web-sdk/core/hooks/use-slim-medical-notifications",
+                    "web-sdk/core/hooks/use-slim-notifications",
+                    "web-sdk/core/hooks/use-slim-out-of-bed-notifications",
+                    "web-sdk/core/hooks/use-update-notification-note",
+                    "web-sdk/core/hooks/use-update-signals-note"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Signals and thresholds",
+                  "items": [
+                    "web-sdk/core/hooks/use-acknowledge-signals-alert",
+                    "web-sdk/core/hooks/use-enable-signals-for-patient",
+                    "web-sdk/core/hooks/use-remove-signals-threshold",
+                    "web-sdk/core/hooks/use-set-signals-threshold",
+                    "web-sdk/core/hooks/use-signals-alert",
+                    "web-sdk/core/hooks/use-signals-alerts",
+                    "web-sdk/core/hooks/use-signals-settings",
+                    "web-sdk/core/hooks/use-signals-thresholds",
+                    "web-sdk/core/hooks/use-update-signals-settings"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Project and API access",
+                  "items": [
+                    "web-sdk/core/hooks/use-administered-projects",
+                    "web-sdk/core/hooks/use-capability-statement",
+                    "web-sdk/core/hooks/use-project-features",
+                    "web-sdk/core/hooks/use-project-settings",
+                    "web-sdk/core/hooks/use-public-api-endpoints"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Remote monitoring",
+                  "items": [
+                    "web-sdk/core/hooks/use-slim-device-telemetry",
+                    "web-sdk/core/hooks/use-slim-devices",
+                    "web-sdk/core/hooks/use-slim-patient-threshold-v2",
+                    "web-sdk/core/hooks/use-slim-patients",
+                    "web-sdk/core/hooks/use-slim-threshold-v2",
+                    "web-sdk/core/hooks/use-update-slim-patient-threshold-v2",
+                    "web-sdk/core/hooks/use-update-slim-threshold-v2"
+                  ]
+                }
               ]
             }
           ]

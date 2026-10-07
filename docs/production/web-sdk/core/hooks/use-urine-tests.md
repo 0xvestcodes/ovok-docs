@@ -59,6 +59,7 @@ export function UrineTestSummary() {
 
 ## Related pages
 
+- [Generated API reference](../reference/symbols/hooks/use-urine-tests.mdx) for the narrowed urine measurement return type.
 - [React applications](../react-applications.md)
 - [useObservations](use-observations.md)
 - [Measurements and health data](../measurements-and-health-data.md)

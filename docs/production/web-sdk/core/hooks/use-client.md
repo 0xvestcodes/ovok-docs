@@ -48,6 +48,7 @@ Check that the component is below the intended `OvokProvider`, that the provider
 
 ## Related pages
 
+- [Generated API reference](../reference/symbols/hooks/use-client.mdx) for the public return type.
 - [React applications](../react-applications.md)
 - [useObservations](use-observations.md)
 - [useSaveMeasurement](use-save-measurement.md)
