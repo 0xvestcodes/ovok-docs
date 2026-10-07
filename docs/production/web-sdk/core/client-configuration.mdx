@@ -36,6 +36,8 @@ const client = new OvokClient({
 
 `storage` above is the adapter your application provides. See [offline measurements](./offline-measurements.mdx) before enabling queued writes.
 
+When using the default `ClientStorage`, set `storagePrefix` to namespace keys shared in browser `localStorage`. Each client then reads and clears only keys with its prefix, leaving other clients and unrelated app data untouched. If you provide a custom `storage` adapter, it is used as-is; namespace its keys in that adapter.
+
 ## Optional client options
 
 | Option | Purpose |
@@ -43,6 +45,7 @@ const client = new OvokClient({
 | `socialLoginClientId` | Client identifier used by the SDK's social login methods. |
 | `offlineQueue` | Opt in to durable measurement queuing and configure retry behavior. |
 | `storage` | Client storage adapter; required when the offline queue is enabled. |
+| `storagePrefix` | Prefix for keys when using the default `ClientStorage`; useful when multiple clients share browser storage. |
 
 Use [authentication](./authentication.mdx) for sign-in methods, [project settings and features](https://docs.ovok.com/settings-and-features) for server-side project configuration, and [access policies](https://docs.ovok.com/access-policies) for what authenticated users may read or write.
 
