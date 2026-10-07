@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 2162 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 2172 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -15416,8 +15416,8 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
       <svg viewBox="0 0 24 24"><path d="M12 3.2s6.4 7.1 6.4 11.2a6.4 6.4 0 0 1-12.8 0C5.6 10.3 12 3.2 12 3.2Z"/><path d="M9.2 15.1a2.9 2.9 0 0 0 2.9 2.9"/></svg>
     </span>
     <span className="guide-card-content">
-      <strong>Type 2 diabetes management</strong>
-      <span>Bring glucose and weight readings into one patient and clinician workflow.</span>
+      <strong>Type 2 Diabetes Risk Screening</strong>
+      <span>Build a patient app with a FINDRISC questionnaire, TeleBGM glucose readings, and FHIR-backed history.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>
@@ -19956,54 +19956,1849 @@ Previous: [step 3: model the medication plan](/guides/medication-reminder/model-
 
 ---
 
-# Build a type 2 diabetes management platform
+# Build a Type 2 Diabetes Risk Screening App with Ovok in 30 Minutes
 
 Canonical page: https://docs.ovok.com/guides/type-2-diabetes
 
-Build a diabetes management app with a connected Taidoc blood glucose monitor, weighing scales, Signals alert evaluation, and a clinician dashboard.
+A ten-step Expo and React Native implementation guide for FINDRISC, FHIR questionnaires, TeleBGM Gen1 BLE, and blood-glucose Observations.
 
-<div className="guide-kicker">
-  <span className="guide-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M12 3.2s6.4 7.1 6.4 11.2a6.4 6.4 0 0 1-12.8 0C5.6 10.3 12 3.2 12 3.2Z"/><path d="M9.2 15.1a2.9 2.9 0 0 0 2.9 2.9"/></svg>
-  </span>
-  <span>Build guide · Remote patient monitoring</span>
-</div>
+Build a small patient app that stores a validated FINDRISC assessment as a FHIR `QuestionnaireResponse` and saves TeleBGM Gen1 BLE readings as FHIR-backed blood-glucose Observations. It uses the current `@ovok/native` and `@ovok/core` APIs.
 
-# Build a type 2 diabetes management platform
+The “30 minutes” is a guided implementation target for an engineer with an Expo environment and an approved questionnaire resource already available. Native builds, Console setup, BLE pairing, and clinical content review will take longer.
 
-Create a mobile workflow for recording blood glucose and weight, with a clinician dashboard that brings readings and follow-up into one place. This example uses a connected Taidoc blood glucose monitor and weighing scales. Confirm that the required device integration and measurement mapping are enabled for your Ovok project before rollout.
+## What you will build
 
-## 1. Set up your project and cohort
+- Patient registration and sign-in for an Ovok sandbox project.
+- An approved FINDRISC Questionnaire rendered with `QuestionnaireForm`.
+- A locally calculated score using the questionnaire’s reviewed version and an explicit scoring map. Ovok does not currently provide a FINDRISC scoring operation.
+- Optional standard FHIR questionnaire extraction only when the approved Questionnaire is configured for it.
+- TeleBGM Gen1 BLE discovery and a normalized blood-glucose measurement saved with `useSaveMeasurement()`.
+- Separate assessment and glucose histories, localized through Ovok CMS.
 
-Create the Ovok project and define the patient enrollment process, care-team roles, and monitoring workflow. Agree with the clinical team which measurements are collected, how often they are reviewed, and what response follows a reading that needs attention.
+```mermaid
+flowchart LR
+  patient[Patient] --> questionnaire[FHIR Questionnaire]
+  questionnaire --> answers[FHIR QuestionnaireResponse]
+  answers --> score[Reviewed FINDRISC scoring in app]
+  meter[TeleBGM Gen1 BLE] --> native[Ovok Native Bluetooth]
+  native --> observation[Ovok blood-glucose measurement API]
+  observation --> fhir[FHIR Observation]
+  answers --> history[Patient screening history]
+  fhir --> history
+```
 
-## 2. Build the mobile experience
+## Clinical and content boundary
 
-Build the patient-facing experience with your preferred application stack and use Ovok's documented APIs for authentication and FHIR operations. Keep the main journey short: connect a device, take a measurement, confirm the reading arrived, and review the patient's progress over time.
+FINDRISC is a risk-screening instrument, not a diagnosis. A blood-glucose reading is a measurement; this tutorial does not interpret it as diabetes, combine it with FINDRISC into a new score, or give treatment advice. The published Finnish Diabetes Association guidance says its risk result is not a diagnosis and does not replace a health professional’s assessment. See its [use instructions and sources](https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/) and the [original Diabetes Risk Score paper](https://doi.org/10.2337/diacare.26.3.725).
 
-Include space for the patient to record relevant context, such as a note or a care-team-approved check-in. Clearly distinguish a device measurement from information the patient entered themselves.
+The guide does **not** reproduce FINDRISC question text, answer labels, or a translated instrument. Before deploying, obtain the exact questionnaire and any required permissions, attribution, and validated translations from an authorized source. Have the responsible clinical owner confirm the instrument version, answer order, scoring map, and result wording. The app must fail closed if the installed Questionnaire version is not the reviewed version.
 
-## 3. Connect the glucose monitor and scales
+## Before you start
 
-Configure ingestion for the Taidoc blood glucose monitor and weighing scales. Associate readings with the correct patient and validate the measurement type, units, timestamp, and source before exposing them in charts or workflows.
+- Node.js, Expo tooling, Xcode and/or Android Studio.
+- A physical iOS or Android device for Bluetooth tests. Expo Go cannot run the BLE native module.
+- Access to the Ovok Console and a sandbox project.
+- The approved FHIR `Questionnaire` for the classic eight-item FINDRISC version, already published to the sandbox project. The newer nine-question Finnish risk-test flow is a different instrument and must not be substituted into the eight-item score mapping.
+- A TeleBGM Gen1 BLE meter and compatible test strips. Use synthetic patient data in the sandbox.
 
-Store measurements as FHIR `Observation` resources and preserve their device source. Test values and edge cases with the device integration team; do not derive clinical meaning from an unverified unit or device label.
+The current Sandbox CapabilityStatement advertises standard CRUD/search for `Questionnaire`, `QuestionnaireResponse`, and `Observation`, plus the `Questionnaire/$populate` and `QuestionnaireResponse/$extract` operations. Confirm against the live [FHIR R4 CapabilityStatement](/api/fhir/r4/capability-statement) for the project you use.
 
-## 4. Create a clinician dashboard
+## Build the app
 
-Show recent and historical glucose and weight readings with clear units, timestamps, and measurement sources. Let clinicians review patient-reported context alongside readings, identify gaps in data collection, and open the underlying record when needed.
+| Step | Page | Result |
+| --- | --- | --- |
+| 1 | [Create the React Native app](/guides/type-2-diabetes/create-the-react-native-app) | Expo Router project with native build and BLE dependencies |
+| 2 | [Create and configure the Ovok project](/guides/type-2-diabetes/create-and-configure-the-ovok-project) | Least-privilege sandbox patient workflow |
+| 3 | [Configure localisation](/guides/type-2-diabetes/configure-localisation) | i18next reads published UI copy from Ovok CMS |
+| 4 | [Choose the glucose device](/guides/type-2-diabetes/choose-the-glucose-device) | TeleBGM Gen1 BLE allowlist uses `IntegratedDevices.BGM` |
+| 5 | [Add the FINDRISC Questionnaire](/guides/type-2-diabetes/add-the-findrisc-questionnaire) | Version-checked questionnaire and tested score mapping |
+| 6 | [Initialise Ovok, auth, and Bluetooth](/guides/type-2-diabetes/initialise-ovok-auth-and-bluetooth) | One client, authenticated Patient routes, one BLE runtime |
+| 7 | [Build the screening home](/guides/type-2-diabetes/build-the-screening-home) | Patient can complete and save the questionnaire |
+| 8 | [Connect TeleBGM and save readings](/guides/type-2-diabetes/connect-telebgm-and-save-readings) | Pair device and save glucose readings as Observations |
+| 9 | [Build results and history](/guides/type-2-diabetes/build-results-and-history) | Distinct FINDRISC and glucose history views |
+| 10 | [Settings, localisation, and validation](/guides/type-2-diabetes/settings-localisation-and-validation) | CMS-backed UI, language preference, and sandbox journey checks |
 
-## 5. Send vital data to Signals
+## Canonical references
 
-Vital-sign readings are sent to [Signals](/signals) for alert evaluation. Ovok surfaces the resulting decisions to the configured care workflow. Thresholds, review timing, and escalation actions should be set by the clinical team; this walkthrough does not define treatment targets.
+- [Native SDK installation](/native-sdk/guide/installation), [authentication](/native-sdk/guide/authentication), [Bluetooth](/native-sdk/guide/bluetooth), and [supported devices](/native-sdk/guide/supported-devices).
+- [`Questionnaire`](/api/fhir/r4/questionnaire), [`QuestionnaireResponse`](/api/fhir/r4/questionnaire-response), [`$populate`](/primitives/populate-questionnaire), and [`$extract`](/primitives/extract-observations).
+- [Project setup](/authentication/project-setup), [patient registration](/authentication/patient-registration), and [Access Policies](/access-policies).
+- [Blood-glucose measurements](/web-sdk/core/measurements/blood-glucose), [`useObservations`](/web-sdk/core/hooks/use-observations), and [`useSaveMeasurement`](/web-sdk/core/hooks/use-save-measurement).
+- [Use Ovok CMS with i18n](/cms/use-ovok-cms-with-i18n).
 
-## 6. Test the complete workflow
+---
 
-Validate enrollment, device pairing, repeat readings, offline sync, patient association, dashboard history, and visibility of Signals decisions. Test access policies with patient and clinician roles before the app is used in care.
+# Step 5 · Add the FINDRISC Questionnaire
 
-## Suggested first release
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/add-the-findrisc-questionnaire
 
-Start with glucose and weight capture, a patient history view, and a clinician review screen. Add reminders, education, or additional measurements only after the core data and alert workflow has been validated.
+Load a licensed FHIR Questionnaire, render its answers as QuestionnaireResponse, and verify an app-owned scoring map with boundary tests.
+
+# Step 5: Add the FINDRISC Questionnaire
+
+## What we are building
+
+A server-published FHIR `Questionnaire` rendered by the Native SDK, with a local scoring function that accepts only the exact reviewed canonical URL and version. The saved `QuestionnaireResponse` remains the source record for patient answers.
+
+## What you should already have
+
+- The sandbox project and Questionnaire identifiers from steps 1–2.
+- A copy of the approved classic eight-item FINDRISC Questionnaire, obtained through an authorized source.
+- Clinical-owner approval for its suitability, answer order, linkIds, score mapping, result categories, and patient-facing wording.
+
+The [official Finnish Diabetes Association guidance](https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/) describes the instrument’s use, eligibility, risk bands, and source. It distinguishes FINDRISC from its newer nine-question combined risk-test flow. The original instrument publication is [Lindström and Tuomilehto, Diabetes Care 2003](https://doi.org/10.2337/diacare.26.3.725). The current guide does not establish a license to reproduce question wording, answer labels, or translations: obtain permission or confirm an applicable license before distributing that material. Use approved translations only.
+
+## The implementation
+
+### Publish the Questionnaire as FHIR
+
+Publish the approved artifact as a FHIR `Questionnaire` in the sandbox using your governed FHIR content workflow. Do not paste the risk instrument into this docs page or convert it to a custom app-only format.
+
+The resource owner must preserve the exact item text, answer options, order, and any approved translations. For this tutorial’s local scorer, the approved classic eight-item resource must use these stable, app-mapped `linkId` values:
+
+| `linkId` used by the app | Reviewed score sequence by answer-option order |
+| --- | --- |
+| `age` | `0, 2, 3, 4` |
+| `bmi` | `0, 1, 3` |
+| `waist` | `0, 3, 4` |
+| `physicalActivity` | `0, 2` |
+| `fruitVegetableIntake` | `0, 1` |
+| `bloodPressureMedication` | `0, 2` |
+| `historyOfHighGlucose` | `0, 5` |
+| `familyDiabetesHistory` | `0, 3, 5` |
+
+The values above are scoring points, not question or answer text. The clinical owner must verify that this exact resource/version and its option order implement the selected FINDRISC version. Do not infer that answer order from a translation or from a resource title.
+
+See the canonical [`Questionnaire`](/api/fhir/r4/questionnaire) and [`QuestionnaireResponse`](/api/fhir/r4/questionnaire-response) references.
+
+### Understand the FHIR lifecycle
+
+```text
+FHIR Questionnaire
+        ↓ (optional, only for approved FHIR prefill)
+POST /fhir/R4/Questionnaire/:id/$populate
+        ↓
+render in QuestionnaireForm
+        ↓
+FHIR QuestionnaireResponse
+        ↓
+local reviewed FINDRISC score mapping
+        ↓ (optional, only when Questionnaire is configured for extraction)
+POST /fhir/R4/QuestionnaireResponse/:id/$extract
+```
+
+`$populate` is for answers that can be validly prefilled from the active Patient’s FHIR data. It does not infer diet, activity, prior high glucose, or family history. The SDK’s `client.populateQuestionnaire(questionnaireId, parameters?)` calls the current operation; the operation resolves the subject from the authenticated session. See [populate a Questionnaire](/primitives/populate-questionnaire).
+
+`$extract` is not a FINDRISC scoring API. Use it only if the approved Questionnaire is configured with the supported standard extraction metadata and the extracted Observation semantics are clinically appropriate. The Native SDK form can perform that extraction during its managed submission flow. See [extract Observations](/primitives/extract-observations).
+
+### Add the scoring function
+
+Create `src/features/findrisc/scoring.ts`. It maps the selected FHIR answer back to its exact `answerOption` and uses the reviewed option index. It fails if a required item is missing, repeated, has an unexpected number of options, or belongs to another Questionnaire version.
+
+```ts
+export const FINDRISC_POINTS = {
+  age: [0, 2, 3, 4],
+  bmi: [0, 1, 3],
+  waist: [0, 3, 4],
+  physicalActivity: [0, 2],
+  fruitVegetableIntake: [0, 1],
+  bloodPressureMedication: [0, 2],
+  historyOfHighGlucose: [0, 5],
+  familyDiabetesHistory: [0, 3, 5],
+} as const;
+
+export type FindriscLinkId = keyof typeof FINDRISC_POINTS;
+export type FindriscCategory =
+  | "low"
+  | "slightly-increased"
+  | "moderate"
+  | "high"
+  | "very-high";
+
+type QuestionnaireItem = {
+  linkId: string;
+  answerOption?: object[];
+  item?: QuestionnaireItem[];
+};
+
+type ResponseItem = {
+  linkId: string;
+  answer?: object[];
+  item?: ResponseItem[];
+};
+
+type QuestionnaireShape = {
+  resourceType: "Questionnaire";
+  id?: string;
+  url?: string;
+  version?: string;
+  item?: QuestionnaireItem[];
+};
+
+type QuestionnaireResponseShape = {
+  resourceType: "QuestionnaireResponse";
+  questionnaire?: string;
+  status?: string;
+  item?: ResponseItem[];
+};
+
+type ReviewedInstrument = { url: string; version: string };
+
+function flatten<T extends { linkId: string; item?: T[] }>(
+  items: T[] | undefined,
+  output = new Map<string, T>(),
+): Map<string, T> {
+  for (const item of items ?? []) {
+    if (output.has(item.linkId)) {
+      throw new Error(`Duplicate Questionnaire linkId: ${item.linkId}`);
+    }
+    output.set(item.linkId, item);
+    flatten(item.item, output);
+  }
+  return output;
+}
+
+function valueX(record: object): [string, unknown] {
+  const values = Object.entries(record).filter(([key]) => /^value[A-Z]/.test(key));
+  if (values.length !== 1) throw new Error("Expected one FHIR value[x] field.");
+  const value = values[0];
+  if (!value) throw new Error("Expected one FHIR value[x] field.");
+  return [value[0], value[1]];
+}
+
+function stable(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(stable);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).sort(([left], [right]) => left.localeCompare(right)).map(
+        ([key, entry]) => [key, stable(entry)],
+      ),
+    );
+  }
+  return value;
+}
+
+function sameValue(left: unknown, right: unknown): boolean {
+  return JSON.stringify(stable(left)) === JSON.stringify(stable(right));
+}
+
+export function classifyFindrisc(score: number): FindriscCategory {
+  if (!Number.isInteger(score) || score < 0 || score > 26) {
+    throw new RangeError("FINDRISC score must be an integer from 0 to 26.");
+  }
+  if (score <= 6) return "low";
+  if (score <= 11) return "slightly-increased";
+  if (score <= 14) return "moderate";
+  if (score <= 20) return "high";
+  return "very-high";
+}
+
+export function scoreFindrisc(
+  questionnaire: QuestionnaireShape,
+  response: QuestionnaireResponseShape,
+  reviewed: ReviewedInstrument,
+) {
+  if (
+    questionnaire.url !== reviewed.url ||
+    questionnaire.version !== reviewed.version ||
+    !questionnaire.id ||
+    response.questionnaire !== `Questionnaire/${questionnaire.id}` ||
+    response.status !== "completed"
+  ) {
+    throw new Error("The response does not match the reviewed completed Questionnaire.");
+  }
+
+  const questions = flatten(questionnaire.item);
+  const answers = flatten(response.item);
+  let total = 0;
+
+  for (const [linkId, points] of Object.entries(FINDRISC_POINTS)) {
+    const question = questions.get(linkId);
+    const answer = answers.get(linkId);
+    const options = question?.answerOption ?? [];
+    if (!question || !answer || options.length !== points.length) {
+      throw new Error(`Questionnaire content does not match reviewed item ${linkId}.`);
+    }
+    if (!answer.answer || answer.answer.length !== 1) {
+      throw new Error(`Expected one completed answer for ${linkId}.`);
+    }
+
+    const [selectedType, selectedValue] = valueX(answer.answer[0]);
+    const optionIndex = options.findIndex((option) => {
+      const [optionType, optionValue] = valueX(option);
+      return selectedType === optionType && sameValue(selectedValue, optionValue);
+    });
+    if (optionIndex < 0) throw new Error(`Answer is not an option for ${linkId}.`);
+    const score = points[optionIndex];
+    if (score === undefined) throw new Error(`No reviewed score exists for ${linkId}.`);
+    total += score;
+  }
+
+  return { total, category: classifyFindrisc(total) };
+}
+```
+
+The sequences and categories correspond to the classic 0–26 FINDRISC version: 0–6 low, 7–11 slightly increased, 12–14 moderate, 15–20 high, and 21–26 very high. They must not be applied to the newer nine-question combined risk-test form. The official Finnish instructions identify the assessment as an estimate of future risk, not a diagnosis.
+
+### Test score bands and fail-closed behavior
+
+Create `src/features/findrisc/scoring.test.ts`:
+
+```ts
+import {
+  classifyFindrisc,
+  FINDRISC_POINTS,
+  scoreFindrisc,
+} from "./scoring";
+
+const reviewed = {
+  url: "https://example.org/reviewed-classic-findrisc",
+  version: "1.0.0",
+};
+
+const questionnaire = {
+  resourceType: "Questionnaire" as const,
+  id: "findrisc-classic",
+  ...reviewed,
+  item: Object.entries(FINDRISC_POINTS).map(([linkId, points]) => ({
+    linkId,
+    answerOption: points.map((_, index) => ({
+      valueString: `${linkId}:${index}`,
+    })),
+  })),
+};
+
+function completedResponse(useMaximumOptions: boolean) {
+  return {
+    resourceType: "QuestionnaireResponse" as const,
+    questionnaire: `Questionnaire/${questionnaire.id}`,
+    status: "completed",
+    item: Object.entries(FINDRISC_POINTS).map(([linkId, points]) => {
+      const index = useMaximumOptions ? points.length - 1 : 0;
+      return {
+        linkId,
+        answer: [{ valueString: `${linkId}:${index}` }],
+      };
+    }),
+  };
+}
+
+describe("FINDRISC category boundaries", () => {
+  it.each([
+    [0, "low"],
+    [6, "low"],
+    [7, "slightly-increased"],
+    [11, "slightly-increased"],
+    [12, "moderate"],
+    [14, "moderate"],
+    [15, "high"],
+    [20, "high"],
+    [21, "very-high"],
+    [26, "very-high"],
+  ] as const)("classifies %i as %s", (score, expected) => {
+    expect(classifyFindrisc(score)).toBe(expected);
+  });
+
+  it.each([-1, 27, 1.5])("rejects out-of-range score %s", (score) => {
+    expect(() => classifyFindrisc(score)).toThrow(RangeError);
+  });
+
+  it("uses the expected total range for the eight-item score map", () => {
+    const items = Object.values(FINDRISC_POINTS);
+    expect(items.reduce((sum, points) => sum + Math.min(...points), 0)).toBe(0);
+    expect(items.reduce((sum, points) => sum + Math.max(...points), 0)).toBe(26);
+  });
+
+  it.each([
+    [false, 0, "low"],
+    [true, 26, "very-high"],
+  ] as const)("scores the approved FHIR answer map", (maximum, total, category) => {
+    expect(
+      scoreFindrisc(questionnaire, completedResponse(maximum), reviewed),
+    ).toEqual({ total, category });
+  });
+
+  it("fails closed when the reviewed Questionnaire version changes", () => {
+    expect(() =>
+      scoreFindrisc(
+        { ...questionnaire, version: "unreviewed" },
+        completedResponse(false),
+        reviewed,
+      ),
+    ).toThrow("reviewed completed Questionnaire");
+  });
+});
+```
+
+The boundary cases exercise every displayed category edge; the synthetic FHIR fixture exercises option matching at the minimum and maximum scores without reproducing clinical question text. Before release, also verify every answer option in the approved Questionnaire against the clinical owner’s signed-off mapping. Do not publish clinical labels in test fixtures or CMS translations unless the content license permits it.
+
+## Important Ovok decisions
+
+- Ovok stores and renders the FHIR Questionnaire and QuestionnaireResponse; the score mapping belongs to this application because the current Ovok API does not calculate FINDRISC.
+- No custom FHIR extension is invented for score calculation. The scorer reads the standard FHIR answer and answerOption values and matches canonical URL, version, resource ID, completion state, and stable linkIds.
+- `$extract` is optional and separate from scoring. Do not extract the score as a glucose Observation or imply it is a diagnosis.
+- The saved QuestionnaireResponse is authoritative for answers. Recalculate a displayed result using the same reviewed mapping rather than silently storing a second competing score resource.
+
+## Expected result
+
+The approved Questionnaire is available to the Patient app, the scorer compiles against standard FHIR-shaped data, and Jest verifies all category boundaries and the 0–26 range.
+
+## Common errors and troubleshooting
+
+- **The form renders but scoring fails:** compare resource URL, version, ID, `linkId`s, answer count, and answerOption order against the signed-off artifact.
+- **A Questionnaire version changes:** do not keep using the old scoring map. Review and approve a new map before displaying a score.
+- **The response was saved but no Observation was extracted:** extraction is optional and requires supported Questionnaire metadata and project configuration; it is not needed for a risk score.
+- **The total exceeds 26 or is fractional:** reject it as invalid app data. Do not clamp or round a score.
+- **A localized instrument has reordered choices:** use a validated instrument translation with its own verified option mapping; do not assume translated order is unchanged.
+
+## Previous / Next
+
+[Previous: choose the glucose device](/guides/type-2-diabetes/choose-the-glucose-device) · [Next: initialise Ovok, auth, and Bluetooth](/guides/type-2-diabetes/initialise-ovok-auth-and-bluetooth)
+
+---
+
+# Step 9 · Build screening results and history
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/build-results-and-history
+
+Read Patient-scoped QuestionnaireResponses and blood-glucose Observations, preserving the distinction between a risk assessment and a measurement.
+
+# Step 9: Build screening results and history
+
+## What we are building
+
+A result view that shows the latest reviewed FINDRISC category and latest glucose measurement separately, plus a history list that preserves each resource’s date and provenance.
+
+## What you should already have
+
+- Saved completed QuestionnaireResponses from step 7.
+- Saved blood-glucose Observations from step 8.
+- The reviewed local scoring function from step 5.
+
+## The implementation
+
+### Query the Patient’s questionnaire history
+
+Create `app/(patient)/history.tsx`:
+
+```tsx
+import {
+  MeasurementTypeKey,
+  useCurrentPatientProfile,
+  useObservations,
+  usePatientQuestionnaireResponses,
+  usePatientQuestionnaires,
+} from "@ovok/core";
+import { Text, View } from "react-native";
+
+import { ovokConfig } from "../../src/config/ovok";
+import { scoreFindrisc } from "../../src/features/findrisc/scoring";
+
+const glucoseTypes = [MeasurementTypeKey.bloodGlucose] as const;
+
+export default function HistoryScreen() {
+  const { data: current } = useCurrentPatientProfile();
+  const patientId = current?.profile.id;
+  const { data: forms, loading: formsLoading } = usePatientQuestionnaires({
+    _id: ovokConfig.questionnaireId,
+  });
+  const questionnaire = forms?.find(
+    (form) => form.id === ovokConfig.questionnaireId,
+  );
+  const { data: responses = [], loading: responsesLoading } =
+    usePatientQuestionnaireResponses({
+      ...(patientId ? { patient: `Patient/${patientId}` } : {}),
+      questionnaire: `Questionnaire/${ovokConfig.questionnaireId}`,
+      _sort: "-authored",
+      _count: 50,
+    });
+  const {
+    measurements,
+    loading: glucoseLoading,
+    error: glucoseError,
+  } = useObservations({
+    types: glucoseTypes,
+    patientId,
+    count: 50,
+    sort: "-date",
+  });
+
+  const assessments =
+    questionnaire?.url === ovokConfig.questionnaireUrl &&
+    questionnaire.version === ovokConfig.questionnaireVersion
+      ? responses.flatMap((response) => {
+          try {
+            return [
+              {
+                response,
+                score: scoreFindrisc(questionnaire, response, {
+                  url: ovokConfig.questionnaireUrl,
+                  version: ovokConfig.questionnaireVersion,
+                }),
+              },
+            ];
+          } catch {
+            return [];
+          }
+        })
+      : [];
+
+  const latestAssessment = assessments[0];
+  const latestGlucose = measurements[0];
+
+  return (
+    <View>
+      <Text>Screening results</Text>
+      {formsLoading || responsesLoading ? (
+        <Text>Loading assessment history…</Text>
+      ) : latestAssessment ? (
+        <Text>
+          FINDRISC: {latestAssessment.score.total} · {latestAssessment.score.category} ·{" "}
+          {latestAssessment.response.authored ?? "Date unavailable"}
+        </Text>
+      ) : (
+        <Text>No completed FINDRISC assessment is available.</Text>
+      )}
+
+      <Text>Blood-glucose measurements</Text>
+      {glucoseLoading ? (
+        <Text>Loading readings…</Text>
+      ) : glucoseError ? (
+        <Text accessibilityRole="alert">Readings could not be loaded.</Text>
+      ) : latestGlucose ? (
+        <Text>
+          {latestGlucose.bloodGlucose ?? "Value unavailable"} mg/dL ·{" "}
+          {latestGlucose.recordedAt?.toISOString() ?? "Time unavailable"}
+        </Text>
+      ) : (
+        <Text>No blood-glucose readings are available.</Text>
+      )}
+
+      <Text>Assessment history</Text>
+      {assessments.map(({ response, score }) => (
+        <Text key={response.id}>
+          FINDRISC · {score.total} · {score.category} · {response.authored ?? "Date unavailable"}
+        </Text>
+      ))}
+
+      <Text>Measurement history</Text>
+      {measurements.map((reading, index) => (
+        <Text key={reading.id ?? `${reading.recordedAt?.toISOString()}-${index}`}>
+          Blood glucose · {reading.bloodGlucose ?? "Value unavailable"} mg/dL ·{" "}
+          {reading.recordedAt?.toISOString() ?? "Time unavailable"}
+        </Text>
+      ))}
+    </View>
+  );
+}
+```
+
+The questionnaire history uses the typed Patient hook, scoped to the signed-in Patient and questionnaire. `useObservations` maps supported blood-glucose Observations to typed measurements. It returns the original resources too when a view needs FHIR metadata; see [`useObservations`](/web-sdk/core/hooks/use-observations).
+
+The example uses the SDK’s mapped `recordedAt` when available and otherwise says the time is unavailable. Replace ISO timestamps with a locale-aware date formatter from your UI. For long histories, add date filters and FHIR pagination rather than silently showing an incomplete list.
+
+### Keep the result language neutral
+
+The result card may say:
+
+> FINDRISC is a risk assessment. It does not diagnose diabetes. A blood-glucose reading is shown separately and is not interpreted here.
+
+Translate this app-owned copy through Ovok CMS. If a particular validated instrument release includes different approved result language, use the authorized wording and clinical review for that release. Do not add risk probabilities or follow-up advice from a different version of the questionnaire.
+
+## Important Ovok decisions
+
+- A FINDRISC QuestionnaireResponse and a glucose Observation are separate FHIR records with separate meaning and provenance.
+- Recompute each assessment with the matching reviewed questionnaire version. If it cannot be verified, omit the score and retain the response for review.
+- Do not combine the score and glucose into a new “diabetes score.”
+- A single glucose value in this UI does not diagnose diabetes.
+- The current example requests up to 50 records. Implement pagination if a deployment can exceed that limit.
+
+## Expected result
+
+The patient sees the latest FINDRISC result and glucose reading as separate cards, plus a history list whose rows identify the source type and date.
+
+## Common errors and troubleshooting
+
+- **An old assessment has no score:** confirm its Questionnaire reference and version; do not score it with a newer map.
+- **No glucose reading appears after a successful save:** confirm `patientId` is the active Patient’s ID and the `Observation` policy allows that Patient to read their own record.
+- **The history is truncated:** add paging or date bounds; do not present the first 50 records as “all history.”
+- **A glucose number is displayed without its unit:** render `mg/dL` adjacent to the numeric value.
+- **The app suggests a diagnosis or treatment action:** remove that logic; this tutorial presents risk and measurement data without clinical interpretation.
+
+## Previous / Next
+
+[Previous: connect TeleBGM and save readings](/guides/type-2-diabetes/connect-telebgm-and-save-readings) · [Next: settings, localisation, and validation](/guides/type-2-diabetes/settings-localisation-and-validation)
+
+---
+
+# Step 7 · Build the screening home and Questionnaire flow
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/build-the-screening-home
+
+Build an independent FINDRISC assessment card and glucose card, render the approved FHIR Questionnaire, and persist its response.
+
+# Step 7: Build the screening home and Questionnaire flow
+
+## What we are building
+
+A patient-facing home with two independent cards: one for FINDRISC and one for blood glucose. The Questionnaire card launches the approved FHIR resource through `QuestionnaireForm`; the glucose card remains optional for screening completion.
+
+## What you should already have
+
+- Authentication and the protected Patient area from step 6.
+- A published, reviewed Questionnaire with matching URL, version, ID, linkIds, and answerOption ordering.
+- The scoring function from step 5.
+
+## The implementation
+
+### Load the approved Questionnaire and latest assessment
+
+Create `app/(patient)/assessment.tsx`:
+
+```tsx
+import { usePatientQuestionnaires } from "@ovok/core";
+import { QuestionnaireForm } from "@ovok/native/questionnaire-response-form";
+import { useState } from "react";
+import { ActivityIndicator, Text, View } from "react-native";
+
+import { ovokConfig } from "../../src/config/ovok";
+import { scoreFindrisc } from "../../src/features/findrisc/scoring";
+
+export default function AssessmentScreen() {
+  const [notice, setNotice] = useState<string>();
+  const [result, setResult] = useState<ReturnType<typeof scoreFindrisc>>();
+  const {
+    data: questionnaires,
+    loading,
+    error,
+    reload,
+  } = usePatientQuestionnaires({ _id: ovokConfig.questionnaireId });
+
+  const questionnaire = questionnaires?.find(
+    (item) => item.id === ovokConfig.questionnaireId,
+  );
+
+  if (loading) return <ActivityIndicator />;
+  if (error) {
+    return <Text onPress={reload}>Questionnaire unavailable. Tap to retry.</Text>;
+  }
+  if (!questionnaire) {
+    return <Text>The approved screening form is not available in this project.</Text>;
+  }
+  if (
+    questionnaire.url !== ovokConfig.questionnaireUrl ||
+    questionnaire.version !== ovokConfig.questionnaireVersion
+  ) {
+    return <Text>The screening form needs review before it can be used.</Text>;
+  }
+
+  return (
+    <View>
+      <QuestionnaireForm
+        key={`${questionnaire.id}:${questionnaire.version}`}
+        questionnaire={questionnaire}
+        locale="en"
+        onSuccess={(response) => {
+          try {
+            setResult(
+              scoreFindrisc(questionnaire, response, {
+                url: ovokConfig.questionnaireUrl,
+                version: ovokConfig.questionnaireVersion,
+              }),
+            );
+            setNotice("Assessment saved.");
+          } catch {
+            setResult(undefined);
+            setNotice("The saved form needs review before a score can be shown.");
+          }
+        }}
+        onError={() => setNotice("The assessment could not be saved. Try again.")}
+      >
+        <QuestionnaireForm.Header>
+          <QuestionnaireForm.Header.Title />
+          <QuestionnaireForm.Header.Subtitle />
+        </QuestionnaireForm.Header>
+        <QuestionnaireForm.Content>
+          <QuestionnaireForm.Content.Item />
+          <QuestionnaireForm.Content.Error />
+        </QuestionnaireForm.Content>
+        <QuestionnaireForm.Navigation>
+          <QuestionnaireForm.Navigation.PreviousButton />
+          <QuestionnaireForm.Navigation.NextButton />
+          <QuestionnaireForm.Navigation.SubmitButton />
+        </QuestionnaireForm.Navigation>
+      </QuestionnaireForm>
+      {notice ? <Text accessibilityRole="alert">{notice}</Text> : null}
+      {result ? (
+        <Text>
+          FINDRISC score: {result.total}. Category: {result.category}.
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+```
+
+`QuestionnaireForm` supports paged sections, required validation, previous/next navigation, and SDK-managed `QuestionnaireResponse` creation. In this mode, the SDK associates the response with the active Patient and saves it. The callback fires after the save. Read the [QuestionnaireResponseForm guide](/native-sdk/components/questionnaire-response-form) for rendering and submission behavior.
+
+The current form persists the completed response; do not promise that an unfinished form resumes after the app is closed. If cross-session drafts are a product requirement, design and verify a separate FHIR draft workflow before adding it.
+
+### Compose the independent home cards
+
+Create `app/(patient)/index.tsx`:
+
+```tsx
+import {
+  useCurrentPatientProfile,
+  usePatientQuestionnaireResponses,
+} from "@ovok/core";
+import { Link } from "expo-router";
+import { Text, View } from "react-native";
+
+import { ovokConfig } from "../../src/config/ovok";
+export default function ScreeningHome() {
+  const { data: current } = useCurrentPatientProfile();
+  const patientId = current?.profile.id;
+  const { data: responses, loading } = usePatientQuestionnaireResponses({
+    ...(patientId ? { patient: `Patient/${patientId}` } : {}),
+    questionnaire: `Questionnaire/${ovokConfig.questionnaireId}`,
+    _sort: "-authored",
+    _count: 1,
+  });
+  const latest = responses?.[0];
+
+  return (
+    <View>
+      <Text>Diabetes risk screening</Text>
+      <Link href="/(patient)/assessment">
+        <View>
+          <Text>Check your Type 2 diabetes risk</Text>
+          <Text>
+            {loading
+              ? "Loading assessment status"
+              : latest?.status === "completed"
+                ? "Completed"
+                : "Not started"}
+          </Text>
+        </View>
+      </Link>
+      <Link href="/(patient)/devices">
+        <View>
+          <Text>Blood glucose</Text>
+          <Text>Connect a supported meter or view recent readings.</Text>
+        </View>
+      </Link>
+    </View>
+  );
+}
+```
+
+Use CMS strings for the labels in the final UI. The two cards intentionally have no dependency: a Patient may complete FINDRISC without pairing a meter.
+
+## Important Ovok decisions
+
+- Keep the questionnaire’s exact approved content and translations in its FHIR resource, not in screen code or CMS UI groups.
+- SDK-managed submission creates a completed QuestionnaireResponse. The response is stored before the score is rendered.
+- A QuestionnaireResponse without a matching reviewed canonical URL and version is saved data, but this app does not display a score for it.
+- `$populate` may prefill only fields supported by the approved Questionnaire and correctly sourced Patient data. It must not fill lifestyle answers or family history.
+- `$extract` is optional and never calculates this risk score.
+
+## Expected result
+
+The home screen clearly shows an assessment entry point and a separate glucose entry point. A Patient can navigate the approved FHIR form, answer required questions, save a QuestionnaireResponse, and see the reviewed app-owned score.
+
+## Common errors and troubleshooting
+
+- **Questionnaire is hidden:** check the project ID, Patient read permission, and Questionnaire status/access.
+- **Submit succeeds but no score appears:** inspect the saved response’s Questionnaire reference and compare its linkIds and answer options with the reviewed map.
+- **The form reloads without the previous draft:** the current managed form flow does not promise cross-session draft recovery.
+- **The app forces glucose before the questionnaire:** remove the dependency; the two cards represent separate data sources.
+- **An unsupported answer type renders incorrectly:** check the current [Questionnaire form renderer support](/native-sdk/components/questionnaire-response-form) and keep the Questionnaire within supported FHIR answer types.
+
+## Previous / Next
+
+[Previous: initialise Ovok, auth, and Bluetooth](/guides/type-2-diabetes/initialise-ovok-auth-and-bluetooth) · [Next: connect TeleBGM and save readings](/guides/type-2-diabetes/connect-telebgm-and-save-readings)
+
+---
+
+# Step 4 · Choose the glucose device
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/choose-the-glucose-device
+
+Verify TeleBGM Gen1 BLE in the current supported-device catalogue and use its Ovok runtime declaration.
+
+# Step 4: Choose the glucose device
+
+## What we are building
+
+A single-device BLE allowlist for this tutorial: **TeleBGM Gen1 BLE**. The runtime declaration is `IntegratedDevices.BGM`; the catalog display name is not the Bluetooth identifier.
+
+## What you should already have
+
+- The Expo native development build from step 1.
+- Access to the current [Supported Device Catalog](/native-sdk/guide/supported-devices).
+- A compatible meter and test strips for controlled sandbox testing.
+
+## The implementation
+
+The current catalog lists TeleBGM Gen1 BLE for blood-glucose measurements. The current native runtime maps it to `IntegratedDevices.BGM` and a blood-glucose measurement type. The device contributes a normalized numeric `bloodGlucose` value. Its SDK measurement may include `recordedAt`; do not assume the field is present.
+
+Create `src/features/bluetooth/accepted-devices.ts`:
+
+```ts
+import { IntegratedDevices } from "@ovok/native/bt-management";
+
+export const acceptedDevices = [IntegratedDevices.BGM] as const;
+```
+
+Pass this stable array to the single `BTProvider` in step 6. The tutorial does not use a catalog label as an identifier, scan for every device, or claim TeleBGM provides meal context, fasting status, a diagnostic interpretation, or battery level.
+
+## Important Ovok decisions
+
+- The Bluetooth runtime declaration is the SDK enum, `IntegratedDevices.BGM`. Keep the human-readable “TeleBGM Gen1 BLE” label in UI copy only.
+- The meter reports a glucose measurement. It does not establish whether the patient was fasting or had eaten.
+- If your product needs measurement context, collect it as a separate, explicit application workflow and only store it through a reviewed FHIR representation.
+- The typed API expects blood glucose in **mg/dL**. It does not convert from mmol/L. See [Blood glucose measurements](/web-sdk/core/measurements/blood-glucose).
+- Other supported glucose devices are listed in the [full catalog](/native-sdk/guide/supported-devices). Substitution requires checking their actual declarations, normalization, and test behavior.
+
+## Expected result
+
+The project has one allowlisted tutorial device and the native SDK’s current catalog and runtime agree that it produces blood-glucose data.
+
+## Common errors and troubleshooting
+
+- **Using the catalog name in `acceptedDevices`:** use `IntegratedDevices.BGM` from the native SDK.
+- **The device is not discovered:** use a physical phone, confirm Bluetooth permission, and ensure the meter is awake and advertising.
+- **The reading is presented as mmol/L:** this tutorial’s stored API value is mg/dL. Do not relabel a value or convert it without a product-wide unit policy.
+- **A screen shows “fasting” based on the time:** remove that inference. Neither time-of-day nor this BLE result supplies meal context.
+
+## Previous / Next
+
+[Previous: configure localisation](/guides/type-2-diabetes/configure-localisation) · [Next: add the FINDRISC Questionnaire](/guides/type-2-diabetes/add-the-findrisc-questionnaire)
+
+---
+
+# Step 3 · Configure localisation with Ovok CMS
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/configure-localisation
+
+Initialize i18next and load the app's published interface strings from Ovok CMS, keeping clinical Questionnaire content separate.
+
+# Step 3: Configure localisation with Ovok CMS
+
+## What we are building
+
+An i18next instance that reads application interface text from the Ovok CMS `translations` collection. The Questionnaire remains a governed FHIR clinical artifact; it is not copied into CMS strings or casually machine-translated.
+
+## What you should already have
+
+- The app and `ovokConfig` from steps 1–2.
+- Ovok CMS enabled for the sandbox project.
+- `i18next` and `react-i18next` installed.
+
+## The implementation
+
+### Publish an English translation group in Console
+
+In the sandbox CMS, create and publish a `translations` document with slug `screening`. Add app-owned keys for navigation, status, errors, buttons, and screen labels. Use the same groups for all later steps, or add one per screen if that is easier for translators to maintain.
+
+Publish English strings to the sandbox `staging` environment before opening the app. The `translations` collection is public by default, so the app uses its tenant code; do not put patient data or secrets in this collection. See [Use Ovok CMS with i18n](/cms/use-ovok-cms-with-i18n) for Console fields, locale fallback, and caching.
+
+### Initialize i18next with no bundled UI dictionary
+
+Create `src/localization/i18n.ts`:
+
+```ts
+import "@ovok/native/auth";
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+
+export const localizationReady = i18n.use(initReactI18next).init({
+  lng: "en",
+  fallbackLng: "en",
+  supportedLngs: ["en", "de"],
+  interpolation: { escapeValue: false },
+  react: { useSuspense: false },
+});
+
+export default i18n;
+```
+
+There is no local app translation JSON. Importing the auth module registers native English auth labels; the CMS supplies app-specific labels and can override SDK groups when published.
+
+### Load published CMS translations at the app root
+
+Create `src/localization/cms-translations.tsx`:
+
+```tsx
+import { useCmsTranslations } from "@ovok/native/cms";
+
+import { ovokConfig } from "../config/ovok";
+
+export function CmsTranslations() {
+  useCmsTranslations({
+    tenantCode: ovokConfig.tenantCode,
+    environment: "staging",
+  });
+
+  return null;
+}
+```
+
+Mount `<CmsTranslations />` once under `OvokProvider` and the initialized i18next instance, as part of the root layout in step 6. The hook merges published groups into i18next and reloads when the language changes. Pass the tenant code because this first load happens before patient sign-in.
+
+Use translated UI copy in screens:
+
+```tsx
+import { useTranslation } from "react-i18next";
+import { Text } from "react-native";
+
+export function ScreeningTitle() {
+  const { t } = useTranslation("translation", { keyPrefix: "screening" });
+  return <Text>{t("title", "Diabetes risk screening")}</Text>;
+}
+```
+
+The second argument is a runtime fallback for an unpublished key during development. It is not a translation catalog; publish the final text in the CMS.
+
+## Important Ovok decisions
+
+- CMS stores app-owned interface text. The licensed FINDRISC Questionnaire carries its own approved clinical wording and answer options.
+- Publish the translation group in the same sandbox environment the app requests. A draft or a different environment is not delivered.
+- The UI language may use a regional tag such as `de-DE`; the CMS reads a supported base locale such as `de`.
+- Native permission prompts are platform configuration strings. They are not automatically replaced by CMS content.
+
+## Expected result
+
+The root app can mount the CMS hook, and app screens can resolve `screening.*` keys from published CMS translations with English fallback.
+
+## Common errors and troubleshooting
+
+- **Text shows its key:** check the `screening` group slug, key name, published status, tenant, and environment.
+- **CMS load fails before sign-in:** ensure the hook receives `tenantCode`.
+- **German labels still show English:** add and publish the German group; set i18next to the locale you published.
+- **FINDRISC text differs from the approved instrument:** do not fix it in CMS. Restore the approved Questionnaire version and review it with the content owner.
+
+## Previous / Next
+
+[Previous: create and configure the Ovok project](/guides/type-2-diabetes/create-and-configure-the-ovok-project) · [Next: choose the glucose device](/guides/type-2-diabetes/choose-the-glucose-device)
+
+---
+
+# Step 8 · Connect TeleBGM and save glucose readings
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/connect-telebgm-and-save-readings
+
+Discover and pair TeleBGM Gen1 BLE, receive normalized mg/dL readings, and save them through Ovok as FHIR Observations.
+
+# Step 8: Connect TeleBGM and save glucose readings
+
+## What we are building
+
+A Devices screen that discovers TeleBGM Gen1 BLE and remembers its pairing, plus a measurement path from the SDK’s normalized result to the authenticated Patient’s FHIR-backed observation history.
+
+## What you should already have
+
+- The single-device `BTProvider` in the authenticated Patient route group.
+- `IntegratedDevices.BGM` in `acceptedDevices`.
+- A physical TeleBGM Gen1 BLE meter and the package configuration from step 1.
+
+## The implementation
+
+### Add the discovery and pair screen
+
+Create `app/(patient)/devices.tsx`:
+
+```tsx
+import { IntegratedDevices, useNearbyDevices, usePairedDevices } from "@ovok/native/bt-management";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useState } from "react";
+import { Button, Text, View } from "react-native";
+
+export default function DevicesScreen() {
+  const { devices, pair } = useNearbyDevices();
+  const remembered = usePairedDevices({ storage: AsyncStorage, autoPair: true });
+  const [message, setMessage] = useState<string>();
+
+  const meters = devices.filter(
+    (device) => device.deviceData.name === IntegratedDevices.BGM,
+  );
+
+  async function connect(deviceId: string) {
+    setMessage("Connecting to TeleBGM…");
+    try {
+      const device = await pair(deviceId);
+      if (!device) throw new Error("The meter is no longer available.");
+      await remembered.pair(device);
+      setMessage("TeleBGM is connected.");
+    } catch {
+      setMessage("Could not connect. Check Bluetooth and try again.");
+    }
+  }
+
+  async function remove(deviceId: string) {
+    await remembered.forget(deviceId);
+    setMessage("The remembered meter was removed.");
+  }
+
+  return (
+    <View>
+      <Text>Devices</Text>
+      <Text>TeleBGM Gen1 BLE measures blood glucose.</Text>
+      {meters.length === 0 ? (
+        <Text>Turn on the meter and keep it nearby while this screen is open.</Text>
+      ) : (
+        meters.map((device) => (
+          <View key={device.id}>
+            <Text>TeleBGM Gen1 BLE · {device.status ?? "Available"}</Text>
+            {remembered.paired.includes(device.id) ? (
+              <Button title="Remove device" onPress={() => void remove(device.id)} />
+            ) : (
+              <Button title="Connect" onPress={() => void connect(device.id)} />
+            )}
+          </View>
+        ))
+      )}
+      {message ? <Text accessibilityRole="alert">{message}</Text> : null}
+      <Text>For other compatible meters, see the supported-device catalogue.</Text>
+    </View>
+  );
+}
+```
+
+`useNearbyDevices()` and `usePairedDevices()` must run under the `BTProvider`. The pairing hook stores device IDs, not authentication credentials. The runtime owns connection status and emits events; it does not write measurements. See [Bluetooth hooks](/native-sdk/components/bt-management/hooks) and the [Supported Device Catalog](/native-sdk/guide/supported-devices).
+
+### Save normalized results through Ovok
+
+Update `src/features/bluetooth/patient-bluetooth.tsx` from step 6 so it handles `BTProvider.onResult`. Keep the save in the authenticated patient area, where `useCurrentPatientProfile()` can provide the active Patient ID. Replace that file’s contents with:
+
+```tsx
+import {
+  MeasurementTypeKey,
+  useCurrentPatientProfile,
+  useSaveMeasurement,
+} from "@ovok/core";
+import { BTProvider, type ResultCallback, IntegratedDevices } from "@ovok/native/bt-management";
+import { BleManager } from "react-native-ble-plx";
+import { useCallback, useRef, useState } from "react";
+import type { PropsWithChildren } from "react";
+import { Button, Text } from "react-native";
+
+import { acceptedDevices } from "./accepted-devices";
+
+const bleManager = new BleManager();
+
+export function PatientBluetoothWorkspace({ children }: PropsWithChildren) {
+  const saveMeasurement = useSaveMeasurement();
+  const { data: currentPatient } = useCurrentPatientProfile();
+  const [message, setMessage] = useState<string>();
+  const [pendingResult, setPendingResult] = useState<ResultCallback<IntegratedDevices.BGM> | null>(null);
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
+  const saveResult = useCallback(async (result: ResultCallback<IntegratedDevices.BGM>) => {
+    const value = result.data.bloodGlucose;
+    const patientId = currentPatient?.profile.id;
+
+    if (result.data.measurementTypeKey !== MeasurementTypeKey.bloodGlucose) return;
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      setMessage("The meter did not provide a valid glucose value.");
+      return;
+    }
+    if (!patientId) {
+      setMessage("Your Patient profile is not ready. Reopen the measurement screen.");
+      return;
+    }
+    if (savingRef.current) return;
+
+    savingRef.current = true;
+    setSaving(true);
+    setPendingResult(result);
+    setMessage("Saving measurement…");
+    try {
+      const saved = await saveMeasurement({
+        patientId,
+        device: result.deviceData,
+        measurement: result.data,
+        ...(result.data.recordedAt
+          ? { effectiveDateTime: result.data.recordedAt }
+          : {}),
+      });
+      setPendingResult(null);
+      setMessage(
+        saved.status === "saved"
+          ? "Blood-glucose reading saved."
+          : "Blood-glucose reading is queued for delivery.",
+      );
+    } catch {
+      setMessage("Could not save the reading. Check the connection, then retry this reading.");
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
+  }, [currentPatient?.profile.id, saveMeasurement]);
+  const handleResult = useCallback(
+    (result: ResultCallback<IntegratedDevices.BGM>) => void saveResult(result),
+    [saveResult],
+  );
+
+  return (
+    <BTProvider
+      bleManager={bleManager}
+      acceptedDevices={acceptedDevices}
+      onResult={handleResult}
+    >
+      {children}
+      {message ? <Text accessibilityRole="alert">{message}</Text> : null}
+      {pendingResult ? (
+        <Button
+          title={saving ? "Saving…" : "Retry save"}
+          disabled={saving}
+          onPress={() => void saveResult(pendingResult)}
+        />
+      ) : null}
+    </BTProvider>
+  );
+}
+```
+
+The callback uses the current SDK shape: `result.deviceData` plus normalized `result.data`. `useSaveMeasurement()` converts the typed measurement to FHIR Observation resource(s). The device may provide `recordedAt`; when it does not, the SDK uses the save time. See [`useSaveMeasurement`](/web-sdk/core/hooks/use-save-measurement) and [blood-glucose units and shape](/web-sdk/core/measurements/blood-glucose).
+
+The data path is:
+
+```text
+TeleBGM Gen1 BLE
+  → BTProvider normalized bloodGlucose (mg/dL)
+  → authenticated Patient ID + device metadata
+  → useSaveMeasurement()
+  → FHIR Observation
+  → useObservations()
+```
+
+### Handle units and context explicitly
+
+The current typed blood-glucose API expects mg/dL and does not convert mmol/L. Do not reinterpret or silently convert the reading. TeleBGM does not provide a fasting/pre-meal/post-meal label in this SDK shape. If a product needs that context, ask the Patient explicitly and store it only through a reviewed supported FHIR model.
+
+## Important Ovok decisions
+
+- `onResult` is a device event callback, not a persistence API. The app explicitly calls `useSaveMeasurement()` and handles rejected writes.
+- The example does not enable the optional durable offline measurement queue. A failed reading is retained only in memory so the user can retry it; it is lost if the app closes before a successful save.
+- Do not log glucose values, Patient identifiers, serial numbers, or raw device data.
+- The BLE event does not establish a diagnosis and does not supply meal context.
+- The device may not expose battery level. Show it only if the SDK actually emits a battery event.
+
+## Expected result
+
+The authenticated Patient can discover and pair the TeleBGM meter, take a measurement, and receive a saved/queued/error state from the Ovok measurement API. A successful save appears as an Observation-backed measurement on the history screen.
+
+## Common errors and troubleshooting
+
+- **No TeleBGM candidate appears:** keep the app in foreground, grant Bluetooth permission, wake the meter, and use a physical phone.
+- **Pairing succeeds but no reading arrives:** check the meter’s measurement operation and current device compatibility; this tutorial cannot simulate the BLE protocol in Expo Go.
+- **A value is missing:** the callback’s `bloodGlucose` is optional. Do not save a missing or non-finite value.
+- **The UI says saved but no history appears:** check `useSaveMeasurement` errors, the Patient ID, and Observation permissions; then refetch the Observation list.
+- **A value is displayed in the wrong units:** treat the SDK value as mg/dL. No mmol/L conversion occurs in this path.
+
+## Previous / Next
+
+[Previous: build the screening home](/guides/type-2-diabetes/build-the-screening-home) · [Next: build results and history](/guides/type-2-diabetes/build-results-and-history)
+
+---
+
+# Step 2 · Create and configure the Ovok project
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/create-and-configure-the-ovok-project
+
+Configure a sandbox project for patient registration, least-privilege Questionnaire access, QuestionnaireResponse writes, and glucose Observations.
+
+# Step 2: Create and configure the Ovok project
+
+## What we are building
+
+A sandbox project that can register and authenticate test Patients, read the approved Questionnaire, save their QuestionnaireResponses, and save blood-glucose Observations.
+
+## What you should already have
+
+- The Expo project from step 1.
+- Access to the [Ovok Console](https://ovok.com/console) and permission to configure a sandbox project.
+- The approved, licensed FINDRISC Questionnaire resource and its reviewed canonical URL and version.
+
+## The implementation
+
+### Configure the project in Ovok Console
+
+1. Create or select a **sandbox** project. Use synthetic patient records and test accounts only.
+2. Record the tenant code and the server-assigned ID, canonical URL, and version of the approved FHIR Questionnaire published in this project. The URL and version must match the instrument approval record.
+3. Ensure `PATIENT_LOGIN_ENABLED` is not `false`. Enable `PATIENT_REGISTRATION_ENABLED` only if the tutorial app will create its own test accounts. Patient self-registration also needs a default Patient AccessPolicy. See [patient login](/settings-and-features/settings/patient-login-enabled), [patient registration](/settings-and-features/settings/patient-registration-enabled), and [project setup](/authentication/project-setup).
+4. Configure a least-privilege default Patient [AccessPolicy](/access-policies). It should allow a Patient to access only the Patient’s own profile, the approved Questionnaire, that Patient’s QuestionnaireResponses, and the relevant blood-glucose Observations required by the app. Follow the policy guidance for patient scoping; do not copy a broad example policy into a production project.
+5. Verify in the project’s FHIR R4 CapabilityStatement that `Questionnaire`, `QuestionnaireResponse`, and `Observation` support the interactions this app uses. The current sandbox statement advertises these resources and the Questionnaire operations; a project’s access policy still determines what a signed-in Patient can do.
+6. `transaction-bundles` is not needed for the basic form submission or single measurement write shown here. Enable it only if the approved Questionnaire uses the standard Observation extraction workflow, which writes the response and extracted Observations atomically. New projects may already have this feature; check [Transaction bundles](/settings-and-features/features/transaction-bundles) rather than assuming.
+7. A welcome email is optional for the email/password sample. If your account flow sends one, configure a real mapped template and a ready email provider using the [template catalogue](/email-templates/template-catalogue). This guide does not prescribe a template name or send email itself.
+8. Enable [Ovok CMS](/cms#enable-the-cms). Step 3 stores app-owned user interface strings in the `translations` collection and publishes them to the sandbox `staging` environment.
+
+### Configure the application
+
+Copy the project tenant code and reviewed Questionnaire identifiers into the local environment file created in step 1:
+
+```dotenv
+EXPO_PUBLIC_OVOK_BASE_URL=https://api.sandbox.ovok.com
+EXPO_PUBLIC_TENANT_CODE=your-sandbox-tenant-code
+EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_ID=server-assigned-questionnaire-id
+EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_URL=https://example.org/your-approved-questionnaire
+EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_VERSION=reviewed-questionnaire-version
+```
+
+The example canonical URL above is a placeholder. Replace it with the value on your approved Questionnaire. Do not use a demo URL as the actual canonical identifier.
+
+Create `src/config/ovok.ts`:
+
+```ts
+const baseUrl =
+  process.env.EXPO_PUBLIC_OVOK_BASE_URL ?? "https://api.sandbox.ovok.com";
+const tenantCode = process.env.EXPO_PUBLIC_TENANT_CODE;
+const questionnaireId = process.env.EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_ID;
+const questionnaireUrl = process.env.EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_URL;
+const questionnaireVersion =
+  process.env.EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_VERSION;
+
+if (!tenantCode || !questionnaireId || !questionnaireUrl || !questionnaireVersion) {
+  throw new Error("Set the sandbox tenant and reviewed Questionnaire identifiers.");
+}
+
+export const ovokConfig = {
+  baseUrl,
+  tenantCode,
+  questionnaireId,
+  questionnaireUrl,
+  questionnaireVersion,
+};
+```
+
+This configuration belongs in the app. The patient AccessPolicy, patient login/registration settings, resource publication, and CMS content belong in Ovok Console.
+
+## Important Ovok decisions
+
+- Do not create a duplicate Patient after registration. The supported Patient registration flow creates the account and profile.
+- AccessPolicy is the authorization boundary. Hiding a screen in React Native is not permission enforcement.
+- Do not require a glucose reading to take FINDRISC. These are separate workflows and data sources.
+- No server-side FINDRISC scoring operation appears in the current CapabilityStatement or SDK surface. Step 5 implements a reviewed local score map and keeps the QuestionnaireResponse as the saved source record.
+- `$populate` is useful only for valid FHIR-derived prefill configured for the approved Questionnaire. Never infer lifestyle answers from unrelated demographics. `$extract` is optional and applies only where the Questionnaire is explicitly configured for supported structured extraction.
+
+## Expected result
+
+The sandbox project can authenticate test Patients and its AccessPolicy permits the app’s approved Questionnaire and self-scoped records. The app has the correct sandbox tenant and reviewed Questionnaire identifiers locally.
+
+## Common errors and troubleshooting
+
+- **Registration is refused:** confirm patient registration is enabled and the project has a default Patient AccessPolicy.
+- **FHIR calls return forbidden:** check the project AccessPolicy and Patient scope; do not solve this by granting access to every Patient.
+- **The Questionnaire loads from another project:** confirm the API origin, tenant code, and resource ID all belong to the same sandbox project.
+- **Extraction fails:** check whether the Questionnaire uses the supported standard extraction configuration and whether `transaction-bundles` is enabled.
+- **The questionnaire version is unexpected:** stop scoring, confirm the approved resource was published, and compare its canonical URL and version with the project’s reviewed values.
+
+## Previous / Next
+
+[Previous: create the React Native app](/guides/type-2-diabetes/create-the-react-native-app) · [Next: configure localisation](/guides/type-2-diabetes/configure-localisation)
+
+---
+
+# Step 1 · Create the React Native app
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/create-the-react-native-app
+
+Create an Expo Router app with current Ovok packages, native Bluetooth permissions, and a reproducible development build.
+
+# Step 1: Create the React Native app
+
+## What we are building
+
+An Expo Router application that compiles for iOS and Android and contains the native dependencies for Ovok, persistent client storage, Bluetooth LE, and the language preference used later in the tutorial.
+
+## What you should already have
+
+- Node.js and npm.
+- Xcode for iOS and/or Android Studio for Android.
+- A physical phone for BLE discovery and measurement tests.
+- The [Native SDK installation guide](/native-sdk/guide/installation) for version-specific compatibility notes.
+
+The package versions below match the source checked for this tutorial: `@ovok/core` 0.4.27 and `@ovok/native` 1.10.5. Keep your lockfile and check peer compatibility when upgrading.
+
+## The implementation
+
+### Create the Expo Router project and install dependencies
+
+```bash
+npx create-expo-app@latest ovok-findrisc --template tabs
+cd ovok-findrisc
+npm install @ovok/core@^0.4.27 @ovok/native@^1.10.5 i18next react-i18next
+npx expo install react-native-ble-plx react-native-permissions expo-secure-store expo-crypto expo-standard-web-crypto expo-dev-client expo-constants expo-router react-native-gesture-handler react-native-keyboard-controller react-native-paper react-native-safe-area-context react-native-svg expo-build-properties @react-native-async-storage/async-storage
+npm install --save-dev jest-expo @types/jest
+```
+
+`react-native-ble-plx` is a native dependency. `AsyncStorage` will store a non-secret language preference and remembered device IDs. Ovok client credentials and tokens do not belong in app configuration.
+
+### Run the Ovok runtime bootstrap before Expo Router
+
+Create `index.js` in the project root:
+
+```js
+const { polyfillOvokWebAPIs } = require("@ovok/native/polyfills");
+
+polyfillOvokWebAPIs();
+require("expo-router/entry");
+```
+
+Set the app entry in `package.json`:
+
+```json
+{
+  "main": "index.js"
+}
+```
+
+This is CommonJS intentionally. The polyfill must run before the app imports the client or native screens. It uses the Ovok-named runtime API; do not import deprecated initializer names.
+
+### Configure native permissions and build targets
+
+Use your existing bundle identifiers in `app.config.ts`:
+
+```ts
+import type { ExpoConfig } from "expo/config";
+
+const config: ExpoConfig = {
+  name: "Ovok FINDRISC",
+  slug: "ovok-findrisc",
+  plugins: [
+    "expo-router",
+    [
+      "@ovok/native",
+      {
+        bluetooth: {
+          bluetoothAlwaysPermission:
+            "Allow this app to connect to a supported blood-glucose meter.",
+        },
+      },
+    ],
+    ["react-native-permissions", { iosPermissions: ["Bluetooth"] }],
+    [
+      "expo-build-properties",
+      {
+        ios: { deploymentTarget: "16.4" },
+        android: { minSdkVersion: 26 },
+      },
+    ],
+    "expo-secure-store",
+  ],
+  ios: { bundleIdentifier: "com.example.ovokfindrisc" },
+  android: { package: "com.example.ovokfindrisc" },
+};
+
+export default config;
+```
+
+This tutorial scans only while the authenticated app is open. It does not configure background Bluetooth, HealthKit, Health Connect, or notifications. See the [BTProvider permission behavior](/native-sdk/components/bt-management/bt-provider) and [native installation](/native-sdk/guide/installation).
+
+### Add public sandbox configuration
+
+Create `.env.example`:
+
+```dotenv
+EXPO_PUBLIC_OVOK_BASE_URL=https://api.sandbox.ovok.com
+EXPO_PUBLIC_TENANT_CODE=replace-with-your-sandbox-tenant-code
+EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_ID=replace-with-the-published-resource-id
+EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_URL=replace-with-the-reviewed-canonical-url
+EXPO_PUBLIC_FINDRISC_QUESTIONNAIRE_VERSION=replace-with-the-reviewed-version
+```
+
+Copy it to a local environment file and ignore that file in Git. Expo embeds `EXPO_PUBLIC_` values in the client bundle, so put only public project configuration there—never passwords, private keys, or access tokens. The questionnaire canonical URL and version must match the clinically reviewed resource exactly.
+
+### Build a native development app
+
+Expo Go does not include the Bluetooth native module. Generate native projects and compile a development build:
+
+```bash
+npx expo prebuild
+npx expo run:ios
+npx expo run:android
+```
+
+You only need to run the target platform you are building now. Rebuild after changing a native plugin or permission. BLE testing needs a physical compatible meter and phone.
+
+### Add the scoring test script
+
+Add a Jest configuration at the project root:
+
+```js
+module.exports = {
+  preset: "jest-expo",
+  testMatch: ["**/src/**/*.test.ts"],
+};
+```
+
+Add this script to the existing `scripts` object in `package.json`:
+
+```json
+{
+  "scripts": {
+    "test": "jest"
+  }
+}
+```
+
+Step 5 adds the score tests. Keep the single existing `scripts` object when editing the Expo-generated package file.
+
+## Important Ovok decisions
+
+- The sandbox URL and tenant code are public configuration. Patient credentials are not.
+- iOS usage text must explain the real Bluetooth purpose. Do not request background BLE access for this foreground tutorial.
+- The actual questionnaire ID, canonical URL, and version are supplied by your sandbox resource; they are not universal Ovok settings.
+- Native config changes require a new development build; an over-the-air JavaScript update cannot add native permissions.
+
+## Expected result
+
+The Expo template compiles as a native development app on at least one platform. The app opens without a runtime bootstrap error.
+
+## Common errors and troubleshooting
+
+- **BLE module not found:** install the Expo-compatible BLE and permissions packages, run prebuild, then rebuild the app.
+- **Permission prompt has no explanation:** check the `@ovok/native` plugin text and iOS permission plugin, then rebuild.
+- **Expo Go starts:** launch the custom development build, not Expo Go.
+- **Questionnaire configuration is blank:** wait until step 2 to copy the resource ID, canonical URL, and version from the approved sandbox Questionnaire.
+
+## Previous / Next
+
+[Guide overview](/guides/type-2-diabetes) · [Next: create and configure the Ovok project](/guides/type-2-diabetes/create-and-configure-the-ovok-project)
+
+---
+
+# Step 6 · Initialise Ovok, authentication, and Bluetooth
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/initialise-ovok-auth-and-bluetooth
+
+Create one persistent OvokClient, compose providers, protect Patient routes, and start one authenticated TeleBGM Bluetooth runtime.
+
+# Step 6: Initialise Ovok, authentication, and Bluetooth
+
+## What we are building
+
+One persistent `OvokClient`, CMS-backed i18n at the root, email/password Patient registration and sign-in, protected patient routes, and one foreground `BTProvider` mounted only after authentication.
+
+## What you should already have
+
+- Sandbox `ovokConfig`, including tenant and reviewed Questionnaire identifiers.
+- The app bootstrap and development build from step 1.
+- The stable `acceptedDevices` array from step 4.
+- `CmsTranslations` and `localizationReady` from step 3.
+
+## The implementation
+
+### Create one Ovok client
+
+Create `src/client/ovok-client.ts`:
+
+```ts
+import { OvokClient } from "@ovok/core";
+import { ExpoClientStorage } from "@ovok/native/polyfills";
+
+import { ovokConfig } from "../config/ovok";
+
+export const ovokClient = new OvokClient({
+  baseUrl: ovokConfig.baseUrl,
+  fhirUrlPath: "/fhir",
+  storage: new ExpoClientStorage(),
+});
+```
+
+Keep the client at module scope. Its storage adapter preserves the client session across app restarts. See [client configuration](/web-sdk/core/client-configuration).
+
+### Compose the root providers
+
+Update `app/_layout.tsx`:
+
+```tsx
+import { OvokProvider } from "@ovok/core";
+import {
+  DEFAULT_COLORS,
+  DEFAULT_MULTIPLIERS,
+  ThemeProvider,
+} from "@ovok/native";
+import { Stack } from "expo-router";
+import * as React from "react";
+import { ActivityIndicator, View } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { KeyboardProvider } from "react-native-keyboard-controller";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+
+import { CmsTranslations } from "../src/localization/cms-translations";
+import { localizationReady } from "../src/localization/i18n";
+import { ovokClient } from "../src/client/ovok-client";
+
+function LocalizationRoot() {
+  const [ready, setReady] = React.useState(false);
+
+  React.useEffect(() => {
+    void localizationReady.then(() => setReady(true));
+  }, []);
+
+  if (!ready) return <ActivityIndicator />;
+  return (
+    <>
+      <CmsTranslations />
+      <Stack />
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <KeyboardProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <SafeAreaProvider>
+          <OvokProvider client={ovokClient}>
+            <ThemeProvider
+              theme={{
+                colors: DEFAULT_COLORS,
+                dark: false,
+                spacingMultiplier: DEFAULT_MULTIPLIERS.spacing,
+                borderRadiusMultiplier: DEFAULT_MULTIPLIERS.borderRadius,
+              }}
+            >
+              <LocalizationRoot />
+            </ThemeProvider>
+          </OvokProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </KeyboardProvider>
+  );
+}
+```
+
+If CMS text is not ready, screens can use a short native bootstrap fallback and retry the CMS request. Do not make authentication depend on the availability of translations.
+
+### Add the Patient sign-in and registration routes
+
+Create `app/sign-in.tsx`:
+
+```tsx
+import { SignIn, useSession } from "@ovok/native";
+import { Redirect, useRouter } from "expo-router";
+import { ActivityIndicator, View } from "react-native";
+
+import { ovokConfig } from "../src/config/ovok";
+
+export default function SignInScreen() {
+  const router = useRouter();
+  const { status } = useSession({ sessions: false });
+
+  if (status === "loading") return <ActivityIndicator />;
+  if (status === "authenticated") return <Redirect href="/(patient)" />;
+
+  return (
+    <View>
+      <SignIn>
+        <SignIn.Header>
+          <SignIn.Header.Title />
+          <SignIn.Header.Description />
+        </SignIn.Header>
+        <SignIn.EmailForm
+          loginType="Patient"
+          tenantCode={ovokConfig.tenantCode}
+          onSuccess={() => router.replace("/(patient)")}
+        >
+          <SignIn.EmailForm.Inputs />
+          <SignIn.EmailForm.SigninButton />
+        </SignIn.EmailForm>
+        <SignIn.RegisterLink onPress={() => router.push("/register")} />
+      </SignIn>
+    </View>
+  );
+}
+```
+
+Create `app/register.tsx` using the native Patient registration component:
+
+```tsx
+import { Register, useSession } from "@ovok/native";
+import { Redirect, useRouter } from "expo-router";
+import { ActivityIndicator, View } from "react-native";
+
+import { ovokConfig } from "../src/config/ovok";
+
+export default function RegisterScreen() {
+  const router = useRouter();
+  const { status } = useSession({ sessions: false });
+
+  if (status === "loading") return <ActivityIndicator />;
+  if (status === "authenticated") return <Redirect href="/(patient)" />;
+
+  return (
+    <View>
+      <Register>
+        <Register.Header>
+          <Register.Header.Title />
+          <Register.Header.Description />
+        </Register.Header>
+        <Register.EmailForm
+          tenantCode={ovokConfig.tenantCode}
+          onSuccess={() => router.replace("/(patient)")}
+        >
+          <Register.EmailForm.Inputs />
+          <Register.EmailForm.RegisterButton />
+        </Register.EmailForm>
+        <Register.LoginLink onPress={() => router.push("/sign-in")} />
+      </Register>
+    </View>
+  );
+}
+```
+
+These components manage the supported account workflow. Registration creates the Patient; do not make a second Patient resource. Read the [Native authentication guide](/native-sdk/guide/authentication) and [Patient registration setup](/authentication/patient-registration).
+
+### Protect the Patient area and mount BLE there
+
+Create `app/index.tsx` to choose the first route:
+
+```tsx
+import { useSession } from "@ovok/native";
+import { Redirect } from "expo-router";
+import { ActivityIndicator } from "react-native";
+
+export default function IndexScreen() {
+  const { status } = useSession({ sessions: false });
+  if (status === "loading") return <ActivityIndicator />;
+  return status === "authenticated" ? (
+    <Redirect href="/(patient)" />
+  ) : (
+    <Redirect href="/sign-in" />
+  );
+}
+```
+
+Create `app/(patient)/_layout.tsx`:
+
+```tsx
+import { useSession } from "@ovok/native";
+import { Redirect, Tabs } from "expo-router";
+import { ActivityIndicator } from "react-native";
+
+import { PatientBluetoothWorkspace } from "../../src/features/bluetooth/patient-bluetooth";
+
+export default function PatientLayout() {
+  const { status } = useSession({ sessions: false });
+  if (status === "loading") return <ActivityIndicator />;
+  if (status !== "authenticated") return <Redirect href="/sign-in" />;
+
+  return (
+    <PatientBluetoothWorkspace>
+      <Tabs>
+        <Tabs.Screen name="index" options={{ title: "Screening" }} />
+        <Tabs.Screen name="devices" options={{ title: "Devices" }} />
+        <Tabs.Screen name="history" options={{ title: "History" }} />
+        <Tabs.Screen name="settings" options={{ title: "Settings" }} />
+        <Tabs.Screen name="assessment" options={{ href: null }} />
+      </Tabs>
+    </PatientBluetoothWorkspace>
+  );
+}
+```
+
+Create `src/features/bluetooth/patient-bluetooth.tsx`. This module owns the app’s single BLE manager; step 8 updates this same component to save received measurements.
+
+```tsx
+import { BTProvider } from "@ovok/native/bt-management";
+import { BleManager } from "react-native-ble-plx";
+import type { PropsWithChildren } from "react";
+
+import { acceptedDevices } from "./accepted-devices";
+
+const bleManager = new BleManager();
+
+export function PatientBluetoothWorkspace({ children }: PropsWithChildren) {
+  return (
+    <BTProvider bleManager={bleManager} acceptedDevices={acceptedDevices}>
+      {children}
+    </BTProvider>
+  );
+}
+```
+
+`BTProvider` starts discovery while the authenticated Patient tabs are mounted. It owns the BLE runtime and permission checks. Keep `BleManager` and `acceptedDevices` stable. See [BTProvider](/native-sdk/components/bt-management/bt-provider) and [Bluetooth](/native-sdk/guide/bluetooth).
+
+## Important Ovok decisions
+
+- `useSession` selects the signed-in route; the Patient AccessPolicy authorizes FHIR access.
+- Bluetooth is not mounted on sign-in or registration screens.
+- This app owns one `BleManager` and one `BTProvider` for the patient area.
+- `onResult` is added in step 8, where the app can associate a normalized result with the active Patient and save it.
+
+## Expected result
+
+Patient registration and sign-in are available, protected routes redirect correctly, and signing in mounts one Bluetooth runtime that can discover the allowlisted meter.
+
+## Common errors and troubleshooting
+
+- **Auth form returns a project error:** check tenant code, Patient login/registration settings, and default Patient AccessPolicy.
+- **BLE permission appears on the sign-in screen:** move `BTProvider` into the authenticated route group.
+- **Repeated scanning or unstable sessions:** ensure the app does not mount a second BLE provider or recreate the module-level `BleManager`.
+- **A signed-out user can open a Patient screen:** keep the route guard and verify the FHIR AccessPolicy independently.
+
+## Previous / Next
+
+[Previous: add the FINDRISC Questionnaire](/guides/type-2-diabetes/add-the-findrisc-questionnaire) · [Next: build the screening home](/guides/type-2-diabetes/build-the-screening-home)
+
+---
+
+# Step 10 · Settings, localisation, and validation
+
+Canonical page: https://docs.ovok.com/guides/type-2-diabetes/settings-localisation-and-validation
+
+Add a Patient settings screen, persist the UI language, finish CMS translations, and verify the complete sandbox journey.
+
+# Step 10: Settings, localisation, and validation
+
+## What we are building
+
+A small Patient settings screen, a persisted app-language preference, and a final validation checklist for registration, FINDRISC, Bluetooth measurement, history, and sign-out.
+
+## What you should already have
+
+- The authenticated Patient app from steps 1–9.
+- Published English CMS translations.
+- A second approved app language available in CMS.
+- Sandbox accounts and a compatible TeleBGM meter for the device path.
+
+## The implementation
+
+### Complete app-owned translations in Ovok CMS
+
+Move every string your app introduced into the CMS `translations` collection. Cover:
+
+- welcome, sign-in, registration, validation, and error copy;
+- screening home, questionnaire status, submit state, and result explanation;
+- device discovery, permission, connection, save, and retry states;
+- glucose values and units, history labels, Settings, and sign-out.
+
+Publish a second language only after the product’s localization owner has supplied approved translations. The questionnaire itself is clinical content and must use an approved instrument translation; do not translate those questions as ordinary UI copy. The native system Bluetooth permission text also needs a reviewed platform-specific translation in app configuration.
+
+See [Use Ovok CMS with i18n](/cms/use-ovok-cms-with-i18n) for locale names, string fallback, public content, and the CMS translation lifecycle.
+
+### Persist a non-secret language preference
+
+Create `src/localization/use-app-language.ts`:
+
+```ts
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+
+const LANGUAGE_KEY = "ovok-findrisc-language";
+
+export function useAppLanguage() {
+  const { i18n } = useTranslation();
+
+  useEffect(() => {
+    void AsyncStorage.getItem(LANGUAGE_KEY).then((language) => {
+      if (language && ["en", "de"].includes(language)) {
+        return i18n.changeLanguage(language);
+      }
+    });
+  }, [i18n]);
+
+  async function setLanguage(language: "en" | "de") {
+    await AsyncStorage.setItem(LANGUAGE_KEY, language);
+    await i18n.changeLanguage(language);
+  }
+
+  return { language: i18n.language, setLanguage };
+}
+```
+
+Because `CmsTranslations` is mounted once at the root, changing the i18next language causes the Native SDK hook to load the corresponding published CMS locale. `AsyncStorage` contains only a language code, not a credential or health record.
+
+### Add the Settings screen
+
+Create `app/(patient)/settings.tsx`:
+
+```tsx
+import { useSession } from "@ovok/native";
+import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { Button, Text, View } from "react-native";
+
+import { useAppLanguage } from "../../src/localization/use-app-language";
+
+export default function SettingsScreen() {
+  const router = useRouter();
+  const { logout } = useSession({ sessions: false });
+  const { language, setLanguage } = useAppLanguage();
+  const { t } = useTranslation("translation", { keyPrefix: "settings" });
+
+  async function signOut() {
+    await logout();
+    router.replace("/sign-in");
+  }
+
+  return (
+    <View>
+      <Text>{t("title", "Settings")}</Text>
+      <Text>{t("language", "Language")}: {language}</Text>
+      <Button title={t("english", "English")} onPress={() => void setLanguage("en")} />
+      <Button title={t("german", "Deutsch")} onPress={() => void setLanguage("de")} />
+      <Text>{t("devices", "Connected devices are managed in the Devices tab.")}</Text>
+      <Text>{t("data", "Screening answers and readings are stored in the Ovok project.")}</Text>
+      <Button title={t("signOut", "Sign out")} onPress={() => void signOut()} />
+      <Text>{t("about", "About this app")}</Text>
+    </View>
+  );
+}
+```
+
+Publish the `settings` keys shown in the example in the CMS `translations` group for each app locale. The fallback text is for development only. The German app UI does not imply that a German FINDRISC Questionnaire is available: use only a separately approved instrument translation, or keep the clinical form in its approved source language. Keep Patient profile and consent screens limited to data and workflows that the project actually supports. Do not add alert, medication, diagnostic, or permission settings that this sample does not implement.
+
+### Validate the sandbox journey
+
+Run the scoring unit tests:
+
+```bash
+npm test -- --runInBand
+```
+
+Then exercise the complete app with synthetic data:
+
+1. Register a test Patient and sign in.
+2. Confirm the active project and Patient profile.
+3. Open the approved Questionnaire and verify its canonical URL, version, all stable linkIds, and answer ordering.
+4. Complete and submit the Questionnaire. Confirm a FHIR QuestionnaireResponse is created with the active Patient as subject.
+5. Check the calculated score against the clinical owner’s approved test fixtures and all category boundaries. A changed or unknown Questionnaire version must display no score.
+6. Use `$populate` only if approved prefill has been configured. Use `$extract` only if the Questionnaire’s supported extraction configuration and the project’s required feature are in place.
+7. Deny Bluetooth permission, then grant it. Confirm the screen explains how to recover.
+8. Pair TeleBGM, capture a reading, verify the normalized mg/dL value, and confirm the Observation belongs to the active Patient.
+9. Turn off network access during a save. The sample must show that an unsaved reading is not confirmed; it does not promise durable offline delivery.
+10. Confirm screening history and glucose history remain separate, then change language, restart the app, and sign out.
+
+## Important Ovok decisions
+
+- Ovok CMS is the source for app-owned interface text; validated Questionnaire translations remain part of the reviewed clinical artifact.
+- The language preference is local UX state. It does not affect the FHIR resource language or change project authorization.
+- Standard FHIR responses are stored through the SDK and shown by resource type. The score is app-calculated from the reviewed response/questionnaire pair.
+- The sample does not enable the optional durable offline queue. If durable offline delivery is required, follow [offline measurement saves](/web-sdk/core/offline-measurement-saves) and the [Bluetooth background delivery guide](/native-sdk/guide/background-sync), then test queue acknowledgement and duplicate delivery.
+- Before any real-patient use, complete the product’s clinical, privacy, regulatory, localization, and security review. This tutorial is not a clinical protocol.
+
+## Expected result
+
+The Patient can register, sign in, complete and revisit a FINDRISC assessment, pair TeleBGM, save and review blood-glucose readings, change the UI language, and sign out. The interface does not diagnose or recommend treatment.
+
+## Common errors and troubleshooting
+
+- **A language is selectable but remains English:** publish the matching locale in the same CMS environment and wait for CMS cache updates.
+- **Language resets after restart:** check that `AsyncStorage` is installed and that `useAppLanguage` loads the saved supported locale.
+- **A score changes unexpectedly:** stop displaying it, compare Questionnaire URL/version/options with the reviewed release, and rerun approved scoring fixtures.
+- **A queued measurement is described as saved:** distinguish `queued` from `saved`; this tutorial does not configure a durable queue.
+- **Bluetooth permission copy is untranslated:** update the native config plugin text for each platform and rebuild.
+- **A reading is treated as a diagnosis:** remove that behavior. Neither one glucose reading nor this risk assessment establishes a diagnosis.
+
+## Previous / Next
+
+[Previous: build results and history](/guides/type-2-diabetes/build-results-and-history) · [Return to the tutorial overview](/guides/type-2-diabetes)
 
 ---
 

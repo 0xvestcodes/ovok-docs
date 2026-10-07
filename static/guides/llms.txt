@@ -37,8 +37,8 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
       <svg viewBox="0 0 24 24"><path d="M12 3.2s6.4 7.1 6.4 11.2a6.4 6.4 0 0 1-12.8 0C5.6 10.3 12 3.2 12 3.2Z"/><path d="M9.2 15.1a2.9 2.9 0 0 0 2.9 2.9"/></svg>
     </span>
     <span className="guide-card-content">
-      <strong>Type 2 diabetes management</strong>
-      <span>Bring glucose and weight readings into one patient and clinician workflow.</span>
+      <strong>Type 2 Diabetes Risk Screening</strong>
+      <span>Build a patient app with a FINDRISC questionnaire, TeleBGM glucose readings, and FHIR-backed history.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>

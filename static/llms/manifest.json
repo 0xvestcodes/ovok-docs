@@ -2342,12 +2342,102 @@
     },
     {
       "path": "/guides/type-2-diabetes",
-      "title": "Build a type 2 diabetes management platform",
-      "description": "Build a diabetes management app with a connected Taidoc blood glucose monitor, weighing scales, Signals alert evaluation, and a clinician dashboard.",
+      "title": "Build a Type 2 Diabetes Risk Screening App with Ovok in 30 Minutes",
+      "description": "A ten-step Expo and React Native implementation guide for FINDRISC, FHIR questionnaires, TeleBGM Gen1 BLE, and blood-glucose Observations.",
       "section": "Guides",
       "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes",
       "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes.md",
       "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/add-the-findrisc-questionnaire",
+      "title": "Step 5 · Add the FINDRISC Questionnaire",
+      "description": "Load a licensed FHIR Questionnaire, render its answers as QuestionnaireResponse, and verify an app-owned scoring map with boundary tests.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/add-the-findrisc-questionnaire",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/add-the-findrisc-questionnaire.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/add-the-findrisc-questionnaire/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/build-results-and-history",
+      "title": "Step 9 · Build screening results and history",
+      "description": "Read Patient-scoped QuestionnaireResponses and blood-glucose Observations, preserving the distinction between a risk assessment and a measurement.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/build-results-and-history",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/build-results-and-history.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/build-results-and-history/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/build-the-screening-home",
+      "title": "Step 7 · Build the screening home and Questionnaire flow",
+      "description": "Build an independent FINDRISC assessment card and glucose card, render the approved FHIR Questionnaire, and persist its response.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/build-the-screening-home",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/build-the-screening-home.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/build-the-screening-home/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/choose-the-glucose-device",
+      "title": "Step 4 · Choose the glucose device",
+      "description": "Verify TeleBGM Gen1 BLE in the current supported-device catalogue and use its Ovok runtime declaration.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/choose-the-glucose-device",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/choose-the-glucose-device.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/choose-the-glucose-device/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/configure-localisation",
+      "title": "Step 3 · Configure localisation with Ovok CMS",
+      "description": "Initialize i18next and load the app's published interface strings from Ovok CMS, keeping clinical Questionnaire content separate.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/configure-localisation",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/configure-localisation.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/configure-localisation/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/connect-telebgm-and-save-readings",
+      "title": "Step 8 · Connect TeleBGM and save glucose readings",
+      "description": "Discover and pair TeleBGM Gen1 BLE, receive normalized mg/dL readings, and save them through Ovok as FHIR Observations.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/connect-telebgm-and-save-readings",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/connect-telebgm-and-save-readings.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/connect-telebgm-and-save-readings/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/create-and-configure-the-ovok-project",
+      "title": "Step 2 · Create and configure the Ovok project",
+      "description": "Configure a sandbox project for patient registration, least-privilege Questionnaire access, QuestionnaireResponse writes, and glucose Observations.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/create-and-configure-the-ovok-project",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/create-and-configure-the-ovok-project.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/create-and-configure-the-ovok-project/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/create-the-react-native-app",
+      "title": "Step 1 · Create the React Native app",
+      "description": "Create an Expo Router app with current Ovok packages, native Bluetooth permissions, and a reproducible development build.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/create-the-react-native-app",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/create-the-react-native-app.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/create-the-react-native-app/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/initialise-ovok-auth-and-bluetooth",
+      "title": "Step 6 · Initialise Ovok, authentication, and Bluetooth",
+      "description": "Create one persistent OvokClient, compose providers, protect Patient routes, and start one authenticated TeleBGM Bluetooth runtime.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/initialise-ovok-auth-and-bluetooth",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/initialise-ovok-auth-and-bluetooth.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/initialise-ovok-auth-and-bluetooth/llms.txt"
+    },
+    {
+      "path": "/guides/type-2-diabetes/settings-localisation-and-validation",
+      "title": "Step 10 · Settings, localisation, and validation",
+      "description": "Add a Patient settings screen, persist the UI language, finish CMS translations, and verify the complete sandbox journey.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/type-2-diabetes/settings-localisation-and-validation",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/type-2-diabetes/settings-localisation-and-validation.md",
+      "llmsUrl": "https://docs.ovok.com/guides/type-2-diabetes/settings-localisation-and-validation/llms.txt"
     },
     {
       "path": "/guides/whole-person-wellness",
