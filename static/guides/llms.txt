@@ -47,8 +47,8 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
       <svg viewBox="0 0 24 24"><path d="M19.5 4.5C11 4.2 5 6.7 5 12.5a6 6 0 0 0 6 6c5.8 0 8.3-6 8.5-14Z"/><path d="M4 20c2.7-4.1 6.1-7 11.2-9.8"/></svg>
     </span>
     <span className="guide-card-content">
-      <strong>Whole-person wellness</strong>
-      <span>Connect sleep, movement, nutrition, stress, and recovery with a human coach.</span>
+      <strong>Whole-Person Healthspan &amp; Coaching</strong>
+      <span>Build a step-by-step mobile wellbeing app with FHIR reflections, supported health data, personal goals, and a human coach.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>

@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 2172 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 2182 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -15426,8 +15426,8 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
       <svg viewBox="0 0 24 24"><path d="M19.5 4.5C11 4.2 5 6.7 5 12.5a6 6 0 0 0 6 6c5.8 0 8.3-6 8.5-14Z"/><path d="M4 20c2.7-4.1 6.1-7 11.2-9.8"/></svg>
     </span>
     <span className="guide-card-content">
-      <strong>Whole-person wellness</strong>
-      <span>Connect sleep, movement, nutrition, stress, and recovery with a human coach.</span>
+      <strong>Whole-Person Healthspan &amp; Coaching</strong>
+      <span>Build a step-by-step mobile wellbeing app with FHIR reflections, supported health data, personal goals, and a human coach.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>
@@ -21802,48 +21802,1406 @@ The Patient can register, sign in, complete and revisit a FINDRISC assessment, p
 
 ---
 
-# Build a whole-person wellness app
+# Build a Whole-Person Healthspan & Coaching App with Ovok
 
 Canonical page: https://docs.ovok.com/guides/whole-person-wellness
 
-Build a coach-supported wellness app that brings sleep, movement, nutrition, stress, and recovery into one personal health journey.
+Build a React Native coaching app with Ovok authentication, structured wellness reflections, FHIR data and a human coach.
 
-<div className="guide-kicker">
-  <span className="guide-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M19.5 4.5C11 4.2 5 6.7 5 12.5a6 6 0 0 0 6 6c5.8 0 8.3-6 8.5-14Z"/><path d="M4 20c2.7-4.1 6.1-7 11.2-9.8"/></svg>
-  </span>
-  <span>Build guide · Personal wellness</span>
-</div>
+# Build a Whole-Person Healthspan & Coaching App with Ovok in 30 Minutes
 
-# Build a whole-person wellness app
+Build a small but real React Native app where a member can sign in, record weekly reflections across five areas of wellbeing, review supported health-platform data, set personal goals and share progress with a coach.
 
-Build a wellness experience focused on healthspan rather than a single diagnosis. Bring together a person's sleep, movement, nutrition, stress, and recovery reflections, then pair the digital journey with a coach who can help them set realistic goals and review progress.
+This is an implementation tutorial. Each step extends the same Expo project and links to Ovok's canonical references when a platform detail deserves its own page.
 
-## 1. Start with the person and their goals
+> **Time estimate:** 30 minutes for the FHIR and app structure, plus the time needed to configure a sandbox project, build native binaries and test HealthKit / Health Connect on a device. Native permission setup and coach-sharing configuration are not a 30-minute shortcut.
 
-Let people choose what they want to work on and how they want a coach involved. Establish consent and explain what data is collected, how it is used, and what will be visible to the coach. Keep goals personal and revisitable instead of treating a single score as a complete picture of health.
+## What you will build
 
-## 2. Collect data from more than one source
+The app keeps three kinds of information distinct:
 
-Build the mobile experience with your preferred application stack and use Ovok's documented APIs for shared FHIR workflows. Combine supported device or wearable measurements with short self-reported check-ins for areas such as nutrition, stress, and recovery that may not be directly measured by a connected device.
+| Information | Example | Stored as |
+| --- | --- | --- |
+| Imported measurement | Sleep sessions, local-day step totals and resting heart-rate samples, when permission and data are available | FHIR Observation |
+| Member reflection | Perceived sleep quality, movement, nutrition, stress and recovery | FHIR QuestionnaireResponse |
+| Coaching relationship and intent | Coach assignment and a member-chosen goal | FHIR Practitioner / PractitionerRole / CareTeam and Goal, where enabled |
 
-Represent structured measurements as FHIR `Observation` resources and use questionnaires or equivalent structured responses for check-ins. Preserve the source, time, and context so a coach can distinguish a sensor reading from a person's reflection.
+The Native SDK imports sleep and step records using their HealthKit or Health Connect source coding systems; these mappings are not LOINC codes. Step totals use a local-calendar-day boundary. A sleep session is an elapsed interval and may include awake time, so this tutorial does not label its duration as time asleep. Resting heart rate uses its reviewed LOINC mapping.
 
-## 3. Give the person a useful feedback loop
+## Architecture
 
-Show trends over time and help people connect their own routines with their stated goals. Use clear language, explain missing data, and allow corrections when a reading or check-in is inaccurate. Avoid presenting a wellness score as a diagnosis or a substitute for clinical advice.
+~~~mermaid
+flowchart LR
+  member[Member] --> app[Expo app]
+health[Apple Health / Health Connect] -->|sleep sessions, step totals, resting heart rate| sync[Ovok Native data sync]
+  sync --> obs[FHIR Observation]
+  app --> reflection[FHIR Questionnaire]
+  reflection --> response[FHIR QuestionnaireResponse]
+  app --> goal[FHIR Goal]
+  member -->|explicit record share| coach[Human coach]
+  coach -->|server-authorized reads| ovok[Ovok FHIR APIs]
+  obs --> ovok
+  response --> ovok
+  goal --> ovok
+~~~
 
-## 4. Pair digital tracking with a coach
+## The five areas
 
-Create a coach view that summarizes progress, recent check-ins, and topics the person has chosen to discuss. Let the coach and person agree on the next small action together. Make sharing controls visible so the person understands what the coach can see.
+- **Sleep:** display imported sleep-session intervals separately from the member's perceived sleep quality reflection. An interval is not necessarily time asleep.
+- **Movement:** display imported local-day step totals separately from movement reflections and personal goals.
+- **Nutrition:** a short reflection, not a dietary assessment or prescription.
+- **Stress:** a self-report, not a physiological measurement or psychological assessment.
+- **Recovery:** a self-report. The app does not derive readiness or recovery scores from heart rate.
 
-## 5. Route vital signs to Signals
+The dashboard labels imported measurements and reflections separately. It does not combine them into a healthspan score.
 
-When Signals is enabled, supported vital-sign readings are sent to [Signals](/signals) for alert evaluation, and Ovok surfaces the resulting decisions to the appropriate workflow. A non-clinical wellness product can opt out. Lifestyle goals and self-reported wellness reflections remain distinct from vital-sign alert decisions.
+## Before you start
 
-## 6. Roll out with trust and transparency
+- An Ovok sandbox project and a patient tenant code.
+- Access to the Ovok Console to configure registration and AccessPolicies.
+- A Mac with Xcode for the iOS HealthKit build, or an Android device/emulator that supports Health Connect.
+- A real device for validating HealthKit / Health Connect permissions and data availability.
+- A separate sandbox project for this coaching tutorial. The current patient-to-practitioner sharing flow shares a patient's **whole record**. Do not place unrelated or production records in this tutorial project.
+- Synthetic accounts and reflections only.
 
-Test data permissions, consent withdrawal, wearable disconnects, time-zone changes, and coach access. Start with a small group of people and coaches, learn which summaries support useful conversations, and refine the experience without overstating what the data can conclude.
+## Tutorial steps
+
+1. [Create the React Native app](/guides/whole-person-wellness/create-the-react-native-app)
+2. [Create and configure the Ovok project](/guides/whole-person-wellness/create-and-configure-the-ovok-project)
+3. [Build onboarding, authentication and profile](/guides/whole-person-wellness/build-onboarding-authentication-and-profile)
+4. [Connect Apple Health and Health Connect](/guides/whole-person-wellness/connect-apple-health-and-health-connect)
+5. [Build the five-domain wellness model](/guides/whole-person-wellness/build-the-five-domain-wellness-model)
+6. [Build the weekly wellness reflection](/guides/whole-person-wellness/build-weekly-wellness-reflection)
+7. [Build the healthspan dashboard and trends](/guides/whole-person-wellness/build-the-healthspan-dashboard-and-trends)
+8. [Add the coach relationship](/guides/whole-person-wellness/add-the-coach-relationship)
+9. [Add goals and progress reviews](/guides/whole-person-wellness/add-goals-and-progress-reviews)
+10. [Finish history, settings, localisation and validation](/guides/whole-person-wellness/finish-history-settings-localisation-and-validation)
+
+## Product boundary
+
+This is a wellness and coaching example. It does not diagnose, predict disease, prescribe treatment, calculate biological age, or claim to increase lifespan or prevent disease. Trends are descriptive; a coach and member can discuss them together. A CareTeam records a relationship but does not grant data access. The server-side AccessPolicy and sharing workflow remain the authorization boundary.
+
+## What this tutorial deliberately does not fake
+
+- No LOINC claim for sleep or step records; their source coding systems remain visible.
+- No derived readiness, recovery or healthspan score.
+- No health-data access implied by placing two resources in a CareTeam.
+- No fine-grained wellness-only sharing claim: the documented patient-to-practitioner share covers the whole record in the project.
+- No clinical advice, coaching credential claims or promises about health outcomes.
+
+## Continue
+
+Start with [Step 1: Create the React Native app](/guides/whole-person-wellness/create-the-react-native-app).
+
+---
+
+# Add goals and progress reviews
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/add-goals-and-progress-reviews
+
+Store member-chosen goals as FHIR Goal resources and review them with a coach.
+
+# 9. Add goals and progress reviews
+
+## What we are building
+
+A simple flow for the member and coach to agree on a personal, non-clinical goal and revisit it over time.
+
+## What you should already have
+
+- An authenticated patient app from [step 3](./build-onboarding-authentication-and-profile).
+- The coach relationship and server-side access boundary from [step 8](./add-the-coach-relationship).
+- The FHIR [Goal](/api/fhir/r4/goal) and [CarePlan](/api/fhir/r4/care-plan) references.
+
+## The implementation
+
+Use a Goal for one member-chosen objective. The text below is an example, not a prescribed health target:
+
+~~~ts
+import { useClient } from "@ovok/core";
+
+export function useCreatePersonalGoal() {
+  const client = useClient();
+
+  return async (patientId: string, description: string) => {
+    return client.createResource({
+      resourceType: "Goal",
+      lifecycleStatus: "proposed",
+      description: { text: description },
+      subject: { reference: "Patient/" + patientId },
+      startDate: new Date().toISOString().slice(0, 10),
+    });
+  };
+}
+~~~
+
+Keep the goal in a proposed state until the member and coach agree. Then update the existing resource to the appropriate lifecycle state:
+
+~~~ts
+import { useClient } from "@ovok/core";
+
+export function useAcceptGoal() {
+  const client = useClient();
+
+  return async (goal: Parameters<typeof client.updateResource>[0]) =>
+    client.updateResource({
+      ...goal,
+      lifecycleStatus: "accepted",
+    });
+}
+~~~
+
+Load goals through an explicit Patient-scoped FHIR search in the member or coach context. The server-side policy must authorize each result. A step count, sleep entry or reflection does not automatically mean a goal was completed; the goal definition and the person's own review decide that.
+
+A CarePlan is optional. Use it only if your workflow has a real plan with coordinated activities or participants. Do not create an empty CarePlan just to group a single Goal.
+
+## Important Ovok decisions
+
+- FHIR Goal provides a standard lifecycle, description and Patient subject. It does not supply wellness coaching logic.
+- Keep goals specific to what the member chooses. Do not prescribe exercise, diet, sleep targets or medical treatment.
+- Goal completion is not inferred from nearby Observations unless the goal's actual definition and an appropriate reviewed workflow establish that relationship.
+- Access to Goal and CarePlan records is governed by the project's FHIR capabilities and AccessPolicy, not by the FHIR references alone.
+- A coach's interpretation remains human. The app may prompt a review but must not generate a clinical recommendation.
+
+## Expected result
+
+The member and coach can see a proposed goal, agree on it, and review its lifecycle state alongside the separate reflections and measurements.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Goal creation is denied | Check the Patient policy and project CapabilityStatement. Do not loosen authorization for every resource. |
+| The screen marks a goal complete when a metric crosses a value | Remove the automatic inference unless the product has a reviewed and authorized rule for that goal. |
+| CarePlan has no real plan content | Omit it; a single Goal can stand on its own. |
+| A goal sounds like medical advice | Replace it with the member's own behavioral intention and review it with their coach. |
+
+## Previous / next
+
+- Previous: [Step 8: Add the coach relationship](./add-the-coach-relationship)
+- Next: [Step 10: Finish history, settings, localisation and validation](./finish-history-settings-localisation-and-validation)
+
+---
+
+# Add the coach relationship
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/add-the-coach-relationship
+
+Represent a coach with FHIR resources and use Ovok's server-enforced practitioner-sharing flow.
+
+# 8. Add the coach relationship
+
+## What we are building
+
+A member can invite a human coach and, after the sharing flow succeeds, the coach can review the member's tutorial-project record. The app records a CareTeam relationship separately from the access grant.
+
+## What you should already have
+
+- A dedicated sandbox project with synthetic tutorial data.
+- Practitioner invitations, a restricted default Practitioner AccessPolicy, practitioner app URL and required email templates configured as documented in [Share a record with a practitioner](/invitations/share-with-practitioner).
+- The FHIR [Practitioner](/api/fhir/r4/practitioner), [PractitionerRole](/api/fhir/r4/practitioner-role) and [CareTeam](/api/fhir/r4/care-team) references.
+
+## The implementation
+
+### Invite and share
+
+Use the current Core hook for the documented patient-to-practitioner flow:
+
+~~~tsx
+import { useClient, useInvitePractitioner } from "@ovok/core";
+import { Button, Text, View } from "react-native";
+
+export function InviteCoachButton({
+  email,
+  firstName,
+  lastName,
+}: {
+  email: string;
+  firstName: string;
+  lastName: string;
+}) {
+  const { mutate, loading, error } = useInvitePractitioner();
+
+  async function invite() {
+    try {
+      await mutate({ email, firstName, lastName });
+    } catch {
+      // Keep the hook's error visible near this action.
+    }
+  }
+
+  return (
+    <View>
+      <Button
+        title="Invite my coach"
+        disabled={loading}
+        onPress={() => void invite()}
+      />
+      {error ? <Text accessibilityRole="alert">{error.message}</Text> : null}
+    </View>
+  );
+}
+~~~
+
+The invitation endpoint intentionally returns the same accepted response for several address outcomes. Do not use it to reveal whether an email already has an account. The practitioner accepts through their own signed-in app. The share is active only after the acceptance flow succeeds. See [the full route and response contract](/invitations/share-with-practitioner).
+
+The built-in share covers the **whole Patient record** in this project. It is not a wellness-only share. Keep this tutorial isolated in a project whose full record is appropriate for this coach. If the product requires a narrower data scope, stop here and implement a server-enforced sharing/authorization design before using real member data.
+
+### Record the care-team relationship
+
+Practitioner registration creates the account's Practitioner resource. A PractitionerRole can describe the person's actual role and organization; it does not verify a credential. After the invitation has been accepted, an authorized workflow may record the relationship as a FHIR CareTeam:
+
+~~~ts
+export function useCreateCareTeamAssignment() {
+  const client = useClient();
+
+  return async (patientId: string, practitionerId: string) => {
+    const careTeam = {
+      resourceType: "CareTeam" as const,
+      status: "active",
+      name: "Wellness coaching",
+      subject: { reference: "Patient/" + patientId },
+      participant: [
+        {
+          member: { reference: "Practitioner/" + practitionerId },
+          role: [{ text: "Wellness coach" }],
+        },
+      ],
+    };
+
+    // Run only in a trusted, authorized flow whose AccessPolicy permits this write.
+    return client.createResource(careTeam);
+  };
+}
+~~~
+
+Create the CareTeam only if the project workflow and authorization policy allow it. Do not let an arbitrary patient or coach assign arbitrary resource references. The resource documents the relationship; it does **not** grant access.
+
+### Coach review
+
+The coach dashboard loads the assigned Patient's records using the coach's authenticated Ovok client. Query only after the server has authorized that coach for the Patient:
+
+~~~ts
+const observations = await client.searchResources("Observation", {
+  patient: "Patient/" + patientId,
+});
+
+const reflections = await client.searchResources("QuestionnaireResponse", {
+  patient: "Patient/" + patientId,
+});
+~~~
+
+Render only what those authorized responses return. Never fetch a project-wide list and filter it in React. A route parameter or a CareTeam participant entry is not proof of permission.
+
+## Important Ovok decisions
+
+- FHIR Practitioner describes a person; PractitionerRole describes a role at an organization; CareTeam relates people to a Patient.
+- Identity, relationship and authorization are separate. AccessPolicy and the accepted share enforce access on the server.
+- The current built-in patient-to-practitioner share is whole-record and cannot be narrowed to only wellness resources.
+- Use the [AccessPolicy model](/access-policies/policy-model) and [sharing route](/invitations/share-with-practitioner) to verify access. Test both assigned and unassigned patients.
+- Do not imply that a coach is a licensed clinician unless that is true and represented appropriately by the product.
+
+## Expected result
+
+A member can send a coach invitation, the practitioner accepts it, and the server permits authorized reads for the shared Patient. A CareTeam can document the assignment without being treated as the permission mechanism.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Invitation returns accepted but coach cannot see a Patient | The response is intentionally non-disclosing; verify acceptance, project membership and share state using the documented flow. |
+| A coach can see an unrelated Patient | Fix the server-side policy immediately. Client-side filtering is not an access boundary. |
+| Creating CareTeam fails | Check project CapabilityStatement and the caller's AccessPolicy. Do not grant broad project access just to make the write succeed. |
+| Product needs wellness-only sharing | Do not reuse the whole-record flow. Define a narrower server-enforced authorization design first. |
+
+## Previous / next
+
+- Previous: [Step 7: Build the healthspan dashboard and trends](./build-the-healthspan-dashboard-and-trends)
+- Next: [Step 9: Add goals and progress reviews](./add-goals-and-progress-reviews)
+
+---
+
+# Build onboarding, authentication and profile
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/build-onboarding-authentication-and-profile
+
+Build patient registration and sign-in with Ovok Native, then load the authenticated Patient profile.
+
+# 3. Build onboarding, authentication and profile
+
+## What we are building
+
+A patient welcome flow with registration, sign-in, profile loading and a clear explanation of four separate choices: account data, health-platform access, wellness reflections and coach sharing.
+
+## What you should already have
+
+- The project configured in [step 2](./create-and-configure-the-ovok-project).
+- An app shell with one persistent OvokClient and OvokProvider, following [Native quick start](/native-sdk/quick-start) and [app shell](/native-sdk/guide/app-shell).
+- Patient registration enabled with a default Patient AccessPolicy.
+
+## The implementation
+
+Compose the SDK's patient registration component in your Expo Router route. The registration workflow creates the Patient/account; do not create a second Patient resource after registration.
+
+~~~tsx
+import { Register } from "@ovok/native";
+import { useRouter } from "expo-router";
+import { Alert, Text } from "react-native";
+
+const tenantCode = process.env.EXPO_PUBLIC_TENANT_CODE;
+
+if (!tenantCode) {
+  throw new Error("Set EXPO_PUBLIC_TENANT_CODE");
+}
+
+export default function RegisterScreen() {
+  const router = useRouter();
+
+  return (
+    <Register>
+      <Register.Header>
+        <Register.Header.Title />
+        <Register.Header.Description />
+      </Register.Header>
+      <Register.EmailForm
+        tenantCode={tenantCode}
+        onSuccess={() => router.replace("/onboarding/profile")}
+        onError={(error) => Alert.alert("Registration failed", error.message)}
+      >
+        <Register.EmailForm.Inputs />
+        <Register.EmailForm.RegisterButton />
+      </Register.EmailForm>
+    </Register>
+  );
+}
+~~~
+
+For sign-in, set `loginType="Patient"`, pass the same tenant code and use the Native SDK's `SignIn.EmailForm` with `SignIn.EmailForm.Inputs` and `SignIn.EmailForm.SigninButton`. The canonical [authentication guide](/native-sdk/guide/authentication) covers password recovery, MFA, error handling and account routes.
+
+After registration, load the Patient associated with the active session:
+
+~~~tsx
+import { useCurrentPatientProfile } from "@ovok/core";
+
+export function ProfileGate() {
+  const { data, loading, error, reload } = useCurrentPatientProfile();
+
+  if (loading) return <Text>Loading your profile…</Text>;
+  if (error) return <Text onPress={reload}>Could not load your profile. Try again.</Text>;
+  if (!data) return <Text>Your patient profile is not available yet.</Text>;
+
+  return <Text>Welcome. Your Ovok profile is ready.</Text>;
+}
+~~~
+
+Add the app-shell translation connection now. Initialize your single i18next instance with an English fallback and no app-owned local translation dictionary, then render the CMS hook once below `OvokProvider`:
+
+~~~tsx
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import { useCmsTranslations } from "@ovok/native";
+
+i18n.use(initReactI18next).init({
+  fallbackLng: "en",
+  resources: {},
+  compatibilityJSON: "v4",
+});
+
+function CmsTranslations() {
+  useCmsTranslations({ tenantCode });
+  return null;
+}
+~~~
+
+Create published `translations` documents in Ovok CMS for groups such as `onboarding` and `profile`. See [Use Ovok CMS with i18n](/cms/use-ovok-cms-with-i18n) for group naming, language fallback and Console setup.
+
+Mount `<CmsTranslations />` once inside `OvokProvider` in the app layout, before the routed screens.
+
+Explain these choices individually during onboarding:
+
+- **Account:** credentials and profile needed to use the app.
+- **Health-platform access:** optional read permission; the member can decline and continue.
+- **Weekly reflections:** information the member enters for their own review.
+- **Coach sharing:** a separate, explicit whole-record share in the current documented flow. Explain what it covers and how the patient can revoke it before inviting anyone.
+
+Do not treat these as one consent checkbox. The product owner must define the appropriate privacy/legal notices and consent records for the deployment.
+
+## Important Ovok decisions
+
+- Registration creates the Patient/account through Ovok's supported authentication flow.
+- `useCurrentPatientProfile` resolves the patient for the current session; do not trust a patient ID passed from a route as proof of identity.
+- CMS localizes app-owned UI text. The actual questionnaire's question content is FHIR data and is handled separately in step 6.
+- Do not expose personal reflections to a coach until the member has completed the configured sharing flow.
+
+## Expected result
+
+A synthetic patient can register, sign in, load their own profile and reach the authenticated area. The app has an English fallback and receives UI translations from Ovok CMS.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Registration fails before account creation | Confirm tenant code, registration setting and default Patient AccessPolicy. |
+| Profile is missing after successful registration | Keep the loading state; call `reload` and check the active project and session. Do not create a duplicate Patient to hide the error. |
+| Sign-in or registration labels are untranslated | Confirm published CMS translation documents use the app's tenant and language. |
+| The member thinks health data is mandatory | Make the health connection optional and provide a skip path. |
+
+## Previous / next
+
+- Previous: [Step 2: Create and configure the Ovok project](./create-and-configure-the-ovok-project)
+- Next: [Step 4: Connect Apple Health and Health Connect](./connect-apple-health-and-health-connect)
+
+---
+
+# Build the five-domain wellness model
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/build-the-five-domain-wellness-model
+
+Separate imported measurements from sleep, movement, nutrition, stress and recovery reflections.
+
+# 5. Build the five-domain wellness model
+
+## What we are building
+
+A dashboard model that keeps five areas visible while preserving where every value came from. A reflection remains a reflection; an imported sample remains a measurement.
+
+## What you should already have
+
+- An authenticated member and optional health import from [steps 3](./build-onboarding-authentication-and-profile) and [4](./connect-apple-health-and-health-connect).
+- The FHIR [Observation](/api/fhir/r4/observation), [Questionnaire](/api/fhir/r4/questionnaire) and [QuestionnaireResponse](/api/fhir/r4/questionnaire-response) references.
+
+## The implementation
+
+Use a small presentation model to drive the five cards. It describes source and meaning; it does not create a second persistence format.
+
+~~~ts
+export type WellnessDomain =
+  | "sleep"
+  | "movement"
+  | "nutrition"
+  | "stress"
+  | "recovery";
+
+type DomainCard = {
+  id: WellnessDomain;
+  titleKey: string;
+  sources: Array<"questionnaire-response" | "observation">;
+  sourceLabelKey: string;
+  summaryKey: string;
+};
+
+export const wellnessDomains: DomainCard[] = [
+  {
+    id: "sleep",
+    titleKey: "domains.sleep.title",
+    sources: ["questionnaire-response", "observation"],
+    sourceLabelKey: "sources.selfReported",
+    summaryKey: "domains.sleep.reflection",
+  },
+  {
+    id: "movement",
+    titleKey: "domains.movement.title",
+    sources: ["questionnaire-response", "observation"],
+    sourceLabelKey: "sources.selfReported",
+    summaryKey: "domains.movement.reflection",
+  },
+  {
+    id: "nutrition",
+    titleKey: "domains.nutrition.title",
+    sources: ["questionnaire-response"],
+    sourceLabelKey: "sources.selfReported",
+    summaryKey: "domains.nutrition.reflection",
+  },
+  {
+    id: "stress",
+    titleKey: "domains.stress.title",
+    sources: ["questionnaire-response"],
+    sourceLabelKey: "sources.selfReported",
+    summaryKey: "domains.stress.reflection",
+  },
+  {
+    id: "recovery",
+    titleKey: "domains.recovery.title",
+    sources: ["questionnaire-response"],
+    sourceLabelKey: "sources.selfReported",
+    summaryKey: "domains.recovery.reflection",
+  },
+];
+~~~
+
+Keep measured context in its own view model. Sleep sessions and step totals are imported in [step 4](./connect-apple-health-and-health-connect); resting heart rate is another optional measurement. They complement the five domains but do not become additional reflections or a recovery score.
+
+In each card, show the source label near the value:
+
+- `Self-reported` for a member's QuestionnaireResponse.
+- `Imported from Apple Health` or `Imported from Health Connect` for a supported Observation.
+- `No data yet` when there is no value. Do not fill the gap with a fabricated zero.
+
+## Important Ovok decisions
+
+- Nutrition, stress, perceived sleep quality, movement intentions and perceived recovery are captured in FHIR QuestionnaireResponses, not as passively measured Observations.
+- Imported sleep-session intervals, local-day step totals and resting heart rate are separate FHIR Observations with their source coding and time semantics intact.
+- The SDK uses source coding systems for sleep and step records; do not describe them as LOINC-coded or treat an elapsed sleep interval as time asleep.
+- A QuestionnaireResponse is the historical answer record; changing a reflection creates a later response rather than rewriting how the person previously felt.
+- The model does not calculate a composite or clinical score.
+- Keep app-owned labels in Ovok CMS translation groups. The stable keys above are examples of app keys, not server FHIR fields.
+
+## Expected result
+
+Your dashboard has five consistent cards and a separate measured-data area. Each visible value makes clear whether it was reported by the member or imported.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| A reflection is stored as an Observation | Keep subjective answers in QuestionnaireResponse resources. |
+| A missing metric displays as zero | Use an explicit empty state; absence is not a measured zero. |
+| The UI says resting heart rate indicates recovery | Remove the inference. Display the measurement without a readiness label. |
+| The cards repeat raw FHIR JSON | Map the response to a presentation model while retaining the original resource for audit and navigation. |
+
+## Previous / next
+
+- Previous: [Step 4: Connect Apple Health and Health Connect](./connect-apple-health-and-health-connect)
+- Next: [Step 6: Build the weekly wellness reflection](./build-weekly-wellness-reflection)
+
+---
+
+# Build the healthspan dashboard and trends
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/build-the-healthspan-dashboard-and-trends
+
+Render reflections and supported measurements as separate, descriptive trends.
+
+# 7. Build the healthspan dashboard and trends
+
+## What we are building
+
+A member dashboard that brings five reflection domains and optional measured context together without blending their meaning or inventing a score.
+
+## What you should already have
+
+- The five-domain model from [step 5](./build-the-five-domain-wellness-model).
+- Saved weekly responses from [step 6](./build-weekly-wellness-reflection).
+- The canonical hooks [useObservations](/web-sdk/core/hooks/use-observations), [usePatientQuestionnaireResponses](/web-sdk/core/hooks/use-patient-questionnaire-responses) and [useClient](/web-sdk/core/hooks/use-client).
+
+## The implementation
+
+Load the typed resting-heart-rate measurements and the patient reflection history through their hooks. Sleep and step Observations use the HealthKit / Health Connect source coding systems rather than LOINC, so query those exact token codings through the FHIR client.
+
+~~~tsx
+import { useEffect, useState } from "react";
+import {
+  MeasurementTypeKey,
+  useClient,
+  useObservations,
+  usePatientQuestionnaireResponses,
+} from "@ovok/core";
+import { Text, View } from "react-native";
+
+type ObservationRow = {
+  id?: string;
+  effectiveDateTime?: string;
+  effectivePeriod?: { start?: string; end?: string };
+  valueQuantity?: { value?: number; unit?: string };
+};
+
+const sleepCodes = [
+  ["urn:ovok:healthkit:sample-type", "HKCategoryTypeIdentifierSleepAnalysis"],
+  ["urn:ovok:health-connect:record-type", "SleepSession"],
+] as const;
+
+const stepCodes = [
+  ["urn:ovok:healthkit:sample-type", "HKQuantityTypeIdentifierStepCount"],
+  ["urn:ovok:health-connect:record-type", "Steps"],
+] as const;
+
+const restingHeartRateTypes = [MeasurementTypeKey.restingHeartRate] as const;
+
+export function WellnessOverview({ patientId }: { patientId: string }) {
+  const client = useClient();
+  const [sleepSessions, setSleepSessions] = useState<ObservationRow[]>([]);
+  const [stepTotals, setStepTotals] = useState<ObservationRow[]>([]);
+  const [platformLoading, setPlatformLoading] = useState(true);
+  const [platformError, setPlatformError] = useState(false);
+
+  const observations = useObservations({
+    types: restingHeartRateTypes,
+    patientId,
+    count: 30,
+    sort: "-date",
+  });
+
+  const reflections = usePatientQuestionnaireResponses({
+    _sort: "-authored",
+    _count: 12,
+  });
+
+  useEffect(() => {
+    let current = true;
+    setPlatformLoading(true);
+    setPlatformError(false);
+
+    const findBySourceCode = (system: string, code: string) =>
+      client.searchResources("Observation", {
+        patient: `Patient/${patientId}`,
+        code: `${system}|${code}`,
+        _sort: "-date",
+        _count: 30,
+      });
+
+    void Promise.all([
+      ...sleepCodes.map(([system, code]) => findBySourceCode(system, code)),
+      ...stepCodes.map(([system, code]) => findBySourceCode(system, code)),
+    ])
+      .then(([appleSleep, androidSleep, appleSteps, androidSteps]) => {
+        if (!current) return;
+        setSleepSessions([...appleSleep, ...androidSleep]);
+        setStepTotals([...appleSteps, ...androidSteps]);
+      })
+      .catch(() => {
+        if (current) setPlatformError(true);
+      })
+      .finally(() => {
+        if (current) setPlatformLoading(false);
+      });
+
+    return () => {
+      current = false;
+    };
+  }, [client, patientId]);
+
+  if (observations.loading || reflections.loading || platformLoading) {
+    return <Text>Loading your recent wellbeing data…</Text>;
+  }
+
+  if (observations.error || reflections.error) {
+    return <Text>Some information could not be loaded. Try again.</Text>;
+  }
+
+  return (
+    <View>
+      {platformError && (
+        <Text>Sleep and movement history could not be loaded. Try again.</Text>
+      )}
+
+      <Text>Weekly reflections · self-reported</Text>
+      {(reflections.data ?? []).map((response) => (
+        <Text key={response.id}>
+          Reflection from {response.authored ?? "an unknown date"}
+        </Text>
+      ))}
+
+      <Text>Sleep sessions · imported intervals</Text>
+      {sleepSessions.map((observation, index) => (
+        <Text key={observation.id ?? `sleep-${index}`}>
+          {observation.effectivePeriod?.start ?? "Start unavailable"} – {observation.effectivePeriod?.end ?? "end unavailable"}
+        </Text>
+      ))}
+
+      <Text>Steps · imported local-day totals</Text>
+      {stepTotals.map((observation, index) => (
+        <Text key={observation.id ?? `steps-${index}`}>
+          {observation.valueQuantity?.value ?? "Value unavailable"} {observation.valueQuantity?.unit ?? "steps"} · {observation.effectivePeriod?.start ?? observation.effectiveDateTime ?? "date unavailable"}
+        </Text>
+      ))}
+
+      <Text>Resting heart rate · imported measurement</Text>
+      {(observations.measurements ?? []).map((measurement, index) => (
+        <Text key={index}>
+          {measurement.restingHeartRate ?? "Value unavailable"} bpm
+        </Text>
+      ))}
+    </View>
+  );
+}
+~~~
+
+This is the data-loading slice of the screen. Add one card for each QuestionnaireResponse domain answer and charts only after selecting display periods with the same meaning. The example queries both source systems so a member can still see data imported on a different device platform.
+
+For trend lines, aggregate only values with the same meaning and valid time basis. Step observations are local-calendar-day totals; keep that day boundary when displaying or comparing them. Sleep rows show source intervals and any available FHIR components. Do not call elapsed interval minutes “time asleep,” and do not synthesize missing sleep stages.
+
+## Important Ovok decisions
+
+- `useObservations` maps supported Observation categories to typed values; use it for resting heart rate.
+- The FHIR `code` token search matches source-coded sleep and step observations without pretending those codes are LOINC.
+- The patient QuestionnaireResponse hook returns saved answers. Render answers by stable `linkId` and retain the original resource for provenance.
+- A trend shows change over time, not cause. Do not say that one domain caused another to change.
+- Sleep and movement reflections remain useful even when health-platform access is declined.
+- Do not compute an overall healthspan score or label members as healthy/unhealthy.
+
+## Expected result
+
+The member sees weekly reflection history, sleep-session intervals, daily step totals and resting-heart-rate measurements in separate sections. Each section keeps its source and measurement semantics visible.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Empty results look like an API failure | Show empty and error states separately. |
+| A coach screen lists other patients | Stop and correct the server-side AccessPolicy; client-side filtering cannot secure the records. |
+| Sleep interval is shown as time asleep | Keep the interval label and show stage data only when the source supplies it. |
+| Step totals shift at daylight-saving changes | Preserve the platform's local-calendar-day grouping; do not reinterpret totals as 24-hour rates. |
+| The app displays a composite score | Remove it. No validated scoring method is part of this product. |
+| Dates seem to shift around midnight | Preserve the source period and display it in the member's locale/time zone without changing the underlying period. |
+
+## Previous / next
+
+- Previous: [Step 6: Build the weekly wellness reflection](./build-weekly-wellness-reflection)
+- Next: [Step 8: Add the coach relationship](./add-the-coach-relationship)
+
+---
+
+# Build the weekly wellness reflection
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/build-weekly-wellness-reflection
+
+Create a FHIR Questionnaire for a short non-clinical weekly check-in and save responses with QuestionnaireForm.
+
+# 6. Build the weekly wellness reflection
+
+## What we are building
+
+A short, app-owned FHIR Questionnaire with one self-report question for each domain. Ovok Native renders the Questionnaire, validates required answers and saves a FHIR QuestionnaireResponse for the signed-in Patient.
+
+## What you should already have
+
+- The domain and provenance model from [step 5](./build-the-five-domain-wellness-model).
+- The current [QuestionnaireResponseForm reference](/native-sdk/components/questionnaire-response-form) and [FHIR Questionnaire](/api/fhir/r4/questionnaire) and [QuestionnaireResponse](/api/fhir/r4/questionnaire-response) references.
+- A project where the member can read the Questionnaire and create/read their QuestionnaireResponses.
+
+## The implementation
+
+This is an example of an app-owned reflection, not a validated psychological, sleep, nutrition or clinical instrument. Keep it brief and neutral. Create and publish this resource once in the sandbox using an authorized project workflow; the mobile member flow should read the published resource, not create a new Questionnaire on every launch.
+
+~~~ts
+const reflectionOptions = [
+  "Much less than I wanted",
+  "A little less than I wanted",
+  "About as I expected",
+  "A little more than I expected",
+  "Much more than I expected",
+];
+
+export const weeklyWellnessQuestionnaire = {
+  resourceType: "Questionnaire" as const,
+  status: "active",
+  title: "Weekly wellbeing reflection",
+  subjectType: ["Patient"],
+  item: [
+    {
+      linkId: "sleep",
+      text: "How did your sleep feel this week?",
+      type: "choice" as const,
+      required: true,
+      answerOption: ["Very difficult", "Difficult", "Mixed", "Good", "Very good"].map(
+        (value) => ({ valueString: value }),
+      ),
+    },
+    {
+      linkId: "movement",
+      text: "How did your movement compare with what you wanted for yourself?",
+      type: "choice" as const,
+      required: true,
+      answerOption: reflectionOptions.map((value) => ({ valueString: value })),
+    },
+    {
+      linkId: "nutrition",
+      text: "How did your eating habits feel this week?",
+      type: "choice" as const,
+      required: true,
+      answerOption: reflectionOptions.map((value) => ({ valueString: value })),
+    },
+    {
+      linkId: "stress",
+      text: "How would you describe your stress this week?",
+      type: "choice" as const,
+      required: true,
+      answerOption: ["Very high", "High", "Mixed", "Low", "Very low"].map(
+        (value) => ({ valueString: value }),
+      ),
+    },
+    {
+      linkId: "recovery",
+      text: "How did your energy and sense of recovery feel this week?",
+      type: "choice" as const,
+      required: true,
+      answerOption: ["Very low", "Low", "Mixed", "Good", "Very good"].map(
+        (value) => ({ valueString: value }),
+      ),
+    },
+    {
+      linkId: "week-note",
+      text: "What would you like to discuss with your coach?",
+      type: "string" as const,
+    },
+  ],
+};
+~~~
+
+Load the active Questionnaire from the project, then render it with the SDK-managed persistence path:
+
+~~~tsx
+import { QuestionnaireForm } from "@ovok/native";
+
+export function WeeklyReflectionForm({
+  questionnaire,
+  onCompleted,
+}: {
+  questionnaire: Parameters<typeof QuestionnaireForm>[0]["questionnaire"];
+  onCompleted: (responseId: string) => void;
+}) {
+  return (
+    <QuestionnaireForm
+      questionnaire={questionnaire}
+      onSuccess={(response) => {
+        if (response.id) onCompleted(response.id);
+      }}
+      onError={(error) => console.error("Reflection save failed", error)}
+    >
+      <QuestionnaireForm.Header />
+      <QuestionnaireForm.Content>
+        <QuestionnaireForm.Content.Item />
+        <QuestionnaireForm.Content.Error />
+      </QuestionnaireForm.Content>
+      <QuestionnaireForm.Navigation>
+        <QuestionnaireForm.Navigation.PreviousButton />
+        <QuestionnaireForm.Navigation.NextButton />
+        <QuestionnaireForm.Navigation.SubmitButton>
+          Save this reflection
+        </QuestionnaireForm.Navigation.SubmitButton>
+      </QuestionnaireForm.Navigation>
+    </QuestionnaireForm>
+  );
+}
+~~~
+
+With `onSuccess` / `onError` and no app-owned `onSubmit`, the component creates a QuestionnaireResponse using the active Patient and the Questionnaire. A stable identifier prevents duplicate writes while a submission is pending; after a successful save, a later submission is a new response. Start a clean form for each weekly check-in rather than editing a completed response in place.
+
+The example answer choices are ordinary app-owned reflection options, not a validated scale. The Questionnaire's item text is FHIR content; create a reviewed Questionnaire for each supported language rather than assuming CMS translation automatically rewrites FHIR resource content.
+
+## Important Ovok decisions
+
+- Use stable `linkId` values so a question can be matched across responses and languages.
+- Keep the `Questionnaire` resource as the question definition and each `QuestionnaireResponse` as a distinct historical completion.
+- No score, diagnosis, psychological assessment or recommendation is calculated.
+- `$populate` and `$extract` are not required for this simple reflection. Use them only for a workflow that actually needs their documented behavior; see [Ovok primitives](/primitives/health-and-discovery).
+- App-owned labels and navigation are localized through CMS; Questionnaire content is managed as FHIR data.
+
+## Expected result
+
+A member can complete the weekly reflection and the SDK saves a QuestionnaireResponse linked to that Patient and Questionnaire. Failed saves remain visible and can be retried.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| The form cannot render an item | Confirm the Questionnaire uses item types supported by the current [QuestionnaireForm](/native-sdk/components/questionnaire-response-form). |
+| Submission says no profile is available | Mount the form after sign-in and successful Patient profile loading. |
+| A retry creates duplicate responses | Keep the form instance mounted while the same submission is retried; mount a new instance only for a new check-in. |
+| A language switch changes buttons but not question text | Publish a matching localized FHIR Questionnaire resource and load that version. |
+| The form starts to look like a clinical assessment | Keep the questions neutral and clearly identify them as self-reflections. |
+
+## Previous / next
+
+- Previous: [Step 5: Build the five-domain wellness model](./build-the-five-domain-wellness-model)
+- Next: [Step 7: Build the healthspan dashboard and trends](./build-the-healthspan-dashboard-and-trends)
+
+---
+
+# Connect Apple Health and Health Connect
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/connect-apple-health-and-health-connect
+
+Request optional, read-only health access and import supported sleep, step-count and resting-heart-rate records.
+
+# 4. Connect Apple Health and Health Connect
+
+## What we are building
+
+An optional, member-controlled connection to Apple HealthKit on iOS or Health Connect on Android. This step imports sleep-session records, daily step totals and resting-heart-rate samples using the current Native SDK data-sync APIs.
+
+## What you should already have
+
+- A native development build from [step 1](./create-the-react-native-app).
+- An authenticated Patient profile from [step 3](./build-onboarding-authentication-and-profile).
+- The [Native health data guide](/native-sdk/guide/health-data) and [DataSync reference](/native-sdk/components/data-sync).
+
+## The implementation
+
+Use the SDK's built-in `session` mode for sleep, `daily-total` for steps and the catalog mapping for resting heart rate. Leave `code` and `system` unset: the current SDK catalog supplies the platform code/system for sleep and steps, and the reviewed LOINC mapping for resting heart rate.
+
+~~~ts
+import { MeasurementTypeKey } from "@ovok/core";
+import {
+  HealthDataType,
+  type AppleHealthSyncProps,
+  type AndroidHealthSyncProps,
+} from "@ovok/native/data-sync";
+import {
+  HKCategoryTypeIdentifier,
+  HKQuantityTypeIdentifier,
+} from "@kingstinct/react-native-healthkit";
+
+const minDate = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+
+export const appleHealthDataToSync: AppleHealthSyncProps["dataToSync"] = {
+  [HealthDataType.sleep]: {
+    typeIdentifiers: [
+      { typeIdentifier: HKCategoryTypeIdentifier.sleepAnalysis },
+    ],
+    mode: "session",
+    minDate,
+  },
+  [MeasurementTypeKey.stepCount]: {
+    typeIdentifiers: [
+      { typeIdentifier: HKQuantityTypeIdentifier.stepCount },
+    ],
+    mode: "daily-total",
+    minDate,
+  },
+  [MeasurementTypeKey.restingHeartRate]: {
+    typeIdentifiers: [
+      { typeIdentifier: HKQuantityTypeIdentifier.restingHeartRate },
+    ],
+    minDate,
+  },
+};
+
+export const healthConnectDataToSync: AndroidHealthSyncProps["dataToSync"] = {
+  [HealthDataType.sleep]: {
+    typeIdentifiers: [{ typeIdentifier: "SleepSession" }],
+    mode: "session",
+    minDate,
+  },
+  [MeasurementTypeKey.stepCount]: {
+    typeIdentifiers: [{ typeIdentifier: "Steps" }],
+    mode: "daily-total",
+    minDate,
+  },
+  [MeasurementTypeKey.restingHeartRate]: {
+    typeIdentifiers: [{ typeIdentifier: "RestingHeartRate" }],
+    minDate,
+  },
+};
+~~~
+
+Render the platform-specific provider only inside the authenticated patient area and after the current Patient has loaded. Explain each requested data type before asking for access.
+
+~~~tsx
+import { ActivityIndicator, Button, Platform } from "react-native";
+import { DataSync } from "@ovok/native/data-sync";
+import {
+  HKCategoryTypeIdentifier,
+  HKQuantityTypeIdentifier,
+} from "@kingstinct/react-native-healthkit";
+
+const appleReadIdentifiers = [
+  HKCategoryTypeIdentifier.sleepAnalysis,
+  HKQuantityTypeIdentifier.stepCount,
+  HKQuantityTypeIdentifier.restingHeartRate,
+];
+
+const healthConnectReadIdentifiers = [
+  "SleepSession",
+  "Steps",
+  "RestingHeartRate",
+];
+
+function AppleHealthImport() {
+  return (
+    <DataSync.AppleHealthAuthorizationProvider
+      readIdentifiers={appleReadIdentifiers}
+      skipRequest={false}
+      renderManualRequestUI={(requestAccess) => (
+        <Button title="Allow Apple Health access" onPress={requestAccess} />
+      )}
+      fallback={<ActivityIndicator />}
+    >
+      <DataSync.AppleHealthSync
+        dataToSync={appleHealthDataToSync}
+        onError={(error) => console.error("HealthKit import failed", error)}
+      />
+    </DataSync.AppleHealthAuthorizationProvider>
+  );
+}
+
+function AndroidHealthImport() {
+  return (
+    <DataSync.AndroidHealthConnectAuthorizationProvider
+      readIdentifiers={healthConnectReadIdentifiers}
+      skipRequest={false}
+      renderManualRequestUI={(requestAccess) => (
+        <Button title="Allow Health Connect access" onPress={requestAccess} />
+      )}
+      fallback={<ActivityIndicator />}
+    >
+      <DataSync.AndroidHealthSync
+        dataToSync={healthConnectDataToSync}
+        onError={(error) => console.error("Health Connect import failed", error)}
+      />
+    </DataSync.AndroidHealthConnectAuthorizationProvider>
+  );
+}
+
+export function OptionalHealthImport({ enabled }: { enabled: boolean }) {
+  if (!enabled) return null;
+  return Platform.OS === "ios" ? <AppleHealthImport /> : <AndroidHealthImport />;
+}
+~~~
+
+The sync components use the active Ovok client and Patient context. Keep them unmounted until authentication and profile lookup are complete. Add `SyncProgressList` if the screen needs a progress view; the [health data guide](/native-sdk/guide/health-data#4-render-progress-and-handle-errors) documents its current progress contract.
+
+## Keep the source semantics intact
+
+The SDK's catalog preserves the platform coding for sleep and step records:
+
+| Data | Observation coding | SDK behavior | How to present it |
+| --- | --- | --- | --- |
+| Apple sleep | `urn:ovok:healthkit:sample-type` + `HKCategoryTypeIdentifierSleepAnalysis` | `session`; HealthKit category intervals can include in-bed, awake and asleep states | Show a sleep-session interval. Do not label its elapsed minutes as time asleep. |
+| Health Connect sleep | `urn:ovok:health-connect:record-type` + `SleepSession` | `session`; the source record supplies an interval and may contain stage records | Show the source interval and any available stages without inventing missing stages. |
+| Apple steps | `urn:ovok:healthkit:sample-type` + `HKQuantityTypeIdentifierStepCount` | `daily-total`; grouped by the local calendar day | Label as a local-day step total. |
+| Health Connect steps | `urn:ovok:health-connect:record-type` + `Steps` | `daily-total`; grouped by the local calendar day | Label as a local-day step total. |
+| Resting heart rate | `http://loinc.org` + `40443-4` | `point` | Show as a measurement with its timestamp; do not derive readiness, recovery or stress. |
+
+Sleep and step observations are not LOINC-coded by this mapping. In particular, do not substitute LOINC `41950-7` for local-day step totals: that code represents a 24-hour rate, while a local calendar day can be shorter or longer at daylight-saving transitions. HealthKit sleep category values are also not a single “time asleep” measurement.
+
+## Important Ovok decisions
+
+- Request read permission only for the three records used above. Do not request write access.
+- HealthKit does not reveal whether a person denied read access to a specific type. Empty results can be a valid state.
+- The member can skip the connection. Refusal or unavailable platform services must not block reflections or goals.
+- `HealthImportCard` is an adapter-driven UI primitive; it is not the FHIR-backed HealthKit / Health Connect importer. Use the DataSync providers for this flow.
+- Use the [background sync guide](/native-sdk/guide/background-sync) only after foreground import works and the product needs it. Background delivery is platform-scheduled, not a promise of immediate sync.
+
+## Expected result
+
+When records and permissions are available, sleep sessions, local-day step totals and resting-heart-rate samples are saved as FHIR Observations in Ovok. The app keeps source coding and measurement semantics visible; sleep and steps are not presented as LOINC values.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Permission dialog does not appear | The provider is inside the authenticated app, and the native build includes the SDK plugin configuration. |
+| Import appears successful but list is empty | Confirm the member has source records, read permission and an active Patient profile. |
+| The app still requests write access | Remove write identifiers and Health Connect write permissions. |
+| HealthKit integration is missing after config changes | Re-run Prebuild and rebuild the native app; Expo Go cannot supply the integration. |
+| Sleep duration appears to mean time asleep | Present the source interval and stages; do not describe elapsed interval duration as time asleep. |
+| Step totals shift at daylight-saving changes | Keep the SDK's local-calendar-day semantics; do not convert them to a 24-hour rate. |
+
+## Previous / next
+
+- Previous: [Step 3: Build onboarding, authentication and profile](./build-onboarding-authentication-and-profile)
+- Next: [Step 5: Build the five-domain wellness model](./build-the-five-domain-wellness-model)
+
+---
+
+# Create and configure the Ovok project
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/create-and-configure-the-ovok-project
+
+Configure a sandbox project, patient registration and least-privilege access for the tutorial.
+
+# 2. Create and configure the Ovok project
+
+## What we are building
+
+A sandbox project with patient self-registration and policies that scope each member to their own record. A separate, controlled practitioner flow will be added in step 8.
+
+## What you should already have
+
+- The Expo project from [step 1](./create-the-react-native-app).
+- Project-admin access to Ovok Console.
+- The canonical [project setup](/authentication/project-setup), [patient registration](/authentication/patient-registration) and [AccessPolicy](/access-policies) docs.
+
+## The implementation
+
+### Ovok Console configuration
+
+1. Create or select a **sandbox** project for this tutorial and note its tenant code.
+2. Enable patient sign-in with `PATIENT_LOGIN_ENABLED`.
+3. Enable patient self-registration with `PATIENT_REGISTRATION_ENABLED` and configure a default Patient AccessPolicy on the Project. Registration needs both; the setting alone is not enough.
+4. Create a patient AccessPolicy that grants the minimum operations for the signed-in member's own Patient, Questionnaire, QuestionnaireResponse, Observation and Goal records. Use the project AccessPolicy editor and verify every rule against the [AccessPolicy model](/access-policies/policy-model). Do not copy a broad policy from another product.
+5. Confirm the project CapabilityStatement exposes the resource interactions you will use. Start at [FHIR R4 capabilities](/api/fhir/r4/capability-statement); a listed resource does not automatically mean your project policy allows a request.
+6. Map a patient welcome email only if your onboarding product needs one. See [email template setup](/email-templates/set-up-email).
+
+Set every sign-in/registration switch to the intended value. The settings API can display an unset Boolean as `false` while some flows behave as enabled when unset; the [project setup guide](/authentication/project-setup#settings-are-checked-at-different-moments) explains the difference.
+
+### Coach configuration is separate
+
+The coach account is a Practitioner, not a Patient. Configure the practitioner app URL, a restrictive default practitioner AccessPolicy, invitation settings and the two patient-sharing email templates only if you will use the built-in invitation flow. Follow [Share a record with a practitioner](/invitations/share-with-practitioner) exactly.
+
+The built-in patient-to-practitioner share grants access to the patient's **whole record**. Use a dedicated project with synthetic tutorial data, and do not use this flow if whole-record access is not appropriate. A CareTeam does not narrow or grant that access.
+
+### Application configuration
+
+Set the tenant and sandbox API base URL from step 1. Do not put project-admin tokens or backend credentials in the application.
+
+Confirm the configured environment using your test account before importing any health data.
+
+## Important Ovok decisions
+
+- New Patients receive the project's default Patient AccessPolicy. It must be least privilege.
+- A project setting controls whether a flow runs; an AccessPolicy controls which FHIR resources and operations a signed-in user can access.
+- Patient and coach accounts must have different policies.
+- Patient-to-practitioner sharing is broad at the record level. A FHIR relationship resource is not an authorization rule.
+- The app remains useful if the member never grants HealthKit / Health Connect permission.
+
+## Expected result
+
+A sandbox project permits a test patient to register and sign in, while project policy restricts the patient's FHIR access. You have documented whether coach sharing is appropriate for this isolated project.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Patient registration is refused | Confirm `PATIENT_REGISTRATION_ENABLED` and a default Patient AccessPolicy are both configured. |
+| A resource reads in the Console but not in the app | Check the signed-in user's AccessPolicy and the project's CapabilityStatement separately. |
+| Coach cannot accept a share | Check practitioner invitation settings, app URL, AccessPolicy and both required email templates in the [sharing guide](/invitations/share-with-practitioner). |
+| You need to share only wellness records | Do not use the whole-record share as though it were fine-grained. Design a server-enforced narrower authorization workflow before production. |
+
+## Previous / next
+
+- Previous: [Step 1: Create the React Native app](./create-the-react-native-app)
+- Next: [Step 3: Build onboarding, authentication and profile](./build-onboarding-authentication-and-profile)
+
+---
+
+# Create the React Native app
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/create-the-react-native-app
+
+Create the Expo project, install Ovok packages and configure native health-platform permissions.
+
+# 1. Create the React Native app
+
+## What we are building
+
+An Expo Router app that can run the Ovok Native SDK and later request read-only sleep, step-count and resting-heart-rate access from HealthKit or Health Connect.
+
+## What you should already have
+
+- Node.js and the package manager used by your team.
+- Xcode for iOS builds, or Android Studio and an Android target.
+- The [Native SDK installation guide](/native-sdk/guide/installation) open for the current peer-dependency matrix.
+
+## The implementation
+
+Create the project and add Ovok:
+
+~~~bash
+npx create-expo-app@latest ovok-healthspan --template tabs
+cd ovok-healthspan
+npm install @ovok/core @ovok/native i18next react-i18next formik yup
+npx expo install expo-dev-client expo-secure-store expo-standard-web-crypto @react-native-async-storage/async-storage react-native-ble-plx react-native-permissions react-native-gesture-handler react-native-reanimated react-native-safe-area-context react-native-keyboard-controller react-native-paper react-native-svg @kingstinct/react-native-healthkit expo-health-connect react-native-health-connect
+~~~
+
+The native package has required peers for its published app shell; HealthKit and Health Connect are optional integrations but are included here because later steps use them. If your application imports a narrower set of entry points, follow the [installation matrix](/native-sdk/guide/installation#install-the-package) and install only the peers required by those imports.
+
+Set the Expo entry point to the runtime bootstrap before the router. In `package.json`:
+
+~~~json
+{
+  "main": "index.js"
+}
+~~~
+
+Create `index.js`:
+
+~~~js
+const { polyfillOvokWebAPIs } = require("@ovok/native/polyfills");
+
+polyfillOvokWebAPIs();
+require("expo-router/entry");
+~~~
+
+Add the native capabilities the tutorial uses in `app.config.ts`. This is a minimal integration fragment; keep your existing Expo config fields:
+
+~~~ts
+const config = {
+  expo: {
+    plugins: [
+      [
+        "@ovok/native",
+        {
+          healthKit: true,
+          healthConnect: true,
+        },
+      ],
+    ],
+    ios: {
+      infoPlist: {
+        NSHealthShareUsageDescription:
+          "Allow this app to import selected sleep, movement and resting-heart-rate records for your wellbeing history.",
+      },
+    },
+    android: {
+      minSdkVersion: 28,
+      permissions: [
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_RESTING_HEART_RATE",
+      ],
+    },
+  },
+};
+
+export default config;
+~~~
+
+Use read access only. Do not add HealthKit write usage text or Health Connect write permissions: this tutorial never writes data back to the phone's health store. Explain the permission in your own product language and request it only when the member chooses to connect.
+
+Create `.env.local`:
+
+~~~dotenv
+EXPO_PUBLIC_OVOK_BASE_URL=https://api.sandbox.ovok.com
+EXPO_PUBLIC_TENANT_CODE=your-sandbox-tenant
+~~~
+
+These values are public configuration embedded in the app bundle. Never place a secret or private credential in an `EXPO_PUBLIC_` variable.
+
+Build a native development app:
+
+~~~bash
+npx expo prebuild
+npx expo run:ios
+~~~
+
+For Android, use `npx expo run:android`. Expo Go does not include all of the required native modules; use a development/native build. Rebuild after changing native dependencies or config plugins.
+
+## Important Ovok decisions
+
+- The SDK runtime bootstrap runs before Expo Router imports application code.
+- HealthKit and Health Connect are separate platform APIs; each requires a native build and platform permission setup.
+- Android Health Connect requires Android API 28 or newer.
+- The app requests read-only access only for sleep sessions, step counts and resting heart rate, which are used later.
+- App-owned UI translation text will come from Ovok CMS in step 3 and step 10, not translation JSON files.
+
+## Expected result
+
+The empty Expo app builds for at least one native target. Keep a development build installed; step 4 adds the HealthKit / Health Connect provider and import screen.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Expo reports a missing native module | Rebuild the development app after installing the peer or changing config. |
+| Health Connect is unavailable on Android | Confirm API 28+, Google Play services and Health Connect availability on the target device. |
+| The SDK fails before the first screen | Confirm `index.js` calls `polyfillOvokWebAPIs()` before the Expo Router entry. |
+| A value appears in the app bundle unexpectedly | Remove credentials from every `EXPO_PUBLIC_` variable. |
+
+## Previous / next
+
+- Previous: [Whole-Person Healthspan & Coaching](/guides/whole-person-wellness)
+- Next: [Step 2: Create and configure the Ovok project](./create-and-configure-the-ovok-project)
+
+---
+
+# Finish history, settings, localisation and validation
+
+Canonical page: https://docs.ovok.com/guides/whole-person-wellness/finish-history-settings-localisation-and-validation
+
+Complete longitudinal history, health-data settings, Ovok CMS translations and end-to-end checks.
+
+# 10. Finish history, settings, localisation and validation
+
+## What we are building
+
+The finished member experience: a longitudinal history, clear connection controls, localized app-owned UI and a validated sandbox journey.
+
+## What you should already have
+
+- The dashboard, QuestionnaireResponse, coach and Goal flows from [steps 6–9](./build-weekly-wellness-reflection).
+- Published CMS translation groups for the app.
+- A native build on the platform you are validating.
+
+## The implementation
+
+### History and settings
+
+Build history from the same sources as the dashboard: patient QuestionnaireResponses, Goals and supported Observations. Keep a visible type and source label for each item, such as `Weekly reflection · self-reported`, `Sleep session · imported from Apple Health`, `Steps · imported from Health Connect`, or `Resting heart rate · imported from Health Connect`.
+
+Settings should let a member:
+
+- View profile and app language.
+- Review which health platform is connected and which read permission the app requested.
+- Open the platform's health-data settings or disconnect the integration using the supported platform behavior.
+- Review coach-sharing information and use the documented revoke flow.
+- Sign out.
+
+Do not promise that an SDK component can revoke a platform permission if the operating system owns that control. Explain how to change it in HealthKit or Health Connect settings.
+
+### Localize app-owned text through Ovok CMS
+
+Store UI text in published CMS `translations` documents, grouped by screen, for example `whole-person-dashboard`, `weekly-reflection-ui`, `coach-review` and `settings`. Keep the same i18next instance used by `useCmsTranslations`:
+
+~~~tsx
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import i18n from "i18next";
+import { useTranslation } from "react-i18next";
+
+const LANGUAGE_KEY = "ovok-healthspan-language";
+
+export async function restoreLanguage() {
+  const saved = await AsyncStorage.getItem(LANGUAGE_KEY);
+  if (saved) await i18n.changeLanguage(saved);
+}
+
+export async function chooseLanguage(language: "en" | "de") {
+  await i18n.changeLanguage(language);
+  await AsyncStorage.setItem(LANGUAGE_KEY, language);
+}
+
+export function DashboardTitle() {
+  const { t } = useTranslation();
+  return <Text>{t("whole-person-dashboard.title")}</Text>;
+}
+~~~
+
+Install AsyncStorage with `npx expo install @react-native-async-storage/async-storage` if the project does not already include it. Call `restoreLanguage` after i18next is initialized and before showing translated screens. The Native SDK's `useCmsTranslations` refetches the CMS groups when the current language changes; see [Use Ovok CMS with i18n](/cms/use-ovok-cms-with-i18n).
+
+CMS translation groups cover app-owned strings. Questionnaire question text is FHIR content. Publish and load a reviewed Questionnaire for each supported language; do not assume changing the app locale translates resource content or use casual machine translation for sensitive wording.
+
+### Validate the whole journey
+
+Use synthetic accounts and check the following in the sandbox:
+
+1. Register and sign in as a Patient.
+2. Skip health permissions and complete a reflection; verify the app still works.
+3. Grant read access only to sleep, steps and resting heart rate; verify the imports or valid empty states.
+4. Complete a second reflection and confirm it creates a separate QuestionnaireResponse.
+5. Invite a test Practitioner, accept the invitation and verify the share before showing the coach screen.
+6. Test authorized and unassigned Patient reads with separate accounts.
+7. Create a member-chosen Goal, review it with the coach and update its state.
+8. Change language, restart the app, and confirm both locale persistence and CMS strings.
+9. Revoke coach sharing and confirm the next server request no longer returns the shared record.
+10. Test denied permission, unavailable platform service, offline state, read/write failures, empty history and wrong tenant configuration.
+
+## Important Ovok decisions
+
+- Sleep sessions, local-day step totals and resting-heart-rate samples are optional imports. Their source coding and time semantics remain distinct from reflections.
+- Health-platform denial, revoked permissions and missing data are valid product states.
+- Coach access is validated through the Ovok server, not by hiding UI or filtering results on the client.
+- The app displays multiple trends side by side; it does not compute a composite Healthspan Score, diagnose or prescribe.
+- For extended Health Connect background delivery, follow the [background sync guide](/native-sdk/guide/background-sync) after verifying the foreground path.
+
+## Expected result
+
+A member can authenticate, record five-domain reflections, optionally sync sleep sessions, local-day step totals and resting-heart-rate samples, work with an assigned human coach, set a personal goal, review history and use localized app UI. Every value carries its source and the product stays non-diagnostic.
+
+## Common errors and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| The app only works after granting health permission | Make the provider optional and keep the self-report flow available. |
+| CMS text stays in the old language | Keep one i18next instance and render `useCmsTranslations` below `OvokProvider`. |
+| Reflection questions remain in English | Load a separately reviewed FHIR Questionnaire for the selected language. |
+| Coach sees a previously shared record after revocation | Reload through the server and verify the revoked share; do not trust cached coach data. |
+| A dashboard suggests a cause or treatment | Remove the inference. Show the observations and invite discussion with the human coach. |
+
+## Previous / next
+
+- Previous: [Step 9: Add goals and progress reviews](./add-goals-and-progress-reviews)
+- Next: [Whole-Person Healthspan & Coaching overview](/guides/whole-person-wellness)
 
 ---
 

@@ -2441,12 +2441,102 @@
     },
     {
       "path": "/guides/whole-person-wellness",
-      "title": "Build a whole-person wellness app",
-      "description": "Build a coach-supported wellness app that brings sleep, movement, nutrition, stress, and recovery into one personal health journey.",
+      "title": "Build a Whole-Person Healthspan & Coaching App with Ovok",
+      "description": "Build a React Native coaching app with Ovok authentication, structured wellness reflections, FHIR data and a human coach.",
       "section": "Guides",
       "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness",
       "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness.md",
       "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/add-goals-and-progress-reviews",
+      "title": "Add goals and progress reviews",
+      "description": "Store member-chosen goals as FHIR Goal resources and review them with a coach.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/add-goals-and-progress-reviews",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/add-goals-and-progress-reviews.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/add-goals-and-progress-reviews/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/add-the-coach-relationship",
+      "title": "Add the coach relationship",
+      "description": "Represent a coach with FHIR resources and use Ovok's server-enforced practitioner-sharing flow.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/add-the-coach-relationship",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/add-the-coach-relationship.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/add-the-coach-relationship/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/build-onboarding-authentication-and-profile",
+      "title": "Build onboarding, authentication and profile",
+      "description": "Build patient registration and sign-in with Ovok Native, then load the authenticated Patient profile.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/build-onboarding-authentication-and-profile",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/build-onboarding-authentication-and-profile.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/build-onboarding-authentication-and-profile/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/build-the-five-domain-wellness-model",
+      "title": "Build the five-domain wellness model",
+      "description": "Separate imported measurements from sleep, movement, nutrition, stress and recovery reflections.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/build-the-five-domain-wellness-model",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/build-the-five-domain-wellness-model.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/build-the-five-domain-wellness-model/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/build-the-healthspan-dashboard-and-trends",
+      "title": "Build the healthspan dashboard and trends",
+      "description": "Render reflections and supported measurements as separate, descriptive trends.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/build-the-healthspan-dashboard-and-trends",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/build-the-healthspan-dashboard-and-trends.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/build-the-healthspan-dashboard-and-trends/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/build-weekly-wellness-reflection",
+      "title": "Build the weekly wellness reflection",
+      "description": "Create a FHIR Questionnaire for a short non-clinical weekly check-in and save responses with QuestionnaireForm.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/build-weekly-wellness-reflection",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/build-weekly-wellness-reflection.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/build-weekly-wellness-reflection/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/connect-apple-health-and-health-connect",
+      "title": "Connect Apple Health and Health Connect",
+      "description": "Request optional, read-only health access and import supported sleep, step-count and resting-heart-rate records.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/connect-apple-health-and-health-connect",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/connect-apple-health-and-health-connect.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/connect-apple-health-and-health-connect/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/create-and-configure-the-ovok-project",
+      "title": "Create and configure the Ovok project",
+      "description": "Configure a sandbox project, patient registration and least-privilege access for the tutorial.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/create-and-configure-the-ovok-project",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/create-and-configure-the-ovok-project.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/create-and-configure-the-ovok-project/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/create-the-react-native-app",
+      "title": "Create the React Native app",
+      "description": "Create the Expo project, install Ovok packages and configure native health-platform permissions.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/create-the-react-native-app",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/create-the-react-native-app.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/create-the-react-native-app/llms.txt"
+    },
+    {
+      "path": "/guides/whole-person-wellness/finish-history-settings-localisation-and-validation",
+      "title": "Finish history, settings, localisation and validation",
+      "description": "Complete longitudinal history, health-data settings, Ovok CMS translations and end-to-end checks.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/whole-person-wellness/finish-history-settings-localisation-and-validation",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/whole-person-wellness/finish-history-settings-localisation-and-validation.md",
+      "llmsUrl": "https://docs.ovok.com/guides/whole-person-wellness/finish-history-settings-localisation-and-validation/llms.txt"
     },
     {
       "path": "/invitations",
