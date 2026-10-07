@@ -18,7 +18,7 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
     </span>
     <span className="guide-card-content">
       <strong>Blood Pressure RPM</strong>
-      <span>Build a patient app with connected blood-pressure and weight readings, Ovok storage, and a clinician workflow.</span>
+      <span>Build a patient app with connected blood-pressure, ECG, and weight readings, Ovok storage, and a clinician workflow.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>

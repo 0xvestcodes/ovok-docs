@@ -26,6 +26,7 @@ A sandbox project that can register and authenticate patients and accept measure
 5. Set a least-privilege default Patient AccessPolicy for newly registered accounts. It must grant only the resource and operation access this app needs, including the approved Patient profile and Observation workflows. Follow [Access policies](/access-policies); do not paste a permissive example policy into a real project.
 6. Confirm that the <code>transaction-bundles</code> feature is enabled. It is enabled for new projects by default, but older projects may not have it. The feature makes supported multi-resource writes atomic. See [Transaction bundles](/settings-and-features/features/transaction-bundles).
 7. Decide whether the project should send a patient welcome email. If so, map the <code>PATIENT_WELCOME</code> template and complete the email provider setup. This is optional for the tutorial's email/password flow; see the [template catalogue](/email-templates/template-catalogue) and [email setup](/email-templates/set-up-email).
+8. Enable Ovok CMS for the project. The tutorial stores app translations in the CMS `translations` collection; publish them to the sandbox's `staging` environment. The collection is open by default, so the mobile app reads published translations using its tenant code without an API key. See [Enable the CMS](/cms#enable-the-cms) and [Use Ovok CMS with i18n](/cms/use-ovok-cms-with-i18n).
 
 Do not enable practitioner registration or invitations for this patient-only tutorial unless your product needs them.
 
@@ -63,13 +64,14 @@ The React Native app will use these values when it creates one <code>OvokClient<
 
 ## Expected result
 
-The project can accept sandbox patient registration and sign-in, has the intended Patient AccessPolicy, and has transaction bundles enabled. The app has a sandbox URL and tenant code in local configuration.
+The project can accept sandbox patient registration and sign-in, has the intended Patient AccessPolicy, has transaction bundles enabled, and has CMS available for published translations. The app has a sandbox URL and tenant code in local configuration.
 
 ## Common errors and troubleshooting
 
 - **Registration is refused:** confirm patient registration is enabled, the tenant code belongs to this project, and a default Patient AccessPolicy exists.
 - **Login is refused:** confirm the account belongs to this tenant and patient login is enabled.
 - **Writes are not atomic:** check the project feature list for <code>transaction-bundles</code>.
+- **The app cannot load its text:** confirm CMS is enabled and the translation groups are published in the sandbox `staging` environment for this tenant.
 - **Welcome email is absent:** this is expected until the template is mapped and the provider is ready.
 - **The app points at the wrong environment:** confirm the API URL and tenant code are both from the sandbox project.
 

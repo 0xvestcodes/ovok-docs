@@ -53,6 +53,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 
+import { LocalizationGate } from "../src/localization/localization-gate";
 import { ovokClient } from "../src/client/ovok-client";
 
 export default function RootLayout() {
@@ -69,7 +70,9 @@ export default function RootLayout() {
                 borderRadiusMultiplier: DEFAULT_MULTIPLIERS.borderRadius,
               }}
             >
-              <Stack />
+              <LocalizationGate>
+                <Stack />
+              </LocalizationGate>
             </ThemeProvider>
           </OvokProvider>
         </SafeAreaProvider>

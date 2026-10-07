@@ -19,12 +19,12 @@ By the end, the app will:
 
 - register and sign in a patient with Ovok's native authentication forms;
 - discover and pair the Viatom BP2 and Viatom F4 / LeScale;
-- receive normalized blood-pressure, heart-rate, and body-weight readings;
-- write blood pressure and weight as Ovok measurements and read them back;
+- receive normalized blood-pressure, ECG, heart-rate, and body-weight readings;
+- write blood pressure, ECG, and weight as Ovok measurements and read them back;
 - show connection, loading, empty, success, and error states;
 - let the patient manage paired devices, profile details, language, and sign-out.
 
-The BP2 can also provide ECG results. This tutorial deliberately ignores those results; it only saves blood pressure and heart rate. The F4 / LeScale provides body weight.
+The BP2 provides blood-pressure readings and ECG recordings; some results also include heart rate. The F4 / LeScale provides body weight. The app stores all three measurement types and displays ECG samples as a waveform. The waveform and any device-reported label are source data, not a diagnosis or clinical interpretation.
 
 ## Tutorial map
 
@@ -65,7 +65,7 @@ A small patient app with four areas: onboarding, measurements, devices, and sett
 
 ## Expected final flow
 
-The phone discovers a device through Bluetooth. The device produces a reading; the native SDK normalizes it. Your app associates the reading with the authenticated Patient and calls <code>OvokClient.saveMeasurement()</code>. Ovok stores the generated FHIR Observation resources. The app refreshes <code>useObservations()</code> and renders the server-backed values.
+The phone discovers a device through Bluetooth. The device produces a reading; the native SDK normalizes it. Your app associates the blood-pressure, ECG, or weight reading with the authenticated Patient and calls <code>OvokClient.saveMeasurement()</code>. Ovok stores the generated FHIR Observation resources. The app refreshes <code>useObservations()</code> and renders the server-backed values, including a waveform for ECG.
 
 The app does not calculate a clinical interpretation or set alert thresholds. Define care pathways and escalation with the clinical team responsible for the service.
 

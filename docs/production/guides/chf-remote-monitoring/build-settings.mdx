@@ -14,7 +14,7 @@ A patient account screen that edits fields on the active Patient profile, links 
 
 - The authenticated route group and tabs from step 8.
 - `useSession` returning the active Patient profile.
-- i18next initialized in step 3.
+- CMS-backed i18next initialized in step 3.
 - A product-approved privacy and consent destination.
 
 ## The implementation
@@ -77,7 +77,7 @@ export default function SettingsScreen() {
         <Card.Content>
           <LanguageSwitcher
             selectedLanguage={i18n.language}
-            onLanguageChange={(language) => i18n.changeLanguage(language)}
+            onLanguageChange={(language) => void i18n.changeLanguage(language)}
           >
             <LanguageSwitcher.Option value="en">
               <LanguageSwitcher.Option.RadioButton />
@@ -145,19 +145,19 @@ This tutorial does not add notification toggles because no notification delivery
 ## Important Ovok decisions
 
 - Profile fields are supplied from the loaded Patient profile; `ProfileForm` does not fetch initial values itself. See [ProfileForm](/native-sdk/components/auth/profile).
-- Language selection changes the app's active i18next locale. Step 10 adds the German resource bundle. The switch is in-memory unless your app chooses to persist it.
+- Language selection changes the app's active i18next locale. The CMS hook fetches the matching published translation groups after the change. This tutorial keeps the choice in memory; persist it only if your app defines a preference-storage policy.
 - Device pairing belongs on the Devices screen, not in account identity fields.
 - A successful logout is followed by the auth guard; do not treat a rendered button callback as proof of server-side success.
 
 ## Expected result
 
-The Settings tab displays current profile fields, saves permitted edits, switches between the tutorial's English and German resources, links to device management and privacy information, and signs the patient out.
+The Settings tab displays current profile fields, saves permitted edits, switches the CMS-backed app language between English and German, links to device management and privacy information, and signs the patient out.
 
 ## Common errors and troubleshooting
 
 - **Profile values are blank:** confirm `useSession` has loaded the active Patient and the AccessPolicy permits the selected fields.
 - **A profile edit is refused:** check which Patient fields the policy and project allow the patient to update; remove unsupported fields from the form.
-- **Language changes but text does not:** make sure the German bundle is registered and the screen uses `useTranslation()` rather than hard-coded labels.
+- **Language changes but text does not:** make sure the corresponding CMS translation groups are published for that locale and environment, and the screen uses `useTranslation()` rather than hard-coded labels.
 - **Logout shows an error:** keep the user in the protected area until the auth state changes; show a retry path rather than assuming the request succeeded.
 
 ## Next step
