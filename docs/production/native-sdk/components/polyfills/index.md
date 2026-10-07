@@ -26,8 +26,9 @@ of the app or `expo-router/entry` can evaluate SDK modules before the initialize
 
 | Export | Purpose |
 | --- | --- |
-| `polyfillOvokWebAPIs` | Installs the web APIs required by the Ovok mobile client |
-| `cleanupOvokNativeRuntime` | Removes the installed polyfills for tests or controlled teardown |
+| `polyfillOvokWebAPIs` | Installs the web APIs required by the mobile Medplum/Ovok client |
+| `cleanupMedplumWebAPIs` | Removes the installed polyfills for tests or controlled teardown |
+| `cleanupOvokNativeRuntime` | Preferred alias for `cleanupMedplumWebAPIs` |
 | `ExpoClientStorage` | Client storage implementation backed by Expo storage primitives |
 | `ExtendedExpoCrypto` | Expo-compatible crypto implementation |
 | `IExpoClientStorage` | Storage adapter type |
@@ -36,9 +37,11 @@ of the app or `expo-router/entry` can evaluate SDK modules before the initialize
 
 Call `polyfillOvokWebAPIs` once from the application entry point, before importing
 the app module, creating, or using `OvokClient`. Do not call it during render or
-once per screen. Legacy initializer aliases remain available for compatibility;
-use `polyfillOvokWebAPIs` for new code. Use `cleanupOvokNativeRuntime` only when a
-test or controlled runtime teardown needs to remove the globals.
+once per screen. The former
+`polyfillMedplumWebAPIs` and `initializeOvokNativeRuntime` names remain available as
+deprecated aliases; use `polyfillOvokWebAPIs` for new code. Use
+`cleanupMedplumWebAPIs` or its `cleanupOvokNativeRuntime` alias only when a test or
+controlled runtime teardown needs to remove the globals.
 
 ## Storage and credentials
 

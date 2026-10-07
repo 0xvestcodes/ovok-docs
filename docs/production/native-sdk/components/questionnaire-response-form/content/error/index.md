@@ -13,8 +13,8 @@ sidebar_position: 4
 ```
 
 It renders a Paper `Text` with the error color. A custom `children` value replaces the
-translation lookup. Otherwise the component passes `errorMessage` or
-`submissionError` to `i18next`; values that are not keys may be rendered unchanged by
+translation lookup. Otherwise the component passes `submissionError` first, then
+`errorMessage`, to `i18next`; values that are not keys may be rendered unchanged by
 the active i18next configuration. When a submission error exists, it also renders a
 compact `Try again` button that calls the form's `retrySubmit` function. The component
 does not provide a dismiss action or an accessibility announcement by itself; add

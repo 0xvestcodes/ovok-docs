@@ -70,8 +70,12 @@ delivery callback:
       getItem: (key) => measurementStore.getItem(key),
       setItem: (key, value) => measurementStore.setItem(key, value),
     },
+    getOwnerKey: () => authStore.currentAccountKey,
     onResult: async (result) => {
-      await uploadMeasurement(result, { idempotencyKey: result.id });
+      await uploadMeasurement(result, {
+        accountKey: result.ownerKey,
+        idempotencyKey: result.id,
+      });
     },
     android: {
       foregroundService: {
@@ -89,7 +93,11 @@ delivery callback:
 `onResult` and removes it after that promise resolves. Delivery is at least once, so
 deduplicate server writes by `result.id`. The result also includes `queueId`,
 `queuedAt`, and `attempt`. Failed items remain queued for automatic retry; default
-retry settings are three attempts with a 30-second exponential backoff base.
+retry settings are three attempts with a 30-second exponential backoff base. The
+coordinator checks the active `getOwnerKey()` before each delivery and each result
+includes the `ownerKey` captured when it was queued. Use that value to select the
+account for persistence. A callback already running cannot be canceled by an account
+switch; its remaining queued results wait until their owner is active again.
 
 The provider's separate `onResult` prop remains an immediate measurement callback. It
 is not the queue acknowledgement and its return value is not awaited. Use

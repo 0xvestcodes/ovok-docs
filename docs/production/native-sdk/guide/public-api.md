@@ -58,7 +58,7 @@ see [App UI](/native-sdk/guide/ui-modules) and [Reusable flows](/native-sdk/guid
 
 The package root also exports runtime helpers from `polyfills`, including
 `polyfillOvokWebAPIs`, `ExpoClientStorage`, `ExtendedExpoCrypto`,
-`cleanupOvokNativeRuntime`, and `initWebSocketManager`. The dedicated
+`cleanupMedplumWebAPIs`, and `initWebSocketManager`. The dedicated
 `@ovok/native/polyfills` subpath loads only this module, so app entry code can
 initialize the runtime before importing the app or other SDK modules. See
 [Polyfills and runtime setup](/native-sdk/components/polyfills) for the Expo Router entry

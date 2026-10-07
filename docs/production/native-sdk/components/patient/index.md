@@ -31,6 +31,6 @@ The Patient module offers healthcare-specific components for displaying patient 
 The Patient module follows the SDK's compound component pattern:
 
 - **Compound Structure**: `PatientCard` serves as the main container with composable sub-components
-- **FHIR Integration**: Works directly with FHIR Patient resources
+- **FHIR Integration**: Direct compatibility with `@medplum/fhirtypes` Patient resources
 - **Flexible Composition**: Mix and match components based on specific healthcare workflows
 - **Performance Optimized**: Efficient rendering for large patient directories
