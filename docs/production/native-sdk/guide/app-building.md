@@ -45,7 +45,7 @@ import {
   DEFAULT_COLORS,
   DEFAULT_MULTIPLIERS,
   ExpoClientStorage,
-  polyfillMedplumWebAPIs,
+  polyfillOvokWebAPIs,
   ThemeProvider as OvokThemeProvider,
 } from "@ovok/native";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
@@ -56,7 +56,7 @@ const baseUrl = process.env.EXPO_PUBLIC_OVOK_BASE_URL;
 if (!baseUrl) throw new Error("Set EXPO_PUBLIC_OVOK_BASE_URL");
 
 // Initialize the required Medplum APIs before constructing or using the client.
-polyfillMedplumWebAPIs();
+polyfillOvokWebAPIs();
 
 const client = new OvokClient({
   baseUrl,

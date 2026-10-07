@@ -20,8 +20,13 @@ import { ExtendedQuestionnaireItem } from '@ovok/native/questionnaire-response-f
 
 ```ts
 type ExtendedQuestionnaireItem = QuestionnaireItem & {
+    _text?: Element;
+    _prefix?: Element;
+    _helperText?: Element;
+    _placeholder?: Element;
     placeholder?: string;
     helperText?: string;
+    _isSyntheticPage?: boolean;
     answerOption?: ExtendedQuestionnaireItemAnswerOption[];
 };
 ```
@@ -33,9 +38,14 @@ This is a type-level export; it has no call parameters.
 | Member | Type | Details |
 | --- | --- | --- |
 | `answerOption` | `QuestionnaireItemAnswerOption[]` | Optional. One of the permitted answers for a &quot;choice&quot; or &quot;open-choice&quot; question. |
+| `_text` | `Element` | Optional. — |
+| `_prefix` | `Element` | Optional. — |
+| `_helperText` | `Element` | Optional. — |
+| `_placeholder` | `Element` | Optional. — |
 | `placeholder` | `string` | Optional. — |
 | `helperText` | `string` | Optional. — |
+| `_isSyntheticPage` | `boolean` | Optional. — |
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/extended-questionnaire-item.ts#L10).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/extended-questionnaire-item.ts#L12).

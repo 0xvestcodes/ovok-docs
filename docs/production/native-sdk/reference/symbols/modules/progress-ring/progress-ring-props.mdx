@@ -43,6 +43,9 @@ This is a type-level export; it has no call parameters.
 | `trackColor` | `string` | Optional. — |
 | `children` | `ReactNode` | Optional. — |
 | `style` | `StyleProp<ViewStyle>` | Optional. — |
+### Learn the workflow
+
+Continue with [Progress Ring](/native-sdk/guide/progress-ring) for the workflow context and examples.
 
 ### Source
 

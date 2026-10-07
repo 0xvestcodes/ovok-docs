@@ -43,7 +43,7 @@ This is a type-level export; it has no call parameters.
 | `onProgress` | `(progress: Partial<Record<HealthSyncKey, SyncProgress>>) => void` | Optional. — |
 ### Learn the workflow
 
-Continue with [Background Sync](../../../../guide/background-sync.md) for the workflow context and examples.
+Continue with [Background Sync](/native-sdk/guide/background-sync) for the workflow context and examples.
 
 ### Source
 

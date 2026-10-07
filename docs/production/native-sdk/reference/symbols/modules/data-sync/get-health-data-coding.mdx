@@ -32,8 +32,8 @@ import { getHealthDataCoding } from '@ovok/native/data-sync';
 
 ### Learn the workflow
 
-Continue with [Health Data](../../../../guide/health-data.md) for the workflow context and examples.
+Continue with [Health Data](/native-sdk/guide/health-data) for the workflow context and examples.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/data-sync/utils/health-data-catalog.ts#L772).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/data-sync/utils/health-data-catalog.ts#L1121).

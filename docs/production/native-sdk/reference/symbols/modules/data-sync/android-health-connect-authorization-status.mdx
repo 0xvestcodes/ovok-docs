@@ -39,8 +39,8 @@ This is a type-level export; it has no call parameters.
 | `backgroundAccess` | `"authorized" \| "shouldRequest" \| "refused" \| "unsupported"` | Optional. Background access is reported independently; it never blocks foreground import. |
 ### Learn the workflow
 
-Continue with [Health Data](../../../../guide/health-data.md) for the workflow context and examples.
+Continue with [Health Data](/native-sdk/guide/health-data) for the workflow context and examples.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/data-sync/types/health-authorization-status.ts#L19).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/data-sync/types/health-authorization-status.ts#L20).

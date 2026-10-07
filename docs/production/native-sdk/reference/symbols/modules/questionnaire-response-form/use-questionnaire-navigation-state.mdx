@@ -19,7 +19,7 @@ import { useQuestionnaireNavigationState } from '@ovok/native/questionnaire-resp
 ### TypeScript signatures
 
 ```ts
-(currentItem: ExtendedQuestionnaireItem | undefined, currentPageIndex: number, currentItemIndex: number, enabledItems: ExtendedQuestionnaireItem[], pages: ExtendedQuestionnaireItem[], values: QuestionnaireFormValues, allEnabledItems: ExtendedQuestionnaireItem[]): NavigationState
+(currentItem: ExtendedQuestionnaireItem | undefined, currentPageIndex: number, currentItemIndex: number, enabledItems: ExtendedQuestionnaireItem[], pages: ExtendedQuestionnaireItem[], values: QuestionnaireFormValues, allEnabledItems: ExtendedQuestionnaireItem[], renderItem?: QuestionnaireItemRenderer): NavigationState
 ```
 
 | Parameter | Type | Details |
@@ -31,9 +31,10 @@ import { useQuestionnaireNavigationState } from '@ovok/native/questionnaire-resp
 | `pages` | `ExtendedQuestionnaireItem[]` | — |
 | `values` | `QuestionnaireFormValues` | — |
 | `allEnabledItems` | `ExtendedQuestionnaireItem[]` | — |
+| `renderItem` | `QuestionnaireItemRenderer` | — |
 
 **Returns:** `NavigationState`.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/hooks/use-questionnaire-navigation-state.ts#L17).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/hooks/use-questionnaire-navigation-state.ts#L20).

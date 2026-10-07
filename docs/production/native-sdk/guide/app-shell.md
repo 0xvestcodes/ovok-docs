@@ -36,7 +36,7 @@ mounted.
 
 ## Initialize the client outside React renders
 
-Call `polyfillMedplumWebAPIs` once before creating or using `OvokClient`. Keep both
+Call `polyfillOvokWebAPIs` once before creating or using `OvokClient`. Keep both
 the client and storage adapter at module scope so a route render does not recreate
 the client's identity or session storage.
 
@@ -45,14 +45,14 @@ other app services import that same client instance.
 
 ```tsx
 import { OvokClient } from "@ovok/core";
-import { ExpoClientStorage, polyfillMedplumWebAPIs } from "@ovok/native";
+import { ExpoClientStorage, polyfillOvokWebAPIs } from "@ovok/native";
 
 const baseUrl = process.env.EXPO_PUBLIC_OVOK_BASE_URL;
 if (!baseUrl) {
   throw new Error("Set EXPO_PUBLIC_OVOK_BASE_URL in your app environment");
 }
 
-polyfillMedplumWebAPIs();
+polyfillOvokWebAPIs();
 
 export const ovokClient = new OvokClient({
   baseUrl,

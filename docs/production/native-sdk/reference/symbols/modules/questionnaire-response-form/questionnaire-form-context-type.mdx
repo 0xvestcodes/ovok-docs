@@ -29,6 +29,10 @@ interface QuestionnaireFormContextType extends FormikProps<QuestionnaireFormValu
     submissionError: string | null;
     retrySubmit: () => void;
     paged: boolean;
+    locale?: string;
+    renderItem?: QuestionnaireItemRenderer;
+    resolveQuestionnaireConstraint?: QuestionnaireConstraintResolver;
+    resolveQuestionnaireUnitOptions?: QuestionnaireUnitOptionsResolver;
     allItems: ExtendedQuestionnaireItem[];
     pages: ExtendedQuestionnaireItem[];
     setCurrentItemIndex: React.Dispatch<React.SetStateAction<number>>;
@@ -52,6 +56,10 @@ This is a type-level export; it has no call parameters.
 | `submissionError` | `string \| null` | — |
 | `retrySubmit` | `(): void` | — |
 | `paged` | `boolean` | — |
+| `locale` | `string` | Optional. — |
+| `renderItem` | `QuestionnaireItemRenderer` | Optional. — |
+| `resolveQuestionnaireConstraint` | `QuestionnaireConstraintResolver` | Optional. — |
+| `resolveQuestionnaireUnitOptions` | `QuestionnaireUnitOptionsResolver` | Optional. — |
 | `allItems` | `ExtendedQuestionnaireItem[]` | — |
 | `pages` | `ExtendedQuestionnaireItem[]` | — |
 | `setCurrentItemIndex` | `(value: SetStateAction<number>): void` | — |
@@ -60,4 +68,4 @@ This is a type-level export; it has no call parameters.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/questionnaire-form-context-type.ts#L7).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/questionnaire-form-context-type.ts#L13).

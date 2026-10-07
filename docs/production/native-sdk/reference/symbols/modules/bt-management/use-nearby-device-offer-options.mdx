@@ -24,6 +24,7 @@ interface UseNearbyDeviceOfferOptions {
     storageKey?: string;
     declinedStorageKey?: string;
     enabled?: boolean;
+    shouldOffer?: (device: RuntimeDevice) => boolean;
     onPaired?: (device: RuntimeDevice) => void;
     onError?: (error: BluetoothError, device?: RuntimeDevice) => void;
 }
@@ -39,12 +40,13 @@ This is a type-level export; it has no call parameters.
 | `storageKey` | `string` | Optional. — |
 | `declinedStorageKey` | `string` | Optional. — |
 | `enabled` | `boolean` | Optional. — |
+| `shouldOffer` | `(device: RuntimeDevice) => boolean` | Optional. — |
 | `onPaired` | `(device: RuntimeDevice) => void` | Optional. — |
 | `onError` | `(error: BluetoothError, device?: RuntimeDevice) => void` | Optional. — |
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/use-nearby-device-offer.ts#L27).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/nearby-device-offer-types.ts#L12).

@@ -39,7 +39,7 @@ import {
   DEFAULT_COLORS,
   DEFAULT_MULTIPLIERS,
   ExpoClientStorage,
-  polyfillMedplumWebAPIs,
+  polyfillOvokWebAPIs,
   ThemeProvider as OvokThemeProvider,
 } from "@ovok/native";
 import { Stack } from "expo-router";
@@ -53,7 +53,7 @@ if (!baseUrl) {
 }
 
 // Initialize the Medplum APIs once, before constructing or using the client.
-polyfillMedplumWebAPIs();
+polyfillOvokWebAPIs();
 
 // Keep the client outside the component so it is not recreated on each render.
 const client = new OvokClient({

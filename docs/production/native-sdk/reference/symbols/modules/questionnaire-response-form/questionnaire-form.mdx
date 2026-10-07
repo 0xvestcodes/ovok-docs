@@ -30,4 +30,4 @@ import { QuestionnaireForm } from '@ovok/native/questionnaire-response-form';
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/components/questionnaire-form.tsx#L59).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/components/questionnaire-form.tsx#L60).

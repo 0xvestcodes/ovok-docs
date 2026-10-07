@@ -28,6 +28,7 @@ see [App UI](/native-sdk/guide/ui-modules) and [Reusable flows](/native-sdk/guid
 | bt-device | `@ovok/native/bt-device` | No | `src/modules/bt-device/index.ts` |
 | bt-device-instructions | `@ovok/native/bt-device-instructions` | No | `src/modules/bt-device-instructions/index.ts` |
 | bt-management | `@ovok/native/bt-management` | Yes | `src/modules/bt-management/index.ts` |
+| cms | `@ovok/native/cms` | Yes | `src/modules/cms/index.ts` |
 | content | `@ovok/native/content` | Yes | `src/modules/content/index.ts` |
 | data-sync | `@ovok/native/data-sync` | No | `src/modules/data-sync/index.ts` |
 | diary | `@ovok/native/diary` | Yes | `src/modules/diary/index.ts` |
@@ -41,6 +42,7 @@ see [App UI](/native-sdk/guide/ui-modules) and [Reusable flows](/native-sdk/guid
 | pdf | `@ovok/native/pdf` | No | `src/modules/pdf/index.ts` |
 | picker-sheet | `@ovok/native/picker-sheet` | No | `src/modules/picker-sheet/index.ts` |
 | progress-bar | `@ovok/native/progress-bar` | Yes | `src/modules/progress-bar/index.ts` |
+| progress-ring | `@ovok/native/progress-ring` | Yes | `src/modules/progress-ring/index.ts` |
 | questionnaire-response-form | `@ovok/native/questionnaire-response-form` | Yes | `src/modules/questionnaire-response-form/index.ts` |
 | setting | `@ovok/native/setting` | Yes | `src/modules/setting/index.ts` |
 | socket | `@ovok/native/socket` | No | `src/modules/socket/index.ts` |
@@ -54,7 +56,7 @@ see [App UI](/native-sdk/guide/ui-modules) and [Reusable flows](/native-sdk/guid
 {/* END GENERATED API MAP */}
 
 The package root also exports runtime helpers from `polyfills`, including
-`polyfillMedplumWebAPIs`, `ExpoClientStorage`, `ExtendedExpoCrypto`,
+`polyfillOvokWebAPIs`, `ExpoClientStorage`, `ExtendedExpoCrypto`,
 `cleanupMedplumWebAPIs`, and `initWebSocketManager`. The root-only entry in the table
 does not have a `@ovok/native/polyfills` subpath.
 
@@ -65,7 +67,7 @@ import {
   BTProvider,
   SignIn,
   ThemeProvider,
-  polyfillMedplumWebAPIs,
+  polyfillOvokWebAPIs,
 } from "@ovok/native";
 ```
 

@@ -36,13 +36,13 @@ This is a type-level export; it has no call parameters.
 | `testID` | `string` | Optional. — |
 | `theme` | `OvokThemeOverride` | Optional. A partial theme is merged with the active react-native-paper theme. |
 | `slots` | `Partial<OvokUiSlots>` | Optional. Replace individual primitives without forking an SDK component. |
+| `locale` | `string` | Optional. — |
 | `selectedDate` | `CalendarDateInput \| null` | Optional. — |
 | `defaultSelectedDate` | `CalendarDateInput` | Optional. — |
 | `onDateSelect` | `(date: Date) => void` | Optional. — |
 | `visibleMonth` | `CalendarDateInput` | Optional. — |
 | `defaultVisibleMonth` | `CalendarDateInput` | Optional. — |
 | `onVisibleMonthChange` | `(month: Date) => void` | Optional. — |
-| `locale` | `string` | Optional. — |
 | `weekStartsOn` | `WeekStartsOn` | Optional. — |
 | `minDate` | `CalendarDateInput` | Optional. — |
 | `maxDate` | `CalendarDateInput` | Optional. — |
@@ -56,7 +56,7 @@ This is a type-level export; it has no call parameters.
 | `showLegend` | `boolean` | Optional. — |
 ### Learn the workflow
 
-Continue with [Ui And Data](../../../../guide/ui-modules.md) for the workflow context and examples.
+Continue with [Ui Modules](/native-sdk/guide/ui-modules) for the workflow context and examples.
 
 ### Source
 

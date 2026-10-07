@@ -1,21 +1,21 @@
 ---
 title: Polyfills and runtime setup
-description: Initialize the Expo-compatible Medplum runtime used by the SDK
+description: Initialize runtime APIs required by OvokClient
 sidebar_position: 1
 ---
 
 # Polyfills and runtime setup
 
-The polyfill APIs are exported from the package root because they must run before the
-client is created. They are backed by `@medplum/expo-polyfills`.
+The runtime APIs are exported from the package root because they must run before the
+client is created. `polyfillOvokWebAPIs` is the preferred initializer for new code.
 
 ```ts
 import {
   ExpoClientStorage,
-  polyfillMedplumWebAPIs,
+  polyfillOvokWebAPIs,
 } from "@ovok/native";
 
-polyfillMedplumWebAPIs();
+polyfillOvokWebAPIs();
 
 const storage = new ExpoClientStorage();
 ```
@@ -24,18 +24,21 @@ const storage = new ExpoClientStorage();
 
 | Export | Purpose |
 | --- | --- |
-| `polyfillMedplumWebAPIs` | Installs the web APIs required by the mobile Medplum/Ovok client |
+| `polyfillOvokWebAPIs` | Installs the web APIs required by the mobile Medplum/Ovok client |
 | `cleanupMedplumWebAPIs` | Removes the installed polyfills for tests or controlled teardown |
+| `cleanupOvokNativeRuntime` | Preferred alias for `cleanupMedplumWebAPIs` |
 | `ExpoClientStorage` | Client storage implementation backed by Expo storage primitives |
 | `ExtendedExpoCrypto` | Expo-compatible crypto implementation |
 | `IExpoClientStorage` | Storage adapter type |
 | `PolyfillEnabledConfig` | Optional polyfill configuration type |
 | `initWebSocketManager` | Initializes the WebSocket manager used by the client runtime |
 
-Call `polyfillMedplumWebAPIs` once from the application entry point, before creating
-or using `OvokClient`. Do not call it during render or once per screen. Use
-`cleanupMedplumWebAPIs` only when a test or controlled runtime teardown needs to remove
-the globals.
+Call `polyfillOvokWebAPIs` once from the application entry point, before creating or
+using `OvokClient`. Do not call it during render or once per screen. The former
+`polyfillMedplumWebAPIs` and `initializeOvokNativeRuntime` names remain available as
+deprecated aliases; use `polyfillOvokWebAPIs` for new code. Use
+`cleanupMedplumWebAPIs` or its `cleanupOvokNativeRuntime` alias only when a test or
+controlled runtime teardown needs to remove the globals.
 
 ## Storage and credentials
 

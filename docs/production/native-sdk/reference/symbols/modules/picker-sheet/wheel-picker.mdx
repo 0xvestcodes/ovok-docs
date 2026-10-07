@@ -19,7 +19,7 @@ import { WheelPicker } from '@ovok/native/picker-sheet';
 ### TypeScript signatures
 
 ```ts
-(props: Props): React.ReactNode
+(props: WheelPickerProps): React.ReactNode
 ```
 
 | Parameter | Type | Details |
@@ -30,4 +30,4 @@ import { WheelPicker } from '@ovok/native/picker-sheet';
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/picker-sheet/components/wheel-picker.tsx#L47).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/picker-sheet/components/wheel-picker.tsx#L50).

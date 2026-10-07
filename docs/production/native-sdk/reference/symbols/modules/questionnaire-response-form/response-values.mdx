@@ -19,11 +19,11 @@ import { ResponseValues } from '@ovok/native/questionnaire-response-form';
 ### TypeScript shape
 
 ```ts
-type ResponseValues = Record<string, string | boolean | null | undefined>;
+type ResponseValues = Record<string, QuestionnaireFormValue>;
 ```
 
 This is a type-level export; it has no call parameters.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/response-values.ts#L2).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/response-values.ts#L3).

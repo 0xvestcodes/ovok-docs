@@ -165,16 +165,16 @@ Avoid `npx expo prebuild --clean` unless you intentionally want Expo to regenera
 
 ## Initialize the OVOK client
 
-Call `polyfillMedplumWebAPIs` once before creating or using `OvokClient`:
+Call `polyfillOvokWebAPIs` once before creating or using `OvokClient`:
 
 ~~~tsx
 import { OvokClient, OvokProvider } from "@ovok/core";
 import {
   ExpoClientStorage,
-  polyfillMedplumWebAPIs,
+  polyfillOvokWebAPIs,
 } from "@ovok/native";
 
-polyfillMedplumWebAPIs();
+polyfillOvokWebAPIs();
 
 const client = new OvokClient({
   storage: new ExpoClientStorage(),
