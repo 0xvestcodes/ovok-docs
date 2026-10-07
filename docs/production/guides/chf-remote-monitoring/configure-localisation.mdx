@@ -1,0 +1,102 @@
+---
+title: Step 3 · Configure localisation
+sidebar_label: 3. Localisation
+description: Initialize i18next for the native app and establish an English resource structure before adding more locales.
+---
+
+# Step 3: Configure localisation
+
+## What we are building
+
+A single localisation layer for the app's patient-facing screens. We will start with English and add another locale in step 10. Ovok's native language selector is controlled by your application; it does not supply a translation catalog or persist the selected language.
+
+## What you should already have
+
+- The Expo app from step 1.
+- The authentication and measurement feature decisions from step 2.
+- <code>i18next</code> and <code>react-i18next</code> installed.
+
+## The implementation
+
+Create <code>src/localization/locales/en.json</code>:
+
+~~~json
+{
+  "app": {
+    "title": "Blood pressure monitoring"
+  },
+  "common": {
+    "continue": "Continue",
+    "retry": "Try again"
+  },
+  "onboarding": {
+    "welcome": "Welcome",
+    "description": "Connect your devices and keep your readings together."
+  }
+}
+~~~
+
+Create <code>src/localization/i18n.ts</code>:
+
+~~~ts
+import "@ovok/native/auth";
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+
+import english from "./locales/en.json";
+
+export const localizationReady = i18n
+  .use(initReactI18next)
+  .init({
+    lng: "en",
+    fallbackLng: "en",
+    interpolation: { escapeValue: false },
+    react: { useSuspense: false },
+  })
+  .then(() => {
+    i18n.addResourceBundle("en", "translation", english, true, true);
+  });
+
+export default i18n;
+~~~
+
+Importing the native auth subpath registers its built-in English strings. The app initializes i18next, then merges its own English resources into the same <code>translation</code> namespace. The full app will wait for <code>localizationReady</code> before rendering in step 10.
+
+Use translations in a screen with <code>useTranslation()</code>:
+
+~~~tsx
+import { useTranslation } from "react-i18next";
+import { Text } from "react-native";
+
+export function WelcomeScreen() {
+  const { t } = useTranslation();
+
+  return (
+    <Text>
+      {t("onboarding.welcome")}
+    </Text>
+  );
+}
+~~~
+
+## Important Ovok decisions
+
+- Keep application copy in your app's translation resources; Ovok does not own your product language.
+- Native auth components use i18next and include default English strings. The app can add locale resources for the SDK namespaces as well as its own screens.
+- This step creates the structure only. Step 10 moves every string used by the tutorial screens into resources and adds a second locale.
+
+For deeper platform-managed translations, see [Ovok CMS localisation](/cms/use-ovok-cms-with-i18n) and the [React SDK CMS/i18next guide](/web-sdk/core/cms/use-cms-with-i18next).
+
+## Expected result
+
+The app has an initialized i18next instance, one English resource file, and a working translated welcome string.
+
+## Common errors and troubleshooting
+
+- **The screen shows a raw key:** check spelling and wait for <code>localizationReady</code> before rendering.
+- **Native auth labels remain English:** add the relevant <code>sign-in</code> and <code>register</code> keys for the selected locale; step 10 shows the supported resource shape.
+- **English strings disappear after init:** keep the SDK auth import, initialize without replacing existing resources, and merge app resources with <code>addResourceBundle</code>.
+
+## Next step
+
+Continue to [step 4: choose connected devices](/guides/chf-remote-monitoring/choose-connected-devices).

@@ -17,8 +17,8 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
       <svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.4-8.8 11-8.8 11s-8.8-5.6-8.8-11A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.8 2.4Z"/><path d="M4.5 12h4l2-3.5 3.2 7 2-3.5h3.8"/></svg>
     </span>
     <span className="guide-card-content">
-      <strong>CHF remote monitoring</strong>
-      <span>A mobile app, connected blood pressure and weight readings, and a clinician dashboard.</span>
+      <strong>Blood Pressure RPM</strong>
+      <span>Build a patient app with connected blood-pressure and weight readings, Ovok storage, and a clinician workflow.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>

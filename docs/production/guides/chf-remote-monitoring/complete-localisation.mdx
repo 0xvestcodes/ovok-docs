@@ -1,0 +1,481 @@
+---
+title: Step 10 · Complete localisation
+sidebar_label: 10. Localisation
+description: Add a German locale, localize all tutorial screens and native auth labels, and cover the platform permission prompt.
+---
+
+# Step 10: Complete localisation
+
+## What we are building
+
+English and German resources for every application-owned string in onboarding, auth feedback, measurements, devices, and Settings. The SDK's native authentication forms use the same i18next instance, so their labels and validation copy are included as well.
+
+## What you should already have
+
+- The i18next initialization from step 3.
+- Screens that call `useTranslation()` as shown in steps 6–9.
+- `LanguageSwitcher` on the Settings screen.
+
+## The implementation
+
+### Complete the English resources
+
+Replace `src/localization/locales/en.json` with the full tutorial resource bundle. Native auth defaults are registered when step 3 imports `@ovok/native/auth`; these entries provide the app's wording for the form labels and errors used here.
+
+~~~json
+{
+  "common": {
+    "continue": "Continue",
+    "retry": "Try again"
+  },
+  "auth": {
+    "signInFailed": "Sign-in failed",
+    "registrationFailed": "Registration failed",
+    "checkEmailTitle": "Check your email",
+    "checkEmailForInvitation": "Follow the invitation instructions to continue.",
+    "sessionUnavailable": "Your session is not available. Sign in again."
+  },
+  "errors": {
+    "tryAgain": "Check your connection and try again."
+  },
+  "tabs": {
+    "home": "Overview",
+    "devices": "Devices",
+    "settings": "Settings"
+  },
+  "readings": {
+    "title": "Your readings",
+    "devicePrompt": "Use the device's controls to take a reading. Keep the app open while it connects.",
+    "saving": "Saving your reading…",
+    "saved": "Reading saved.",
+    "saveFailed": "We couldn't confirm that this reading was saved. Check your readings before taking it again.",
+    "loadFailed": "We couldn't load your readings.",
+    "empty": "No readings yet. Pair a device and take your first measurement.",
+    "preview": "Development preview — sample values only; not saved to Ovok.",
+    "timeUnavailable": "Time not available",
+    "bloodPressure": "Blood pressure",
+    "bodyWeight": "Body weight",
+    "bloodPressureValue": "{{systolic}} / {{diastolic}} mmHg",
+    "pulseValue": "Pulse: {{value}} bpm",
+    "weightValue": "{{value}} kg"
+  },
+  "devices": {
+    "title": "Your devices",
+    "intro": "Pair a supported device to collect a reading.",
+    "connected": "A device is connected",
+    "notConnected": "No device is connected",
+    "supportedDevice": "Supported device",
+    "battery": "Battery: {{value}}%",
+    "connectionProblem": "The connection needs attention. Check Bluetooth and try again.",
+    "lastUpload": "Last successful upload in this app session",
+    "noRecentUpload": "No reading uploaded in this session",
+    "addTitle": "Add a device",
+    "addDescription": "Wake your monitor or scale and choose it when it appears nearby.",
+    "noneNearby": "No supported devices found yet.",
+    "pair": "Pair",
+    "pairingCodePrompt": "Enter the code requested by your device.",
+    "pairingCode": "Pairing code",
+    "pairing": "Pairing…",
+    "paired": "Paired",
+    "remembered": "Previously paired devices",
+    "pairingFailed": "Pairing failed",
+    "remove": "Remove",
+    "catalogPrompt": "Choose only a model supported by the current Ovok catalog.",
+    "openCatalog": "Browse supported devices",
+    "status": {
+      "Connected": "Connected",
+      "Disconnected": "Disconnected",
+      "Measuring": "Measuring",
+      "LowBattery": "Low battery"
+    },
+    "pairStatus": {
+      "idle": "Ready to pair",
+      "pairing": "Pairing…",
+      "code-required": "Pairing code required",
+      "paired": "Paired",
+      "error": "Pairing failed"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "loading": "Loading your account…",
+    "profile": "Profile",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "profileSaved": "Profile saved.",
+    "language": "Language",
+    "devices": "Connected devices",
+    "manageDevices": "Manage devices",
+    "privacyAndConsent": "Privacy and consent",
+    "privacyDescription": "Read how this service handles your information.",
+    "privacyPolicy": "Privacy policy",
+    "consentDescription": "To review or change consent, use the consent process provided by this service.",
+    "notificationsNotConfigured": "Notifications are not configured in this tutorial app.",
+    "signOut": "Sign out",
+    "signOutFailed": "Couldn't sign out",
+    "appVersion": "App version {{version}}"
+  },
+  "profile": {
+    "save": "Save",
+    "form": {
+      "error": {
+        "network": "Check your connection and try again.",
+        "generic": "Something went wrong. Please try again."
+      }
+    }
+  },
+  "languages": {
+    "english": "English",
+    "german": "German"
+  },
+  "sign-in": {
+    "title": "Sign in",
+    "subtitle": "Sign in to continue",
+    "email": "Email",
+    "password": "Password",
+    "button": "Sign in",
+    "forgot-password": "Forgot password?",
+    "dont-have-account": "Don't have an account? <register/>",
+    "mfa": {
+      "code": "Verification code",
+      "verify": "Verify"
+    },
+    "errors": {
+      "invalid-credentials": "The email or password is incorrect.",
+      "unavailable": "Sign-in is unavailable. Contact your administrator.",
+      "network": "Unable to connect. Check your connection and try again.",
+      "generic": "Unable to sign in. Please try again."
+    },
+    "form": {
+      "email": {
+        "invalid": "Enter a valid email address.",
+        "required": "Email is required."
+      },
+      "password": {
+        "required": "Password is required.",
+        "min": "Password must be at least 6 characters."
+      }
+    }
+  },
+  "register": {
+    "title": "Create account",
+    "subtitle": "Create your patient account",
+    "name": "First name",
+    "surname": "Last name",
+    "email": "Email",
+    "password": "Password",
+    "password-confirm": "Confirm password",
+    "button": "Create account",
+    "already-have-account": "Already have an account? <login/>",
+    "errors": {
+      "network": "Unable to connect. Check your connection and try again.",
+      "generic": "Unable to create account. Please try again."
+    },
+    "form": {
+      "email": {
+        "invalid": "Enter a valid email address.",
+        "required": "Email is required."
+      },
+      "confirm-password": {
+        "required": "Confirm your password.",
+        "mismatch": "The passwords do not match."
+      },
+      "password": {
+        "special-character": "Add at least one special character.",
+        "min": "Password must be at least 8 characters.",
+        "number": "Add at least one number.",
+        "lowercase": "Add at least one lowercase letter.",
+        "uppercase": "Add at least one uppercase letter.",
+        "no-spaces": "Password cannot contain spaces.",
+        "max": "Password must be at most 64 characters."
+      },
+      "name": {
+        "required": "First name is required.",
+        "min": "First name must be at least 2 characters.",
+        "max": "First name must be at most 25 characters."
+      },
+      "surname": {
+        "required": "Last name is required.",
+        "min": "Last name must be at least 2 characters.",
+        "max": "Last name must be at most 25 characters."
+      }
+    },
+    "clinician-invite": {
+      "title": "Check your email",
+      "message": "Follow the invitation instructions to continue."
+    }
+  }
+}
+~~~
+
+### Add German resources
+
+Create `src/localization/locales/de.json` with the same keys. This example includes the application copy and the auth form labels and errors:
+
+~~~json
+{
+  "common": {
+    "continue": "Weiter",
+    "retry": "Erneut versuchen"
+  },
+  "auth": {
+    "signInFailed": "Anmeldung fehlgeschlagen",
+    "registrationFailed": "Registrierung fehlgeschlagen",
+    "checkEmailTitle": "Prüfen Sie Ihre E-Mails",
+    "checkEmailForInvitation": "Folgen Sie den Anweisungen in der Einladung.",
+    "sessionUnavailable": "Ihre Sitzung ist nicht verfügbar. Bitte melden Sie sich erneut an."
+  },
+  "errors": {
+    "tryAgain": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  },
+  "tabs": {
+    "home": "Übersicht",
+    "devices": "Geräte",
+    "settings": "Einstellungen"
+  },
+  "readings": {
+    "title": "Ihre Messwerte",
+    "devicePrompt": "Starten Sie die Messung am Gerät. Lassen Sie die App während der Verbindung geöffnet.",
+    "saving": "Messwert wird gespeichert…",
+    "saved": "Messwert gespeichert.",
+    "saveFailed": "Es konnte nicht bestätigt werden, ob der Messwert gespeichert wurde. Prüfen Sie Ihre Messwerte, bevor Sie erneut messen.",
+    "loadFailed": "Messwerte konnten nicht geladen werden.",
+    "empty": "Noch keine Messwerte. Koppeln Sie ein Gerät und führen Sie die erste Messung durch.",
+    "preview": "Entwicklungsvorschau — Beispielwerte, nicht in Ovok gespeichert.",
+    "timeUnavailable": "Zeitpunkt nicht verfügbar",
+    "bloodPressure": "Blutdruck",
+    "bodyWeight": "Körpergewicht",
+    "bloodPressureValue": "{{systolic}} / {{diastolic}} mmHg",
+    "pulseValue": "Puls: {{value}} bpm",
+    "weightValue": "{{value}} kg"
+  },
+  "devices": {
+    "title": "Ihre Geräte",
+    "intro": "Koppeln Sie ein unterstütztes Gerät, um Messwerte zu erfassen.",
+    "connected": "Ein Gerät ist verbunden",
+    "notConnected": "Kein Gerät ist verbunden",
+    "supportedDevice": "Unterstütztes Gerät",
+    "battery": "Akku: {{value}} %",
+    "connectionProblem": "Die Verbindung benötigt Aufmerksamkeit. Prüfen Sie Bluetooth und versuchen Sie es erneut.",
+    "lastUpload": "Letzter erfolgreicher Upload in dieser App-Sitzung",
+    "noRecentUpload": "In dieser Sitzung wurde kein Messwert hochgeladen",
+    "addTitle": "Gerät hinzufügen",
+    "addDescription": "Schalten Sie Ihr Messgerät oder Ihre Waage ein und wählen Sie es aus, sobald es angezeigt wird.",
+    "noneNearby": "Noch keine unterstützten Geräte gefunden.",
+    "pair": "Koppeln",
+    "pairingCodePrompt": "Geben Sie den vom Gerät angeforderten Code ein.",
+    "pairingCode": "Kopplungscode",
+    "pairing": "Wird gekoppelt…",
+    "paired": "Gekoppelt",
+    "remembered": "Zuvor gekoppelte Geräte",
+    "pairingFailed": "Kopplung fehlgeschlagen",
+    "remove": "Entfernen",
+    "catalogPrompt": "Verwenden Sie nur ein Modell, das im aktuellen Ovok-Katalog unterstützt wird.",
+    "openCatalog": "Unterstützte Geräte anzeigen",
+    "status": {
+      "Connected": "Verbunden",
+      "Disconnected": "Getrennt",
+      "Measuring": "Messung läuft",
+      "LowBattery": "Niedriger Akkustand"
+    },
+    "pairStatus": {
+      "idle": "Bereit zum Koppeln",
+      "pairing": "Wird gekoppelt…",
+      "code-required": "Kopplungscode erforderlich",
+      "paired": "Gekoppelt",
+      "error": "Kopplung fehlgeschlagen"
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "loading": "Konto wird geladen…",
+    "profile": "Profil",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "profileSaved": "Profil gespeichert.",
+    "language": "Sprache",
+    "devices": "Verbundene Geräte",
+    "manageDevices": "Geräte verwalten",
+    "privacyAndConsent": "Datenschutz und Einwilligung",
+    "privacyDescription": "Hier erfahren Sie, wie dieser Dienst Ihre Daten verarbeitet.",
+    "privacyPolicy": "Datenschutzerklärung",
+    "consentDescription": "Nutzen Sie zum Überprüfen oder Ändern Ihrer Einwilligung den Einwilligungsprozess dieses Dienstes.",
+    "notificationsNotConfigured": "Benachrichtigungen sind in dieser Beispiel-App nicht eingerichtet.",
+    "signOut": "Abmelden",
+    "signOutFailed": "Abmeldung fehlgeschlagen",
+    "appVersion": "App-Version {{version}}"
+  },
+  "profile": {
+    "save": "Speichern",
+    "form": {
+      "error": {
+        "network": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        "generic": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+      }
+    }
+  },
+  "languages": {
+    "english": "Englisch",
+    "german": "Deutsch"
+  },
+  "sign-in": {
+    "title": "Anmelden",
+    "subtitle": "Melden Sie sich an, um fortzufahren",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "button": "Anmelden",
+    "forgot-password": "Passwort vergessen?",
+    "dont-have-account": "Noch kein Konto? <register/>",
+    "mfa": {
+      "code": "Bestätigungscode",
+      "verify": "Bestätigen"
+    },
+    "errors": {
+      "invalid-credentials": "E-Mail-Adresse oder Passwort ist falsch.",
+      "unavailable": "Anmeldung nicht verfügbar. Wenden Sie sich an die Administration.",
+      "network": "Keine Verbindung. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "generic": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "form": {
+      "email": {
+        "invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "required": "E-Mail-Adresse ist erforderlich."
+      },
+      "password": {
+        "required": "Passwort ist erforderlich.",
+        "min": "Das Passwort muss mindestens 6 Zeichen enthalten."
+      }
+    }
+  },
+  "register": {
+    "title": "Konto erstellen",
+    "subtitle": "Erstellen Sie Ihr Patientenkonto",
+    "name": "Vorname",
+    "surname": "Nachname",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "password-confirm": "Passwort bestätigen",
+    "button": "Konto erstellen",
+    "already-have-account": "Sie haben bereits ein Konto? <login/>",
+    "errors": {
+      "network": "Keine Verbindung. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "generic": "Konto konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+    },
+    "form": {
+      "email": {
+        "invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "required": "E-Mail-Adresse ist erforderlich."
+      },
+      "confirm-password": {
+        "required": "Bestätigen Sie Ihr Passwort.",
+        "mismatch": "Die Passwörter stimmen nicht überein."
+      },
+      "password": {
+        "special-character": "Fügen Sie mindestens ein Sonderzeichen hinzu.",
+        "min": "Das Passwort muss mindestens 8 Zeichen enthalten.",
+        "number": "Fügen Sie mindestens eine Zahl hinzu.",
+        "lowercase": "Fügen Sie mindestens einen Kleinbuchstaben hinzu.",
+        "uppercase": "Fügen Sie mindestens einen Großbuchstaben hinzu.",
+        "no-spaces": "Das Passwort darf keine Leerzeichen enthalten.",
+        "max": "Das Passwort darf höchstens 64 Zeichen enthalten."
+      },
+      "name": {
+        "required": "Vorname ist erforderlich.",
+        "min": "Der Vorname muss mindestens 2 Zeichen enthalten.",
+        "max": "Der Vorname darf höchstens 25 Zeichen enthalten."
+      },
+      "surname": {
+        "required": "Nachname ist erforderlich.",
+        "min": "Der Nachname muss mindestens 2 Zeichen enthalten.",
+        "max": "Der Nachname darf höchstens 25 Zeichen enthalten."
+      }
+    },
+    "clinician-invite": {
+      "title": "Prüfen Sie Ihre E-Mails",
+      "message": "Folgen Sie den Anweisungen in der Einladung."
+    }
+  }
+}
+~~~
+
+### Register both locales without replacing SDK defaults
+
+Update `src/localization/i18n.ts`:
+
+~~~ts
+import "@ovok/native/auth";
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+
+import english from "./locales/en.json";
+import german from "./locales/de.json";
+
+export const localizationReady = i18n
+  .use(initReactI18next)
+  .init({
+    lng: "en",
+    fallbackLng: "en",
+    supportedLngs: ["en", "de"],
+    interpolation: { escapeValue: false },
+    react: { useSuspense: false },
+  })
+  .then(() => {
+    i18n.addResourceBundle("en", "translation", english, true, true);
+    i18n.addResourceBundle("de", "translation", german, true, true);
+  });
+
+export default i18n;
+~~~
+
+Keep the `@ovok/native/auth` import so the SDK registers its built-in English defaults before the app adds its resources. `addResourceBundle` merges the app's strings into the same `translation` namespace; do not replace the complete SDK bundle.
+
+Wait for initialization before rendering the route tree in `app/_layout.tsx`:
+
+~~~tsx
+import { Stack } from "expo-router";
+import { useEffect, useState } from "react";
+
+import { localizationReady } from "../src/localization/i18n";
+
+function LocalizedRoutes() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    void localizationReady.then(() => setReady(true));
+  }, []);
+
+  return ready ? <Stack /> : null;
+}
+~~~
+
+Render `<LocalizedRoutes />` in the existing provider tree from step 5 instead of rendering `<Stack />` directly. Keep the provider order unchanged.
+
+### Localize the operating-system permission explanation
+
+The `bluetoothAlwaysPermission` string in `app.config.ts` is native permission copy, not an i18next string. Translate the iOS `NSBluetoothAlwaysUsageDescription` in each supported native locale (for example, in the generated iOS `en.lproj/InfoPlist.strings` and `de.lproj/InfoPlist.strings`) and rebuild the app. Android controls its own system permission dialog; localize the in-app explanation before the first request. Do not expect an over-the-air JavaScript update to change native permission text.
+
+## Important Ovok decisions
+
+- Keep app screen strings in app resources. Native auth uses the same i18next instance and requires matching `sign-in` and `register` key paths.
+- Preserve the `<register/>` and `<login/>` component placeholders in the auth link strings; the SDK renders those as links.
+- Use `{{value}}` interpolation for data values and escape formatting appropriately for the locale.
+- Locale switching is in memory in this tutorial. Persist the preference only when the app has a defined storage and account-sharing policy for it.
+- Localizing an error message does not change the underlying Ovok response or retry behavior.
+
+## Expected result
+
+The app launches after localization resources are ready. Switching language changes the patient screens, device pairing labels, measurement states, Settings, and the native email/password form labels and validation messages. The iOS permission explanation is localized in the native build.
+
+## Common errors and troubleshooting
+
+- **The screen shows a translation key:** compare the key spelling and casing against both JSON files, and confirm the route waits for `localizationReady`.
+- **Auth fields stay in English:** ensure the SDK auth module is imported before initialization and that `sign-in` / `register` namespaces are included under the `translation` resource.
+- **The German locale falls back to English:** check `supportedLngs`, `fallbackLng`, and the value sent by `LanguageSwitcher` (`de`).
+- **Permission text remains English on iOS:** update the native localized `InfoPlist.strings` resources and rebuild; i18next cannot change a system prompt.
+- **A saved locale disappears after restart:** this sample intentionally does not persist language selection. Add a small preference store if the product requires persistence.
+
+## Tutorial complete
+
+You now have an Expo patient app that registers and authenticates through Ovok, pairs the supported BP2 and F4 devices, saves blood-pressure and weight readings, loads recent observations, manages paired hardware and profile settings, and switches between English and German.
+
+Continue with the deeper references for [Native SDK](/native-sdk/guide/overview), [Bluetooth](/native-sdk/guide/bluetooth), [supported devices](/native-sdk/guide/device-catalog), [authentication](/authentication), [Access Policies](/access-policies), [measurements](/web-sdk/core/measurements-and-health-data), [localisation](/native-sdk/guide/language-switcher), and [project settings](/settings-and-features).
