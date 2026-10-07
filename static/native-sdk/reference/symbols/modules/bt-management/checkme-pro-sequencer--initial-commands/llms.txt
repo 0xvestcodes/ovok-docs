@@ -1,0 +1,36 @@
+# CheckmeProSequencer.initialCommands
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pro-sequencer--initial-commands
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-pro-sequencer--initial-commands.md
+
+Sent once every characteristic is subscribed. Empty starts a device that only listens.
+
+Sent once every characteristic is subscribed. Empty starts a device that only listens.
+
+**Kind:** Class method<br />
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { CheckmeProSequencer } from '@ovok/native/bt-management';
+```
+
+### TypeScript signatures
+
+```ts
+initialCommands(): readonly DeviceCommand[]
+```
+
+This symbol has no call parameters.
+
+### Class
+
+This method is available on `CheckmeProSequencer`.
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/devices/checkme/checkme.sequencer.ts#L117).

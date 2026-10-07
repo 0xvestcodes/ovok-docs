@@ -1,0 +1,37 @@
+# bpw26Monitor
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/bpw26-monitor
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/bpw26-monitor.md
+
+BPW 26, the Veroval compact+ wrist monitor.
+
+BPW 26, the Veroval compact+ wrist monitor.
+
+**Kind:** Function<br />
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { bpw26Monitor } from '@ovok/native/bt-management';
+```
+
+### TypeScript signatures
+
+```ts
+(params: VerovalBpParams): CustomDeviceDefinition
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `params` | `VerovalBpParams` | — |
+
+**Returns:** `CustomDeviceDefinition`.
+
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/devices/veroval/veroval.bp-monitors.ts#L116).

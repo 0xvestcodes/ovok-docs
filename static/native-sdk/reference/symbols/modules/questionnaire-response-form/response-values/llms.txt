@@ -1,0 +1,29 @@
+# ResponseValues
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/response-values
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/response-values.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Type alias<br />
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { ResponseValues } from '@ovok/native/questionnaire-response-form';
+```
+
+### TypeScript shape
+
+```ts
+type ResponseValues = Record<string, string | boolean | null | undefined>;
+```
+
+This is a type-level export; it has no call parameters.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/response-values.ts#L2).

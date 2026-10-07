@@ -1,0 +1,33 @@
+# ER3_MODEL_NAMES
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/er3-model-names
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/er3-model-names.md
+
+The ER3 family is identified separately from the ER1/ER2 opcode family.
+
+The ER3 family is identified separately from the ER1/ER2 opcode family.
+
+**Kind:** Constant or variable<br />
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { ER3_MODEL_NAMES } from '@ovok/native/bt-management';
+```
+
+### TypeScript shape
+
+```ts
+readonly string[]
+```
+
+This symbol has no call parameters.
+
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/devices/viatom/viatom.ecg-recorders.ts#L211).

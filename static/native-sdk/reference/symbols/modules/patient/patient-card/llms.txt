@@ -1,0 +1,33 @@
+# PatientCard
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/patient/patient-card
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/patient/patient-card.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Function<br />
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { PatientCard } from '@ovok/native/patient';
+```
+
+### TypeScript signatures
+
+```ts
+(props: TouchableOpacityProps): JSX.Element
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `props` | `TouchableOpacityProps` | — |
+
+**Returns:** `JSX.Element`.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/patient/components/card/patient-card.tsx#L14).

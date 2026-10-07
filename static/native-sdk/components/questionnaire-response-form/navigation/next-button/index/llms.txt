@@ -1,0 +1,10 @@
+# QuestionnaireForm.Navigation.NextButton
+
+Canonical page: https://docs.ovok.com/native-sdk/components/questionnaire-response-form/navigation/next-button/index
+Source Markdown: https://docs.ovok.com/llms/native-sdk/components/questionnaire-response-form/navigation/next-button/index.md
+
+Advance to the next enabled questionnaire item
+
+The next button is a React Native Paper `Button` with `mode="contained"`. It is hidden on the final enabled item, disabled when the current item is required but unanswered, and disabled while submission is in flight.
+
+It accepts the shared navigation button props. The component owns `onPress`; caller `onPress` is not invoked. Pass children to replace the localized `common.next` label.

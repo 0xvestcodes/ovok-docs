@@ -32,6 +32,8 @@
 
 ### Build applications
 
+- [React SDK](https://docs.ovok.com/web-sdk) — [AI-readable page](https://docs.ovok.com/web-sdk/llms.txt)
+- [Ovok Mobile SDK](https://docs.ovok.com/native-sdk) — [AI-readable page](https://docs.ovok.com/native-sdk/llms.txt)
 - [Guides](https://docs.ovok.com/guides) — [AI-readable page](https://docs.ovok.com/guides/llms.txt)
 
 ### Platform integrations

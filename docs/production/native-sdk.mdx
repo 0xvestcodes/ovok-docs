@@ -1,48 +1,64 @@
 ---
-title: Mobile SDK
-description: Build Ovok mobile applications with native React Native screens, Bluetooth integrations, health import, and background delivery.
+title: Ovok Mobile SDK
+description: Find the right guide, integration path, or component reference for @ovok/native
+sidebar_position: 1
 ---
 
-# Mobile SDK
+# Ovok Mobile SDK
 
-The **Mobile SDK** is Ovok's React Native toolkit. Install it as `@ovok/native`; the package name remains the same in npm, imports, and peer dependency declarations.
+`@ovok/native` is the React Native UI and mobile integration package for OVOK apps. It works alongside [`@ovok/core`](/native-sdk/guide/overview), which owns the OVOK client, authentication state, and server-facing FHIR context.
 
-It supplies reusable mobile screens and native integrations for authentication, Bluetooth measurement capture, health-platform imports, file and PDF viewing, app content, and shared UI. Pair it with the [React SDK](https://docs.ovok.com/web-sdk), which provides `OvokClient` and the backend API methods.
+Use this page to choose a starting point, follow a feature guide, or jump to a component reference.
 
-```bash
-npm install @ovok/native @ovok/core
+## Start with your goal
+
+| If you want to… | Start here |
+| --- | --- |
+| Get a first screen running | [Quick start](/native-sdk/quick-start) |
+| Install the SDK and configure native projects | [Installation and native setup](/native-sdk/guide/installation) |
+| Build a complete app flow | [Build an app with the SDK](/native-sdk/guide/app-building) |
+| Set up the app root and provider order | [App shell and providers](/native-sdk/guide/app-shell) |
+| Understand package boundaries and lifecycle | [Architecture and lifecycle](/native-sdk/guide/architecture) |
+| Find the right import path or exported symbol | [Public API map](/native-sdk/guide/public-api) |
+
+## Follow a feature guide
+
+| Feature | Guide | Reference |
+| --- | --- | --- |
+| Authentication | [Authentication](/native-sdk/guide/authentication) | [Auth components](/native-sdk/components/auth/) |
+| Bluetooth measurements | [Bluetooth](/native-sdk/guide/bluetooth) | [Bluetooth management](/native-sdk/components/bt-management/) · [Device catalog](/native-sdk/guide/device-catalog) |
+| HealthKit and Health Connect | [Health data](/native-sdk/guide/health-data) | [Data sync components](/native-sdk/components/data-sync/) |
+| Background delivery | [Background sync](/native-sdk/guide/background-sync) | [Background sync components](/native-sdk/components/background-sync/) |
+| App UI | [App UI guide](/native-sdk/guide/ui-modules) | [UI components](/native-sdk/components/ui/) · [Reusable flows](/native-sdk/guide/reusable-flows) |
+| Logs and telemetry | [Observability](/native-sdk/guide/observability) | [Helpers](/native-sdk/components/helpers/) |
+
+For setup failures, platform permission issues, or integration questions, see [Troubleshooting](/native-sdk/guide/troubleshooting).
+
+## Browse component reference
+
+### App features
+
+[Authentication](/native-sdk/components/auth/) · [Content](/native-sdk/components/content/) · [Questionnaire response forms](/native-sdk/components/questionnaire-response-form/) · [Patient](/native-sdk/components/patient/) · [Measurement](/native-sdk/components/measurement/) · [Observation detail](/native-sdk/components/observation-detail/) · [Diary](/native-sdk/components/diary/) · [Journal](/native-sdk/components/journal/)
+
+### Native integrations
+
+[Bluetooth management](/native-sdk/components/bt-management/) · [Device catalog](/native-sdk/components/bt-device/) · [Device instructions](/native-sdk/components/bt-device-instructions/) · [Data sync](/native-sdk/components/data-sync/) · [Background sync](/native-sdk/components/background-sync/) · [PDF viewer](/native-sdk/components/pdf/) · [Socket](/native-sdk/components/socket/)
+
+### UI foundations and utilities
+
+[Theme](/native-sdk/components/theme/) · [Tabs](/native-sdk/components/tab/) · [Tiles](/native-sdk/components/tile/) · [Settings](/native-sdk/components/setting/) · [Picker sheet](/native-sdk/components/picker-sheet/) · [Progress bar](/native-sdk/components/progress-bar/) · [Language switcher](/native-sdk/components/language-switcher/) · [Breathing exercise](/native-sdk/components/breathing-exercise/) · [Helpers](/native-sdk/components/helpers/) · [Optimized image](/native-sdk/components/optimized-image/) · [Polyfills](/native-sdk/components/polyfills/)
+
+## Choose an import path
+
+The package root exports the shared app UI and Bluetooth-management APIs. Optional native integrations have subpath imports so an app can include only the features it uses. The [Public API map](/native-sdk/guide/public-api) lists each supported path.
+
+```tsx
+import { BTProvider, ThemeProvider } from "@ovok/native";
+import { DataSync } from "@ovok/native/data-sync";
 ```
 
-## Feature map
+The full SDK uses native modules. Use an Expo development build or another native React Native build; Expo Go cannot load all of the SDK's native integrations. See [Installation and native setup](/native-sdk/guide/installation) before building.
 
-| Build this part of your mobile app | Mobile SDK capabilities | Start here |
-| --- | --- | --- |
-| App bootstrap and shared UI | Runtime initialization, native storage, client/theme providers, navigation-ready components | [Get started](/native-sdk/getting-started), [App shell](/native-sdk/app-shell) |
-| Identity | Sign-in, registration, reset password, profile, sessions, logout, account deletion | [Authentication](/native-sdk/authentication) |
-| Connected device workflows | BLE discovery, pairing, decoded measurements, device catalog, custom device declarations, instructions | [Bluetooth](/native-sdk/bluetooth), [Device catalog](/native-sdk/device-catalog) |
-| Health-platform import | Apple HealthKit and Android Health Connect permissions and record import | [Health data](/native-sdk/health-data) |
-| Resilient delivery | Durable Bluetooth result queue, Android scheduled health import, iOS restoration and observer delivery | [Background work](/native-sdk/background-sync) |
-| Patient and clinical UI | Patient/profile cards, measurement and Observation details, questionnaires, journal, diary, content, chart and workflow slots | [UI and data modules](/native-sdk/ui-and-data) |
-| Optional native modules | PDF, remote images, pickers, breathing exercises, sockets, Bluetooth device instructions | [API map](/native-sdk/public-api) |
-| Diagnosis and recovery | Native build, permissions, discovery, Health data, and background-delivery troubleshooting | [Troubleshooting](/native-sdk/troubleshooting) |
+## For contributors
 
-## Know which package owns each job
-
-| Need | Package |
-| --- | --- |
-| Ovok API client, authentication requests, FHIR and application APIs | [React SDK](https://docs.ovok.com/web-sdk), installed as `@ovok/core` |
-| React Native screens, BLE, HealthKit/Health Connect, and mobile-specific UI | Mobile SDK, installed as `@ovok/native` |
-| Server-side identity, project scope, access policies, settings, feature gates and FHIR behavior | Ovok backend |
-
-The mobile components do not establish authorization on their own. The backend checks the signed-in identity, project membership, access policy, settings, and enabled features on each request.
-
-## Before implementing a clinical flow
-
-Review the matching platform documentation first:
-
-- [FHIR basics](https://docs.ovok.com/fhir-basics) and [FHIR R4](https://docs.ovok.com/api/fhir/r4) for resource shape and server operations.
-- [Authentication](https://docs.ovok.com/authentication), [Access Policies](https://docs.ovok.com/access-policies), and [Settings and features](https://docs.ovok.com/settings-and-features) for identity and access boundaries.
-- [Signals](https://docs.ovok.com/signals) for alert workflow and intended product behavior.
-- [OVOK IoT](https://docs.ovok.com/data-ingestion/ovok-iot-service) when readings are ingested through the platform service.
-
-The Mobile SDK's Bluetooth and health-import modules collect or import records on a device. They do not decide clinical significance, guarantee a background execution time, or replace the project's server-side ingestion and authorization rules.
+[Release and development](/native-sdk/guide/release-and-development) explains the repository workflow. [Documentation status](/native-sdk/guide/documentation-status) records the current guide and reference coverage.

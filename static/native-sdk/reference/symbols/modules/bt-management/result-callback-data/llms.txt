@@ -1,0 +1,40 @@
+# ResultCallbackData
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/result-callback-data
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/result-callback-data.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Type alias<br />
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { ResultCallbackData } from '@ovok/native/bt-management';
+```
+
+### TypeScript shape
+
+```ts
+type ResultCallbackData<T extends DeviceKey> = OmitCaseType<MeasurementTypeForDevices<[
+    T
+]>>;
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `measurementTypeKey` | `MeasurementTypeKey` | — |
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/types/result-callback.ts#L9).

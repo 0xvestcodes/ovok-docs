@@ -1,0 +1,36 @@
+# CustomDevice.disconnect
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/custom-device--disconnect
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/custom-device--disconnect.md
+
+Stops this device's subscriptions and closes its BLE connection.
+
+Stops this device's subscriptions and closes its BLE connection.
+
+**Kind:** Class method<br />
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { CustomDevice } from '@ovok/native/bt-management';
+```
+
+### TypeScript signatures
+
+```ts
+disconnect(): Promise<void>
+```
+
+This symbol has no call parameters.
+
+### Class
+
+This method is available on `CustomDevice`.
+### Learn the workflow
+
+Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/devices/bt-managed-device.ts#L318).
