@@ -41,7 +41,7 @@ This is a type-level export; it has no call parameters.
 | `deleteItemAsync` | `(key: string, options?: Record<string, unknown>) => Promise<void>` | Optional. — |
 ### Learn the workflow
 
-Continue with [Background Sync](../../../../guide/background-sync.md) for the workflow context and examples.
+Continue with [Background Sync](/native-sdk/guide/background-sync) for the workflow context and examples.
 
 ### Source
 

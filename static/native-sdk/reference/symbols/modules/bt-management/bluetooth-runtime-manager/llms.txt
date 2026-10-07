@@ -36,7 +36,7 @@ This is a type-level export; it has no call parameters.
 | `setAutoConnect` | `(enabledOrOptions: boolean \| { enabled: boolean; delayMs?: number; onDeviceSelectionRequired?: BTManagerOptions["onDeviceSelectionRequired"]; }, delayMs?: number, onDeviceSelectionRequired?: BTManagerOptions["onDeviceSelectionRequired"]): void` | — |
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 

@@ -20,10 +20,16 @@ import { useSession } from "@ovok/native";
 import { Button, Text } from "react-native-paper";
 
 export function SecurityStatus() {
-  const { status, profile, sessions, loading, error, refresh } = useSession({
-    sessions: true,
-    refreshOnForeground: true,
-  });
+  const {
+    status,
+    reason,
+    profile,
+    sessions,
+    loading,
+    switching,
+    error,
+    refresh,
+  } = useSession({ sessions: true, refreshOnForeground: true });
 
   if (loading) return <Text>Loading account…</Text>;
 
@@ -36,20 +42,33 @@ export function SecurityStatus() {
     );
   }
 
-  if (status === "signed-out") return <Text>Sign in to view account security.</Text>;
+  if (status === "signed-out") {
+    return (
+      <Text>
+        {reason === "session-ended"
+          ? "Your session ended. Sign in again."
+          : "Sign in to view account security."}
+      </Text>
+    );
+  }
 
   return (
     <>
       <Text>Patient: {profile?.id}</Text>
       <Text>Active sessions: {sessions.length}</Text>
+      {switching && <Text>Updating account…</Text>}
     </>
   );
 }
 ```
 
-The hook returns `status` (`loading`, `authenticated`, or `signed-out`),
-`isAuthenticated`, `profile`, `sessions`, `loading`, `error`, `refresh`,
-`refreshSessions`, `logout`, and `revokeSessions`.
+The hook returns `status` (`loading`, `authenticated`, `offline`, or `signed-out`),
+`isAuthenticated`, saved `accounts`, `profile`, normalized `sessions`, `loading`,
+`switching`, `reason`, `error`, `refresh`, `refreshSessions`, `switchAccount`,
+`removeAccount`, `logout`, and `revokeSessions`. `offline` means the saved login is
+still present but profile refresh failed; it remains authenticated. The hook
+retries when connectivity returns. `reason` is `"session-ended"` when the client
+clears an active login unexpectedly; it is absent after a user-requested logout.
 
 ## Refresh and revoke sessions
 
@@ -57,7 +76,19 @@ The hook returns `status` (`loading`, `authenticated`, or `signed-out`),
 when a screen only needs profile state. Set `refreshOnForeground: false` if the
 host already refreshes on app resume. The hook also refreshes when a mounted
 auth component publishes a session change; call `refresh()` after a custom auth
-flow that does not publish that event.
+flow that does not publish that event. Pass `sessions: false` when a screen only
+needs profile state; pass `refreshOnForeground: false` when the host owns app-resume
+refreshes.
+
+`switchAccount()` and `removeAccount()` preserve the current `status` and `profile`
+while they run. Use `switching` to disable account controls or show local progress;
+do not replace the screen or navigator based on it. Removing an inactive account
+does not change the active session.
+
+Account-switch recovery, offline-switch behavior, and the `session-ended` reason
+require `@ovok/core` 0.4.27 or later, which provides the account-management and
+session methods used by this hook.
+
 
 Use `revokeSessions("other")` to sign out other sessions. The server owns the
 session inventory and revocation policy. The returned session fields are

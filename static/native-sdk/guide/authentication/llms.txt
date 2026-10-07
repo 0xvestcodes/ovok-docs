@@ -59,6 +59,10 @@ For practitioner sign-in, set `loginType="Practitioner"`; `tenantCode` is option
 for that variant. See [Sign-in components](/native-sdk/components/auth/sign-in) for form
 children, validation, and callback types.
 
+The built-in auth fields show validation errors after the person changes a field or
+submits the form. Focusing and leaving an untouched required field does not show an
+error; see the [sign-in input reference](/native-sdk/components/auth/sign-in/form/inputs).
+
 ## 2. Add registration and password recovery
 
 Give registration and password recovery their own routes so users can reach them from

@@ -1,0 +1,37 @@
+# OvokClient.getLegalPage
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--get-legal-page
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--get-legal-page.md
+
+A legal page (\"terms-and-conditions\", \"data-privacy\", …). Readable before sign-in with a tenant code.
+
+A legal page ("terms-and-conditions", "data-privacy", …). Readable before sign-in with a tenant code.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+getLegalPage(slug: string, options?: OvokCmsOptions): Promise<OvokCmsDocument>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `slug` | `string` | — |
+| `options` | `OvokCmsOptions` | — |
+
+**Returns:** `Promise<OvokCmsDocument>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

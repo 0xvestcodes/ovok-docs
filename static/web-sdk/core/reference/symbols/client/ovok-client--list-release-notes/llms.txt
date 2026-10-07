@@ -1,0 +1,36 @@
+# OvokClient.listReleaseNotes
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--list-release-notes
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--list-release-notes.md
+
+Release notes, newest first unless `sort` says otherwise. Needs a session.
+
+Release notes, newest first unless `sort` says otherwise. Needs a session.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+listReleaseNotes(options?: OvokCmsListOptions): Promise<OvokCmsPage>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `options` | `OvokCmsListOptions` | — |
+
+**Returns:** `Promise<OvokCmsPage>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

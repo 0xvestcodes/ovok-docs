@@ -21,7 +21,7 @@ import { QuestionnaireFormValues } from '@ovok/native/questionnaire-response-for
 ```ts
 interface QuestionnaireFormValues {
     currentLinkId?: string;
-    [key: string]: string | boolean | null | undefined;
+    [key: string]: QuestionnaireFormValue;
 }
 ```
 
@@ -35,4 +35,4 @@ This is a type-level export; it has no call parameters.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/questionnaire-form-values.ts#L3).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/questionnaire-form-values.ts#L14).

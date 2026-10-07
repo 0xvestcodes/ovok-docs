@@ -1,0 +1,36 @@
+---
+title: "OvokClient.updateProjectFeatures"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokClient.updateProjectFeatures
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+updateProjectFeatures(features: OvokProjectFeature[]): Promise<OvokProjectFeatures>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `features` | `OvokProjectFeature[]` | — |
+
+**Returns:** `Promise<OvokProjectFeatures>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

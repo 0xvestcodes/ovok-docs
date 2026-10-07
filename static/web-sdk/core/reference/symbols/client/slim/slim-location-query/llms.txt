@@ -1,0 +1,50 @@
+# SlimLocationQuery
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/slim/slim-location-query
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/slim/slim-location-query.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { SlimLocationQuery } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type SlimLocationQuery = {
+    search?: string;
+    floor?: string;
+    room?: string;
+    bed?: string;
+    organizationId?: string;
+    deviceId?: string;
+    page?: number;
+    count?: number;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `search` | `string` | Optional. — |
+| `floor` | `string` | Optional. — |
+| `room` | `string` | Optional. — |
+| `bed` | `string` | Optional. — |
+| `organizationId` | `string` | Optional. — |
+| `deviceId` | `string` | Optional. — |
+| `page` | `number` | Optional. — |
+| `count` | `number` | Optional. — |
+### Learn the workflow
+
+Continue with [Slim Apis](../../../../slim-apis.mdx) for the workflow context and examples.

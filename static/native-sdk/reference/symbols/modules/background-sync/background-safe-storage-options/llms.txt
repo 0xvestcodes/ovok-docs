@@ -39,7 +39,7 @@ This is a type-level export; it has no call parameters.
 | `keychainAccessible` | `number` | Optional. Expo SecureStore.AFTER_FIRST_UNLOCK is numeric; pass that host constant when available. |
 ### Learn the workflow
 
-Continue with [Background Sync](../../../../guide/background-sync.md) for the workflow context and examples.
+Continue with [Background Sync](/native-sdk/guide/background-sync) for the workflow context and examples.
 
 ### Source
 

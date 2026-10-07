@@ -91,14 +91,14 @@ The component uses these translation keys:
 
 ## Validation Display
 
-- **Real-time Validation**: Errors shown after field loses focus
+- **When errors appear**: Validation errors appear after a field value changes or the form is submitted; autofocus and blur alone do not show an untouched required-field error
 - **Error Styling**: Input borders change to error color
-- **Error Messages**: Displayed below inputs with clear descriptions
+- **Error Messages**: Displayed below inputs after validation is relevant
 - **Form Integration**: Connected to overall form validation state
 
 ## Input Behavior
 
-- **Auto-focus**: Email field receives focus on component mount
+- **Auto-focus**: Email field receives focus on component mount; this does not mark it as edited or show a required error
 - **Tab Navigation**: Password field focused after email completion
 - **Form Submission**: Enter key on password field submits form
 - **Error Handling**: Validation errors prevent form submission

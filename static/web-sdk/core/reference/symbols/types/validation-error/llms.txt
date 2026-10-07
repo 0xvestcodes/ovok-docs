@@ -1,0 +1,39 @@
+# ValidationError
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/types/validation-error
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/types/validation-error.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { ValidationError } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type ValidationError = {
+    code?: string;
+    message: string;
+    path: string[];
+    validation?: string;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `code` | `string` | Optional. — |
+| `message` | `string` | — |
+| `path` | `string[]` | — |
+| `validation` | `string` | Optional. — |

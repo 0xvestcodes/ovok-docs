@@ -1,0 +1,38 @@
+# OvokClient.observationsToMeasurements
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--observations-to-measurements
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--observations-to-measurements.md
+
+Converts FHIR observations back into SDK measurements without patient/app assumptions.
+
+Converts FHIR observations back into SDK measurements without patient/app assumptions.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+observationsToMeasurements(observations: readonly Observation[], types: T, options?: ObservationsToMeasurementsOptions): Array<Extract<SupportedMeasurement, { measurementTypeKey: T[number]; }>>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `observations` | `readonly Observation[]` | — |
+| `types` | `T` | — |
+| `options` | `ObservationsToMeasurementsOptions` | — |
+
+**Returns:** `Array<Extract<SupportedMeasurement, { measurementTypeKey: T[number]; }>>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

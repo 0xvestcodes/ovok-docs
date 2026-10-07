@@ -28,6 +28,10 @@ import { ProgressRing } from '@ovok/native/progress-ring';
 
 **Returns:** `JSX.Element`.
 
+### Learn the workflow
+
+Continue with [Progress Ring](/native-sdk/guide/progress-ring) for the workflow context and examples.
+
 ### Source
 
 [View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/progress-ring/components/progress-ring.tsx#L8).

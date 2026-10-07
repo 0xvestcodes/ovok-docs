@@ -1,0 +1,29 @@
+# SlimSleepStatistics
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/slim/slim-sleep-statistics
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/slim/slim-sleep-statistics.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { SlimSleepStatistics } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type SlimSleepStatistics = Record<string, Record<string, SlimSleepMetric>>;
+```
+
+This is a type-level export; it has no call parameters.
+
+### Learn the workflow
+
+Continue with [Slim Apis](../../../../slim-apis.mdx) for the workflow context and examples.

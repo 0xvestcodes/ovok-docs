@@ -1,0 +1,34 @@
+---
+title: "submitQuestionnaireResponse"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# submitQuestionnaireResponse
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Function  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { submitQuestionnaireResponse } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(questionnaireResponse: QuestionnaireResponse, observations?: Observation[]): Promise<Bundle>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `questionnaireResponse` | `QuestionnaireResponse` | — |
+| `observations` | `Observation[]` | — |
+
+**Returns:** `Promise<Bundle>`.
+
+### Learn the workflow
+
+Continue with [Questionnaires](../../../../questionnaires.mdx) for the workflow context and examples.

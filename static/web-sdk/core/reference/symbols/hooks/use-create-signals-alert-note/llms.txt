@@ -1,0 +1,29 @@
+# useCreateSignalsAlertNote
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/hooks/use-create-signals-alert-note
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/hooks/use-create-signals-alert-note.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** React hook
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { useCreateSignalsAlertNote } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(): OvokMutationState<{ episodeId: string; text: string; }, NotificationNote>
+```
+
+This symbol has no call parameters.
+
+### Learn the workflow
+
+Continue with [React](../../../react.mdx) for the workflow context and examples.

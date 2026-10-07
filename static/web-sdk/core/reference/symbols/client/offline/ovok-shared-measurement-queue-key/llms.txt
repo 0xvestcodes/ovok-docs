@@ -1,0 +1,29 @@
+# OVOK_SHARED_MEASUREMENT_QUEUE_KEY
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/offline/ovok-shared-measurement-queue-key
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/offline/ovok-shared-measurement-queue-key.md
+
+Storage contract shared by native/background and React integrations.
+
+Storage contract shared by native/background and React integrations.
+
+**Kind:** Constant or variable
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OVOK_SHARED_MEASUREMENT_QUEUE_KEY } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+"@ovok/shared/measurements"
+```
+
+This symbol has no call parameters.
+
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.

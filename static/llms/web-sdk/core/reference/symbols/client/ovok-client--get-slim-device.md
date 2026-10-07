@@ -1,0 +1,36 @@
+---
+title: "OvokClient.getSlimDevice"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokClient.getSlimDevice
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+getSlimDevice(deviceId: string): Promise<SlimDevice>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `deviceId` | `string` | — |
+
+**Returns:** `Promise<SlimDevice>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

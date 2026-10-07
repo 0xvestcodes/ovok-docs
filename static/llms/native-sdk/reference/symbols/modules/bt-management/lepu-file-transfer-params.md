@@ -53,7 +53,7 @@ This is a type-level export; it has no call parameters.
 | `onProgress` | `(progress: { name: string; receivedBytes: number; totalBytes: number; }) => void` | Optional. Called as each chunk lands, for a long file with a person waiting on it. |
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 

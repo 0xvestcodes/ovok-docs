@@ -41,7 +41,7 @@ This is a type-level export; it has no call parameters.
 | `rangePosition` | `"single" \| "start" \| "middle" \| "end"` | Optional. — |
 ### Learn the workflow
 
-Continue with [Ui And Data](../../../../guide/ui-modules.md) for the workflow context and examples.
+Continue with [Ui Modules](/native-sdk/guide/ui-modules) for the workflow context and examples.
 
 ### Source
 

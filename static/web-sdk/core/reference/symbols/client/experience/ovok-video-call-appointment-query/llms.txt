@@ -1,0 +1,38 @@
+# OvokVideoCallAppointmentQuery
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/experience/ovok-video-call-appointment-query
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/experience/ovok-video-call-appointment-query.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokVideoCallAppointmentQuery } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type OvokVideoCallAppointmentQuery = {
+    startDate?: string;
+    endDate?: string;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `startDate` | `string` | Optional. — |
+| `endDate` | `string` | Optional. — |
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.

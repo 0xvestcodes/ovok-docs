@@ -20,11 +20,11 @@ FHIR is powerful and can take time to learn. This page introduces the concepts y
 
 A core data object in FHIR is called a [**Resource**](/fhir-elements/foundation/resource). You can think of a resource as a typed object in an application. FHIR defines resources for healthcare concepts such as [`Patient`](/api/fhir/r4/patient), [`Medication`](/api/fhir/r4/medication), [`Device`](/api/fhir/r4/device), [`Observation`](/api/fhir/r4/observation), [`Procedure`](/api/fhir/r4/procedure), [`CarePlan`](/api/fhir/r4/care-plan), and [`Encounter`](/api/fhir/r4/encounter).
 
-Each field in a resource is an [**Element**](/fhir-elements/complex/element). Elements use primitive types such as [`string`](/fhir-elements/primitive/string), [`decimal`](/fhir-elements/primitive/decimal), and [`date`](/fhir-elements/primitive/date), or complex types such as [`HumanName`](/fhir-elements/complex/human-name) and [`Address`](/fhir-elements/complex/address). Most resources also have an [`id`](/fhir-elements/foundation/resource#element-id): a server-assigned identifier that is unique within that server. Browse all types in [FHIR Elements](/fhir-elements) or all resources in [FHIR resources](/api/fhir/r4).
+Each field in a resource is an [**Element**](/fhir-elements/complex/element). Elements use primitive types such as [`string`](/fhir-elements/primitive/string), [`decimal`](/fhir-elements/primitive/decimal), and [`date`](/fhir-elements/primitive/date), or complex types such as [`HumanName`](/fhir-elements/complex/human-name) and [`Address`](/fhir-elements/complex/address). Most resources also have an [`id`](/fhir-elements/foundation/resource): a server-assigned identifier that is unique within that server. Browse all types in [FHIR Elements](/fhir-elements) or all resources in [FHIR resources](/api/fhir/r4).
 
 ### Example [Patient](/api/fhir/r4/patient)
 
-The example below shows a fictional Patient resource with [`name`](/api/fhir/r4/patient#element-name), [`telecom`](/api/fhir/r4/patient#element-telecom), and [`address`](/api/fhir/r4/patient#element-address) elements. It contains no real patient information.
+The example below shows a fictional Patient resource with [`name`](/api/fhir/r4/patient), [`telecom`](/api/fhir/r4/patient), and [`address`](/api/fhir/r4/patient) elements. It contains no real patient information.
 
 <details>
   <summary>Show the Patient resource</summary>
@@ -67,10 +67,10 @@ Clinical data is often split across multiple resources. A [`MedicationRequest`](
 
 A FHIR [**Reference**](/fhir-elements/complex/reference) links one resource to another, much like a foreign key in a relational database. A reference can include:
 
-- [`reference`](/fhir-elements/complex/reference#element-reference) — the resource type and id, such as `Patient/patient-berlin-001`;
-- [`display`](/fhir-elements/complex/reference#element-display) — a human-readable label for the referenced item;
-- [`type`](/fhir-elements/complex/reference#element-type) — the resource type, commonly used with logical references;
-- [`identifier`](/fhir-elements/complex/reference#element-identifier) — an identifier for the target when a direct resource reference is not available.
+- [`reference`](/fhir-elements/complex/reference) — the resource type and id, such as `Patient/patient-berlin-001`;
+- [`display`](/fhir-elements/complex/reference) — a human-readable label for the referenced item;
+- [`type`](/fhir-elements/complex/reference) — the resource type, commonly used with logical references;
+- [`identifier`](/fhir-elements/complex/reference) — an identifier for the target when a direct resource reference is not available.
 
 In Ovok, you will usually use `reference` and may include `display` for readability.
 
@@ -121,7 +121,7 @@ Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based
 
 Healthcare systems use codes to represent diagnoses, procedures, observations, medications, and other clinical concepts consistently. In Germany, common terminology systems include **ICD-10-GM** for diagnoses, **OPS** for procedures, **ATC** for medication classification, and **PZN** for pharmaceutical products. Many clinical measurements also use international code systems such as LOINC.
 
-FHIR's [CodeableConcept](/fhir-elements/complex/codeable-concept) can carry human-readable [`text`](/fhir-elements/complex/codeable-concept#element-text) and one or more [`coding`](/fhir-elements/complex/codeable-concept#element-coding) entries. Each [`Coding`](/fhir-elements/complex/coding) identifies its [`system`](/fhir-elements/complex/coding#element-system) and [`code`](/fhir-elements/complex/coding#element-code). A single concept can therefore be represented in more than one system when a workflow requires it.
+FHIR's [CodeableConcept](/fhir-elements/complex/codeable-concept) can carry human-readable [`text`](/fhir-elements/complex/codeable-concept) and one or more [`coding`](/fhir-elements/complex/codeable-concept) entries. Each [`Coding`](/fhir-elements/complex/coding) identifies its [`system`](/fhir-elements/complex/coding) and [`code`](/fhir-elements/complex/coding). A single concept can therefore be represented in more than one system when a workflow requires it.
 
 ### Example [CodeableConcept](/fhir-elements/complex/codeable-concept)
 
@@ -151,7 +151,7 @@ The `system` is an absolute URI that identifies the code system. For example, th
 
 The same person or organisation can have identifiers in several systems. A [`Patient`](/api/fhir/r4/patient) may have an organisation-local patient id, a hospital case number for an [`Encounter`](/api/fhir/r4/encounter), and—when required for the workflow—a German health insurance identifier.
 
-FHIR represents an identifier with the [`Identifier`](/fhir-elements/complex/identifier) type. Its [`system`](/fhir-elements/complex/identifier#element-system) and [`value`](/fhir-elements/complex/identifier#element-value) identify the authority or namespace that issued it and the value assigned there. Use a stable URI for systems you own, and follow the relevant German FHIR profiles for nationally defined identifiers.
+FHIR represents an identifier with the [`Identifier`](/fhir-elements/complex/identifier) type. Its [`system`](/fhir-elements/complex/identifier) and [`value`](/fhir-elements/complex/identifier) identify the authority or namespace that issued it and the value assigned there. Use a stable URI for systems you own, and follow the relevant German FHIR profiles for nationally defined identifiers.
 
 Prefer the Ovok resource `id` for references inside Ovok. Store external identifiers only when the workflow needs them, and handle personal identifiers such as a health insurance number with appropriate access controls.
 
@@ -192,7 +192,7 @@ HL7 Deutschland documents the German FHIR conventions for [health insurance iden
 
 ## Restricting codes: [ValueSets](/api/fhir/r4/value-set)
 
-A [**ValueSet**](/api/fhir/r4/value-set) defines which codes are allowed for a particular use. Its [`compose`](/api/fhir/r4/value-set#element-compose) element can select a subset from a larger code system—for example, the observation codes an application accepts for a vital-sign workflow. German projects may draw on systems such as ICD-10-GM, OPS, ATC, and PZN, alongside international systems such as LOINC.
+A [**ValueSet**](/api/fhir/r4/value-set) defines which codes are allowed for a particular use. Its [`compose`](/api/fhir/r4/value-set) element can select a subset from a larger code system—for example, the observation codes an application accepts for a vital-sign workflow. German projects may draw on systems such as ICD-10-GM, OPS, ATC, and PZN, alongside international systems such as LOINC.
 
 This example shows a small set of LOINC codes for common vital signs. The URI is illustrative; define and publish the canonical URL for your own ValueSet.
 
@@ -222,7 +222,7 @@ This example shows a small set of LOINC codes for common vital signs. The URI is
 
 ## Listening for changes: [Subscriptions](/api/fhir/r4/subscription)
 
-FHIR's [`Subscription`](/api/fhir/r4/subscription) resource describes how an application can be notified when matching data changes. Its [`criteria`](/api/fhir/r4/subscription#element-criteria) selects resources using a FHIR search expression; its [`channel`](/api/fhir/r4/subscription#element-channel) describes how notifications are delivered. Available channels and behavior depend on the FHIR version and the Ovok project configuration.
+FHIR's [`Subscription`](/api/fhir/r4/subscription) resource describes how an application can be notified when matching data changes. Its [`criteria`](/api/fhir/r4/subscription) selects resources using a FHIR search expression; its [`channel`](/api/fhir/r4/subscription) describes how notifications are delivered. Available channels and behavior depend on the FHIR version and the Ovok project configuration.
 
 An Ovok Bot can be used in a configured workflow to respond to data changes. See the [Ovok API references](/api) for the supported subscription and bot operations.
 

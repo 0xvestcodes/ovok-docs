@@ -1,0 +1,36 @@
+---
+title: "OvokClient.listPatientDevices"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokClient.listPatientDevices
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+listPatientDevices(params?: OvokPatientResourceQuery): Promise<OvokPatientDevice[]>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `params` | `OvokPatientResourceQuery` | — |
+
+**Returns:** `Promise<OvokPatientDevice[]>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

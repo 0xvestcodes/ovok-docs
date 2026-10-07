@@ -25,6 +25,9 @@ type QuestionnaireNavigationProviderProps = {
     enabledItems: ExtendedQuestionnaireItem[];
     allEnabledItems: ExtendedQuestionnaireItem[];
     pages: ExtendedQuestionnaireItem[];
+    renderItem?: QuestionnaireItemRenderer;
+    resolveQuestionnaireConstraint?: QuestionnaireConstraintResolver;
+    resolveQuestionnaireUnitOptions?: QuestionnaireUnitOptionsResolver;
     values: QuestionnaireFormValues;
     currentItemIndex: number;
     currentPageIndex: number;
@@ -49,6 +52,9 @@ This is a type-level export; it has no call parameters.
 | `enabledItems` | `ExtendedQuestionnaireItem[]` | — |
 | `allEnabledItems` | `ExtendedQuestionnaireItem[]` | — |
 | `pages` | `ExtendedQuestionnaireItem[]` | — |
+| `renderItem` | `QuestionnaireItemRenderer` | Optional. — |
+| `resolveQuestionnaireConstraint` | `QuestionnaireConstraintResolver` | Optional. — |
+| `resolveQuestionnaireUnitOptions` | `QuestionnaireUnitOptionsResolver` | Optional. — |
 | `values` | `QuestionnaireFormValues` | — |
 | `currentItemIndex` | `number` | — |
 | `currentPageIndex` | `number` | — |
@@ -59,4 +65,4 @@ This is a type-level export; it has no call parameters.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/questionnaire-navigation-provider-props.ts#L4).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/types/questionnaire-navigation-provider-props.ts#L10).

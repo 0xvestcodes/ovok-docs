@@ -27,8 +27,8 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
       <svg viewBox="0 0 24 24"><path d="m4.9 14.9 5.7-5.7a4.3 4.3 0 0 1 6.1 6.1L11 20.9a4.3 4.3 0 0 1-6.1-6.1Z"/><path d="m8.2 11.6 6.1 6.1"/><path d="M15.5 3.5v5M13 6h5"/></svg>
     </span>
     <span className="guide-card-content">
-      <strong>Medication reminders</strong>
-      <span>Turn an approved medication plan into clear reminders and adherence check-ins.</span>
+      <strong>Medication Reminder</strong>
+      <span>Build a patient medication app with FHIR-backed plans, local reminders, and an adherence history.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>

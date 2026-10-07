@@ -1,0 +1,29 @@
+# SessionRevokeOption
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/auth/session-revoke-option
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/auth/session-revoke-option.md
+
+Session selector accepted by the session revocation endpoint.
+
+Session selector accepted by the session revocation endpoint.
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { SessionRevokeOption } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type SessionRevokeOption = "current" | "other" | "all" | (string & {});
+```
+
+This is a type-level export; it has no call parameters.
+
+### Learn the workflow
+
+Continue with [Authentication](../../../../authentication.mdx) for the workflow context and examples.

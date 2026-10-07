@@ -32,6 +32,10 @@ import { useCmsTranslations } from '@ovok/native/cms';
 
 **Returns:** `OvokRequestState<OvokTranslations>`.
 
+### Learn the workflow
+
+Continue with [Cms](/native-sdk/guide/cms) for the workflow context and examples.
+
 ### Source
 
 [View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/cms/hooks/use-cms-translations.ts#L22).

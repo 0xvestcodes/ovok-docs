@@ -21,7 +21,7 @@ import { AppleHealthAuthorizationStatus } from '@ovok/native/data-sync';
 ```ts
 type AppleHealthAuthorizationStatus = {
     state: "unknown" | "shouldRequest" | "requesting" | "ready" | "error";
-    notRequestedReadIdentifiers: HKSampleTypeIdentifier[];
+    notRequestedReadIdentifiers: AppleHealthDataTypeIdentifier[];
     notRequestedWriteIdentifiers: HKSampleTypeIdentifier[];
     notRequestedMeasurementTypes: HealthSyncKey[];
     error?: Error;
@@ -35,14 +35,14 @@ This is a type-level export; it has no call parameters.
 | Member | Type | Details |
 | --- | --- | --- |
 | `state` | `"unknown" \| "shouldRequest" \| "requesting" \| "ready" \| "error"` | — |
-| `notRequestedReadIdentifiers` | `HKSampleTypeIdentifier[]` | HealthKit types that still need to be answered in Settings. |
+| `notRequestedReadIdentifiers` | `AppleHealthDataTypeIdentifier[]` | HealthKit types that still need to be answered in Settings. |
 | `notRequestedWriteIdentifiers` | `HKSampleTypeIdentifier[]` | HealthKit write types that still need to be answered in Settings. |
 | `notRequestedMeasurementTypes` | `HealthSyncKey[]` | Configured measurement types with at least one unanswered read identifier. |
 | `error` | `Error` | Optional. — |
 ### Learn the workflow
 
-Continue with [Health Data](../../../../guide/health-data.md) for the workflow context and examples.
+Continue with [Health Data](/native-sdk/guide/health-data) for the workflow context and examples.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/data-sync/types/health-authorization-status.ts#L5).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/data-sync/types/health-authorization-status.ts#L6).

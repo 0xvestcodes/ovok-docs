@@ -30,7 +30,11 @@ Expo embeds `EXPO_PUBLIC_` values in the app bundle. Use them for public configu
 
 ## 3. Initialize the app shell
 
-In an Expo Router app, put this in `app/_layout.tsx`. If your project uses Expo's `src` directory, use `src/app/_layout.tsx` instead.
+First initialize the runtime from the entry module as shown in
+[Polyfills and runtime setup](/native-sdk/components/polyfills). The client example below
+assumes that bootstrap completed before this app module was loaded. In an Expo
+Router app, put the following in `app/_layout.tsx`; if your project uses Expo's
+`src` directory, use `src/app/_layout.tsx` instead.
 
 ~~~tsx
 import { OvokClient, OvokProvider } from "@ovok/core";
@@ -38,7 +42,6 @@ import {
   DEFAULT_COLORS,
   DEFAULT_MULTIPLIERS,
   ExpoClientStorage,
-  polyfillMedplumWebAPIs,
   ThemeProvider as OvokThemeProvider,
 } from "@ovok/native";
 import { Stack } from "expo-router";
@@ -50,9 +53,6 @@ const baseUrl = process.env.EXPO_PUBLIC_OVOK_BASE_URL;
 if (!baseUrl) {
   throw new Error("Set EXPO_PUBLIC_OVOK_BASE_URL in .env.local");
 }
-
-// Initialize the Medplum APIs once, before constructing or using the client.
-polyfillMedplumWebAPIs();
 
 // Keep the client outside the component so it is not recreated on each render.
 const client = new OvokClient({

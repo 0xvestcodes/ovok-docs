@@ -1,0 +1,40 @@
+# SlimHumanName
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/slim/slim-human-name
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/slim/slim-human-name.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { SlimHumanName } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type SlimHumanName = {
+    use: "official" | "nickname" | "maiden";
+    given?: string[];
+    family?: string;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `use` | `"official" \| "nickname" \| "maiden"` | — |
+| `given` | `string[]` | Optional. — |
+| `family` | `string` | Optional. — |
+### Learn the workflow
+
+Continue with [Slim Apis](../../../../slim-apis.mdx) for the workflow context and examples.

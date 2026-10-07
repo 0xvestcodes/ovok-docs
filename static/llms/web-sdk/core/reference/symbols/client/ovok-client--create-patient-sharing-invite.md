@@ -1,0 +1,36 @@
+---
+title: "OvokClient.createPatientSharingInvite"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokClient.createPatientSharingInvite
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+createPatientSharingInvite(body: CreatePatientSharingInvite): Promise<PatientSharingInvite>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `body` | `CreatePatientSharingInvite` | — |
+
+**Returns:** `Promise<PatientSharingInvite>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

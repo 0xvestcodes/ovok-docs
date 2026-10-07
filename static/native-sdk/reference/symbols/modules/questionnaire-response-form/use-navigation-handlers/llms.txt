@@ -19,7 +19,7 @@ import { useNavigationHandlers } from '@ovok/native/questionnaire-response-form'
 ### TypeScript signatures
 
 ```ts
-({ currentItem, currentPage, enabledItems, formik, currentItemIndex, currentPageIndex, pages, setCurrentItemIndex, setCurrentPageIndex, setErrorMessage, }: UseNavigationHandlersProps): { handleNext: () => void; handlePrevious: () => void; }
+({ currentItem, currentPage, enabledItems, formik, currentItemIndex, currentPageIndex, pages, renderItem, resolveQuestionnaireConstraint, resolveQuestionnaireUnitOptions, setCurrentItemIndex, setCurrentPageIndex, setErrorMessage, }: UseNavigationHandlersProps): { handleNext: () => void; handlePrevious: () => void; }
 ```
 
 | Parameter | Type | Details |
@@ -30,4 +30,4 @@ import { useNavigationHandlers } from '@ovok/native/questionnaire-response-form'
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/hooks/use-navigation-handlers.ts#L24).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/hooks/use-navigation-handlers.ts#L35).

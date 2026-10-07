@@ -19,7 +19,9 @@ import { QuestionnaireFormProps } from '@ovok/native/questionnaire-response-form
 ### TypeScript shape
 
 ```ts
-type QuestionnaireFormProps = (ViewProps | ScrollViewProps) & QuestionnaireFormProviderProps;
+type QuestionnaireFormProps = (ViewProps | ScrollViewProps) & QuestionnaireFormProviderProps & {
+    nestedScrollEnabled?: boolean;
+};
 ```
 
 This is a type-level export; it has no call parameters.
@@ -31,9 +33,14 @@ This is a type-level export; it has no call parameters.
 | `questionnaire` | `Questionnaire` | — |
 | `initialValues` | `Partial<QuestionnaireFormValues>` | Optional. — |
 | `paged` | `boolean` | Optional. — |
+| `locale` | `string` | Optional. — |
+| `renderItem` | `QuestionnaireItemRenderer` | Optional. — |
+| `resolveQuestionnaireConstraint` | `QuestionnaireConstraintResolver` | Optional. Resolves SDC calculated min/max extensions. Integrations can use their FHIRPath/CQL engine without coupling the questionnaire controls to one. |
+| `resolveQuestionnaireUnitOptions` | `QuestionnaireUnitOptionsResolver` | Optional. Resolves SDC `unitValueSet` canonicals to available unit choices. |
 | `onSubmit` | `undefined` | Optional. — |
 | `onSuccess` | `(response: QuestionnaireResponse) => void` | Optional. — |
 | `onError` | `(error: Error) => void` | Optional. — |
+| `nestedScrollEnabled` | `boolean` | Optional. Enables nested scrolling for Android API level 21+. Nested scrolling is supported by default on iOS. |
 
 ### Source
 

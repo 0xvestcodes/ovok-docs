@@ -1,0 +1,37 @@
+# OvokClient.updateSlimPatient
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--update-slim-patient
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--update-slim-patient.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+updateSlimPatient(patientId: string, body: SlimUpdatePatient): Promise<SlimPatient>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `patientId` | `string` | — |
+| `body` | `SlimUpdatePatient` | — |
+
+**Returns:** `Promise<SlimPatient>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

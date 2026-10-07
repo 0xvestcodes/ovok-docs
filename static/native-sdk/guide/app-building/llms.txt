@@ -36,7 +36,9 @@ application.
 
 Keep the client and native managers outside React renders. Mount the providers once
 above the routes that use the SDK. The full provider order and theme contract are in
-[App shell and providers](/native-sdk/guide/app-shell).
+[App shell and providers](/native-sdk/guide/app-shell). Initialize the native runtime from the app
+entry module before importing this app shell, as shown in
+[Polyfills and runtime setup](/native-sdk/components/polyfills).
 
 ```tsx
 import { OvokClient, OvokProvider } from "@ovok/core";
@@ -44,7 +46,6 @@ import {
   DEFAULT_COLORS,
   DEFAULT_MULTIPLIERS,
   ExpoClientStorage,
-  polyfillMedplumWebAPIs,
   ThemeProvider as OvokThemeProvider,
 } from "@ovok/native";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
@@ -53,9 +54,6 @@ import type { PropsWithChildren } from "react";
 
 const baseUrl = process.env.EXPO_PUBLIC_OVOK_BASE_URL;
 if (!baseUrl) throw new Error("Set EXPO_PUBLIC_OVOK_BASE_URL");
-
-// Initialize the required Medplum APIs before constructing or using the client.
-polyfillMedplumWebAPIs();
 
 const client = new OvokClient({
   baseUrl,

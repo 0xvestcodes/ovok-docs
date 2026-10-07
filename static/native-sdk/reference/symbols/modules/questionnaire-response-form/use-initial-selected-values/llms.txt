@@ -32,4 +32,4 @@ import { useInitialSelectedValues } from '@ovok/native/questionnaire-response-fo
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/hooks/use-initial-selected-values.ts#L11).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/hooks/use-initial-selected-values.ts#L12).

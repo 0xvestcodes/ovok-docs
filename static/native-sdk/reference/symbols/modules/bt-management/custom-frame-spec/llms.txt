@@ -48,7 +48,7 @@ This is a type-level export; it has no call parameters.
 | `checksum` | `CustomChecksumSpec` | Optional. How the frame proves it arrived intact. Optional because some devices genuinely send none, but a declaration without one accepts whatever the radio delivered. Declare it wherever the device has one. |
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 

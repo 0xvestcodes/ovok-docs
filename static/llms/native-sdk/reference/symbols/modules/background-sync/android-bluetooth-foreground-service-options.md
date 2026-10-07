@@ -37,7 +37,7 @@ This is a type-level export; it has no call parameters.
 | `requestBatteryOptimizationExemption` | `boolean` | Optional. Ask Android to exempt this app from Doze when the service starts or returns to the foreground. |
 ### Learn the workflow
 
-Continue with [Background Sync](../../../../guide/background-sync.md) for the workflow context and examples.
+Continue with [Background Sync](/native-sdk/guide/background-sync) for the workflow context and examples.
 
 ### Source
 

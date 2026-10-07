@@ -11,7 +11,7 @@ package exports, what the host app must configure, and how data moves from a nat
 device or health platform into Ovok Core.
 
 The guide is written against the repository's current package metadata
-(@ovok/native 1.6.9), the example app's Expo SDK 57 / React Native 0.86.3 toolchain,
+(@ovok/native 1.10.4), the example app's Expo SDK 57 / React Native 0.86.3 toolchain,
 and the public exports in `src/index.tsx` and `src/modules/*/index.*`. If a component
 page disagrees with this guide, verify the export and prop type in the repository
 before copying the example.
@@ -48,7 +48,7 @@ The supported path in this repository is:
 1. Install @ovok/native and the peer dependencies for the features you use.
 2. Add the required Expo config plugins and platform permissions.
 3. Build a development or production binary.
-4. Initialize the Medplum web APIs before creating the app's Ovok provider.
+4. Initialize the Ovok web API polyfills before creating the app's Ovok provider.
 5. Mount the providers once at the app root.
 6. Add feature components below the providers.
 
@@ -76,6 +76,8 @@ Continue with [installation](/native-sdk/guide/installation), then [app shell an
 | Apple HealthKit | [Health data](/native-sdk/guide/health-data) | Authorized, incremental HealthKit import |
 | Android Health Connect | [Health data](/native-sdk/guide/health-data) | Authorized, incremental Health Connect import and optional headless scheduling |
 | App UI | [App UI guide](/native-sdk/guide/ui-modules) | Component-by-component usage and shared theme behavior |
+| CMS content and translations | [CMS](/native-sdk/guide/cms) | Localized CMS data and translation loading |
+| Progress indicators | [Progress bar](/native-sdk/guide/progress-bar) · [Progress ring](/native-sdk/guide/progress-ring) | Linear and circular indicators |
 | Reusable UI flows | [Reusable flows](/native-sdk/guide/reusable-flows) | Pairing, manual entry, and health-access integration examples |
 | Custom BLE device | [Bluetooth](/native-sdk/guide/bluetooth) | [Custom device declaration](/native-sdk/components/bt-management/custom-devices) |
 

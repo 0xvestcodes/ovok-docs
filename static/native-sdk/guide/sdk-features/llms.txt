@@ -25,6 +25,7 @@ types, and exported symbols.
 | Device catalog and manuals | [Device catalog](/native-sdk/guide/device-catalog) | [Device UI](/native-sdk/components/bt-device) · [Manuals](/native-sdk/components/bt-device-instructions) |
 | Guided breathing | [Breathing exercises](/native-sdk/guide/breathing-exercises) | [Breathing components](/native-sdk/components/breathing-exercise) |
 | Content | [Content components](/native-sdk/guide/content) | [Cards, lists, and Composition detail](/native-sdk/components/content) |
+| CMS content and translations | [CMS](/native-sdk/guide/cms) | [CMS hooks](/native-sdk/components/cms) |
 | Diary cards | [Diary](/native-sdk/guide/diary) | [Diary components](/native-sdk/components/diary) |
 | Journal prompts and entries | [Journal](/native-sdk/guide/journal) | [Journal components](/native-sdk/components/journal) |
 | Language selection | [Language switcher](/native-sdk/guide/language-switcher) | [Switcher components and hook](/native-sdk/components/language-switcher) |
@@ -33,7 +34,7 @@ types, and exported symbols.
 | Patient presentation | [Patient UI](/native-sdk/guide/patient-ui) | [Patient components](/native-sdk/components/patient) |
 | PDF rendering | [PDF viewer](/native-sdk/guide/pdf-viewer) | [PDFViewer](/native-sdk/components/pdf) |
 | Selection sheets | [Picker sheets](/native-sdk/guide/picker-sheet) | [PickerSheet and WheelPicker](/native-sdk/components/picker-sheet) |
-| Progress indicators | [Progress bars](/native-sdk/guide/progress-bar) | [ProgressBar](/native-sdk/components/progress-bar) |
+| Progress indicators | [Progress bars](/native-sdk/guide/progress-bar) · [Progress ring](/native-sdk/guide/progress-ring) | [ProgressBar](/native-sdk/components/progress-bar) · [ProgressRing](/native-sdk/components/progress-ring) |
 | FHIR questionnaires | [Questionnaire forms](/native-sdk/guide/questionnaire-forms) | [Form and advanced API](/native-sdk/components/questionnaire-response-form) |
 | Settings screens | [Settings](/native-sdk/guide/settings) | [Setting components](/native-sdk/components/setting) |
 | Real-time events | [Real-time sockets](/native-sdk/guide/realtime-sockets) | [Socket provider and hooks](/native-sdk/components/socket) |

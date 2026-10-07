@@ -1,0 +1,34 @@
+# useLegalPage
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/hooks/use-legal-page
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/hooks/use-legal-page.md
+
+A legal page by slug; with `tenantCode`, readable before sign-in.
+
+A legal page by slug; with `tenantCode`, readable before sign-in.
+
+**Kind:** React hook
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { useLegalPage } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(slug: string | undefined, options?: OvokCmsOptions): OvokRequestState<OvokCmsDocument>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `slug` | `string \| undefined` | — |
+| `options` | `OvokCmsOptions` | — |
+
+**Returns:** `OvokRequestState<OvokCmsDocument>`.
+
+### Learn the workflow
+
+Continue with [React](../../../react.mdx) for the workflow context and examples.

@@ -1,0 +1,42 @@
+# OvokInviteProjectMember
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/platform/ovok-invite-project-member
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/platform/ovok-invite-project-member.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokInviteProjectMember } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type OvokInviteProjectMember = {
+    email: string;
+    firstName: string | null;
+    lastName: string | null;
+    admin: boolean | null;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `email` | `string` | — |
+| `firstName` | `string \| null` | — |
+| `lastName` | `string \| null` | — |
+| `admin` | `boolean \| null` | — |
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.

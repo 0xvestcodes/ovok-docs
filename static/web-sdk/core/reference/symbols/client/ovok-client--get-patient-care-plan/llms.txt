@@ -1,0 +1,36 @@
+# OvokClient.getPatientCarePlan
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--get-patient-care-plan
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--get-patient-care-plan.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+getPatientCarePlan(carePlanId: string): Promise<OvokPatientCarePlan>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `carePlanId` | `string` | — |
+
+**Returns:** `Promise<OvokPatientCarePlan>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

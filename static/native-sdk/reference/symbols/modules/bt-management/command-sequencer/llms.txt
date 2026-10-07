@@ -54,7 +54,7 @@ This is a type-level export; it has no call parameters.
 | `isHistoryTransfer` | `boolean` | Optional. True when accepted results are records downloaded from device history. |
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 

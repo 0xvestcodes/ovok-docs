@@ -26,4 +26,4 @@ This class has no public constructor parameters.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/utils/questionnaire-submit-utils.ts#L8).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/utils/questionnaire-submit-utils.ts#L39).

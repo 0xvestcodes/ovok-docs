@@ -6,7 +6,7 @@ Source Markdown: https://docs.ovok.com/llms/native-sdk/guide/documentation-statu
 Public SDK documentation inventory and maintenance checks
 
 This page maps the public `@ovok/native` surface to its task guides and component
-references. It reflects package version **1.6.9** and the module entry points
+references. It reflects package version **1.10.4** and the module entry points
 exported by `src/index.tsx` and `package.json`.
 
 ## Coverage map
@@ -16,12 +16,14 @@ exported by `src/index.tsx` and `package.json`.
 | Install, compatibility, and runtime setup | [Installation](/native-sdk/guide/installation) · [App shell](/native-sdk/guide/app-shell) | [Polyfills](/native-sdk/components/polyfills) · [Theme](/native-sdk/components/theme) |
 | Authentication and session UI | [Authentication](/native-sdk/guide/authentication) | [Auth components](/native-sdk/components/auth) |
 | Bluetooth connection and measurement | [Bluetooth](/native-sdk/guide/bluetooth) | [Bluetooth management](/native-sdk/components/bt-management) · [Device UI](/native-sdk/components/bt-device) · [Device manuals](/native-sdk/components/bt-device-instructions) |
-| Device catalog and supported hardware | [Device catalog](/native-sdk/guide/device-catalog) | [Catalog and device references](/native-sdk/components/bt-device) |
+| Device catalog and supported hardware | [Device catalog](/native-sdk/guide/device-catalog) · [All supported devices](/native-sdk/guide/supported-devices) | [Catalog and device references](/native-sdk/components/bt-device) |
 | Bluetooth and Android background delivery | [Background sync](/native-sdk/guide/background-sync) | [Background sync APIs](/native-sdk/components/background-sync) |
 | HealthKit and Health Connect | [Health data](/native-sdk/guide/health-data) | [Health sync components](/native-sdk/components/data-sync) |
+| Measurement field semantics | [Measurement field catalog](/native-sdk/guide/measurement-field-catalog) | [Measurement components](/native-sdk/components/measurement) |
 | App UI and reusable task flows | [App UI](/native-sdk/guide/ui-modules) · [Reusable flows](/native-sdk/guide/reusable-flows) | [UI components](/native-sdk/components/ui) |
 | Guided breathing | [Breathing exercises](/native-sdk/guide/breathing-exercises) | [Breathing exercise components](/native-sdk/components/breathing-exercise) |
 | Content cards, lists, and Composition details | [Content](/native-sdk/guide/content) | [Content components and context](/native-sdk/components/content) |
+| CMS content and translations | [CMS](/native-sdk/guide/cms) | [CMS hooks](/native-sdk/components/cms) |
 | Diary cards | [Diary](/native-sdk/guide/diary) | [Diary components](/native-sdk/components/diary) |
 | Journal prompts and entries | [Journal](/native-sdk/guide/journal) | [Journal components](/native-sdk/components/journal) |
 | Language selection | [Language switcher](/native-sdk/guide/language-switcher) | [Language switcher components](/native-sdk/components/language-switcher) |
@@ -30,7 +32,7 @@ exported by `src/index.tsx` and `package.json`.
 | Patient cards and lists | [Patient UI](/native-sdk/guide/patient-ui) | [Patient components](/native-sdk/components/patient) |
 | PDF documents | [PDF viewer](/native-sdk/guide/pdf-viewer) | [PDFViewer](/native-sdk/components/pdf) |
 | Selection sheets | [Picker sheets](/native-sdk/guide/picker-sheet) | [PickerSheet and WheelPicker](/native-sdk/components/picker-sheet) |
-| Determinate task progress | [Progress bars](/native-sdk/guide/progress-bar) | [ProgressBar](/native-sdk/components/progress-bar) |
+| Linear and circular progress indicators | [Progress bars](/native-sdk/guide/progress-bar) · [Progress ring](/native-sdk/guide/progress-ring) | [ProgressBar](/native-sdk/components/progress-bar) · [ProgressRing](/native-sdk/components/progress-ring) |
 | FHIR Questionnaire rendering and submission | [Questionnaire forms](/native-sdk/guide/questionnaire-forms) | [Questionnaire components and advanced API](/native-sdk/components/questionnaire-response-form) |
 | Settings lists | [Settings](/native-sdk/guide/settings) | [Setting components](/native-sdk/components/setting) |
 | Real-time socket events | [Real-time sockets](/native-sdk/guide/realtime-sockets) | [Socket provider, hooks, and types](/native-sdk/components/socket) |

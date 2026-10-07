@@ -1,0 +1,34 @@
+# saveMeasurement
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/observation/save-measurement
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/observation/save-measurement.md
+
+Framework-free save helper for apps that do not use React hooks.
+
+Framework-free save helper for apps that do not use React hooks.
+
+**Kind:** Function
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { saveMeasurement } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(client: OvokClient, params: GenerateObservationBodyParams): Promise<SaveObservationsResult>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `client` | `OvokClient` | — |
+| `params` | `GenerateObservationBodyParams` | — |
+
+**Returns:** `Promise<SaveObservationsResult>`.
+
+### Learn the workflow
+
+Continue with [Fhir And Observations](../../../../fhir-and-observations.mdx) for the workflow context and examples.

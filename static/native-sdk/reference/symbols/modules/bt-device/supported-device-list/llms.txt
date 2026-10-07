@@ -30,7 +30,7 @@ import { SupportedDeviceList } from '@ovok/native/bt-device';
 
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 

@@ -1,49 +1,78 @@
-# Build a CHF remote monitoring platform
+# Build a Blood Pressure RPM App with Ovok in 30 Minutes
 
 Canonical page: https://docs.ovok.com/guides/chf-remote-monitoring
 Source Markdown: https://docs.ovok.com/llms/guides/chf-remote-monitoring.md
 
-Build an Ovok-powered heart failure monitoring app with connected blood pressure and weight readings, Signals alert evaluation, and a clinician dashboard.
+A hands-on Expo and React Native tutorial for patient sign-in, Bluetooth blood-pressure and weight readings, and saving measurements through Ovok.
 
-<div className="guide-kicker">
-  <span className="guide-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.4-8.8 11-8.8 11s-8.8-5.6-8.8-11A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.8 2.4Z"/><path d="M4.5 12h4l2-3.5 3.2 7 2-3.5h3.8"/></svg>
-  </span>
-  <span>Build guide · Remote patient monitoring</span>
-</div>
+Build a patient-facing remote monitoring app in ten small, runnable steps. You will use Expo, React Native, <code>@ovok/native</code>, and <code>@ovok/core</code> to sign a patient in, pair two supported devices, save their measurements, and show recent readings.
 
-# Build a CHF remote monitoring platform
+The tutorial targets the Ovok sandbox. It assumes you have a supported Viatom BP2 monitor and Viatom F4 / Lepu LeScale available for the Bluetooth steps. You can still build the screens without hardware, then use clearly marked test fixtures that never write to a patient record.
 
-Build a mobile experience for people living with congestive heart failure (CHF), paired with a clinician dashboard for reviewing reported symptoms and home measurements. This example uses a Viatom BP2 blood pressure monitor and connected weighing scales. Device availability and data mapping depend on the integrations enabled for your Ovok project.
+Thirty minutes is a goal for a developer who already has Expo, a sandbox project, and the devices ready. Native build setup, project access, device pairing, and clinical review can take longer.
 
-## 1. Set up the project and care workflow
+## What you will have
 
-Create an Ovok project for the service. Decide how people are enrolled, who reviews their readings, which measurements are collected, and how a care team responds to a reading that needs attention. Keep the care pathway and escalation rules with the clinical team responsible for the service.
+By the end, the app will:
 
-## 2. Build the patient app
+- register and sign in a patient with Ovok's native authentication forms;
+- discover and pair the Viatom BP2 and Viatom F4 / LeScale;
+- receive normalized blood-pressure, ECG, heart-rate, and body-weight readings;
+- write blood pressure, ECG, and weight as Ovok measurements and read them back;
+- show connection, loading, empty, success, and error states;
+- let the patient manage paired devices, profile details, language, and sign-out.
 
-Use your preferred mobile and web tooling to build the patient and clinician experiences against Ovok's documented authentication, FHIR, and application APIs. Create a focused daily flow for taking a blood pressure measurement, recording weight, and completing any symptom check-in your care team has approved.
+The BP2 provides blood-pressure readings and ECG recordings; some results also include heart rate. The F4 / LeScale provides body weight. The app stores all three measurement types and displays ECG samples as a waveform. The waveform and any device-reported label are source data, not a diagnosis or clinical interpretation.
 
-Show patients whether each reading was received and when it was last synced. Make device setup, measurement instructions, and support easy to find so a missing reading can be resolved before it becomes a care-team blind spot.
+## Tutorial map
 
-## 3. Connect the monitor and scales
+1. [Create the React Native app](/guides/chf-remote-monitoring/create-the-react-native-app)
+2. [Create and configure the Ovok project](/guides/chf-remote-monitoring/create-and-configure-the-ovok-project)
+3. [Configure localisation](/guides/chf-remote-monitoring/configure-localisation)
+4. [Choose connected devices](/guides/chf-remote-monitoring/choose-connected-devices)
+5. [Initialise Ovok and Bluetooth](/guides/chf-remote-monitoring/initialise-ovok-and-bluetooth)
+6. [Build onboarding and authentication](/guides/chf-remote-monitoring/build-onboarding-and-authentication)
+7. [Build the measurement screen](/guides/chf-remote-monitoring/build-the-measurement-screen)
+8. [Build the Devices section](/guides/chf-remote-monitoring/build-the-devices-section)
+9. [Build Settings](/guides/chf-remote-monitoring/build-settings)
+10. [Complete localisation](/guides/chf-remote-monitoring/complete-localisation)
 
-Configure the supported ingestion path for the Viatom BP2 and weighing scales. Associate each device with the correct patient, and confirm that the incoming measurements are normalized as FHIR `Device` and `Observation` data in the intended project.
+## Reference pages
 
-Use a small set of known test readings to verify units, timestamps, patient association, and duplicate handling before inviting patients. Do not rely on a device label alone to infer a measurement's meaning or unit.
+Keep these references beside the tutorial as you work:
 
-## 4. Add the clinician dashboard
+- [Native SDK installation and app shell](/native-sdk/guide/installation) · [App shell and providers](/native-sdk/guide/app-shell)
+- [Native authentication](/native-sdk/guide/authentication) · [Bluetooth](/native-sdk/guide/bluetooth)
+- [Supported-device catalog](/native-sdk/guide/device-catalog) · [Bluetooth device catalog reference](/native-sdk/components/bt-management/supported-devices/)
+- [Core client configuration](/web-sdk/core/client-configuration) · [Authentication](/web-sdk/core/authentication)
+- [Measurements and health data](/web-sdk/core/measurements-and-health-data) · [useObservations](/web-sdk/core/hooks/use-observations) · [useSaveMeasurement](/web-sdk/core/hooks/use-save-measurement)
+- [Project setup](/authentication/project-setup) · [Access policies](/access-policies) · [Settings and features](/settings-and-features)
 
-Build a dashboard for the care team to review patient enrollment, recent blood pressure and weight readings, symptom check-ins, and measurement history. Give each reading its timestamp and source, and make it possible to move from an alert or trend to the underlying observations.
+Each step includes the work for that point in the build, the expected result, troubleshooting, and a link forward. The app code builds cumulatively: use the same project and file paths throughout.
 
-## 5. Route vital data through Signals
+## What we are building
 
-For Patients enrolled in [Signals](/signals), eligible vital-sign readings are forwarded according to the documented forwarding behavior. Ovok surfaces the resulting alert decisions so the care workflow can present them to the appropriate clinician. Do not infer which measurements are forwarded; check [Data Ingestion](/data-ingestion). Configure thresholds and response procedures with the clinical team; this guide does not prescribe values or treatment actions.
+A small patient app with four areas: onboarding, measurements, devices, and settings. Ovok provides the account, project-scoped FHIR data, and typed measurement client. The native SDK provides the patient authentication UI and Bluetooth device runtime. Your app owns navigation, device instructions, patient experience, and feedback when an operation fails.
 
-## 6. Validate the end-to-end journey
+## What you should already have
 
-Test enrollment, device pairing, offline capture, sync recovery, dashboard review, and alert visibility with representative test accounts. Confirm consent, access policies, and operational ownership before using the workflow with patients.
+- Node.js and a package manager supported by your Expo project.
+- Xcode for iOS builds or Android Studio for Android builds.
+- Access to an Ovok sandbox project, configured in step 2.
+- The Viatom BP2 and F4 / LeScale for hardware testing, if available.
 
-## Suggested first release
+## Expected final flow
 
-Start with one patient workflow: enroll, take a reading, sync it, review it in the dashboard, and handle a Signals decision. Add reminders and broader symptom tracking after the care team has validated the first loop.
+The phone discovers a device through Bluetooth. The device produces a reading; the native SDK normalizes it. Your app associates the blood-pressure, ECG, or weight reading with the authenticated Patient and calls <code>OvokClient.saveMeasurement()</code>. Ovok stores the generated FHIR Observation resources. The app refreshes <code>useObservations()</code> and renders the server-backed values, including a waveform for ECG.
+
+The app does not calculate a clinical interpretation or set alert thresholds. Define care pathways and escalation with the clinical team responsible for the service.
+
+## Troubleshooting
+
+- **The app takes longer than 30 minutes:** the time target excludes native toolchain setup, sandbox access approval, physical device availability, and clinical/legal review.
+- **A reference route has changed:** start from the current Native SDK or React SDK reference linked above and follow the current API reference.
+- **A production workflow needs more than this example:** keep this tutorial's sandbox credentials, measurements, and app configuration separate from a production project.
+
+## Next step
+
+Start with [step 1: create the React Native app](/guides/chf-remote-monitoring/create-the-react-native-app).

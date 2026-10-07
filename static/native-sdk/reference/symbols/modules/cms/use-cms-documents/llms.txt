@@ -29,6 +29,10 @@ import { useCmsDocuments } from '@ovok/native/cms';
 
 **Returns:** `OvokRequestState<OvokCmsPage<T>>`.
 
+### Learn the workflow
+
+Continue with [Cms](/native-sdk/guide/cms) for the workflow context and examples.
+
 ### Source
 
 [View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/cms/hooks/use-cms-content.ts#L30).

@@ -1,0 +1,36 @@
+# OvokClient.acknowledgeSlimAlarm
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/ovok-client--acknowledge-slim-alarm
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/ovok-client--acknowledge-slim-alarm.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+acknowledgeSlimAlarm(notificationId: string): Promise<SlimNotification>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `notificationId` | `string` | — |
+
+**Returns:** `Promise<SlimNotification>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

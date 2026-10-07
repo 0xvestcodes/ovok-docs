@@ -1,0 +1,29 @@
+# useSignalsSettings
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/hooks/use-signals-settings
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/hooks/use-signals-settings.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** React hook
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { useSignalsSettings } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(): OvokRequestState<SignalsSettingsResponse>
+```
+
+This symbol has no call parameters.
+
+### Learn the workflow
+
+Continue with [React](../../../react.mdx) for the workflow context and examples.

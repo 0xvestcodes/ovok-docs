@@ -1,0 +1,42 @@
+# useAcknowledgeSignalsAlert
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/hooks/use-acknowledge-signals-alert
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/hooks/use-acknowledge-signals-alert.md
+
+Acknowledges an episode, or a raw alert with `{ episodes: false }`.
+
+Acknowledges an episode, or a raw alert with `&#123; episodes: false &#125;`.
+
+**Kind:** React hook
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { useAcknowledgeSignalsAlert } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(grain: { episodes: false; }): OvokMutationState<string, SignalsRawAlert>
+(grain?: { episodes?: true; }): OvokMutationState<string, SignalsAlert>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `grain` | `{ episodes: false; }` | — |
+
+**Returns:** `OvokMutationState<string, SignalsRawAlert>`.
+
+**Overload 2**
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `grain` | `{ episodes?: true; }` | — |
+
+**Returns:** `OvokMutationState<string, SignalsAlert>`.
+
+### Learn the workflow
+
+Continue with [React](../../../react.mdx) for the workflow context and examples.

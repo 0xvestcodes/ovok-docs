@@ -1,0 +1,44 @@
+# SlimCreateDevice
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/slim/slim-create-device
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/slim/slim-create-device.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { SlimCreateDevice } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type SlimCreateDevice = {
+    name: string;
+    thingsboardId?: string;
+    organizationId?: string;
+    locationId?: string;
+    patientId?: string;
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `name` | `string` | — |
+| `thingsboardId` | `string` | Optional. — |
+| `organizationId` | `string` | Optional. — |
+| `locationId` | `string` | Optional. — |
+| `patientId` | `string` | Optional. — |
+### Learn the workflow
+
+Continue with [Slim Apis](../../../../slim-apis.mdx) for the workflow context and examples.

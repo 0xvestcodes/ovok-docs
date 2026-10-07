@@ -29,7 +29,9 @@ Use this page to choose a starting point, follow a feature guide, or jump to a c
 | Bluetooth measurements | [Bluetooth](/native-sdk/guide/bluetooth) | [Bluetooth management](/native-sdk/components/bt-management/) · [Device catalog](/native-sdk/guide/device-catalog) |
 | HealthKit and Health Connect | [Health data](/native-sdk/guide/health-data) | [Data sync components](/native-sdk/components/data-sync/) |
 | Background delivery | [Background sync](/native-sdk/guide/background-sync) | [Background sync components](/native-sdk/components/background-sync/) |
+| CMS content and translations | [CMS](/native-sdk/guide/cms) | [CMS hooks](/native-sdk/components/cms/) |
 | App UI | [App UI guide](/native-sdk/guide/ui-modules) | [UI components](/native-sdk/components/ui/) · [Reusable flows](/native-sdk/guide/reusable-flows) |
+| Progress indicators | [Progress bars](/native-sdk/guide/progress-bar) · [Progress ring](/native-sdk/guide/progress-ring) | [ProgressBar](/native-sdk/components/progress-bar/) · [ProgressRing](/native-sdk/components/progress-ring/) |
 | Logs and telemetry | [Observability](/native-sdk/guide/observability) | [Helpers](/native-sdk/components/helpers/) |
 
 For setup failures, platform permission issues, or integration questions, see [Troubleshooting](/native-sdk/guide/troubleshooting).
@@ -38,7 +40,7 @@ For setup failures, platform permission issues, or integration questions, see [T
 
 ### App features
 
-[Authentication](/native-sdk/components/auth/) · [Content](/native-sdk/components/content/) · [Questionnaire response forms](/native-sdk/components/questionnaire-response-form/) · [Patient](/native-sdk/components/patient/) · [Measurement](/native-sdk/components/measurement/) · [Observation detail](/native-sdk/components/observation-detail/) · [Diary](/native-sdk/components/diary/) · [Journal](/native-sdk/components/journal/)
+[Authentication](/native-sdk/components/auth/) · [Content](/native-sdk/components/content/) · [Questionnaire response forms](/native-sdk/components/questionnaire-response-form/) · [Patient](/native-sdk/components/patient/) · [Measurement](/native-sdk/components/measurement/) · [Observation detail](/native-sdk/components/observation-detail/) · [Diary](/native-sdk/components/diary/) · [Journal](/native-sdk/components/journal/) · [CMS hooks](/native-sdk/components/cms/)
 
 ### Native integrations
 
@@ -46,7 +48,7 @@ For setup failures, platform permission issues, or integration questions, see [T
 
 ### UI foundations and utilities
 
-[Theme](/native-sdk/components/theme/) · [Tabs](/native-sdk/components/tab/) · [Tiles](/native-sdk/components/tile/) · [Settings](/native-sdk/components/setting/) · [Picker sheet](/native-sdk/components/picker-sheet/) · [Progress bar](/native-sdk/components/progress-bar/) · [Language switcher](/native-sdk/components/language-switcher/) · [Breathing exercise](/native-sdk/components/breathing-exercise/) · [Helpers](/native-sdk/components/helpers/) · [Optimized image](/native-sdk/components/optimized-image/) · [Polyfills](/native-sdk/components/polyfills/)
+[Theme](/native-sdk/components/theme/) · [Tabs](/native-sdk/components/tab/) · [Tiles](/native-sdk/components/tile/) · [Settings](/native-sdk/components/setting/) · [Picker sheet](/native-sdk/components/picker-sheet/) · [Progress bar](/native-sdk/components/progress-bar/) · [Progress ring](/native-sdk/components/progress-ring/) · [Language switcher](/native-sdk/components/language-switcher/) · [Breathing exercise](/native-sdk/components/breathing-exercise/) · [Helpers](/native-sdk/components/helpers/) · [Optimized image](/native-sdk/components/optimized-image/) · [Polyfills](/native-sdk/components/polyfills/) · [API reference](/native-sdk/reference)
 
 ## Choose an import path
 

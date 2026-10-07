@@ -1,0 +1,33 @@
+# useSignalsAlertNotes
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/hooks/use-signals-alert-notes
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/hooks/use-signals-alert-notes.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** React hook
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { useSignalsAlertNotes } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(episodeId?: string): OvokRequestState<NotificationNotes>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `episodeId` | `string` | — |
+
+**Returns:** `OvokRequestState<NotificationNotes>`.
+
+### Learn the workflow
+
+Continue with [React](../../../react.mdx) for the workflow context and examples.

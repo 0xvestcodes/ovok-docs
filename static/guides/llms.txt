@@ -17,8 +17,8 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
       <svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.4-8.8 11-8.8 11s-8.8-5.6-8.8-11A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.8 2.4Z"/><path d="M4.5 12h4l2-3.5 3.2 7 2-3.5h3.8"/></svg>
     </span>
     <span className="guide-card-content">
-      <strong>CHF remote monitoring</strong>
-      <span>A mobile app, connected blood pressure and weight readings, and a clinician dashboard.</span>
+      <strong>Blood Pressure RPM</strong>
+      <span>Build a patient app with connected blood-pressure, ECG, and weight readings, Ovok storage, and a clinician workflow.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>
@@ -27,8 +27,8 @@ Use these walkthroughs to turn a care idea into a patient and clinician experien
       <svg viewBox="0 0 24 24"><path d="m4.9 14.9 5.7-5.7a4.3 4.3 0 0 1 6.1 6.1L11 20.9a4.3 4.3 0 0 1-6.1-6.1Z"/><path d="m8.2 11.6 6.1 6.1"/><path d="M15.5 3.5v5M13 6h5"/></svg>
     </span>
     <span className="guide-card-content">
-      <strong>Medication reminders</strong>
-      <span>Turn an approved medication plan into clear reminders and adherence check-ins.</span>
+      <strong>Medication Reminder</strong>
+      <span>Build a patient medication app with FHIR-backed plans, local reminders, and an adherence history.</span>
       <span className="guide-card-link">Open guide <span aria-hidden="true">→</span></span>
     </span>
   </a>

@@ -1,0 +1,33 @@
+# usePublicApiEndpoints
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/hooks/use-public-api-endpoints
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/hooks/use-public-api-endpoints.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** React hook
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { usePublicApiEndpoints } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(version?: OvokFhirVersion): OvokRequestState<OvokPublicApiEndpoint[]>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `version` | `OvokFhirVersion` | — |
+
+**Returns:** `OvokRequestState<OvokPublicApiEndpoint[]>`.
+
+### Learn the workflow
+
+Continue with [React](../../../react.mdx) for the workflow context and examples.

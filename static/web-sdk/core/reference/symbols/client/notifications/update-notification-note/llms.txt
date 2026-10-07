@@ -1,0 +1,34 @@
+# updateNotificationNote
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/notifications/update-notification-note
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/notifications/update-notification-note.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Function
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { updateNotificationNote } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(noteId: string, body: UpdateNotificationNote): Promise<NotificationNote>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `noteId` | `string` | — |
+| `body` | `UpdateNotificationNote` | — |
+
+**Returns:** `Promise<NotificationNote>`.
+
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.

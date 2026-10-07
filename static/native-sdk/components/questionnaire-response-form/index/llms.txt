@@ -25,7 +25,7 @@ A FHIR Questionnaire renderer with optional paging and submission
     <QuestionnaireForm.Navigation.NextButton />
     <QuestionnaireForm.Navigation.SubmitButton />
   </QuestionnaireForm.Navigation>
-</QuestionnaireForm>;
+</QuestionnaireForm>
 ```
 
 ## Props and submission modes
@@ -46,6 +46,8 @@ of the same questionnaire can be treated as an existing response. Remount the fo
 use the app-owned `onSubmit` mode when repeated submissions are separate records.
 
 `initialValues` can seed answers. Values are strings, booleans, `null`, or `undefined`; the SDK removes disabled conditional answers during validation.
+
+Importing `@ovok/native/questionnaire-response-form` registers English defaults for the form's buttons, yes/no choices, progress subtitle, validation and submission errors, and accessibility hints. Existing English resources are not overwritten, so an app can provide its own copy. Decimal text questions accept either `.` or `,` as the decimal separator; the form normalizes the value before creating the FHIR `valueDecimal`.
 
 ## FHIR and UI behavior
 

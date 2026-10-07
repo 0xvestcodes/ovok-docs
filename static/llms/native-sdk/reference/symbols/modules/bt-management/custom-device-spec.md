@@ -53,7 +53,7 @@ This is a type-level export; it has no call parameters.
 | `tmb` | `CustomTmbSpec` | Optional. Declares the TMB blood-pressure history protocol used by Viatom BP families. |
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 

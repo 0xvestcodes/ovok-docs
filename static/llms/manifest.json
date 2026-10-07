@@ -975,7 +975,7 @@
     {
       "path": "/api/fhir/r4/parameters",
       "title": "Parameters",
-      "description": "This resource is a non-persisted resource used to pass information into and back from an [operation](operations.html). It has no other use, and there is no RESTful endpoint associated with it.",
+      "description": "This resource is a non-persisted resource used to pass information into and back from an [operation](https://hl7.org/fhir/R4/operations.html). It has no other use, and there is no RESTful endpoint associated with it.",
       "section": "API references",
       "canonicalUrl": "https://docs.ovok.com/api/fhir/r4/parameters",
       "markdownUrl": "https://docs.ovok.com/llms/api/fhir/r4/parameters.md",
@@ -1353,7 +1353,7 @@
     {
       "path": "/api/fhir/r4/value-set",
       "title": "ValueSet",
-      "description": "A ValueSet resource instance specifies a set of codes drawn from one or more code systems, intended for use in a particular context. Value sets link between [[[CodeSystem]]] definitions and their use in [coded elements](terminologies.html).",
+      "description": "A ValueSet resource instance specifies a set of codes drawn from one or more code systems, intended for use in a particular context. Value sets link between [[[CodeSystem]]] definitions and their use in [coded elements](https://hl7.org/fhir/R4/terminologies.html).",
       "section": "API references",
       "canonicalUrl": "https://docs.ovok.com/api/fhir/r4/value-set",
       "markdownUrl": "https://docs.ovok.com/llms/api/fhir/r4/value-set.md",
@@ -2144,21 +2144,201 @@
     },
     {
       "path": "/guides/chf-remote-monitoring",
-      "title": "Build a CHF remote monitoring platform",
-      "description": "Build an Ovok-powered heart failure monitoring app with connected blood pressure and weight readings, Signals alert evaluation, and a clinician dashboard.",
+      "title": "Build a Blood Pressure RPM App with Ovok in 30 Minutes",
+      "description": "A hands-on Expo and React Native tutorial for patient sign-in, Bluetooth blood-pressure and weight readings, and saving measurements through Ovok.",
       "section": "Guides",
       "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring",
       "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring.md",
       "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/llms.txt"
     },
     {
+      "path": "/guides/chf-remote-monitoring/build-onboarding-and-authentication",
+      "title": "Step 6 · Build onboarding and authentication",
+      "description": "Add patient sign-in, patient registration, and a protected app area using the native Ovok authentication components.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/build-onboarding-and-authentication",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/build-onboarding-and-authentication.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/build-onboarding-and-authentication/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/build-settings",
+      "title": "Step 9 · Build Settings",
+      "description": "Build an account settings screen with supported profile editing, language selection, device access, consent information, and sign-out.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/build-settings",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/build-settings.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/build-settings/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/build-the-devices-section",
+      "title": "Step 8 · Build the Devices section",
+      "description": "Let patients discover, pair, review, and forget the two supported tutorial devices.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/build-the-devices-section",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/build-the-devices-section.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/build-the-devices-section/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/build-the-measurement-screen",
+      "title": "Step 7 · Build the measurement screen",
+      "description": "Save blood-pressure, ECG, and LeScale weight readings through Ovok and render recent values and ECG waveforms.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/build-the-measurement-screen",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/build-the-measurement-screen.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/build-the-measurement-screen/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/choose-connected-devices",
+      "title": "Step 4 · Choose connected devices",
+      "description": "Select the Viatom BP2 and F4 / LeScale from the current Native SDK catalog and verify their measurement capabilities.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/choose-connected-devices",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/choose-connected-devices.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/choose-connected-devices/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/complete-localisation",
+      "title": "Step 10 · Complete localisation with Ovok CMS",
+      "description": "Publish every patient-app and native-auth translation in Ovok CMS, then switch languages through i18next.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/complete-localisation",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/complete-localisation.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/complete-localisation/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/configure-localisation",
+      "title": "Step 3 · Configure localisation with Ovok CMS",
+      "description": "Initialize i18next and load published app translations from Ovok CMS rather than bundling translation files.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/configure-localisation",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/configure-localisation.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/configure-localisation/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/create-and-configure-the-ovok-project",
+      "title": "Step 2 · Create and configure the Ovok project",
+      "description": "Set up a sandbox project, patient registration, login, AccessPolicy, and atomic measurement writes in Ovok Console.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/create-and-configure-the-ovok-project",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/create-and-configure-the-ovok-project.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/create-and-configure-the-ovok-project/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/create-the-react-native-app",
+      "title": "Step 1 · Create the React Native app",
+      "description": "Create an Expo project, install Ovok Native and its required peer packages, and configure Bluetooth native permissions.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/create-the-react-native-app",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/create-the-react-native-app.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/create-the-react-native-app/llms.txt"
+    },
+    {
+      "path": "/guides/chf-remote-monitoring/initialise-ovok-and-bluetooth",
+      "title": "Step 5 · Initialise Ovok and Bluetooth",
+      "description": "Create one persisted Ovok client and mount the native Bluetooth runtime for the authenticated patient area.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/initialise-ovok-and-bluetooth",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/chf-remote-monitoring/initialise-ovok-and-bluetooth.md",
+      "llmsUrl": "https://docs.ovok.com/guides/chf-remote-monitoring/initialise-ovok-and-bluetooth/llms.txt"
+    },
+    {
       "path": "/guides/medication-reminder",
-      "title": "Build a medication reminder app",
-      "description": "Build a medication reminder experience with Ovok, an approved medication plan, patient check-ins, and a clinician review workflow.",
+      "title": "Build a Medication Reminder App with Ovok in 30 Minutes",
+      "description": "A hands-on Expo and React Native tutorial for medication plans, local reminders, patient-reported adherence, and offline behavior with Ovok.",
       "section": "Guides",
       "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder",
       "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder.md",
       "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/add-medication-reminders",
+      "title": "Step 7 · Add medication reminders",
+      "description": "Schedule, replace, and cancel privacy-conscious local medication reminders with Expo Notifications.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/add-medication-reminders",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/add-medication-reminders.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/add-medication-reminders/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/build-history-and-medication-details",
+      "title": "Step 9 · Build History and Medication Details",
+      "description": "Show the source MedicationRequest and patient-reported MedicationAdministration history with paginated FHIR searches.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/build-history-and-medication-details",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/build-history-and-medication-details.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/build-history-and-medication-details/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/build-the-today-screen",
+      "title": "Step 6 · Build the Today screen",
+      "description": "Turn supported MedicationRequest timing into a patient-facing daily schedule with explicit upcoming, due, recorded, and app-derived missed states.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/build-the-today-screen",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/build-the-today-screen.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/build-the-today-screen/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/create-and-configure-the-ovok-project",
+      "title": "Step 2 · Create and configure the Ovok project",
+      "description": "Configure a sandbox project, patient access, medication resource permissions, transactions, and CMS translations for the tutorial app.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/create-and-configure-the-ovok-project",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/create-and-configure-the-ovok-project.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/create-and-configure-the-ovok-project/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/create-the-react-native-app",
+      "title": "Step 1 · Create the React Native app",
+      "description": "Set up Expo, the Ovok SDKs, local notifications, SQLCipher storage, and native builds for the medication reminder tutorial.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/create-the-react-native-app",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/create-the-react-native-app.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/create-the-react-native-app/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/initialise-ovok-and-authentication",
+      "title": "Step 5 · Initialise Ovok and authentication",
+      "description": "Configure a persisted Ovok client, sign in through Native SDK patient forms, and load the authenticated Patient's medication plan.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/initialise-ovok-and-authentication",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/initialise-ovok-and-authentication.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/initialise-ovok-and-authentication/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/model-the-medication-plan",
+      "title": "Step 3 · Model the medication plan",
+      "description": "Represent a synthetic medication schedule with supported FHIR R4 resources and read it without inventing an Ovok medication abstraction.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/model-the-medication-plan",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/model-the-medication-plan.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/model-the-medication-plan/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/offline-settings-and-localisation",
+      "title": "Step 10 · Offline behavior, Settings, and localisation",
+      "description": "Add an encrypted app-owned FHIR cache and adherence outbox, then finish settings and CMS-backed English/German UI text.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/offline-settings-and-localisation",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/offline-settings-and-localisation.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/offline-settings-and-localisation/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/record-medication-adherence",
+      "title": "Step 8 · Record medication adherence",
+      "description": "Save patient-reported taken and skipped dose occurrences as supported FHIR MedicationAdministration resources.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/record-medication-adherence",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/record-medication-adherence.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/record-medication-adherence/llms.txt"
+    },
+    {
+      "path": "/guides/medication-reminder/set-up-localisation-and-time-handling",
+      "title": "Step 4 · Set up localisation and time handling",
+      "description": "Load interface strings from Ovok CMS and define how the app interprets FHIR wall-clock medication times across locales and timezones.",
+      "section": "Guides",
+      "canonicalUrl": "https://docs.ovok.com/guides/medication-reminder/set-up-localisation-and-time-handling",
+      "markdownUrl": "https://docs.ovok.com/llms/guides/medication-reminder/set-up-localisation-and-time-handling.md",
+      "llmsUrl": "https://docs.ovok.com/guides/medication-reminder/set-up-localisation-and-time-handling/llms.txt"
     },
     {
       "path": "/guides/type-2-diabetes",
@@ -2906,6 +3086,15 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/components/bt-management/types/index",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/bt-management/types/index.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/components/bt-management/types/index/llms.txt"
+    },
+    {
+      "path": "/native-sdk/components/cms/index",
+      "title": "CMS hooks",
+      "description": "Localized CMS content, legal pages, release notes, and i18next translations",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/components/cms/index",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/cms/index.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/components/cms/index/llms.txt"
     },
     {
       "path": "/native-sdk/components/content/advanced-api/index",
@@ -3684,7 +3873,7 @@
     {
       "path": "/native-sdk/components/polyfills/index",
       "title": "Polyfills and runtime setup",
-      "description": "Initialize the Expo-compatible Medplum runtime used by the SDK",
+      "description": "Initialize runtime APIs required by OvokClient",
       "section": "Native SDK",
       "canonicalUrl": "https://docs.ovok.com/native-sdk/components/polyfills/index",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/polyfills/index.md",
@@ -3698,6 +3887,15 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/components/progress-bar/index",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/progress-bar/index.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/components/progress-bar/index/llms.txt"
+    },
+    {
+      "path": "/native-sdk/components/progress-ring/index",
+      "title": "ProgressRing",
+      "description": "Accessible circular progress with a distinct unknown state and optional center content",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/components/progress-ring/index",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/progress-ring/index.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/components/progress-ring/index/llms.txt"
     },
     {
       "path": "/native-sdk/components/questionnaire-response-form/advanced-api/index",
@@ -4078,6 +4276,15 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/bluetooth-state-notice/llms.txt"
     },
     {
+      "path": "/native-sdk/components/ui/calendar",
+      "title": "Calendar",
+      "description": "Accessible, locale-aware date selection for React Native apps",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/components/ui/calendar",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/ui/calendar.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/calendar/llms.txt"
+    },
+    {
       "path": "/native-sdk/components/ui/ecg-strip-viewer",
       "title": "EcgStripViewer",
       "description": "Render app-provided ECG samples as a paged, scrollable waveform strip.",
@@ -4085,6 +4292,15 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/components/ui/ecg-strip-viewer",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/ui/ecg-strip-viewer.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/ecg-strip-viewer/llms.txt"
+    },
+    {
+      "path": "/native-sdk/components/ui/flow-frame",
+      "title": "FlowFrame",
+      "description": "Safe-area and keyboard-aware layout for host-owned multi-step flows",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/components/ui/flow-frame",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/ui/flow-frame.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/flow-frame/llms.txt"
     },
     {
       "path": "/native-sdk/components/ui/health-import-card",
@@ -4123,6 +4339,15 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/measurement-trend-chart/llms.txt"
     },
     {
+      "path": "/native-sdk/components/ui/nearby-device-prompt",
+      "title": "NearbyDevicePrompt",
+      "description": "An opt-in prompt for pairing a supported device found nearby",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/components/ui/nearby-device-prompt",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/ui/nearby-device-prompt.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/nearby-device-prompt/llms.txt"
+    },
+    {
       "path": "/native-sdk/components/ui/pairing-flow",
       "title": "PairingFlow",
       "description": "Pair a discovered Bluetooth device and persist its ID",
@@ -4130,6 +4355,24 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/components/ui/pairing-flow",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/ui/pairing-flow.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/pairing-flow/llms.txt"
+    },
+    {
+      "path": "/native-sdk/components/ui/period-calendar",
+      "title": "PeriodCalendar",
+      "description": "Calendar-based visualization for host-supplied period intervals",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/components/ui/period-calendar",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/ui/period-calendar.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/period-calendar/llms.txt"
+    },
+    {
+      "path": "/native-sdk/components/ui/prerequisite-gate",
+      "title": "PrerequisiteGate",
+      "description": "Wait for a host-authorized account prerequisite check before rendering app content",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/components/ui/prerequisite-gate",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/components/ui/prerequisite-gate.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/components/ui/prerequisite-gate/llms.txt"
     },
     {
       "path": "/native-sdk/components/ui/reusable-flows/index",
@@ -4220,6 +4463,15 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/guide/breathing-exercises",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/guide/breathing-exercises.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/guide/breathing-exercises/llms.txt"
+    },
+    {
+      "path": "/native-sdk/guide/cms",
+      "title": "CMS content and translations",
+      "description": "Read localized Ovok CMS content and load CMS translations into the host app",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/guide/cms",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/guide/cms.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/guide/cms/llms.txt"
     },
     {
       "path": "/native-sdk/guide/content",
@@ -4393,6 +4645,15 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/guide/progress-bar/llms.txt"
     },
     {
+      "path": "/native-sdk/guide/progress-ring",
+      "title": "Progress ring",
+      "description": "Show determinate or unknown progress in an accessible circular indicator",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/guide/progress-ring",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/guide/progress-ring.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/guide/progress-ring/llms.txt"
+    },
+    {
       "path": "/native-sdk/guide/public-api",
       "title": "Public API map",
       "description": "Root exports and subpath imports for @ovok/native",
@@ -4454,6 +4715,15 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/guide/settings",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/guide/settings.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/guide/settings/llms.txt"
+    },
+    {
+      "path": "/native-sdk/guide/supported-devices",
+      "title": "Supported Bluetooth devices",
+      "description": "Complete list of devices in the @ovok/native Bluetooth catalog.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/guide/supported-devices",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/guide/supported-devices.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/guide/supported-devices/llms.txt"
     },
     {
       "path": "/native-sdk/guide/tabs",
@@ -8650,6 +8920,15 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/data-sync/apple-health-authorization-status/llms.txt"
     },
     {
+      "path": "/native-sdk/reference/symbols/modules/data-sync/apple-health-data-type-identifier",
+      "title": "AppleHealthDataTypeIdentifier",
+      "description": "HealthKit identifiers supported by the SDK. The pinned wrapper accepts\\narbitrary category identifiers at runtime, even before its enum adds them.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/data-sync/apple-health-data-type-identifier",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/data-sync/apple-health-data-type-identifier.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/data-sync/apple-health-data-type-identifier/llms.txt"
+    },
+    {
       "path": "/native-sdk/reference/symbols/modules/data-sync/apple-health-sync-props",
       "title": "AppleHealthSyncProps",
       "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
@@ -9055,6 +9334,24 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/picker-sheet/llms.txt"
     },
     {
+      "path": "/native-sdk/reference/symbols/modules/picker-sheet/value-wheel-picker",
+      "title": "ValueWheelPicker",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/value-wheel-picker",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/picker-sheet/value-wheel-picker.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/value-wheel-picker/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/picker-sheet/value-wheel-picker-props",
+      "title": "ValueWheelPickerProps",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/value-wheel-picker-props",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/picker-sheet/value-wheel-picker-props.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/value-wheel-picker-props/llms.txt"
+    },
+    {
       "path": "/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker",
       "title": "WheelPicker",
       "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
@@ -9062,6 +9359,24 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker-option",
+      "title": "WheelPickerOption",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker-option",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker-option.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker-option/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker-props",
+      "title": "WheelPickerProps",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker-props",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker-props.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/picker-sheet/wheel-picker-props/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/progress-bar/progress-bar",
@@ -9107,6 +9422,51 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/extended-questionnaire-item",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/extended-questionnaire-item.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/extended-questionnaire-item/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-answer-picker-options",
+      "title": "getQuestionnaireAnswerPickerOptions",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-answer-picker-options",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-answer-picker-options.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-answer-picker-options/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-item-constraints",
+      "title": "getQuestionnaireItemConstraints",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-item-constraints",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-item-constraints.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-item-constraints/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-numeric-picker-options",
+      "title": "getQuestionnaireNumericPickerOptions",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-numeric-picker-options",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-numeric-picker-options.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/get-questionnaire-numeric-picker-options/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-answer-picker-option",
+      "title": "QuestionnaireAnswerPickerOption",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-answer-picker-option",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-answer-picker-option.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-answer-picker-option/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-constraint-resolver",
+      "title": "QuestionnaireConstraintResolver",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-constraint-resolver",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-constraint-resolver.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-constraint-resolver/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form",
@@ -9163,6 +9523,15 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form-provider-props/llms.txt"
     },
     {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form-value",
+      "title": "QuestionnaireFormValue",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form-value",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form-value.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form-value/llms.txt"
+    },
+    {
       "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-form-values",
       "title": "QuestionnaireFormValues",
       "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
@@ -9179,6 +9548,33 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-header-props",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-header-props.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-header-props/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-constraints",
+      "title": "QuestionnaireItemConstraints",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-constraints",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-constraints.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-constraints/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-render-props",
+      "title": "QuestionnaireItemRenderProps",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-render-props",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-render-props.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-render-props/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-renderer",
+      "title": "QuestionnaireItemRenderer",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-renderer",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-renderer.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-item-renderer/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-navigation-context",
@@ -9208,6 +9604,15 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-navigation-provider-props/llms.txt"
     },
     {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-numeric-picker-option",
+      "title": "QuestionnaireNumericPickerOption",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-numeric-picker-option",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-numeric-picker-option.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-numeric-picker-option/llms.txt"
+    },
+    {
       "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-submit-utils",
       "title": "QuestionnaireSubmitUtils",
       "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
@@ -9215,6 +9620,15 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-submit-utils",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-submit-utils.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-submit-utils/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-unit-options-resolver",
+      "title": "QuestionnaireUnitOptionsResolver",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-unit-options-resolver",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-unit-options-resolver.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/questionnaire-response-form/questionnaire-unit-options-resolver/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/questionnaire-response-form/response-values",
@@ -9550,6 +9964,15 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/bluetooth-state-notice/llms.txt"
     },
     {
+      "path": "/native-sdk/reference/symbols/modules/ui/bluetooth-state-notice-copy",
+      "title": "BluetoothStateNoticeCopy",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/bluetooth-state-notice-copy",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/ui/bluetooth-state-notice-copy.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/bluetooth-state-notice-copy/llms.txt"
+    },
+    {
       "path": "/native-sdk/reference/symbols/modules/ui/bluetooth-state-notice-props",
       "title": "BluetoothStateNoticeProps",
       "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
@@ -9818,6 +10241,24 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/period-date-range",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/ui/period-date-range.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/period-date-range/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/ui/prerequisite-gate",
+      "title": "PrerequisiteGate",
+      "description": "Loads host-defined, account-scoped prerequisites before rendering children.\\nThis is a UI gate only; backend authorization remains authoritative.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/prerequisite-gate",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/ui/prerequisite-gate.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/prerequisite-gate/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/ui/prerequisite-gate-props",
+      "title": "PrerequisiteGateProps",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/prerequisite-gate-props",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/ui/prerequisite-gate-props.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/ui/prerequisite-gate-props/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/ui/sparkline",

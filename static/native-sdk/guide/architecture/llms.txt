@@ -42,7 +42,8 @@ Provider composition and initialization order are shown in [App shell and provid
 
 Initialize the SDK at the app boundary:
 
-1. Call `polyfillMedplumWebAPIs()` once before creating or using `OvokClient`.
+1. Initialize the runtime from the app entry module before importing SDK modules;
+   see [Polyfills and runtime setup](/native-sdk/components/polyfills).
 2. Create the client with the app’s configuration and authentication strategy.
 3. Render the root providers around the part of the app that uses SDK components.
 4. Keep the client identity stable for the authenticated session. When the user signs out or changes account, update the app’s session and client context accordingly.

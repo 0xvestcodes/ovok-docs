@@ -33,7 +33,7 @@ readFrame(buffer: readonly string[]): FrameReadResult
 This method is available on `CheckmeFrameReader`.
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 

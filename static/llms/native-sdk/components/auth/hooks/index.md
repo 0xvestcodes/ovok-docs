@@ -96,8 +96,10 @@ returns `0` when no cooldown remains.
 
 `useSession` exposes the current auth status, profile, sessions, refresh
 operations, logout, and session revocation. It does not protect routes or choose
-where the app navigates. See [Session Management](/native-sdk/components/auth/session) for its lifecycle,
-error behavior, and backend requirements.
+where the app navigates. It also exposes `switching` during account changes and
+`reason: "session-ended"` when the active login ends unexpectedly. See
+[Session Management](/native-sdk/components/auth/session) for its lifecycle, error behavior, and backend
+requirements.
 
 ## Related guides
 

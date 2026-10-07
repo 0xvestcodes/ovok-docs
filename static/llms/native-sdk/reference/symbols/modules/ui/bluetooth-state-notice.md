@@ -30,8 +30,8 @@ import { BluetoothStateNotice } from '@ovok/native/ui';
 
 ### Learn the workflow
 
-Continue with [Ui And Data](../../../../guide/ui-modules.md) for the workflow context and examples.
+Continue with [Ui Modules](/native-sdk/guide/ui-modules) for the workflow context and examples.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/ui/components/bluetooth-state-notice.tsx#L28).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/ui/components/bluetooth-state-notice.tsx#L41).

@@ -41,7 +41,7 @@ This is a type-level export; it has no call parameters.
 | `Text` | `React.ComponentType<React.ComponentProps<typeof PaperText>>` | Optional. — |
 ### Learn the workflow
 
-Continue with [Health Data](../../../../guide/health-data.md) for the workflow context and examples.
+Continue with [Health Data](/native-sdk/guide/health-data) for the workflow context and examples.
 
 ### Source
 

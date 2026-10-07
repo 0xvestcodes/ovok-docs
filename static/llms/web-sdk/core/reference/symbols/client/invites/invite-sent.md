@@ -1,0 +1,36 @@
+---
+title: "InviteSent"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# InviteSent
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Type alias  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { InviteSent } from '@ovok/core';
+```
+
+### TypeScript shape
+
+```ts
+type InviteSent = {
+    status: "sent";
+};
+```
+
+This is a type-level export; it has no call parameters.
+
+### Public members
+
+| Member | Type | Details |
+| --- | --- | --- |
+| `status` | `"sent"` | — |
+### Learn the workflow
+
+Continue with [Client Configuration](../../../../client-configuration.mdx) for the workflow context and examples.

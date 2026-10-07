@@ -1,0 +1,33 @@
+# getLatestObservationsByCodes
+
+Canonical page: https://docs.ovok.com/web-sdk/core/reference/symbols/client/observation/get-latest-observations-by-codes
+Source Markdown: https://docs.ovok.com/llms/web-sdk/core/reference/symbols/client/observation/get-latest-observations-by-codes.md
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Function
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { getLatestObservationsByCodes } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+(params: GetLatestObservationsByCodeParams): Promise<Bundle<Observation>>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `params` | `GetLatestObservationsByCodeParams` | — |
+
+**Returns:** `Promise<Bundle<Observation>>`.
+
+### Learn the workflow
+
+Continue with [Fhir And Observations](../../../../fhir-and-observations.mdx) for the workflow context and examples.

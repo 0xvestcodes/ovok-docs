@@ -1,0 +1,36 @@
+---
+title: "OvokClient.getPatientMeasurement"
+description: "No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract."
+---
+
+# OvokClient.getPatientMeasurement
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types below document its published contract.
+
+**Kind:** Class method  
+**Package:** `@ovok/core`
+
+### Import
+
+```ts
+import { OvokClient } from '@ovok/core';
+```
+
+### TypeScript signatures
+
+```ts
+getPatientMeasurement(measurementId: string): Promise<OvokPatientMeasurement>
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `measurementId` | `string` | — |
+
+**Returns:** `Promise<OvokPatientMeasurement>`.
+
+### Class
+
+This method is available on [`OvokClient`](./ovok-client.mdx).
+### Learn the workflow
+
+Continue with [Client Configuration](../../../client-configuration.mdx) for the workflow context and examples.

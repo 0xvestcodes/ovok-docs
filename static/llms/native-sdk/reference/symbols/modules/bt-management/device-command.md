@@ -50,7 +50,7 @@ This is a type-level export; it has no call parameters.
 | `delayBeforeWriteMs` | `number` | Optional. Optional pause before this command is written. Some peripherals need a short settling window after notifications are enabled or after acknowledging a page of records. |
 ### Learn the workflow
 
-Continue with [Bluetooth](../../../../guide/bluetooth.md) for the workflow context and examples.
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 
