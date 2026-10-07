@@ -21,7 +21,7 @@ Render the component below `OvokProvider`. The hook uses the client from that pr
 | `sort` | No | Passes a FHIR `_sort` expression to the search. |
 | `elements` | No | Selects returned FHIR fields using `_elements`; accepts a comma-separated string or a list. |
 
-Both period bounds accept JavaScript `Date` values and can be used independently. The hook sends them as FHIR date filters (`ge` for `start`, `le` for `end`). If `patientId`, `id`, or a date bound is omitted, that filter is not applied; results may include all matching observations available to the configured client. `count`, `sort`, and `elements` are forwarded as FHIR search controls.
+Both period bounds accept JavaScript `Date` values and can be used independently. The hook sends them as FHIR date filters (`ge` for `start`, `le` for `end`). When both are set, they are sent as two `date` query parameters (`date=ge…&date=le…`), not as one comma-separated value. If `patientId`, `id`, or a date bound is omitted, that filter is not applied; results may include all matching observations available to the configured client. `count`, `sort`, and `elements` are forwarded as FHIR search controls.
 
 ### Measurement categories
 

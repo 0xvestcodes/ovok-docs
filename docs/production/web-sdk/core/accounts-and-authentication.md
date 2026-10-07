@@ -35,6 +35,14 @@ Registration also depends on a project AccessPolicy for new accounts. Read the [
 
 Sign-in may require an additional multi-factor authentication step. Registration can sign a user in immediately. Session and password operations return different outcomes, so handle success, pending steps, and errors in the screen that started the operation. The SDK does not provide a finished login or account-management interface.
 
+### Manage saved accounts
+
+`getSavedAccounts()` returns the accounts available to this client without exposing access or refresh tokens. Use `switchAccount(accountId)` to open a saved account. If its refresh token is refused, the account remains listed with `expired: true` and the previous account is restored; ask the person to sign in again rather than retrying the saved session. If the selected account was activated but its profile could not be refreshed because the device is offline, the switch resolves with that account active and the session offline. A temporary network or server error does not mark the account expired.
+
+`removeAccount(accountId)` ends the selected account's server session before removing it locally. If the server confirms that the session has already ended, the SDK removes the saved account locally. A network or server failure keeps it available so the app can offer a retry. Removing an inactive account restores the previous active account; removing the active account selects only another listed, non-expired account. If there was no active account, removal does not activate one.
+
+`logout()` is different: it always clears the active session and removes that account from this device's saved list, even when the server cannot be reached. In that offline case, the server-side session may remain valid until it expires, but this client no longer has the saved login. See [sign out](authentication/passwords-and-sessions.md#sign-out) for details.
+
 ## SDK guides
 
 - [Sign in](authentication/sign-in.md) — patient and practitioner sign-in, tenant selection, and MFA.

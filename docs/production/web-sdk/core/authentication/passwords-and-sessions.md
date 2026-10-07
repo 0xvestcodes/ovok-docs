@@ -39,7 +39,7 @@ async function completePasswordReset() {
 
 ## Sign out
 
-Call `logout()` to revoke the current session and clear the local signed-in state. The local state is cleared even if the remote sign-out request fails, so return the user to the signed-out interface and communicate any retry requirement separately if your product needs one.
+Call `logout()` to revoke the current session and clear the local signed-in state. It also removes that account and its expired marker from this client's saved-account list, whether the server revocation succeeds or fails. If the device is offline, the server-side session may remain valid until it expires; the SDK cannot revoke it later because the login has been removed locally. If an account should stay available for a later retry when revocation fails, use `removeAccount()` instead.
 
 ```js
 async function signOutEverywhereElse() {
