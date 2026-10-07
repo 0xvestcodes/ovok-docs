@@ -22,6 +22,7 @@ import { createFileQueueStorage } from '@ovok/native/bt-management';
   backgroundSync={{
     enabled: true,
     storage: createFileQueueStorage(),
+    getOwnerKey: () => activeAccountKey,
     restoreStateIdentifier: 'com.example.app.bluetooth',
     onResult: async (result) => saveMeasurement(result),
     maxRetries: 3,
@@ -29,6 +30,12 @@ import { createFileQueueStorage } from '@ovok/native/bt-management';
   }}
 />
 ```
+
+`getOwnerKey` must return the same stable, opaque key whenever the same account is
+signed in, and return `undefined` while no account can accept readings. Do not use a
+password, access token, or other secret as the key. Results are delivered only when
+the active key matches the key stored with the result; older unowned queue entries are
+retained and never sent to an account by guesswork.
 
 The host app remains responsible for authentication and uploading queued results. A background service does not preserve the React tree or restore a signed-in client for you.
 
