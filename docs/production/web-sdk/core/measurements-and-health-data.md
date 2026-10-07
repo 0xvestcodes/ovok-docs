@@ -104,7 +104,7 @@ Use <code>useSaveMeasurement()</code> in React, or call <code>saveMeasurement()<
 | Request field | Required | Purpose |
 | --- | --- | --- |
 | <code>measurement</code> | Yes | Category key and category-specific values. |
-| <code>patientId</code> | No | When supplied, targets <code>Patient/{id}</code>. When omitted, the SDK uses the signed-in profile reference, which can be a Patient or Practitioner. |
+| <code>patientId</code> | No | When supplied, targets `Patient/{id}`. When omitted, the SDK uses the signed-in profile reference, which can be a Patient or Practitioner. |
 | <code>effectiveDateTime</code> | No | Effective time for categories that use a single observation time. Some categories, such as step count, use measurement-specific interval fields. |
 | <code>device</code> | No | Device details associated with the observations. |
 
