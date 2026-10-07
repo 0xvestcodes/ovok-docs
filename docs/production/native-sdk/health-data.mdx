@@ -57,12 +57,40 @@ export function HealthImport() {
 
 Use the Android authorization and sync components for Health Connect. Each platform requires its own identifier types and native permission declarations; do not reuse the iOS mapping on Android without adapting it.
 
+## Platform availability and read permissions
+
+The exported `HEALTH_DATA_CATALOG` is the per-type reference for the pinned
+wrappers. Each entry lists the native identifier, read permission, query
+strategy, record shape, unit, and any wrapper/platform limitation. For
+HealthKit, `readPermission` is the HealthKit type identifier requested through
+the authorization provider; availability still depends on the OS, device, and
+HealthKit authorization. Check `HKHealthStore.isHealthDataAvailable()` in the
+host app. For example, the state-of-mind query requires iOS 18 or later, and
+the catalog marks HealthKit types the pinned wrapper cannot query as excluded.
+
+For Health Connect, each record's `readPermission` is its exact
+`android.permission.health.READ_*` manifest permission. The host app must
+declare only the permissions it needs and request them through the SDK's
+authorization provider. The Health Connect client library supports Android 8
+(API 26), but users need Android 9 (API 28) or later with Google Play services
+and an available Health Connect provider; Android 14 and later include it in
+the system. Reads older than 30 days and background reads require additional
+Health Connect permissions beyond the per-record permissions. The SDK's
+`backgroundAccess` option requests background access; the host app remains
+responsible for the history permission and Play policy declarations.
+
+See Apple's [HealthKit data types](https://developer.apple.com/documentation/healthkit/data-types)
+and [HealthKit setup and availability](https://developer.apple.com/documentation/healthkit/setting-up-healthkit),
+and Android's [Health Connect data types and permissions](https://developer.android.com/health-and-fitness/health-connect/data-types)
+and [availability by Android version](https://developer.android.com/health-and-fitness/health-connect/availability).
+
 ## Import behavior to plan for
 
 - `minDate` sets the initial read boundary. Later imports use server watermarks to avoid rereading the same history unnecessarily.
 - Daily totals and summaries can omit the current day while its total is still changing.
 - Session records such as sleep and workouts are represented as separate observations.
-- Platform source details are retained when available; unsupported record shapes may require an explicit application mapping.
+- Point timestamps are emitted as `effectiveDateTime`; source start/end ranges are emitted as `effectivePeriod`. HealthKit sample UUIDs and Health Connect record IDs are used in the provider-scoped Observation sync identifier so repeated imports and deletion notifications address the same record. Device and source-app details are retained on `Observation.device`; raw platform IDs and source metadata are not copied into the free-text health-record extension.
+- Provider change anchors and deletion IDs are persisted with sync state and applied during incremental imports. Unsupported record shapes may require an explicit application mapping; a selected record is not silently replaced with an epoch timestamp when its source only provides a point time.
 - A permission result is a UI state, not proof that records exist on the device.
 
 ## Catalog and terminology review
