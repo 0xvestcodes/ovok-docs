@@ -51,14 +51,18 @@ see [App UI](/native-sdk/guide/ui-modules) and [Reusable flows](/native-sdk/guid
 | tile | `@ovok/native/tile` | Yes | `src/modules/tile/index.ts` |
 | ui | `@ovok/native/ui` | No | `src/modules/ui/index.ts` |
 | polyfills (root exports) | `@ovok/native` | Yes | `src/polyfills/index.ts` |
+| polyfills | `@ovok/native/polyfills` | Yes | `src/polyfills/index.ts` |
 | Package metadata | `@ovok/native/package.json` | No | `package.json` |
 
 {/* END GENERATED API MAP */}
 
 The package root also exports runtime helpers from `polyfills`, including
 `polyfillOvokWebAPIs`, `ExpoClientStorage`, `ExtendedExpoCrypto`,
-`cleanupMedplumWebAPIs`, and `initWebSocketManager`. The root-only entry in the table
-does not have a `@ovok/native/polyfills` subpath.
+`cleanupMedplumWebAPIs`, and `initWebSocketManager`. The dedicated
+`@ovok/native/polyfills` subpath loads only this module, so app entry code can
+initialize the runtime before importing the app or other SDK modules. See
+[Polyfills and runtime setup](/native-sdk/components/polyfills) for the Expo Router entry
+pattern.
 
 ## Root examples
 

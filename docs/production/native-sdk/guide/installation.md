@@ -32,7 +32,7 @@ npm install @ovok/native @ovok/core
 
 With Yarn, use `yarn add @ovok/native @ovok/core` instead.
 
-The required peer dependencies in `@ovok/native` are `@ovok/core` (version `0.3.0` or newer), `react`, `react-native`, `react-native-ble-plx`, and `react-native-permissions`. An Expo project already has React and React Native; install the native peers using Expo's installer:
+The required peer dependencies in `@ovok/native` are `@ovok/core` (version `0.4.27` or newer), `react`, `react-native`, `react-native-ble-plx`, and `react-native-permissions`. An Expo project already has React and React Native; install the native peers using Expo's installer:
 
 ~~~bash
 npx expo install react-native-ble-plx react-native-permissions
@@ -165,16 +165,13 @@ Avoid `npx expo prebuild --clean` unless you intentionally want Expo to regenera
 
 ## Initialize the OVOK client
 
-Call `polyfillOvokWebAPIs` once before creating or using `OvokClient`:
+Initialize the native runtime once from the app entry module before importing the
+app or other SDK modules. See [Polyfills and runtime setup](/native-sdk/components/polyfills)
+for the bootstrap example. The client module can then create `OvokClient`:
 
 ~~~tsx
 import { OvokClient, OvokProvider } from "@ovok/core";
-import {
-  ExpoClientStorage,
-  polyfillOvokWebAPIs,
-} from "@ovok/native";
-
-polyfillOvokWebAPIs();
+import { ExpoClientStorage } from "@ovok/native";
 
 const client = new OvokClient({
   storage: new ExpoClientStorage(),

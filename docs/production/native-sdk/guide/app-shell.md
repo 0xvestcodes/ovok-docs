@@ -36,23 +36,22 @@ mounted.
 
 ## Initialize the client outside React renders
 
-Call `polyfillOvokWebAPIs` once before creating or using `OvokClient`. Keep both
-the client and storage adapter at module scope so a route render does not recreate
-the client's identity or session storage.
+Initialize the runtime from the entry module before importing this layout, as shown
+in [Polyfills and runtime setup](/native-sdk/components/polyfills). This example assumes
+that bootstrap has already run. Keep both the client and storage adapter at module
+scope so a route render does not recreate the client's identity or session storage.
 
 Put the initializer in a module such as `ovok-client.ts`; have the root layout and
 other app services import that same client instance.
 
 ```tsx
 import { OvokClient } from "@ovok/core";
-import { ExpoClientStorage, polyfillOvokWebAPIs } from "@ovok/native";
+import { ExpoClientStorage } from "@ovok/native";
 
 const baseUrl = process.env.EXPO_PUBLIC_OVOK_BASE_URL;
 if (!baseUrl) {
   throw new Error("Set EXPO_PUBLIC_OVOK_BASE_URL in your app environment");
 }
-
-polyfillOvokWebAPIs();
 
 export const ovokClient = new OvokClient({
   baseUrl,
