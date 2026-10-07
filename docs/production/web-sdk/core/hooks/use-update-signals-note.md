@@ -41,6 +41,8 @@ The operation runs only when you call `mutate(payload)`. The payload type is `{ 
 
 The mutation is explicit: collect and validate the input in your UI, disable repeated submission while `loading` is true, handle the rejected promise, and render `error` near the action.
 
+After a successful write, notification and note hooks using this exact `OvokClient` instance reload. Hooks under another client are not refreshed automatically, even when that client uses the same server and project; share the client instance or call the other hook's `reload()`.
+
 ## Example
 
 Call the mutation from an event handler and show its error beside the action.

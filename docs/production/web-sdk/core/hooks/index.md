@@ -9,6 +9,8 @@ Each guide covers one hook: what it reads or changes, its arguments and result s
 
 Data hooks use the client provided by `OvokProvider`. Keep them in client-side components. The generated API reference linked from each guide documents the exact public types.
 
+Notification hooks coordinate refreshes only among hooks using the same `OvokClient` instance. A successful note mutation does not refresh hooks under a different client, even if both clients use the same server and project. Share one client instance when those views should stay in sync, or call the other hook's `reload()` explicitly.
+
 ## Hook guides
 
 ### Accounts and authentication
