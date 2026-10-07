@@ -115,7 +115,7 @@ This fictional prescription request refers to a patient and the practitioner who
 
 </details>
 
-Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based on supported parameters for each resource rather than arbitrary fields. See the [Ovok API references](/api) for the available operations and search parameters.
+Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based on supported parameters for each resource rather than arbitrary fields. See the [FHIR resource reference](/api/fhir/r4) for resource-specific search parameters and the [Primitives reference](/primitives) for Ovok operations.
 
 ## Describing coded values: [CodeableConcept](/fhir-elements/complex/codeable-concept)
 
@@ -224,10 +224,11 @@ This example shows a small set of LOINC codes for common vital signs. The URI is
 
 FHIR's [`Subscription`](/api/fhir/r4/subscription) resource describes how an application can be notified when matching data changes. Its [`criteria`](/api/fhir/r4/subscription) selects resources using a FHIR search expression; its [`channel`](/api/fhir/r4/subscription) describes how notifications are delivered. Available channels and behavior depend on the FHIR version and the Ovok project configuration.
 
-An Ovok Bot can be used in a configured workflow to respond to data changes. See the [Ovok API references](/api) for the supported subscription and bot operations.
+An Ovok Bot can be used in a configured workflow to respond to data changes. See the [Primitives reference](/primitives) for supported subscription and bot operations.
 
 ## Further reading
 
 - [Official FHIR R4 documentation](https://hl7.org/fhir/R4/)
 - [HL7 Deutschland FHIR Base Profiles](https://ig.fhir.de/basisprofile-de/stable/)
-- [Ovok API references](/api)
+- [FHIR resources](/api/fhir/r4)
+- [Ovok primitives](/primitives)

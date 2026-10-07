@@ -49,7 +49,7 @@ An environment whose platform setting disables introspection refuses these queri
 
 - **You do not need the flag for GraphiQL or a code generator.** Introspection works in the sandbox without it. If a tool gets `403` elsewhere, the flag is not the cause and setting it will not fix it.
 - **A stored flag is not a promise.** The flag is accepted and stored, but nothing reads it for GraphQL today.
-- **Use the published references for schema.** The [Ovok API references](/api) list the resources, elements and search parameters you can query.
+- **Use the published references for schema.** Browse [FHIR resources](/api/fhir/r4) and [FHIR Elements](/fhir-elements) for resource structures, elements, and supported search parameters.
 - **Introspection is expensive.** It is for development tools; do not call it from production code.
 
 ## Related

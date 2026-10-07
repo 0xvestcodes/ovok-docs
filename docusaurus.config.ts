@@ -168,7 +168,7 @@ const config: Config = {
       items: [
         { to: '/', label: 'Docs', position: 'left', activeBaseRegex: '^/$' },
         { to: '/guides', label: 'Guides', position: 'left' },
-        { to: '/api', label: 'API References', position: 'left' },
+        { to: '/api/fhir/r4', label: 'API References', position: 'left' },
         { to: '/web-sdk', label: 'React SDK', position: 'left' },
         { to: '/native-sdk', label: 'Mobile SDK', position: 'left' },
         { type: 'search', position: 'right' },

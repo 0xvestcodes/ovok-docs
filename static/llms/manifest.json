@@ -46,15 +46,6 @@
       "llmsUrl": "https://docs.ovok.com/access-policies/signals/llms.txt"
     },
     {
-      "path": "/api",
-      "title": "API References",
-      "description": "API reference material for the OVOK platform.",
-      "section": "API references",
-      "canonicalUrl": "https://docs.ovok.com/api",
-      "markdownUrl": "https://docs.ovok.com/llms/api.md",
-      "llmsUrl": "https://docs.ovok.com/api/llms.txt"
-    },
-    {
       "path": "/api/fhir/r4",
       "title": "FHIR resources",
       "description": "Detailed FHIR R4 resource reference for structure, interactions, search, and maturity.",

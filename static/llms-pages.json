@@ -3,7 +3,6 @@
   "/access-policies/defaults",
   "/access-policies/policy-model",
   "/access-policies/signals",
-  "/api",
   "/api/fhir/r4",
   "/api/fhir/r4/account",
   "/api/fhir/r4/activity-definition",

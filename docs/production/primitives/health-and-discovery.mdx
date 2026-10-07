@@ -144,7 +144,7 @@ This path currently returns `404 Not Found` in the checked environments. If the 
 curl -i "https://api.sandbox.ovok.com/openapi.json"
 ```
 
-The checked environments return `404 Not Found`; no response body is documented here because its shape was not included in the captured response. Use the published [API reference](/api) while this endpoint is unavailable.
+The checked environments return `404 Not Found`; no response body is documented here because its shape was not included in the captured response. Use the published [Primitives reference](/primitives) while this endpoint is unavailable.
 
 ---
 

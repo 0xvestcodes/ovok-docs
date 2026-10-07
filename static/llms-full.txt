@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 2182 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 2181 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -365,20 +365,6 @@ Signals settings have stricter route-specific checks beyond the AccessPolicy: ch
 - [Default policies](./defaults)
 - [Signals](/signals)
 - [DEFAULT_PRACTITIONER_ACCESS_POLICY](/settings-and-features/settings/default-practitioner-access-policy)
-
----
-
-# API References
-
-Canonical page: https://docs.ovok.com/api
-
-API reference material for the OVOK platform.
-
-Browse FHIR resources and their standard interactions, elements, search parameters, and maturity levels.
-
-## FHIR resources
-
-[Explore FHIR resources](/api/fhir/r4) generated from the official HL7 FHIR R4 core definitions. For reusable primitive and complex data types, see [FHIR Elements](/fhir-elements).
 
 ---
 
@@ -13463,7 +13449,7 @@ This fictional prescription request refers to a patient and the practitioner who
 
 </details>
 
-Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based on supported parameters for each resource rather than arbitrary fields. See the [Ovok API references](/api) for the available operations and search parameters.
+Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based on supported parameters for each resource rather than arbitrary fields. See the [FHIR resource reference](/api/fhir/r4) for resource-specific search parameters and the [Primitives reference](/primitives) for Ovok operations.
 
 ## Describing coded values: [CodeableConcept](/fhir-elements/complex/codeable-concept)
 
@@ -13572,13 +13558,14 @@ This example shows a small set of LOINC codes for common vital signs. The URI is
 
 FHIR's [`Subscription`](/api/fhir/r4/subscription) resource describes how an application can be notified when matching data changes. Its [`criteria`](/api/fhir/r4/subscription) selects resources using a FHIR search expression; its [`channel`](/api/fhir/r4/subscription) describes how notifications are delivered. Available channels and behavior depend on the FHIR version and the Ovok project configuration.
 
-An Ovok Bot can be used in a configured workflow to respond to data changes. See the [Ovok API references](/api) for the supported subscription and bot operations.
+An Ovok Bot can be used in a configured workflow to respond to data changes. See the [Primitives reference](/primitives) for supported subscription and bot operations.
 
 ## Further reading
 
 - [Official FHIR R4 documentation](https://hl7.org/fhir/R4/)
 - [HL7 Deutschland FHIR Base Profiles](https://ig.fhir.de/basisprofile-de/stable/)
-- [Ovok API references](/api)
+- [FHIR resources](/api/fhir/r4)
+- [Ovok primitives](/primitives)
 
 ---
 
@@ -71774,7 +71761,7 @@ This path currently returns `404 Not Found` in the checked environments. If the 
 curl -i "https://api.sandbox.ovok.com/openapi.json"
 ```
 
-The checked environments return `404 Not Found`; no response body is documented here because its shape was not included in the captured response. Use the published [API reference](/api) while this endpoint is unavailable.
+The checked environments return `404 Not Found`; no response body is documented here because its shape was not included in the captured response. Use the published [Primitives reference](/primitives) while this endpoint is unavailable.
 
 ---
 
@@ -73568,7 +73555,7 @@ An environment whose platform setting disables introspection refuses these queri
 
 - **You do not need the flag for GraphiQL or a code generator.** Introspection works in the sandbox without it. If a tool gets `403` elsewhere, the flag is not the cause and setting it will not fix it.
 - **A stored flag is not a promise.** The flag is accepted and stored, but nothing reads it for GraphQL today.
-- **Use the published references for schema.** The [Ovok API references](/api) list the resources, elements and search parameters you can query.
+- **Use the published references for schema.** Browse [FHIR resources](/api/fhir/r4) and [FHIR Elements](/fhir-elements) for resource structures, elements, and supported search parameters.
 - **Introspection is expensive.** It is for development tools; do not call it from production code.
 
 ## Related
