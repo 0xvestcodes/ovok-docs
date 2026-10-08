@@ -2127,11 +2127,83 @@
     {
       "path": "/graphql",
       "title": "GraphQL",
-      "description": "Query Ovok FHIR data with GraphQL, inspect the sandbox schema, and choose between GraphQL and REST.",
-      "section": "Graphql",
+      "description": "Explore the Ovok GraphQL schema, query FHIR resources, and understand the sandbox resource catalog.",
+      "section": "GraphQL",
       "canonicalUrl": "https://docs.ovok.com/graphql",
       "markdownUrl": "https://docs.ovok.com/llms/graphql.md",
       "llmsUrl": "https://docs.ovok.com/graphql/llms.txt"
+    },
+    {
+      "path": "/graphql/fhir-resources-a-c",
+      "title": "GraphQL FHIR resources A-C",
+      "description": "GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.",
+      "section": "GraphQL",
+      "canonicalUrl": "https://docs.ovok.com/graphql/fhir-resources-a-c",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql/fhir-resources-a-c.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/fhir-resources-a-c/llms.txt"
+    },
+    {
+      "path": "/graphql/fhir-resources-d-h",
+      "title": "GraphQL FHIR resources D-H",
+      "description": "GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.",
+      "section": "GraphQL",
+      "canonicalUrl": "https://docs.ovok.com/graphql/fhir-resources-d-h",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql/fhir-resources-d-h.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/fhir-resources-d-h/llms.txt"
+    },
+    {
+      "path": "/graphql/fhir-resources-i-o",
+      "title": "GraphQL FHIR resources I-O",
+      "description": "GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.",
+      "section": "GraphQL",
+      "canonicalUrl": "https://docs.ovok.com/graphql/fhir-resources-i-o",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql/fhir-resources-i-o.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/fhir-resources-i-o/llms.txt"
+    },
+    {
+      "path": "/graphql/fhir-resources-p-r",
+      "title": "GraphQL FHIR resources P-R",
+      "description": "GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.",
+      "section": "GraphQL",
+      "canonicalUrl": "https://docs.ovok.com/graphql/fhir-resources-p-r",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql/fhir-resources-p-r.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/fhir-resources-p-r/llms.txt"
+    },
+    {
+      "path": "/graphql/fhir-resources-s-z",
+      "title": "GraphQL FHIR resources S-Z",
+      "description": "GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.",
+      "section": "GraphQL",
+      "canonicalUrl": "https://docs.ovok.com/graphql/fhir-resources-s-z",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql/fhir-resources-s-z.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/fhir-resources-s-z/llms.txt"
+    },
+    {
+      "path": "/graphql/mutations",
+      "title": "GraphQL mutations",
+      "description": "Use the mutation fields and input types exposed by the Ovok GraphQL schema.",
+      "section": "GraphQL",
+      "canonicalUrl": "https://docs.ovok.com/graphql/mutations",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql/mutations.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/mutations/llms.txt"
+    },
+    {
+      "path": "/graphql/ovok-platform-resources",
+      "title": "Ovok platform resource types",
+      "description": "Root GraphQL fields for non-FHIR platform types exposed in the inspected Ovok sandbox schema.",
+      "section": "GraphQL",
+      "canonicalUrl": "https://docs.ovok.com/graphql/ovok-platform-resources",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql/ovok-platform-resources.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/ovok-platform-resources/llms.txt"
+    },
+    {
+      "path": "/graphql/queries-and-pagination",
+      "title": "GraphQL queries and pagination",
+      "description": "Read Ovok FHIR resources by ID, search lists, select fields, and inspect connection-shaped results.",
+      "section": "GraphQL",
+      "canonicalUrl": "https://docs.ovok.com/graphql/queries-and-pagination",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql/queries-and-pagination.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/queries-and-pagination/llms.txt"
     },
     {
       "path": "/guides",

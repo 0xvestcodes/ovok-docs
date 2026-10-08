@@ -153,6 +153,7 @@ function sectionForUrl(url) {
     'email-templates': 'Email templates',
     'fhir-basics': 'FHIR basics',
     'fhir-elements': 'FHIR elements',
+    graphql: 'GraphQL',
     guides: 'Guides',
     invitations: 'Invitations',
     'native-sdk': 'Native SDK',
@@ -181,7 +182,7 @@ function rootIndex(docs) {
     },
     {
       title: 'FHIR and Ovok APIs',
-      urls: ['/fhir-basics', '/api/fhir/r4', '/primitives', '/slim-apis'],
+      urls: ['/fhir-basics', '/api/fhir/r4', '/primitives', '/slim-apis', '/graphql'],
     },
     {
       title: 'Build applications',

@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 2183 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 2191 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -15369,59 +15369,36 @@ Official FHIR R4 specification: [xhtml](https://hl7.org/fhir/R4/datatypes.html#x
 
 Canonical page: https://docs.ovok.com/graphql
 
-Query Ovok FHIR data with GraphQL, inspect the sandbox schema, and choose between GraphQL and REST.
+Explore the Ovok GraphQL schema, query FHIR resources, and understand the sandbox resource catalog.
 
-GraphQL lets a client describe the fields it needs and receive them in one JSON response. In Ovok, the GraphQL schema exposes FHIR resources and search operations. The resource remains FHIR; GraphQL changes how your application asks for it.
+Ovok exposes FHIR R4 resources through a GraphQL endpoint. A query selects the fields a screen needs; returned objects retain their FHIR resource shape. GraphQL changes how a client reads and writes data, not the underlying resource model or project authorization.
 
-Use GraphQL when a client needs a focused response shape. Use the FHIR REST API when you need a standard resource interaction or an Ovok FHIR operation. Both paths are governed by the authenticated client's project access. GraphQL does not bypass an [AccessPolicy](/access-policies).
+Use [queries and pagination](/graphql/queries-and-pagination) to read resources, and [mutations](/graphql/mutations) for schema-backed writes. The resource catalogs document the live sandbox root fields and search arguments. For resource structure, search parameter meaning, and REST interactions, use [FHIR resources](/api/fhir/r4), [FHIR basics](/fhir-basics), and [Ovok primitives](/primitives).
 
 ## Endpoint
 
-Send a `POST` request to the FHIR R4 GraphQL endpoint:
+Send a `POST` request to the environment FHIR R4 GraphQL endpoint:
 
 ```text
 https://api.sandbox.ovok.com/fhir/R4/$graphql
 ```
 
-The request body is JSON with a `query` string. Add `variables` when the query declares variables.
+Authenticate with an Ovok access token and send a JSON body containing `query`; pass values separately under `variables`:
 
-| Header | Value |
-| --- | --- |
-| `Authorization` | `Bearer <access-token>` |
-| `Content-Type` | `application/json` |
-
-## How a query is shaped
-
-A GraphQL operation names the operation, calls a field exposed by the schema, and selects the fields to return. This example asks for a limited list of Patient IDs:
-
-```graphql
-query ListPatients($count: Int) {
-  PatientList(_count: $count) {
-    id
-  }
-}
+```bash
+curl --fail-with-body --silent --show-error \
+  --request POST \
+  --url 'https://api.sandbox.ovok.com/fhir/R4/$graphql' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}" \
+  --header 'Content-Type: application/json' \
+  --data '{"query":"query SchemaCheck { __schema { queryType { name } mutationType { name } } }"}'
 ```
 
-The sandbox schema exposes `PatientList` with `_count: Int` and returns Patient resources. The `id` selection keeps this example's response small. Add only the FHIR fields the screen needs, and use the [Patient reference](/api/fhir/r4/patient) to understand those fields.
-
-Pass the variable separately from the query:
-
-```json
-{
-  "query": "query ListPatients($count: Int) { PatientList(_count: $count) { id } }",
-  "variables": {
-    "count": 10
-  }
-}
-```
-
-GraphQL variables keep values separate from the operation text. Use the exact argument names and types exposed by your environment's schema. FHIR search still uses supported search parameters; GraphQL does not make arbitrary resource fields searchable. See [FHIR basics](/fhir-basics) and the [FHIR resource reference](/api/fhir/r4) for the model and supported parameters.
+A confidential ClientApplication can obtain a `client_credentials` token for server-side exploration. Keep its secret in a secure local environment or secret manager; never put it in a browser or mobile bundle, docs, source control, or logs. Patient-facing applications should use Ovok authentication and SDKs. See [Authentication](/authentication), [React SDK](/web-sdk), and [Mobile SDK](/native-sdk).
 
 ## Get a sandbox token
 
-For this guide, use a confidential `ClientApplication` with the OAuth `client_credentials` grant. The client secret must stay on a trusted server or in a local secret manager. **Never bundle it in a browser or mobile application, commit it to source control, or print it in logs.** Patient-facing apps should use the Ovok authentication flow or SDK instead; see [Authentication](/authentication), [React SDK](/web-sdk), and [Mobile SDK](/native-sdk).
-
-Set `OVOK_CLIENT_ID` and `OVOK_CLIENT_SECRET` in your local environment from a secure source. The sandbox discovery document advertises the token endpoint; for the checked sandbox it is `https://api.sandbox.ovok.com/oauth2/token`.
+Set `OVOK_CLIENT_ID` and `OVOK_CLIENT_SECRET` in your local environment from a secure source. This command keeps the returned token in `OVOK_TOKEN` instead of printing it:
 
 ```bash
 OVOK_TOKEN="$(
@@ -15435,67 +15412,482 @@ OVOK_TOKEN="$(
 )"
 ```
 
-The command keeps the token in `OVOK_TOKEN` rather than printing it. Client-credentials tokens represent the client application, not a patient or practitioner. Grant the client only the project permissions its integration needs.
+The client-credentials token represents the client application, not a patient or practitioner. Give that client only the project permissions required for the integration.
 
-## Test the GraphQL endpoint
+## Explore the schema
 
-Start with an introspection query. It checks that the authenticated request reaches the GraphQL schema without reading or changing patient data.
+Introspection returns schema metadata, not patient records. In the sandbox, the root query and mutation types are `QueryType` and `MutationType`. The schema snapshot checked on 8 October 2026 exposes 146 FHIR R4 resource types and 16 Ovok platform types. Each type has read, list, and connection queries plus create, update, patch, and delete mutations: 486 query fields and 648 mutation fields in total.
 
-```bash
-curl --fail-with-body --silent --show-error \
-  --request POST \
-  --url 'https://api.sandbox.ovok.com/fhir/R4/$graphql' \
-  --header "Authorization: Bearer ${OVOK_TOKEN}" \
-  --header 'Content-Type: application/json' \
-  --data '{"query":"query SchemaCheck { __schema { queryType { name } mutationType { name } } }"}'
+The `graphql-introspection` project feature was enabled for this documentation pass. The same introspection request also succeeded before the feature was added, so the flag is not an introspection access switch. Whether an environment allows introspection is controlled by its platform configuration. Read the [feature behavior](/settings-and-features/features/graphql-introspection) before relying on it in another environment.
+
+Start with a schema-only check:
+
+```graphql
+query SchemaRoots {
+  __schema {
+    queryType { name }
+    mutationType { name }
+  }
+}
 ```
 
-The sandbox returned this schema summary during verification:
+To inspect a resource type and its fields:
 
-```json
-{
-  "data": {
-    "__schema": {
-      "queryType": { "name": "QueryType" },
-      "mutationType": { "name": "MutationType" }
+```graphql
+query InspectPatientType {
+  __type(name: "Patient") {
+    name
+    fields {
+      name
+      type { kind name ofType { kind name } }
     }
   }
 }
 ```
 
-The verified schema also exposes `PatientList(_count: Int, ...): [Patient]` and `PatientCreate(res: PatientCreate!): Patient`. Those signatures describe available operations; they do not grant permission to use them. This guide demonstrates read-only requests. Before using a mutation, inspect its input type and confirm the ClientApplication's AccessPolicy and project scope. Use synthetic records in sandbox.
+Introspection describes what the endpoint schema accepts. It does not prove that the current token can read or write a resource. AccessPolicy, project scope, and operation-specific checks still apply.
 
-## Introspection and the schema
+## Browse the reference
 
-GraphQL introspection asks the server to describe its schema using fields such as `__schema` and `__type`. In sandbox, the query above is enabled. Other environments may disable introspection with a platform-wide setting. The project feature named [`graphql-introspection`](/settings-and-features/features/graphql-introspection) does not enable or disable it.
+- [Queries and pagination](/graphql/queries-and-pagination) — read one resource, search lists, select fields, and inspect connection results.
+- [Mutations](/graphql/mutations) — create, update, patch, and delete field signatures and input types.
+- [FHIR resource catalog](/graphql/fhir-resources-a-c) — all 146 FHIR R4 root fields and sandbox search arguments, split into five alphabetic pages.
+- [Ovok platform resource catalog](/graphql/ovok-platform-resources) — the 16 non-FHIR types exposed by this sandbox schema.
 
-If a query fails because a field or argument is unknown, inspect the schema available in that environment and compare it with the published [FHIR resources](/api/fhir/r4). Do not assume every field in the FHIR specification is exposed as a GraphQL argument.
+The catalog is a snapshot of the sandbox schema checked on 8 October 2026. Environments can expose different fields. Re-introspect the endpoint you will use and compare results with the published [FHIR R4 resource reference](/api/fhir/r4).
 
-## Read the response
+---
 
-A successful response puts selected values under `data`. A request can also return an `errors` array; check for it even when the HTTP response is `200`.
+# GraphQL FHIR resources A-C
+
+Canonical page: https://docs.ovok.com/graphql/fhir-resources-a-c
+
+GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.
+
+This page records root fields found by introspecting the Ovok sandbox on 8 October 2026. Every listed type links to its canonical [FHIR R4 resource page](/api/fhir/r4), which remains the source for resource elements, parameter meanings, and REST interactions. See [queries and pagination](/graphql/queries-and-pagination) for common arguments and their behavior, and [mutations](/graphql/mutations) for shared write signatures.
+
+The search column lists only resource-specific arguments. The schema declares these as GraphQL `String` arguments. A field in this snapshot is not a guarantee that every environment or AccessPolicy permits the operation.
+
+| FHIR resource | Read, list, connection fields | Resource-specific list arguments | Mutations |
+| --- | --- | --- | --- |
+| [Account](/api/fhir/r4/account) | `Account(id: ID!)`<br />`AccountList`<br />`AccountConnection` | `identifier`, `name`, `owner`, `patient`, `period`, `status`, `subject`, `type` | `AccountCreate`<br />`AccountUpdate`<br />`AccountPatch`<br />`AccountDelete` |
+| [ActivityDefinition](/api/fhir/r4/activity-definition) | `ActivityDefinition(id: ID!)`<br />`ActivityDefinitionList`<br />`ActivityDefinitionConnection` | `composed_of`, `context`, `context_quantity`, `context_type`, `date`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `url`, `version`, `context_type_quantity`, `context_type_value`, `code` | `ActivityDefinitionCreate`<br />`ActivityDefinitionUpdate`<br />`ActivityDefinitionPatch`<br />`ActivityDefinitionDelete` |
+| [AdverseEvent](/api/fhir/r4/adverse-event) | `AdverseEvent(id: ID!)`<br />`AdverseEventList`<br />`AdverseEventConnection` | `actuality`, `category`, `date`, `event`, `location`, `recorder`, `resultingcondition`, `seriousness`, `severity`, `study`, `subject`, `substance` | `AdverseEventCreate`<br />`AdverseEventUpdate`<br />`AdverseEventPatch`<br />`AdverseEventDelete` |
+| [AllergyIntolerance](/api/fhir/r4/allergy-intolerance) | `AllergyIntolerance(id: ID!)`<br />`AllergyIntoleranceList`<br />`AllergyIntoleranceConnection` | `asserter`, `category`, `clinical_status`, `code`, `criticality`, `date`, `identifier`, `last_date`, `manifestation`, `onset`, `patient`, `recorder`, `route`, `severity`, `type`, `verification_status`, `encounter` | `AllergyIntoleranceCreate`<br />`AllergyIntoleranceUpdate`<br />`AllergyIntolerancePatch`<br />`AllergyIntoleranceDelete` |
+| [Appointment](/api/fhir/r4/appointment) | `Appointment(id: ID!)`<br />`AppointmentList`<br />`AppointmentConnection` | `actor`, `appointment_type`, `based_on`, `date`, `identifier`, `location`, `part_status`, `patient`, `practitioner`, `reason_code`, `reason_reference`, `service_category`, `service_type`, `slot`, `specialty`, `status`, `supporting_info`, `end` | `AppointmentCreate`<br />`AppointmentUpdate`<br />`AppointmentPatch`<br />`AppointmentDelete` |
+| [AppointmentResponse](/api/fhir/r4/appointment-response) | `AppointmentResponse(id: ID!)`<br />`AppointmentResponseList`<br />`AppointmentResponseConnection` | `actor`, `appointment`, `identifier`, `location`, `part_status`, `patient`, `practitioner` | `AppointmentResponseCreate`<br />`AppointmentResponseUpdate`<br />`AppointmentResponsePatch`<br />`AppointmentResponseDelete` |
+| [AuditEvent](/api/fhir/r4/audit-event) | `AuditEvent(id: ID!)`<br />`AuditEventList`<br />`AuditEventConnection` | `action`, `address`, `agent`, `agent_name`, `agent_role`, `altid`, `date`, `entity`, `entity_name`, `entity_role`, `entity_type`, `outcome`, `patient`, `policy`, `site`, `source`, `subtype`, `type` | `AuditEventCreate`<br />`AuditEventUpdate`<br />`AuditEventPatch`<br />`AuditEventDelete` |
+| [Basic](/api/fhir/r4/basic) | `Basic(id: ID!)`<br />`BasicList`<br />`BasicConnection` | `author`, `code`, `created`, `identifier`, `patient`, `subject` | `BasicCreate`<br />`BasicUpdate`<br />`BasicPatch`<br />`BasicDelete` |
+| [Binary](/api/fhir/r4/binary) | `Binary(id: ID!)`<br />`BinaryList`<br />`BinaryConnection` | &mdash; | `BinaryCreate`<br />`BinaryUpdate`<br />`BinaryPatch`<br />`BinaryDelete` |
+| [BiologicallyDerivedProduct](/api/fhir/r4/biologically-derived-product) | `BiologicallyDerivedProduct(id: ID!)`<br />`BiologicallyDerivedProductList`<br />`BiologicallyDerivedProductConnection` | &mdash; | `BiologicallyDerivedProductCreate`<br />`BiologicallyDerivedProductUpdate`<br />`BiologicallyDerivedProductPatch`<br />`BiologicallyDerivedProductDelete` |
+| [BodyStructure](/api/fhir/r4/body-structure) | `BodyStructure(id: ID!)`<br />`BodyStructureList`<br />`BodyStructureConnection` | `identifier`, `location`, `morphology`, `patient` | `BodyStructureCreate`<br />`BodyStructureUpdate`<br />`BodyStructurePatch`<br />`BodyStructureDelete` |
+| [Bundle](/api/fhir/r4/bundle) | `Bundle(id: ID!)`<br />`BundleList`<br />`BundleConnection` | `composition`, `identifier`, `message`, `timestamp`, `type` | `BundleCreate`<br />`BundleUpdate`<br />`BundlePatch`<br />`BundleDelete` |
+| [CapabilityStatement](/api/fhir/r4/capability-statement) | `CapabilityStatement(id: ID!)`<br />`CapabilityStatementList`<br />`CapabilityStatementConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `fhirversion`, `format`, `guide`, `jurisdiction`, `mode`, `name`, `publisher`, `resource`, `resource_profile`, `security_service`, `software`, `status`, `supported_profile`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value` | `CapabilityStatementCreate`<br />`CapabilityStatementUpdate`<br />`CapabilityStatementPatch`<br />`CapabilityStatementDelete` |
+| [CarePlan](/api/fhir/r4/care-plan) | `CarePlan(id: ID!)`<br />`CarePlanList`<br />`CarePlanConnection` | `date`, `identifier`, `patient`, `activity_code`, `activity_date`, `activity_reference`, `based_on`, `care_team`, `category`, `condition`, `encounter`, `goal`, `instantiates_canonical`, `instantiates_uri`, `intent`, `part_of`, `performer`, `replaces`, `status`, `subject` | `CarePlanCreate`<br />`CarePlanUpdate`<br />`CarePlanPatch`<br />`CarePlanDelete` |
+| [CareTeam](/api/fhir/r4/care-team) | `CareTeam(id: ID!)`<br />`CareTeamList`<br />`CareTeamConnection` | `date`, `identifier`, `patient`, `category`, `encounter`, `participant`, `status`, `subject`, `name`, `role` | `CareTeamCreate`<br />`CareTeamUpdate`<br />`CareTeamPatch`<br />`CareTeamDelete` |
+| [CatalogEntry](/api/fhir/r4/catalog-entry) | `CatalogEntry(id: ID!)`<br />`CatalogEntryList`<br />`CatalogEntryConnection` | &mdash; | `CatalogEntryCreate`<br />`CatalogEntryUpdate`<br />`CatalogEntryPatch`<br />`CatalogEntryDelete` |
+| [ChargeItem](/api/fhir/r4/charge-item) | `ChargeItem(id: ID!)`<br />`ChargeItemList`<br />`ChargeItemConnection` | `account`, `code`, `context`, `entered_date`, `enterer`, `factor_override`, `identifier`, `occurrence`, `patient`, `performer_actor`, `performer_function`, `performing_organization`, `price_override`, `quantity`, `requesting_organization`, `service`, `subject` | `ChargeItemCreate`<br />`ChargeItemUpdate`<br />`ChargeItemPatch`<br />`ChargeItemDelete` |
+| [ChargeItemDefinition](/api/fhir/r4/charge-item-definition) | `ChargeItemDefinition(id: ID!)`<br />`ChargeItemDefinitionList`<br />`ChargeItemDefinitionConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `effective`, `identifier`, `jurisdiction`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value` | `ChargeItemDefinitionCreate`<br />`ChargeItemDefinitionUpdate`<br />`ChargeItemDefinitionPatch`<br />`ChargeItemDefinitionDelete` |
+| [Claim](/api/fhir/r4/claim) | `Claim(id: ID!)`<br />`ClaimList`<br />`ClaimConnection` | `care_team`, `created`, `detail_udi`, `encounter`, `enterer`, `facility`, `identifier`, `insurer`, `item_udi`, `patient`, `payee`, `priority`, `procedure_udi`, `provider`, `status`, `subdetail_udi`, `use` | `ClaimCreate`<br />`ClaimUpdate`<br />`ClaimPatch`<br />`ClaimDelete` |
+| [ClaimResponse](/api/fhir/r4/claim-response) | `ClaimResponse(id: ID!)`<br />`ClaimResponseList`<br />`ClaimResponseConnection` | `created`, `disposition`, `identifier`, `insurer`, `outcome`, `patient`, `payment_date`, `request`, `requestor`, `status`, `use` | `ClaimResponseCreate`<br />`ClaimResponseUpdate`<br />`ClaimResponsePatch`<br />`ClaimResponseDelete` |
+| [ClinicalImpression](/api/fhir/r4/clinical-impression) | `ClinicalImpression(id: ID!)`<br />`ClinicalImpressionList`<br />`ClinicalImpressionConnection` | `date`, `patient`, `assessor`, `encounter`, `finding_code`, `finding_ref`, `identifier`, `investigation`, `previous`, `problem`, `status`, `subject`, `supporting_info` | `ClinicalImpressionCreate`<br />`ClinicalImpressionUpdate`<br />`ClinicalImpressionPatch`<br />`ClinicalImpressionDelete` |
+| [CodeSystem](/api/fhir/r4/code-system) | `CodeSystem(id: ID!)`<br />`CodeSystemList`<br />`CodeSystemConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value`, `code`, `content_mode`, `identifier`, `language`, `supplements`, `system` | `CodeSystemCreate`<br />`CodeSystemUpdate`<br />`CodeSystemPatch`<br />`CodeSystemDelete` |
+| [Communication](/api/fhir/r4/communication) | `Communication(id: ID!)`<br />`CommunicationList`<br />`CommunicationConnection` | `based_on`, `category`, `encounter`, `identifier`, `instantiates_canonical`, `instantiates_uri`, `medium`, `part_of`, `patient`, `received`, `recipient`, `sender`, `sent`, `status`, `subject`, `priority_order`, `topic`, `priority` | `CommunicationCreate`<br />`CommunicationUpdate`<br />`CommunicationPatch`<br />`CommunicationDelete` |
+| [CommunicationRequest](/api/fhir/r4/communication-request) | `CommunicationRequest(id: ID!)`<br />`CommunicationRequestList`<br />`CommunicationRequestConnection` | `authored`, `based_on`, `category`, `encounter`, `group_identifier`, `identifier`, `medium`, `occurrence`, `patient`, `priority`, `recipient`, `replaces`, `requester`, `sender`, `status`, `subject`, `priority_order` | `CommunicationRequestCreate`<br />`CommunicationRequestUpdate`<br />`CommunicationRequestPatch`<br />`CommunicationRequestDelete` |
+| [CompartmentDefinition](/api/fhir/r4/compartment-definition) | `CompartmentDefinition(id: ID!)`<br />`CompartmentDefinitionList`<br />`CompartmentDefinitionConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `name`, `publisher`, `status`, `url`, `version`, `context_type_quantity`, `context_type_value`, `code`, `resource` | `CompartmentDefinitionCreate`<br />`CompartmentDefinitionUpdate`<br />`CompartmentDefinitionPatch`<br />`CompartmentDefinitionDelete` |
+| [Composition](/api/fhir/r4/composition) | `Composition(id: ID!)`<br />`CompositionList`<br />`CompositionConnection` | `date`, `identifier`, `patient`, `type`, `attester`, `author`, `category`, `confidentiality`, `context`, `encounter`, `entry`, `period`, `related_id`, `related_ref`, `section`, `status`, `subject`, `title` | `CompositionCreate`<br />`CompositionUpdate`<br />`CompositionPatch`<br />`CompositionDelete` |
+| [ConceptMap](/api/fhir/r4/concept-map) | `ConceptMap(id: ID!)`<br />`ConceptMapList`<br />`ConceptMapConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value`, `identifier`, `dependson`, `other`, `product`, `source`, `source_code`, `source_system`, `source_uri`, `target`, `target_code`, `target_system`, `target_uri` | `ConceptMapCreate`<br />`ConceptMapUpdate`<br />`ConceptMapPatch`<br />`ConceptMapDelete` |
+| [Condition](/api/fhir/r4/condition) | `Condition(id: ID!)`<br />`ConditionList`<br />`ConditionConnection` | `code`, `identifier`, `patient`, `abatement_age`, `abatement_date`, `abatement_string`, `asserter`, `body_site`, `category`, `clinical_status`, `encounter`, `evidence`, `evidence_detail`, `onset_age`, `onset_date`, `onset_info`, `recorded_date`, `severity`, `stage`, `subject`, `verification_status`, `asserted_date` | `ConditionCreate`<br />`ConditionUpdate`<br />`ConditionPatch`<br />`ConditionDelete` |
+| [Consent](/api/fhir/r4/consent) | `Consent(id: ID!)`<br />`ConsentList`<br />`ConsentConnection` | `date`, `identifier`, `patient`, `action`, `actor`, `category`, `consentor`, `data`, `organization`, `period`, `purpose`, `scope`, `security_label`, `source_reference`, `status` | `ConsentCreate`<br />`ConsentUpdate`<br />`ConsentPatch`<br />`ConsentDelete` |
+| [Contract](/api/fhir/r4/contract) | `Contract(id: ID!)`<br />`ContractList`<br />`ContractConnection` | `authority`, `domain`, `identifier`, `instantiates`, `issued`, `patient`, `signer`, `status`, `subject`, `url` | `ContractCreate`<br />`ContractUpdate`<br />`ContractPatch`<br />`ContractDelete` |
+| [Coverage](/api/fhir/r4/coverage) | `Coverage(id: ID!)`<br />`CoverageList`<br />`CoverageConnection` | `beneficiary`, `class_type`, `class_value`, `dependent`, `identifier`, `patient`, `payor`, `policy_holder`, `status`, `subscriber`, `type` | `CoverageCreate`<br />`CoverageUpdate`<br />`CoveragePatch`<br />`CoverageDelete` |
+| [CoverageEligibilityRequest](/api/fhir/r4/coverage-eligibility-request) | `CoverageEligibilityRequest(id: ID!)`<br />`CoverageEligibilityRequestList`<br />`CoverageEligibilityRequestConnection` | `created`, `enterer`, `facility`, `identifier`, `patient`, `provider`, `status` | `CoverageEligibilityRequestCreate`<br />`CoverageEligibilityRequestUpdate`<br />`CoverageEligibilityRequestPatch`<br />`CoverageEligibilityRequestDelete` |
+| [CoverageEligibilityResponse](/api/fhir/r4/coverage-eligibility-response) | `CoverageEligibilityResponse(id: ID!)`<br />`CoverageEligibilityResponseList`<br />`CoverageEligibilityResponseConnection` | `created`, `disposition`, `identifier`, `insurer`, `outcome`, `patient`, `request`, `requestor`, `status` | `CoverageEligibilityResponseCreate`<br />`CoverageEligibilityResponseUpdate`<br />`CoverageEligibilityResponsePatch`<br />`CoverageEligibilityResponseDelete` |
+
+---
+
+# GraphQL FHIR resources D-H
+
+Canonical page: https://docs.ovok.com/graphql/fhir-resources-d-h
+
+GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.
+
+This page records root fields found by introspecting the Ovok sandbox on 8 October 2026. Every listed type links to its canonical [FHIR R4 resource page](/api/fhir/r4), which remains the source for resource elements, parameter meanings, and REST interactions. See [queries and pagination](/graphql/queries-and-pagination) for common arguments and their behavior, and [mutations](/graphql/mutations) for shared write signatures.
+
+The search column lists only resource-specific arguments. The schema declares these as GraphQL `String` arguments. A field in this snapshot is not a guarantee that every environment or AccessPolicy permits the operation.
+
+| FHIR resource | Read, list, connection fields | Resource-specific list arguments | Mutations |
+| --- | --- | --- | --- |
+| [DetectedIssue](/api/fhir/r4/detected-issue) | `DetectedIssue(id: ID!)`<br />`DetectedIssueList`<br />`DetectedIssueConnection` | `identifier`, `patient`, `author`, `code`, `identified`, `implicated`, `status` | `DetectedIssueCreate`<br />`DetectedIssueUpdate`<br />`DetectedIssuePatch`<br />`DetectedIssueDelete` |
+| [Device](/api/fhir/r4/device) | `Device(id: ID!)`<br />`DeviceList`<br />`DeviceConnection` | `device_name`, `identifier`, `location`, `manufacturer`, `model`, `organization`, `patient`, `status`, `type`, `udi_carrier`, `udi_di`, `url` | `DeviceCreate`<br />`DeviceUpdate`<br />`DevicePatch`<br />`DeviceDelete` |
+| [DeviceDefinition](/api/fhir/r4/device-definition) | `DeviceDefinition(id: ID!)`<br />`DeviceDefinitionList`<br />`DeviceDefinitionConnection` | `identifier`, `parent`, `type`, `classification` | `DeviceDefinitionCreate`<br />`DeviceDefinitionUpdate`<br />`DeviceDefinitionPatch`<br />`DeviceDefinitionDelete` |
+| [DeviceMetric](/api/fhir/r4/device-metric) | `DeviceMetric(id: ID!)`<br />`DeviceMetricList`<br />`DeviceMetricConnection` | `category`, `identifier`, `parent`, `source`, `type` | `DeviceMetricCreate`<br />`DeviceMetricUpdate`<br />`DeviceMetricPatch`<br />`DeviceMetricDelete` |
+| [DeviceRequest](/api/fhir/r4/device-request) | `DeviceRequest(id: ID!)`<br />`DeviceRequestList`<br />`DeviceRequestConnection` | `code`, `identifier`, `patient`, `encounter`, `authored_on`, `based_on`, `device`, `event_date`, `group_identifier`, `instantiates_canonical`, `instantiates_uri`, `insurance`, `intent`, `performer`, `prior_request`, `requester`, `status`, `subject` | `DeviceRequestCreate`<br />`DeviceRequestUpdate`<br />`DeviceRequestPatch`<br />`DeviceRequestDelete` |
+| [DeviceUseStatement](/api/fhir/r4/device-use-statement) | `DeviceUseStatement(id: ID!)`<br />`DeviceUseStatementList`<br />`DeviceUseStatementConnection` | `patient`, `device`, `identifier`, `subject` | `DeviceUseStatementCreate`<br />`DeviceUseStatementUpdate`<br />`DeviceUseStatementPatch`<br />`DeviceUseStatementDelete` |
+| [DiagnosticReport](/api/fhir/r4/diagnostic-report) | `DiagnosticReport(id: ID!)`<br />`DiagnosticReportList`<br />`DiagnosticReportConnection` | `code`, `date`, `identifier`, `patient`, `encounter`, `based_on`, `category`, `conclusion`, `issued`, `media`, `performer`, `result`, `results_interpreter`, `specimen`, `status`, `subject`, `study` | `DiagnosticReportCreate`<br />`DiagnosticReportUpdate`<br />`DiagnosticReportPatch`<br />`DiagnosticReportDelete` |
+| [DocumentManifest](/api/fhir/r4/document-manifest) | `DocumentManifest(id: ID!)`<br />`DocumentManifestList`<br />`DocumentManifestConnection` | `identifier`, `patient`, `type`, `author`, `created`, `description`, `item`, `recipient`, `related_id`, `related_ref`, `source`, `status`, `subject` | `DocumentManifestCreate`<br />`DocumentManifestUpdate`<br />`DocumentManifestPatch`<br />`DocumentManifestDelete` |
+| [DocumentReference](/api/fhir/r4/document-reference) | `DocumentReference(id: ID!)`<br />`DocumentReferenceList`<br />`DocumentReferenceConnection` | `identifier`, `patient`, `type`, `encounter`, `authenticator`, `author`, `category`, `contenttype`, `custodian`, `date`, `description`, `event`, `facility`, `format`, `language`, `location`, `period`, `related`, `relatesto`, `relation`, `security_label`, `setting`, `status`, `subject`, `relationship` | `DocumentReferenceCreate`<br />`DocumentReferenceUpdate`<br />`DocumentReferencePatch`<br />`DocumentReferenceDelete` |
+| [EffectEvidenceSynthesis](/api/fhir/r4/effect-evidence-synthesis) | `EffectEvidenceSynthesis(id: ID!)`<br />`EffectEvidenceSynthesisList`<br />`EffectEvidenceSynthesisConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value` | `EffectEvidenceSynthesisCreate`<br />`EffectEvidenceSynthesisUpdate`<br />`EffectEvidenceSynthesisPatch`<br />`EffectEvidenceSynthesisDelete` |
+| [Encounter](/api/fhir/r4/encounter) | `Encounter(id: ID!)`<br />`EncounterList`<br />`EncounterConnection` | `date`, `identifier`, `patient`, `type`, `account`, `appointment`, `based_on`, `class`, `diagnosis`, `episode_of_care`, `length`, `location`, `location_period`, `part_of`, `participant`, `participant_type`, `practitioner`, `reason_code`, `reason_reference`, `service_provider`, `special_arrangement`, `status`, `subject`, `discharge_disposition` | `EncounterCreate`<br />`EncounterUpdate`<br />`EncounterPatch`<br />`EncounterDelete` |
+| [Endpoint](/api/fhir/r4/endpoint) | `Endpoint(id: ID!)`<br />`EndpointList`<br />`EndpointConnection` | `connection_type`, `identifier`, `name`, `organization`, `payload_type`, `status` | `EndpointCreate`<br />`EndpointUpdate`<br />`EndpointPatch`<br />`EndpointDelete` |
+| [EnrollmentRequest](/api/fhir/r4/enrollment-request) | `EnrollmentRequest(id: ID!)`<br />`EnrollmentRequestList`<br />`EnrollmentRequestConnection` | `identifier`, `patient`, `status`, `subject` | `EnrollmentRequestCreate`<br />`EnrollmentRequestUpdate`<br />`EnrollmentRequestPatch`<br />`EnrollmentRequestDelete` |
+| [EnrollmentResponse](/api/fhir/r4/enrollment-response) | `EnrollmentResponse(id: ID!)`<br />`EnrollmentResponseList`<br />`EnrollmentResponseConnection` | `identifier`, `request`, `status` | `EnrollmentResponseCreate`<br />`EnrollmentResponseUpdate`<br />`EnrollmentResponsePatch`<br />`EnrollmentResponseDelete` |
+| [EpisodeOfCare](/api/fhir/r4/episode-of-care) | `EpisodeOfCare(id: ID!)`<br />`EpisodeOfCareList`<br />`EpisodeOfCareConnection` | `date`, `identifier`, `patient`, `type`, `care_manager`, `condition`, `incoming_referral`, `organization`, `status` | `EpisodeOfCareCreate`<br />`EpisodeOfCareUpdate`<br />`EpisodeOfCarePatch`<br />`EpisodeOfCareDelete` |
+| [EventDefinition](/api/fhir/r4/event-definition) | `EventDefinition(id: ID!)`<br />`EventDefinitionList`<br />`EventDefinitionConnection` | `composed_of`, `context`, `context_quantity`, `context_type`, `date`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `url`, `version`, `context_type_quantity`, `context_type_value` | `EventDefinitionCreate`<br />`EventDefinitionUpdate`<br />`EventDefinitionPatch`<br />`EventDefinitionDelete` |
+| [Evidence](/api/fhir/r4/evidence) | `Evidence(id: ID!)`<br />`EvidenceList`<br />`EvidenceConnection` | `composed_of`, `context`, `context_quantity`, `context_type`, `date`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `url`, `version`, `context_type_quantity`, `context_type_value` | `EvidenceCreate`<br />`EvidenceUpdate`<br />`EvidencePatch`<br />`EvidenceDelete` |
+| [EvidenceVariable](/api/fhir/r4/evidence-variable) | `EvidenceVariable(id: ID!)`<br />`EvidenceVariableList`<br />`EvidenceVariableConnection` | `composed_of`, `context`, `context_quantity`, `context_type`, `date`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `url`, `version`, `context_type_quantity`, `context_type_value`, `characteristic_type` | `EvidenceVariableCreate`<br />`EvidenceVariableUpdate`<br />`EvidenceVariablePatch`<br />`EvidenceVariableDelete` |
+| [ExampleScenario](/api/fhir/r4/example-scenario) | `ExampleScenario(id: ID!)`<br />`ExampleScenarioList`<br />`ExampleScenarioConnection` | `context`, `context_quantity`, `context_type`, `date`, `identifier`, `jurisdiction`, `name`, `publisher`, `status`, `url`, `version`, `context_type_quantity`, `context_type_value` | `ExampleScenarioCreate`<br />`ExampleScenarioUpdate`<br />`ExampleScenarioPatch`<br />`ExampleScenarioDelete` |
+| [ExplanationOfBenefit](/api/fhir/r4/explanation-of-benefit) | `ExplanationOfBenefit(id: ID!)`<br />`ExplanationOfBenefitList`<br />`ExplanationOfBenefitConnection` | `care_team`, `claim`, `coverage`, `created`, `detail_udi`, `disposition`, `encounter`, `enterer`, `facility`, `identifier`, `item_udi`, `patient`, `payee`, `procedure_udi`, `provider`, `status`, `subdetail_udi` | `ExplanationOfBenefitCreate`<br />`ExplanationOfBenefitUpdate`<br />`ExplanationOfBenefitPatch`<br />`ExplanationOfBenefitDelete` |
+| [FamilyMemberHistory](/api/fhir/r4/family-member-history) | `FamilyMemberHistory(id: ID!)`<br />`FamilyMemberHistoryList`<br />`FamilyMemberHistoryConnection` | `code`, `date`, `identifier`, `patient`, `instantiates_canonical`, `instantiates_uri`, `relationship`, `sex`, `status` | `FamilyMemberHistoryCreate`<br />`FamilyMemberHistoryUpdate`<br />`FamilyMemberHistoryPatch`<br />`FamilyMemberHistoryDelete` |
+| [Flag](/api/fhir/r4/flag) | `Flag(id: ID!)`<br />`FlagList`<br />`FlagConnection` | `date`, `patient`, `encounter`, `author`, `identifier`, `subject`, `category`, `status` | `FlagCreate`<br />`FlagUpdate`<br />`FlagPatch`<br />`FlagDelete` |
+| [Goal](/api/fhir/r4/goal) | `Goal(id: ID!)`<br />`GoalList`<br />`GoalConnection` | `identifier`, `patient`, `achievement_status`, `category`, `lifecycle_status`, `start_date`, `subject`, `target_date`, `description` | `GoalCreate`<br />`GoalUpdate`<br />`GoalPatch`<br />`GoalDelete` |
+| [GraphDefinition](/api/fhir/r4/graph-definition) | `GraphDefinition(id: ID!)`<br />`GraphDefinitionList`<br />`GraphDefinitionConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `url`, `version`, `context_type_quantity`, `context_type_value`, `start` | `GraphDefinitionCreate`<br />`GraphDefinitionUpdate`<br />`GraphDefinitionPatch`<br />`GraphDefinitionDelete` |
+| [Group](/api/fhir/r4/group) | `Group(id: ID!)`<br />`GroupList`<br />`GroupConnection` | `actual`, `characteristic`, `code`, `exclude`, `identifier`, `managing_entity`, `member`, `type`, `value`, `characteristic_value`, `name`, `characteristic_range`, `characteristic_reference` | `GroupCreate`<br />`GroupUpdate`<br />`GroupPatch`<br />`GroupDelete` |
+| [GuidanceResponse](/api/fhir/r4/guidance-response) | `GuidanceResponse(id: ID!)`<br />`GuidanceResponseList`<br />`GuidanceResponseConnection` | `identifier`, `patient`, `request`, `subject` | `GuidanceResponseCreate`<br />`GuidanceResponseUpdate`<br />`GuidanceResponsePatch`<br />`GuidanceResponseDelete` |
+| [HealthcareService](/api/fhir/r4/healthcare-service) | `HealthcareService(id: ID!)`<br />`HealthcareServiceList`<br />`HealthcareServiceConnection` | `active`, `characteristic`, `coverage_area`, `endpoint`, `identifier`, `location`, `name`, `organization`, `program`, `service_category`, `service_type`, `specialty` | `HealthcareServiceCreate`<br />`HealthcareServiceUpdate`<br />`HealthcareServicePatch`<br />`HealthcareServiceDelete` |
+
+---
+
+# GraphQL FHIR resources I-O
+
+Canonical page: https://docs.ovok.com/graphql/fhir-resources-i-o
+
+GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.
+
+This page records root fields found by introspecting the Ovok sandbox on 8 October 2026. Every listed type links to its canonical [FHIR R4 resource page](/api/fhir/r4), which remains the source for resource elements, parameter meanings, and REST interactions. See [queries and pagination](/graphql/queries-and-pagination) for common arguments and their behavior, and [mutations](/graphql/mutations) for shared write signatures.
+
+The search column lists only resource-specific arguments. The schema declares these as GraphQL `String` arguments. A field in this snapshot is not a guarantee that every environment or AccessPolicy permits the operation.
+
+| FHIR resource | Read, list, connection fields | Resource-specific list arguments | Mutations |
+| --- | --- | --- | --- |
+| [ImagingStudy](/api/fhir/r4/imaging-study) | `ImagingStudy(id: ID!)`<br />`ImagingStudyList`<br />`ImagingStudyConnection` | `identifier`, `patient`, `basedon`, `bodysite`, `dicom_class`, `encounter`, `endpoint`, `instance`, `interpreter`, `modality`, `performer`, `reason`, `referrer`, `series`, `started`, `status`, `subject` | `ImagingStudyCreate`<br />`ImagingStudyUpdate`<br />`ImagingStudyPatch`<br />`ImagingStudyDelete` |
+| [Immunization](/api/fhir/r4/immunization) | `Immunization(id: ID!)`<br />`ImmunizationList`<br />`ImmunizationConnection` | `date`, `identifier`, `patient`, `location`, `lot_number`, `manufacturer`, `performer`, `reaction`, `reaction_date`, `reason_code`, `reason_reference`, `series`, `status`, `status_reason`, `target_disease`, `vaccine_code`, `encounter` | `ImmunizationCreate`<br />`ImmunizationUpdate`<br />`ImmunizationPatch`<br />`ImmunizationDelete` |
+| [ImmunizationEvaluation](/api/fhir/r4/immunization-evaluation) | `ImmunizationEvaluation(id: ID!)`<br />`ImmunizationEvaluationList`<br />`ImmunizationEvaluationConnection` | `date`, `dose_status`, `identifier`, `immunization_event`, `patient`, `status`, `target_disease` | `ImmunizationEvaluationCreate`<br />`ImmunizationEvaluationUpdate`<br />`ImmunizationEvaluationPatch`<br />`ImmunizationEvaluationDelete` |
+| [ImmunizationRecommendation](/api/fhir/r4/immunization-recommendation) | `ImmunizationRecommendation(id: ID!)`<br />`ImmunizationRecommendationList`<br />`ImmunizationRecommendationConnection` | `date`, `identifier`, `information`, `patient`, `status`, `support`, `target_disease`, `vaccine_type` | `ImmunizationRecommendationCreate`<br />`ImmunizationRecommendationUpdate`<br />`ImmunizationRecommendationPatch`<br />`ImmunizationRecommendationDelete` |
+| [ImplementationGuide](/api/fhir/r4/implementation-guide) | `ImplementationGuide(id: ID!)`<br />`ImplementationGuideList`<br />`ImplementationGuideConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value`, `depends_on`, `experimental`, `global`, `resource` | `ImplementationGuideCreate`<br />`ImplementationGuideUpdate`<br />`ImplementationGuidePatch`<br />`ImplementationGuideDelete` |
+| [InsurancePlan](/api/fhir/r4/insurance-plan) | `InsurancePlan(id: ID!)`<br />`InsurancePlanList`<br />`InsurancePlanConnection` | `address`, `address_city`, `address_country`, `address_postalcode`, `address_state`, `address_use`, `administered_by`, `endpoint`, `identifier`, `name`, `owned_by`, `phonetic`, `status`, `type` | `InsurancePlanCreate`<br />`InsurancePlanUpdate`<br />`InsurancePlanPatch`<br />`InsurancePlanDelete` |
+| [Invoice](/api/fhir/r4/invoice) | `Invoice(id: ID!)`<br />`InvoiceList`<br />`InvoiceConnection` | `account`, `date`, `identifier`, `issuer`, `participant`, `participant_role`, `patient`, `recipient`, `status`, `subject`, `totalgross`, `totalnet`, `type` | `InvoiceCreate`<br />`InvoiceUpdate`<br />`InvoicePatch`<br />`InvoiceDelete` |
+| [Library](/api/fhir/r4/library) | `Library(id: ID!)`<br />`LibraryList`<br />`LibraryConnection` | `composed_of`, `content_type`, `context`, `context_quantity`, `context_type`, `date`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `type`, `url`, `version`, `context_type_quantity`, `context_type_value` | `LibraryCreate`<br />`LibraryUpdate`<br />`LibraryPatch`<br />`LibraryDelete` |
+| [Linkage](/api/fhir/r4/linkage) | `Linkage(id: ID!)`<br />`LinkageList`<br />`LinkageConnection` | `author`, `item`, `source` | `LinkageCreate`<br />`LinkageUpdate`<br />`LinkagePatch`<br />`LinkageDelete` |
+| [List](/api/fhir/r4/list) | `List(id: ID!)`<br />`ListList`<br />`ListConnection` | `code`, `date`, `identifier`, `patient`, `encounter`, `empty_reason`, `item`, `notes`, `source`, `status`, `subject`, `title` | `ListCreate`<br />`ListUpdate`<br />`ListPatch`<br />`ListDelete` |
+| [Location](/api/fhir/r4/location) | `Location(id: ID!)`<br />`LocationList`<br />`LocationConnection` | `address`, `address_city`, `address_country`, `address_postalcode`, `address_state`, `address_use`, `endpoint`, `identifier`, `name`, `near`, `operational_status`, `organization`, `partof`, `status`, `type`, `physical_type` | `LocationCreate`<br />`LocationUpdate`<br />`LocationPatch`<br />`LocationDelete` |
+| [Measure](/api/fhir/r4/measure) | `Measure(id: ID!)`<br />`MeasureList`<br />`MeasureConnection` | `composed_of`, `context`, `context_quantity`, `context_type`, `date`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `url`, `version`, `context_type_quantity`, `context_type_value` | `MeasureCreate`<br />`MeasureUpdate`<br />`MeasurePatch`<br />`MeasureDelete` |
+| [MeasureReport](/api/fhir/r4/measure-report) | `MeasureReport(id: ID!)`<br />`MeasureReportList`<br />`MeasureReportConnection` | `date`, `evaluated_resource`, `identifier`, `measure`, `patient`, `period`, `reporter`, `status`, `subject` | `MeasureReportCreate`<br />`MeasureReportUpdate`<br />`MeasureReportPatch`<br />`MeasureReportDelete` |
+| [Media](/api/fhir/r4/media) | `Media(id: ID!)`<br />`MediaList`<br />`MediaConnection` | `based_on`, `created`, `device`, `encounter`, `identifier`, `modality`, `operator`, `patient`, `site`, `status`, `subject`, `type`, `view` | `MediaCreate`<br />`MediaUpdate`<br />`MediaPatch`<br />`MediaDelete` |
+| [Medication](/api/fhir/r4/medication) | `Medication(id: ID!)`<br />`MedicationList`<br />`MedicationConnection` | `code`, `expiration_date`, `form`, `identifier`, `ingredient`, `ingredient_code`, `lot_number`, `manufacturer`, `status` | `MedicationCreate`<br />`MedicationUpdate`<br />`MedicationPatch`<br />`MedicationDelete` |
+| [MedicationAdministration](/api/fhir/r4/medication-administration) | `MedicationAdministration(id: ID!)`<br />`MedicationAdministrationList`<br />`MedicationAdministrationConnection` | `code`, `identifier`, `patient`, `context`, `device`, `effective_time`, `medication`, `performer`, `reason_given`, `reason_not_given`, `request`, `status`, `subject` | `MedicationAdministrationCreate`<br />`MedicationAdministrationUpdate`<br />`MedicationAdministrationPatch`<br />`MedicationAdministrationDelete` |
+| [MedicationDispense](/api/fhir/r4/medication-dispense) | `MedicationDispense(id: ID!)`<br />`MedicationDispenseList`<br />`MedicationDispenseConnection` | `code`, `identifier`, `patient`, `medication`, `status`, `context`, `destination`, `performer`, `prescription`, `receiver`, `responsibleparty`, `subject`, `type`, `whenhandedover`, `whenprepared` | `MedicationDispenseCreate`<br />`MedicationDispenseUpdate`<br />`MedicationDispensePatch`<br />`MedicationDispenseDelete` |
+| [MedicationKnowledge](/api/fhir/r4/medication-knowledge) | `MedicationKnowledge(id: ID!)`<br />`MedicationKnowledgeList`<br />`MedicationKnowledgeConnection` | `classification`, `classification_type`, `code`, `doseform`, `ingredient`, `ingredient_code`, `manufacturer`, `monitoring_program_name`, `monitoring_program_type`, `monograph`, `monograph_type`, `source_cost`, `status` | `MedicationKnowledgeCreate`<br />`MedicationKnowledgeUpdate`<br />`MedicationKnowledgePatch`<br />`MedicationKnowledgeDelete` |
+| [MedicationRequest](/api/fhir/r4/medication-request) | `MedicationRequest(id: ID!)`<br />`MedicationRequestList`<br />`MedicationRequestConnection` | `code`, `identifier`, `patient`, `medication`, `status`, `authoredon`, `category`, `date`, `encounter`, `intended_dispenser`, `intended_performer`, `intended_performertype`, `intent`, `priority`, `requester`, `subject`, `priority_order` | `MedicationRequestCreate`<br />`MedicationRequestUpdate`<br />`MedicationRequestPatch`<br />`MedicationRequestDelete` |
+| [MedicationStatement](/api/fhir/r4/medication-statement) | `MedicationStatement(id: ID!)`<br />`MedicationStatementList`<br />`MedicationStatementConnection` | `code`, `identifier`, `patient`, `medication`, `status`, `category`, `context`, `effective`, `part_of`, `source`, `subject` | `MedicationStatementCreate`<br />`MedicationStatementUpdate`<br />`MedicationStatementPatch`<br />`MedicationStatementDelete` |
+| [MedicinalProduct](/api/fhir/r4/medicinal-product) | `MedicinalProduct(id: ID!)`<br />`MedicinalProductList`<br />`MedicinalProductConnection` | `identifier`, `name`, `name_language` | `MedicinalProductCreate`<br />`MedicinalProductUpdate`<br />`MedicinalProductPatch`<br />`MedicinalProductDelete` |
+| [MedicinalProductAuthorization](/api/fhir/r4/medicinal-product-authorization) | `MedicinalProductAuthorization(id: ID!)`<br />`MedicinalProductAuthorizationList`<br />`MedicinalProductAuthorizationConnection` | `country`, `holder`, `identifier`, `status`, `subject` | `MedicinalProductAuthorizationCreate`<br />`MedicinalProductAuthorizationUpdate`<br />`MedicinalProductAuthorizationPatch`<br />`MedicinalProductAuthorizationDelete` |
+| [MedicinalProductContraindication](/api/fhir/r4/medicinal-product-contraindication) | `MedicinalProductContraindication(id: ID!)`<br />`MedicinalProductContraindicationList`<br />`MedicinalProductContraindicationConnection` | `subject` | `MedicinalProductContraindicationCreate`<br />`MedicinalProductContraindicationUpdate`<br />`MedicinalProductContraindicationPatch`<br />`MedicinalProductContraindicationDelete` |
+| [MedicinalProductIndication](/api/fhir/r4/medicinal-product-indication) | `MedicinalProductIndication(id: ID!)`<br />`MedicinalProductIndicationList`<br />`MedicinalProductIndicationConnection` | `subject` | `MedicinalProductIndicationCreate`<br />`MedicinalProductIndicationUpdate`<br />`MedicinalProductIndicationPatch`<br />`MedicinalProductIndicationDelete` |
+| [MedicinalProductIngredient](/api/fhir/r4/medicinal-product-ingredient) | `MedicinalProductIngredient(id: ID!)`<br />`MedicinalProductIngredientList`<br />`MedicinalProductIngredientConnection` | &mdash; | `MedicinalProductIngredientCreate`<br />`MedicinalProductIngredientUpdate`<br />`MedicinalProductIngredientPatch`<br />`MedicinalProductIngredientDelete` |
+| [MedicinalProductInteraction](/api/fhir/r4/medicinal-product-interaction) | `MedicinalProductInteraction(id: ID!)`<br />`MedicinalProductInteractionList`<br />`MedicinalProductInteractionConnection` | `subject` | `MedicinalProductInteractionCreate`<br />`MedicinalProductInteractionUpdate`<br />`MedicinalProductInteractionPatch`<br />`MedicinalProductInteractionDelete` |
+| [MedicinalProductManufactured](/api/fhir/r4/medicinal-product-manufactured) | `MedicinalProductManufactured(id: ID!)`<br />`MedicinalProductManufacturedList`<br />`MedicinalProductManufacturedConnection` | &mdash; | `MedicinalProductManufacturedCreate`<br />`MedicinalProductManufacturedUpdate`<br />`MedicinalProductManufacturedPatch`<br />`MedicinalProductManufacturedDelete` |
+| [MedicinalProductPackaged](/api/fhir/r4/medicinal-product-packaged) | `MedicinalProductPackaged(id: ID!)`<br />`MedicinalProductPackagedList`<br />`MedicinalProductPackagedConnection` | `identifier`, `subject` | `MedicinalProductPackagedCreate`<br />`MedicinalProductPackagedUpdate`<br />`MedicinalProductPackagedPatch`<br />`MedicinalProductPackagedDelete` |
+| [MedicinalProductPharmaceutical](/api/fhir/r4/medicinal-product-pharmaceutical) | `MedicinalProductPharmaceutical(id: ID!)`<br />`MedicinalProductPharmaceuticalList`<br />`MedicinalProductPharmaceuticalConnection` | `identifier`, `route`, `target_species` | `MedicinalProductPharmaceuticalCreate`<br />`MedicinalProductPharmaceuticalUpdate`<br />`MedicinalProductPharmaceuticalPatch`<br />`MedicinalProductPharmaceuticalDelete` |
+| [MedicinalProductUndesirableEffect](/api/fhir/r4/medicinal-product-undesirable-effect) | `MedicinalProductUndesirableEffect(id: ID!)`<br />`MedicinalProductUndesirableEffectList`<br />`MedicinalProductUndesirableEffectConnection` | `subject` | `MedicinalProductUndesirableEffectCreate`<br />`MedicinalProductUndesirableEffectUpdate`<br />`MedicinalProductUndesirableEffectPatch`<br />`MedicinalProductUndesirableEffectDelete` |
+| [MessageDefinition](/api/fhir/r4/message-definition) | `MessageDefinition(id: ID!)`<br />`MessageDefinitionList`<br />`MessageDefinitionConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value`, `identifier`, `category`, `event`, `focus`, `parent` | `MessageDefinitionCreate`<br />`MessageDefinitionUpdate`<br />`MessageDefinitionPatch`<br />`MessageDefinitionDelete` |
+| [MessageHeader](/api/fhir/r4/message-header) | `MessageHeader(id: ID!)`<br />`MessageHeaderList`<br />`MessageHeaderConnection` | `author`, `code`, `destination`, `destination_uri`, `enterer`, `event`, `focus`, `receiver`, `response_id`, `responsible`, `sender`, `source`, `source_uri`, `target` | `MessageHeaderCreate`<br />`MessageHeaderUpdate`<br />`MessageHeaderPatch`<br />`MessageHeaderDelete` |
+| [MolecularSequence](/api/fhir/r4/molecular-sequence) | `MolecularSequence(id: ID!)`<br />`MolecularSequenceList`<br />`MolecularSequenceConnection` | `chromosome`, `identifier`, `patient`, `referenceseqid`, `type`, `variant_end`, `variant_start`, `window_end`, `window_start`, `chromosome_variant_coordinate`, `chromosome_window_coordinate`, `referenceseqid_variant_coordinate`, `referenceseqid_window_coordinate` | `MolecularSequenceCreate`<br />`MolecularSequenceUpdate`<br />`MolecularSequencePatch`<br />`MolecularSequenceDelete` |
+| [NamingSystem](/api/fhir/r4/naming-system) | `NamingSystem(id: ID!)`<br />`NamingSystemList`<br />`NamingSystemConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `context_type_quantity`, `context_type_value`, `contact`, `id_type`, `kind`, `period`, `responsible`, `telecom`, `type`, `value` | `NamingSystemCreate`<br />`NamingSystemUpdate`<br />`NamingSystemPatch`<br />`NamingSystemDelete` |
+| [NutritionOrder](/api/fhir/r4/nutrition-order) | `NutritionOrder(id: ID!)`<br />`NutritionOrderList`<br />`NutritionOrderConnection` | `identifier`, `patient`, `encounter`, `additive`, `datetime`, `formula`, `instantiates_canonical`, `instantiates_uri`, `oraldiet`, `provider`, `status`, `supplement` | `NutritionOrderCreate`<br />`NutritionOrderUpdate`<br />`NutritionOrderPatch`<br />`NutritionOrderDelete` |
+| [Observation](/api/fhir/r4/observation) | `Observation(id: ID!)`<br />`ObservationList`<br />`ObservationConnection` | `code`, `date`, `identifier`, `patient`, `encounter`, `based_on`, `category`, `combo_code`, `combo_data_absent_reason`, `combo_value_concept`, `combo_value_quantity`, `component_code`, `component_data_absent_reason`, `component_value_concept`, `component_value_quantity`, `data_absent_reason`, `derived_from`, `device`, `focus`, `has_member`, `method`, `part_of`, `performer`, `specimen`, `status`, `subject`, `value_concept`, `value_date`, `value_quantity`, `value_string`, `code_value_concept`, `code_value_date`, `code_value_quantity`, `code_value_string`, `combo_code_value_concept`, `combo_code_value_quantity`, `component_code_value_concept`, `component_code_value_quantity` | `ObservationCreate`<br />`ObservationUpdate`<br />`ObservationPatch`<br />`ObservationDelete` |
+| [ObservationDefinition](/api/fhir/r4/observation-definition) | `ObservationDefinition(id: ID!)`<br />`ObservationDefinitionList`<br />`ObservationDefinitionConnection` | `code`, `publisher` | `ObservationDefinitionCreate`<br />`ObservationDefinitionUpdate`<br />`ObservationDefinitionPatch`<br />`ObservationDefinitionDelete` |
+| [OperationDefinition](/api/fhir/r4/operation-definition) | `OperationDefinition(id: ID!)`<br />`OperationDefinitionList`<br />`OperationDefinitionConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value`, `base`, `code`, `input_profile`, `instance`, `kind`, `output_profile`, `system`, `type` | `OperationDefinitionCreate`<br />`OperationDefinitionUpdate`<br />`OperationDefinitionPatch`<br />`OperationDefinitionDelete` |
+| [OperationOutcome](/api/fhir/r4/operation-outcome) | `OperationOutcome(id: ID!)`<br />`OperationOutcomeList`<br />`OperationOutcomeConnection` | &mdash; | `OperationOutcomeCreate`<br />`OperationOutcomeUpdate`<br />`OperationOutcomePatch`<br />`OperationOutcomeDelete` |
+| [Organization](/api/fhir/r4/organization) | `Organization(id: ID!)`<br />`OrganizationList`<br />`OrganizationConnection` | `active`, `address`, `address_city`, `address_country`, `address_postalcode`, `address_state`, `address_use`, `endpoint`, `identifier`, `name`, `partof`, `phonetic`, `type` | `OrganizationCreate`<br />`OrganizationUpdate`<br />`OrganizationPatch`<br />`OrganizationDelete` |
+| [OrganizationAffiliation](/api/fhir/r4/organization-affiliation) | `OrganizationAffiliation(id: ID!)`<br />`OrganizationAffiliationList`<br />`OrganizationAffiliationConnection` | `active`, `date`, `email`, `endpoint`, `identifier`, `location`, `network`, `participating_organization`, `phone`, `primary_organization`, `role`, `service`, `specialty`, `telecom` | `OrganizationAffiliationCreate`<br />`OrganizationAffiliationUpdate`<br />`OrganizationAffiliationPatch`<br />`OrganizationAffiliationDelete` |
+
+---
+
+# GraphQL FHIR resources P-R
+
+Canonical page: https://docs.ovok.com/graphql/fhir-resources-p-r
+
+GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.
+
+This page records root fields found by introspecting the Ovok sandbox on 8 October 2026. Every listed type links to its canonical [FHIR R4 resource page](/api/fhir/r4), which remains the source for resource elements, parameter meanings, and REST interactions. See [queries and pagination](/graphql/queries-and-pagination) for common arguments and their behavior, and [mutations](/graphql/mutations) for shared write signatures.
+
+The search column lists only resource-specific arguments. The schema declares these as GraphQL `String` arguments. A field in this snapshot is not a guarantee that every environment or AccessPolicy permits the operation.
+
+| FHIR resource | Read, list, connection fields | Resource-specific list arguments | Mutations |
+| --- | --- | --- | --- |
+| [Parameters](/api/fhir/r4/parameters) | `Parameters(id: ID!)`<br />`ParametersList`<br />`ParametersConnection` | &mdash; | `ParametersCreate`<br />`ParametersUpdate`<br />`ParametersPatch`<br />`ParametersDelete` |
+| [Patient](/api/fhir/r4/patient) | `Patient(id: ID!)`<br />`PatientList`<br />`PatientConnection` | `active`, `address`, `address_city`, `address_country`, `address_postalcode`, `address_state`, `address_use`, `birthdate`, `death_date`, `deceased`, `email`, `family`, `gender`, `general_practitioner`, `given`, `identifier`, `language`, `link`, `name`, `organization`, `phone`, `phonetic`, `telecom`, `ethnicity`, `gender_identity`, `race` | `PatientCreate`<br />`PatientUpdate`<br />`PatientPatch`<br />`PatientDelete` |
+| [PaymentNotice](/api/fhir/r4/payment-notice) | `PaymentNotice(id: ID!)`<br />`PaymentNoticeList`<br />`PaymentNoticeConnection` | `created`, `identifier`, `payment_status`, `provider`, `request`, `response`, `status` | `PaymentNoticeCreate`<br />`PaymentNoticeUpdate`<br />`PaymentNoticePatch`<br />`PaymentNoticeDelete` |
+| [PaymentReconciliation](/api/fhir/r4/payment-reconciliation) | `PaymentReconciliation(id: ID!)`<br />`PaymentReconciliationList`<br />`PaymentReconciliationConnection` | `created`, `disposition`, `identifier`, `outcome`, `payment_issuer`, `request`, `requestor`, `status` | `PaymentReconciliationCreate`<br />`PaymentReconciliationUpdate`<br />`PaymentReconciliationPatch`<br />`PaymentReconciliationDelete` |
+| [Person](/api/fhir/r4/person) | `Person(id: ID!)`<br />`PersonList`<br />`PersonConnection` | `address`, `address_city`, `address_country`, `address_postalcode`, `address_state`, `address_use`, `birthdate`, `email`, `gender`, `phone`, `phonetic`, `telecom`, `identifier`, `link`, `name`, `organization`, `patient`, `practitioner`, `relatedperson` | `PersonCreate`<br />`PersonUpdate`<br />`PersonPatch`<br />`PersonDelete` |
+| [PlanDefinition](/api/fhir/r4/plan-definition) | `PlanDefinition(id: ID!)`<br />`PlanDefinitionList`<br />`PlanDefinitionConnection` | `composed_of`, `context`, `context_quantity`, `context_type`, `date`, `definition`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `type`, `url`, `version`, `context_type_quantity`, `context_type_value` | `PlanDefinitionCreate`<br />`PlanDefinitionUpdate`<br />`PlanDefinitionPatch`<br />`PlanDefinitionDelete` |
+| [Practitioner](/api/fhir/r4/practitioner) | `Practitioner(id: ID!)`<br />`PractitionerList`<br />`PractitionerConnection` | `address`, `address_city`, `address_country`, `address_postalcode`, `address_state`, `address_use`, `email`, `family`, `gender`, `given`, `phone`, `phonetic`, `telecom`, `active`, `communication`, `identifier`, `name`, `qualification_code` | `PractitionerCreate`<br />`PractitionerUpdate`<br />`PractitionerPatch`<br />`PractitionerDelete` |
+| [PractitionerRole](/api/fhir/r4/practitioner-role) | `PractitionerRole(id: ID!)`<br />`PractitionerRoleList`<br />`PractitionerRoleConnection` | `email`, `phone`, `telecom`, `active`, `date`, `endpoint`, `identifier`, `location`, `organization`, `practitioner`, `role`, `service`, `specialty` | `PractitionerRoleCreate`<br />`PractitionerRoleUpdate`<br />`PractitionerRolePatch`<br />`PractitionerRoleDelete` |
+| [Procedure](/api/fhir/r4/procedure) | `Procedure(id: ID!)`<br />`ProcedureList`<br />`ProcedureConnection` | `code`, `date`, `identifier`, `patient`, `encounter`, `based_on`, `category`, `instantiates_canonical`, `instantiates_uri`, `location`, `part_of`, `performer`, `reason_code`, `reason_reference`, `status`, `subject` | `ProcedureCreate`<br />`ProcedureUpdate`<br />`ProcedurePatch`<br />`ProcedureDelete` |
+| [Provenance](/api/fhir/r4/provenance) | `Provenance(id: ID!)`<br />`ProvenanceList`<br />`ProvenanceConnection` | `agent`, `agent_role`, `agent_type`, `entity`, `location`, `patient`, `recorded`, `signature_type`, `target`, `when` | `ProvenanceCreate`<br />`ProvenanceUpdate`<br />`ProvenancePatch`<br />`ProvenanceDelete` |
+| [Questionnaire](/api/fhir/r4/questionnaire) | `Questionnaire(id: ID!)`<br />`QuestionnaireList`<br />`QuestionnaireConnection` | `code`, `context`, `context_quantity`, `context_type`, `date`, `definition`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `publisher`, `status`, `subject_type`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value` | `QuestionnaireCreate`<br />`QuestionnaireUpdate`<br />`QuestionnairePatch`<br />`QuestionnaireDelete` |
+| [QuestionnaireResponse](/api/fhir/r4/questionnaire-response) | `QuestionnaireResponse(id: ID!)`<br />`QuestionnaireResponseList`<br />`QuestionnaireResponseConnection` | `author`, `authored`, `based_on`, `encounter`, `identifier`, `part_of`, `patient`, `questionnaire`, `source`, `status`, `subject` | `QuestionnaireResponseCreate`<br />`QuestionnaireResponseUpdate`<br />`QuestionnaireResponsePatch`<br />`QuestionnaireResponseDelete` |
+| [RelatedPerson](/api/fhir/r4/related-person) | `RelatedPerson(id: ID!)`<br />`RelatedPersonList`<br />`RelatedPersonConnection` | `address`, `address_city`, `address_country`, `address_postalcode`, `address_state`, `address_use`, `birthdate`, `email`, `gender`, `phone`, `phonetic`, `telecom`, `active`, `identifier`, `name`, `patient`, `relationship` | `RelatedPersonCreate`<br />`RelatedPersonUpdate`<br />`RelatedPersonPatch`<br />`RelatedPersonDelete` |
+| [RequestGroup](/api/fhir/r4/request-group) | `RequestGroup(id: ID!)`<br />`RequestGroupList`<br />`RequestGroupConnection` | `author`, `authored`, `code`, `encounter`, `group_identifier`, `identifier`, `instantiates_canonical`, `instantiates_uri`, `intent`, `participant`, `patient`, `priority`, `status`, `subject`, `priority_order` | `RequestGroupCreate`<br />`RequestGroupUpdate`<br />`RequestGroupPatch`<br />`RequestGroupDelete` |
+| [ResearchDefinition](/api/fhir/r4/research-definition) | `ResearchDefinition(id: ID!)`<br />`ResearchDefinitionList`<br />`ResearchDefinitionConnection` | `composed_of`, `context`, `context_quantity`, `context_type`, `date`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `url`, `version`, `context_type_quantity`, `context_type_value` | `ResearchDefinitionCreate`<br />`ResearchDefinitionUpdate`<br />`ResearchDefinitionPatch`<br />`ResearchDefinitionDelete` |
+| [ResearchElementDefinition](/api/fhir/r4/research-element-definition) | `ResearchElementDefinition(id: ID!)`<br />`ResearchElementDefinitionList`<br />`ResearchElementDefinitionConnection` | `composed_of`, `context`, `context_quantity`, `context_type`, `date`, `depends_on`, `derived_from`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `predecessor`, `publisher`, `status`, `successor`, `title`, `topic`, `url`, `version`, `context_type_quantity`, `context_type_value` | `ResearchElementDefinitionCreate`<br />`ResearchElementDefinitionUpdate`<br />`ResearchElementDefinitionPatch`<br />`ResearchElementDefinitionDelete` |
+| [ResearchStudy](/api/fhir/r4/research-study) | `ResearchStudy(id: ID!)`<br />`ResearchStudyList`<br />`ResearchStudyConnection` | `category`, `date`, `focus`, `identifier`, `keyword`, `location`, `partof`, `principalinvestigator`, `protocol`, `site`, `sponsor`, `status`, `title`, `classifier`, `condition`, `description`, `eligibility`, `name`, `objective_description`, `objective_type`, `part_of`, `phase`, `recruitment_actual`, `recruitment_target`, `region`, `study_design`, `progress_status_state_actual`, `progress_status_state_period`, `progress_status_state_period_actual`, `outcome_measure_reference` | `ResearchStudyCreate`<br />`ResearchStudyUpdate`<br />`ResearchStudyPatch`<br />`ResearchStudyDelete` |
+| [ResearchSubject](/api/fhir/r4/research-subject) | `ResearchSubject(id: ID!)`<br />`ResearchSubjectList`<br />`ResearchSubjectConnection` | `date`, `identifier`, `individual`, `patient`, `status`, `study` | `ResearchSubjectCreate`<br />`ResearchSubjectUpdate`<br />`ResearchSubjectPatch`<br />`ResearchSubjectDelete` |
+| [RiskAssessment](/api/fhir/r4/risk-assessment) | `RiskAssessment(id: ID!)`<br />`RiskAssessmentList`<br />`RiskAssessmentConnection` | `date`, `identifier`, `patient`, `encounter`, `condition`, `method`, `performer`, `probability`, `risk`, `subject` | `RiskAssessmentCreate`<br />`RiskAssessmentUpdate`<br />`RiskAssessmentPatch`<br />`RiskAssessmentDelete` |
+| [RiskEvidenceSynthesis](/api/fhir/r4/risk-evidence-synthesis) | `RiskEvidenceSynthesis(id: ID!)`<br />`RiskEvidenceSynthesisList`<br />`RiskEvidenceSynthesisConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `effective`, `identifier`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value` | `RiskEvidenceSynthesisCreate`<br />`RiskEvidenceSynthesisUpdate`<br />`RiskEvidenceSynthesisPatch`<br />`RiskEvidenceSynthesisDelete` |
+
+---
+
+# GraphQL FHIR resources S-Z
+
+Canonical page: https://docs.ovok.com/graphql/fhir-resources-s-z
+
+GraphQL query fields, resource-specific search arguments, and mutations for FHIR R4 resources in the checked Ovok sandbox schema.
+
+This page records root fields found by introspecting the Ovok sandbox on 8 October 2026. Every listed type links to its canonical [FHIR R4 resource page](/api/fhir/r4), which remains the source for resource elements, parameter meanings, and REST interactions. See [queries and pagination](/graphql/queries-and-pagination) for common arguments and their behavior, and [mutations](/graphql/mutations) for shared write signatures.
+
+The search column lists only resource-specific arguments. The schema declares these as GraphQL `String` arguments. A field in this snapshot is not a guarantee that every environment or AccessPolicy permits the operation.
+
+| FHIR resource | Read, list, connection fields | Resource-specific list arguments | Mutations |
+| --- | --- | --- | --- |
+| [Schedule](/api/fhir/r4/schedule) | `Schedule(id: ID!)`<br />`ScheduleList`<br />`ScheduleConnection` | `active`, `actor`, `date`, `identifier`, `service_category`, `service_type`, `specialty` | `ScheduleCreate`<br />`ScheduleUpdate`<br />`SchedulePatch`<br />`ScheduleDelete` |
+| [SearchParameter](/api/fhir/r4/search-parameter) | `SearchParameter(id: ID!)`<br />`SearchParameterList`<br />`SearchParameterConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `url`, `version`, `context_type_quantity`, `context_type_value`, `base`, `code`, `component`, `derived_from`, `target`, `type` | `SearchParameterCreate`<br />`SearchParameterUpdate`<br />`SearchParameterPatch`<br />`SearchParameterDelete` |
+| [ServiceRequest](/api/fhir/r4/service-request) | `ServiceRequest(id: ID!)`<br />`ServiceRequestList`<br />`ServiceRequestConnection` | `code`, `identifier`, `patient`, `encounter`, `authored`, `based_on`, `body_site`, `category`, `instantiates_canonical`, `instantiates_uri`, `intent`, `occurrence`, `order_detail`, `performer`, `performer_type`, `priority`, `replaces`, `requester`, `requisition`, `specimen`, `status`, `subject`, `priority_order`, `reason_code` | `ServiceRequestCreate`<br />`ServiceRequestUpdate`<br />`ServiceRequestPatch`<br />`ServiceRequestDelete` |
+| [Slot](/api/fhir/r4/slot) | `Slot(id: ID!)`<br />`SlotList`<br />`SlotConnection` | `appointment_type`, `identifier`, `schedule`, `service_category`, `service_type`, `specialty`, `start`, `status`, `end` | `SlotCreate`<br />`SlotUpdate`<br />`SlotPatch`<br />`SlotDelete` |
+| [Specimen](/api/fhir/r4/specimen) | `Specimen(id: ID!)`<br />`SpecimenList`<br />`SpecimenConnection` | `accession`, `bodysite`, `collected`, `collector`, `container`, `container_id`, `identifier`, `parent`, `patient`, `status`, `subject`, `type` | `SpecimenCreate`<br />`SpecimenUpdate`<br />`SpecimenPatch`<br />`SpecimenDelete` |
+| [SpecimenDefinition](/api/fhir/r4/specimen-definition) | `SpecimenDefinition(id: ID!)`<br />`SpecimenDefinitionList`<br />`SpecimenDefinitionConnection` | `container`, `identifier`, `type` | `SpecimenDefinitionCreate`<br />`SpecimenDefinitionUpdate`<br />`SpecimenDefinitionPatch`<br />`SpecimenDefinitionDelete` |
+| [StructureDefinition](/api/fhir/r4/structure-definition) | `StructureDefinition(id: ID!)`<br />`StructureDefinitionList`<br />`StructureDefinitionConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value`, `identifier`, `abstract`, `base`, `base_path`, `derivation`, `experimental`, `ext_context`, `keyword`, `kind`, `path`, `type`, `valueset` | `StructureDefinitionCreate`<br />`StructureDefinitionUpdate`<br />`StructureDefinitionPatch`<br />`StructureDefinitionDelete` |
+| [StructureMap](/api/fhir/r4/structure-map) | `StructureMap(id: ID!)`<br />`StructureMapList`<br />`StructureMapConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value`, `identifier` | `StructureMapCreate`<br />`StructureMapUpdate`<br />`StructureMapPatch`<br />`StructureMapDelete` |
+| [Subscription](/api/fhir/r4/subscription) | `Subscription(id: ID!)`<br />`SubscriptionList`<br />`SubscriptionConnection` | `contact`, `criteria`, `payload`, `status`, `type`, `url`, `author` | `SubscriptionCreate`<br />`SubscriptionUpdate`<br />`SubscriptionPatch`<br />`SubscriptionDelete` |
+| [Substance](/api/fhir/r4/substance) | `Substance(id: ID!)`<br />`SubstanceList`<br />`SubstanceConnection` | `category`, `code`, `container_identifier`, `expiry`, `identifier`, `quantity`, `status`, `substance_reference` | `SubstanceCreate`<br />`SubstanceUpdate`<br />`SubstancePatch`<br />`SubstanceDelete` |
+| [SubstanceNucleicAcid](/api/fhir/r4/substance-nucleic-acid) | `SubstanceNucleicAcid(id: ID!)`<br />`SubstanceNucleicAcidList`<br />`SubstanceNucleicAcidConnection` | &mdash; | `SubstanceNucleicAcidCreate`<br />`SubstanceNucleicAcidUpdate`<br />`SubstanceNucleicAcidPatch`<br />`SubstanceNucleicAcidDelete` |
+| [SubstancePolymer](/api/fhir/r4/substance-polymer) | `SubstancePolymer(id: ID!)`<br />`SubstancePolymerList`<br />`SubstancePolymerConnection` | &mdash; | `SubstancePolymerCreate`<br />`SubstancePolymerUpdate`<br />`SubstancePolymerPatch`<br />`SubstancePolymerDelete` |
+| [SubstanceProtein](/api/fhir/r4/substance-protein) | `SubstanceProtein(id: ID!)`<br />`SubstanceProteinList`<br />`SubstanceProteinConnection` | &mdash; | `SubstanceProteinCreate`<br />`SubstanceProteinUpdate`<br />`SubstanceProteinPatch`<br />`SubstanceProteinDelete` |
+| [SubstanceReferenceInformation](/api/fhir/r4/substance-reference-information) | `SubstanceReferenceInformation(id: ID!)`<br />`SubstanceReferenceInformationList`<br />`SubstanceReferenceInformationConnection` | &mdash; | `SubstanceReferenceInformationCreate`<br />`SubstanceReferenceInformationUpdate`<br />`SubstanceReferenceInformationPatch`<br />`SubstanceReferenceInformationDelete` |
+| [SubstanceSourceMaterial](/api/fhir/r4/substance-source-material) | `SubstanceSourceMaterial(id: ID!)`<br />`SubstanceSourceMaterialList`<br />`SubstanceSourceMaterialConnection` | &mdash; | `SubstanceSourceMaterialCreate`<br />`SubstanceSourceMaterialUpdate`<br />`SubstanceSourceMaterialPatch`<br />`SubstanceSourceMaterialDelete` |
+| [SubstanceSpecification](/api/fhir/r4/substance-specification) | `SubstanceSpecification(id: ID!)`<br />`SubstanceSpecificationList`<br />`SubstanceSpecificationConnection` | `code` | `SubstanceSpecificationCreate`<br />`SubstanceSpecificationUpdate`<br />`SubstanceSpecificationPatch`<br />`SubstanceSpecificationDelete` |
+| [SupplyDelivery](/api/fhir/r4/supply-delivery) | `SupplyDelivery(id: ID!)`<br />`SupplyDeliveryList`<br />`SupplyDeliveryConnection` | `identifier`, `patient`, `receiver`, `status`, `supplier` | `SupplyDeliveryCreate`<br />`SupplyDeliveryUpdate`<br />`SupplyDeliveryPatch`<br />`SupplyDeliveryDelete` |
+| [SupplyRequest](/api/fhir/r4/supply-request) | `SupplyRequest(id: ID!)`<br />`SupplyRequestList`<br />`SupplyRequestConnection` | `date`, `identifier`, `category`, `requester`, `status`, `subject`, `supplier` | `SupplyRequestCreate`<br />`SupplyRequestUpdate`<br />`SupplyRequestPatch`<br />`SupplyRequestDelete` |
+| [Task](/api/fhir/r4/task) | `Task(id: ID!)`<br />`TaskList`<br />`TaskConnection` | `authored_on`, `based_on`, `business_status`, `code`, `encounter`, `focus`, `group_identifier`, `identifier`, `intent`, `modified`, `owner`, `part_of`, `patient`, `performer`, `period`, `priority`, `requester`, `status`, `subject`, `due_date`, `priority_order` | `TaskCreate`<br />`TaskUpdate`<br />`TaskPatch`<br />`TaskDelete` |
+| [TerminologyCapabilities](/api/fhir/r4/terminology-capabilities) | `TerminologyCapabilities(id: ID!)`<br />`TerminologyCapabilitiesList`<br />`TerminologyCapabilitiesConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value` | `TerminologyCapabilitiesCreate`<br />`TerminologyCapabilitiesUpdate`<br />`TerminologyCapabilitiesPatch`<br />`TerminologyCapabilitiesDelete` |
+| [TestReport](/api/fhir/r4/test-report) | `TestReport(id: ID!)`<br />`TestReportList`<br />`TestReportConnection` | `identifier`, `issued`, `participant`, `result`, `tester`, `testscript` | `TestReportCreate`<br />`TestReportUpdate`<br />`TestReportPatch`<br />`TestReportDelete` |
+| [TestScript](/api/fhir/r4/test-script) | `TestScript(id: ID!)`<br />`TestScriptList`<br />`TestScriptConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `identifier`, `jurisdiction`, `name`, `publisher`, `status`, `testscript_capability`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value` | `TestScriptCreate`<br />`TestScriptUpdate`<br />`TestScriptPatch`<br />`TestScriptDelete` |
+| [ValueSet](/api/fhir/r4/value-set) | `ValueSet(id: ID!)`<br />`ValueSetList`<br />`ValueSetConnection` | `context`, `context_quantity`, `context_type`, `date`, `description`, `jurisdiction`, `name`, `publisher`, `status`, `title`, `url`, `version`, `context_type_quantity`, `context_type_value`, `identifier`, `code`, `expansion`, `reference` | `ValueSetCreate`<br />`ValueSetUpdate`<br />`ValueSetPatch`<br />`ValueSetDelete` |
+| [VerificationResult](/api/fhir/r4/verification-result) | `VerificationResult(id: ID!)`<br />`VerificationResultList`<br />`VerificationResultConnection` | `target` | `VerificationResultCreate`<br />`VerificationResultUpdate`<br />`VerificationResultPatch`<br />`VerificationResultDelete` |
+| [VisionPrescription](/api/fhir/r4/vision-prescription) | `VisionPrescription(id: ID!)`<br />`VisionPrescriptionList`<br />`VisionPrescriptionConnection` | `identifier`, `patient`, `encounter`, `datewritten`, `prescriber`, `status` | `VisionPrescriptionCreate`<br />`VisionPrescriptionUpdate`<br />`VisionPrescriptionPatch`<br />`VisionPrescriptionDelete` |
+
+---
+
+# GraphQL mutations
+
+Canonical page: https://docs.ovok.com/graphql/mutations
+
+Use the mutation fields and input types exposed by the Ovok GraphQL schema.
+
+The checked sandbox schema exposes four mutation fields for each of its 162 FHIR and Ovok platform types: create, update, patch, and delete. Each field returns the affected type. These fields are schema capabilities, not authorization grants; the caller still needs project scope and corresponding resource permissions.
+
+| Operation | Example signature |
+| --- | --- |
+| Create | `PatientCreate(res: PatientCreate!): Patient` |
+| Update | `PatientUpdate(id: ID!, res: PatientCreate!): Patient` |
+| Patch | `PatientPatch(id: ID!, patch: [PatchOperationInput!]!): Patient` |
+| Delete | `PatientDelete(id: ID!): Patient` |
+
+Replace `Patient` with the resource name for that type operation and input names. The [resource catalogs](/graphql/fhir-resources-a-c) list every mutation field. FHIR structure and REST interaction semantics remain documented in [FHIR resources](/api/fhir/r4), [FHIR basics](/fhir-basics), and [Ovok primitives](/primitives).
+
+## Create a resource
+
+A create mutation accepts a resource-specific input through `res`. The inspected `PatientCreate` input follows the FHIR Patient shape and includes fields such as `resourceType`, `identifier`, `name`, `telecom`, `gender`, `birthDate`, and `address`.
+
+```graphql
+mutation CreatePatient($resource: PatientCreate!) {
+  PatientCreate(res: $resource) { id resourceType }
+}
+```
 
 ```json
 {
-  "data": {
-    "PatientList": [
-      { "id": "<patient-id>" }
-    ]
+  "query": "mutation CreatePatient($resource: PatientCreate!) { PatientCreate(res: $resource) { id resourceType } }",
+  "variables": {
+    "resource": {
+      "resourceType": "Patient",
+      "name": [{ "family": "Example", "given": ["Alex"] }]
+    }
   }
 }
 ```
 
-The response above illustrates the shape of a resource query; it is not a patient record returned during the schema check. Avoid selecting or logging personal or clinical fields your application does not need.
+This synthetic request was not executed and is not a guarantee that every project accepts it. Validate the resource against the current schema and FHIR rules, use sandbox data, and request only needed fields in the mutation response.
 
-## GraphQL or REST?
+## Update, patch, and delete
 
-| Use GraphQL when… | Use FHIR REST when… |
+`Update` takes the resource ID and the resource-specific `...Create` input. Treat it as a full resource update and include fields required by that resource. For partial changes, the schema exposes `PatchOperationInput` with `op: String!`, `path: String!`, and `value: String`. Since `value` is a string in this schema, do not assume it has another server patch typing or behavior. Confirm a patch against the target sandbox; use the [FHIR REST PATCH interaction](/api/fhir/r4/patient) when standard REST patch behavior is needed.
+
+`Delete` takes the resource ID and returns that resource type. Project policy, references, or lifecycle rules may prevent deletion. Check the error response and the relevant [FHIR resource page](/api/fhir/r4) before building delete flows.
+
+## Mutation ordering and transactions
+
+GraphQL mutations do not by themselves promise an all-or-nothing write across multiple FHIR resources. When a workflow needs an atomic multi-resource write, use the supported FHIR transaction bundle behavior in [transaction bundles](/settings-and-features/features/transaction-bundles) and the [FHIR REST reference](/api/fhir/r4).
+
+## Authorization and errors
+
+- Introspection succeeding does not mean the current token can execute a mutation.
+- AccessPolicy and project scope still apply; GraphQL is not an authorization bypass.
+- Inspect the GraphQL `errors` array as well as HTTP status.
+- Never put client secrets or long-lived credentials in a GraphQL request, variables, source code, or logs.
+
+---
+
+# Ovok platform resource types
+
+Canonical page: https://docs.ovok.com/graphql/ovok-platform-resources
+
+Root GraphQL fields for non-FHIR platform types exposed in the inspected Ovok sandbox schema.
+
+The inspected sandbox schema includes these 16 non-FHIR platform types in addition to the 146 FHIR R4 resources. Their presence in introspection describes the schema; it does not make them application data models or grant access. Use FHIR resources for clinical data, and use the Console and linked platform references for project configuration and account workflows.
+
+For each type, the table lists the read-by-ID field, list field, connection field, resource-specific list arguments, and available CRUD mutations. Shared list arguments are documented in [queries and pagination](/graphql/queries-and-pagination).
+
+| Ovok type | Read, list, connection fields | Resource-specific list arguments | Mutations |
+| --- | --- | --- | --- |
+| `AccessPolicy` | `AccessPolicy(id: ID!)`<br />`AccessPolicyList`<br />`AccessPolicyConnection` | `name` | `AccessPolicyCreate`<br />`AccessPolicyUpdate`<br />`AccessPolicyPatch`<br />`AccessPolicyDelete` |
+| `Agent` | `Agent(id: ID!)`<br />`AgentList`<br />`AgentConnection` | `identifier`, `name`, `status` | `AgentCreate`<br />`AgentUpdate`<br />`AgentPatch`<br />`AgentDelete` |
+| `AsyncJob` | `AsyncJob(id: ID!)`<br />`AsyncJobList`<br />`AsyncJobConnection` | `type`, `status` | `AsyncJobCreate`<br />`AsyncJobUpdate`<br />`AsyncJobPatch`<br />`AsyncJobDelete` |
+| `Bot` | `Bot(id: ID!)`<br />`BotList`<br />`BotConnection` | `identifier`, `name`, `category`, `cds_hook` | `BotCreate`<br />`BotUpdate`<br />`BotPatch`<br />`BotDelete` |
+| `BulkDataExport` | `BulkDataExport(id: ID!)`<br />`BulkDataExportList`<br />`BulkDataExportConnection` | `status` | `BulkDataExportCreate`<br />`BulkDataExportUpdate`<br />`BulkDataExportPatch`<br />`BulkDataExportDelete` |
+| `ClientApplication` | `ClientApplication(id: ID!)`<br />`ClientApplicationList`<br />`ClientApplicationConnection` | `name` | `ClientApplicationCreate`<br />`ClientApplicationUpdate`<br />`ClientApplicationPatch`<br />`ClientApplicationDelete` |
+| `DomainConfiguration` | `DomainConfiguration(id: ID!)`<br />`DomainConfigurationList`<br />`DomainConfigurationConnection` | `domain` | `DomainConfigurationCreate`<br />`DomainConfigurationUpdate`<br />`DomainConfigurationPatch`<br />`DomainConfigurationDelete` |
+| `JsonWebKey` | `JsonWebKey(id: ID!)`<br />`JsonWebKeyList`<br />`JsonWebKeyConnection` | `active` | `JsonWebKeyCreate`<br />`JsonWebKeyUpdate`<br />`JsonWebKeyPatch`<br />`JsonWebKeyDelete` |
+| `Login` | `Login(id: ID!)`<br />`LoginList`<br />`LoginConnection` | `user`, `code`, `cookie` | `LoginCreate`<br />`LoginUpdate`<br />`LoginPatch`<br />`LoginDelete` |
+| `Project` | `Project(id: ID!)`<br />`ProjectList`<br />`ProjectConnection` | `identifier`, `name`, `owner`, `google_client_id`, `recaptcha_site_key` | `ProjectCreate`<br />`ProjectUpdate`<br />`ProjectPatch`<br />`ProjectDelete` |
+| `ProjectMembership` | `ProjectMembership(id: ID!)`<br />`ProjectMembershipList`<br />`ProjectMembershipConnection` | `project`, `user`, `profile`, `profile_type`, `user_name`, `external_id`, `access_policy`, `identifier`, `active` | `ProjectMembershipCreate`<br />`ProjectMembershipUpdate`<br />`ProjectMembershipPatch`<br />`ProjectMembershipDelete` |
+| `SmartAppLaunch` | `SmartAppLaunch(id: ID!)`<br />`SmartAppLaunchList`<br />`SmartAppLaunchConnection` | &mdash; | `SmartAppLaunchCreate`<br />`SmartAppLaunchUpdate`<br />`SmartAppLaunchPatch`<br />`SmartAppLaunchDelete` |
+| `SubscriptionStatus` | `SubscriptionStatus(id: ID!)`<br />`SubscriptionStatusList`<br />`SubscriptionStatusConnection` | &mdash; | `SubscriptionStatusCreate`<br />`SubscriptionStatusUpdate`<br />`SubscriptionStatusPatch`<br />`SubscriptionStatusDelete` |
+| `User` | `User(id: ID!)`<br />`UserList`<br />`UserConnection` | `identifier`, `email`, `external_id`, `project` | `UserCreate`<br />`UserUpdate`<br />`UserPatch`<br />`UserDelete` |
+| `UserConfiguration` | `UserConfiguration(id: ID!)`<br />`UserConfigurationList`<br />`UserConfigurationConnection` | `name` | `UserConfigurationCreate`<br />`UserConfigurationUpdate`<br />`UserConfigurationPatch`<br />`UserConfigurationDelete` |
+| `UserSecurityRequest` | `UserSecurityRequest(id: ID!)`<br />`UserSecurityRequestList`<br />`UserSecurityRequestConnection` | `user` | `UserSecurityRequestCreate`<br />`UserSecurityRequestUpdate`<br />`UserSecurityRequestPatch`<br />`UserSecurityRequestDelete` |
+
+## Security-sensitive fields
+
+Some platform object types can contain authentication, credential, key, or user-security data. Introspection reveals field names, not authorization. Do not select, return, or log secrets, password material, MFA data, tokens, or private key material from a general application. Use the documented [Authentication](/authentication), [Access policies](/access-policies), and [Settings and features](/settings-and-features) flows instead.
+
+---
+
+# GraphQL queries and pagination
+
+Canonical page: https://docs.ovok.com/graphql/queries-and-pagination
+
+Read Ovok FHIR resources by ID, search lists, select fields, and inspect connection-shaped results.
+
+The checked sandbox schema exposes three query fields for each of its 162 FHIR and Ovok platform types:
+
+| Query shape | Example | Purpose |
+| --- | --- | --- |
+| Read by ID | `Patient(id: ID!)` | Fetch one resource by its logical ID. |
+| List | `PatientList(...)` | Return matching resources as a list. |
+| Connection | `PatientConnection(...)` | Return matches with count, cursor strings, and edges. |
+
+The exact resource fields and search arguments vary by resource. The [FHIR resource catalogs](/graphql/fhir-resources-a-c) list the root fields and search arguments introspected from the sandbox. The linked [FHIR resource page](/api/fhir/r4/patient) explains resource elements and standard search parameters.
+
+## Read one resource
+
+A single-resource query takes a required GraphQL `ID`. Select only the fields the caller needs:
+
+```graphql
+query ReadPatient($id: ID!) {
+  Patient(id: $id) {
+    id
+    active
+    name { family given }
+  }
+}
+```
+
+Send variables separately from the operation text:
+
+```json
+{
+  "query": "query ReadPatient($id: ID!) { Patient(id: $id) { id active name { family given } } }",
+  "variables": { "id": "<patient-id>" }
+}
+```
+
+This is a request example, not a real patient response. The token must be authorized to read the Patient.
+
+## Search a list
+
+The sandbox declares the following common arguments on resource list fields:
+
+| Argument | GraphQL type |
 | --- | --- |
-| A screen needs a selected set of fields. | You need the standard FHIR read, create, update, patch, delete, or search interaction. |
-| The environment's schema exposes the query or mutation you need. | You need an Ovok FHIR operation such as `$populate`, `$extract`, or `$lastn`. |
-| You want to send query variables separately from the operation. | An SDK or integration is already built around the REST resource format. |
+| `_count` | `Int` |
+| `_offset` | `Int` |
+| `_sort` | `String` |
+| `_id` | `String` |
+| `_lastUpdated` | `String` |
+| `_filter` | `String` |
+| `_cursor` | `String` |
+| `_compartment` | `String` |
+| `_profile` | `String` |
+| `_security` | `String` |
+| `_source` | `String` |
+| `_tag` | `String` |
 
-For resource structure, search parameters, and REST interactions, use [FHIR resources](/api/fhir/r4), [FHIR basics](/fhir-basics), and [Ovok primitives](/primitives). For environment-specific introspection behavior, see [`graphql-introspection`](/settings-and-features/features/graphql-introspection).
+Each resource adds its own search arguments. In the inspected schema those arguments are `String`; use their exact GraphQL names from the catalogs. These names do not expand FHIR search: they are the endpoint declared arguments, while supported search semantics come from FHIR and project capabilities. See [FHIR basics](/fhir-basics), the [FHIR resource reference](/api/fhir/r4), and the [CapabilityStatement route](/primitives/health-and-discovery#fhir-capabilitystatement).
+
+```graphql
+query FindPatients($count: Int, $family: String) {
+  PatientList(_count: $count, family: $family) {
+    id
+    name { family given }
+  }
+}
+```
+
+```json
+{
+  "query": "query FindPatients($count: Int, $family: String) { PatientList(_count: $count, family: $family) { id name { family given } } }",
+  "variables": { "count": 10, "family": "Example" }
+}
+```
+
+The example demonstrates query syntax only; it does not imply that the project contains matching data.
+
+## Use a connection result
+
+The sandbox `PatientConnection` result has `count`, `offset`, `pageSize`, `first`, `previous`, `next`, `last`, and `edges`. Each edge has `mode`, `score`, and `resource`; this schema uses `resource`, not Relay's `node` field.
+
+```graphql
+query PatientPage($count: Int, $cursor: String) {
+  PatientConnection(_count: $count, _cursor: $cursor) {
+    count
+    offset
+    pageSize
+    first
+    previous
+    next
+    last
+    edges { resource { id name { family given } } }
+  }
+}
+```
+
+The schema accepts `_cursor` and returns cursor strings. It does not define a Relay `pageInfo` object. Use a cursor returned by the same environment as-is; do not manufacture cursor values or assume semantics from another GraphQL server.
+
+## Handle the response
+
+A GraphQL response can contain both `data` and `errors`. Inspect `errors` even when HTTP is successful, and avoid logging personal or clinical fields that are not needed:
+
+```json
+{
+  "data": {
+    "PatientList": [{ "id": "<patient-id>" }]
+  }
+}
+```
+
+This response shape is illustrative. For standard FHIR search, REST interactions, and operations such as `$populate`, `$extract`, and `$lastn`, use [Ovok primitives](/primitives).
 
 ---
 

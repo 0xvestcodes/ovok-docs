@@ -29,6 +29,7 @@
 - [FHIR resources](https://docs.ovok.com/api/fhir/r4) — [AI-readable page](https://docs.ovok.com/api/fhir/r4/llms.txt)
 - [Ovok primitives](https://docs.ovok.com/primitives) — [AI-readable page](https://docs.ovok.com/primitives/llms.txt)
 - [Slim APIs](https://docs.ovok.com/slim-apis) — [AI-readable page](https://docs.ovok.com/slim-apis/llms.txt)
+- [GraphQL](https://docs.ovok.com/graphql) — [AI-readable page](https://docs.ovok.com/graphql/llms.txt)
 
 ### Build applications
 

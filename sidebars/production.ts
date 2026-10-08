@@ -4,7 +4,6 @@ const sidebars: SidebarsConfig = {
   docs: [
     'intro',
     'fhir-basics',
-    'graphql',
     'working-with-ai-agents',
     {
       type: 'category',
@@ -361,6 +360,28 @@ const sidebars: SidebarsConfig = {
             "slim-apis/audit/list-change-history"
           ],
         }
+      ],
+    },
+    {
+      type: 'category',
+      label: 'GraphQL',
+      link: { type: 'doc', id: 'graphql' },
+      items: [
+        'graphql/queries-and-pagination',
+        'graphql/mutations',
+        {
+          type: 'category',
+          label: 'FHIR resource catalogs',
+          collapsed: true,
+          items: [
+            'graphql/fhir-resources-a-c',
+            'graphql/fhir-resources-d-h',
+            'graphql/fhir-resources-i-o',
+            'graphql/fhir-resources-p-r',
+            'graphql/fhir-resources-s-z',
+          ],
+        },
+        'graphql/ovok-platform-resources',
       ],
     },
     {
