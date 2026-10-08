@@ -28,6 +28,8 @@ interface BluetoothRuntime {
     getBackgroundScanEnabled: () => boolean;
     initializeBackgroundScanEnabled: (enabled: boolean) => void;
     setBackgroundScanEnabled: (enabled: boolean) => void;
+    setBackgroundSyncFlush: (flush?: () => Promise<void>) => void;
+    flushBackgroundSync: () => Promise<void>;
     setBluetoothState: (state: RuntimeBluetoothState) => void;
     setBluetoothPermissionStatus: (status: BluetoothPermissionStatus) => void;
     subscribe: <K extends RuntimeEvent>(event: K, callback: (value: RuntimeEventMap[K]) => void) => () => void;
@@ -65,6 +67,8 @@ This is a type-level export; it has no call parameters.
 | `getBackgroundScanEnabled` | `(): boolean` | — |
 | `initializeBackgroundScanEnabled` | `(enabled: boolean): void` | — |
 | `setBackgroundScanEnabled` | `(enabled: boolean): void` | — |
+| `setBackgroundSyncFlush` | `(flush?: () => Promise<void>): void` | — |
+| `flushBackgroundSync` | `(): Promise<void>` | — |
 | `setBluetoothState` | `(state: RuntimeBluetoothState): void` | — |
 | `setBluetoothPermissionStatus` | `(status: BluetoothPermissionStatus): void` | — |
 | `subscribe` | `<K extends RuntimeEvent>(event: K, callback: (value: RuntimeEventMap[K]) => void): () => void` | — |
@@ -88,4 +92,4 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L56).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L57).

@@ -37,4 +37,4 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L61).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L34).
