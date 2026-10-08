@@ -33,6 +33,7 @@
 
 ### Build applications
 
+- [Run the example RPM app from scratch](https://docs.ovok.com/example-rpm-app) — [AI-readable page](https://docs.ovok.com/example-rpm-app/llms.txt)
 - [React SDK](https://docs.ovok.com/web-sdk) — [AI-readable page](https://docs.ovok.com/web-sdk/llms.txt)
 - [Ovok Mobile SDK](https://docs.ovok.com/native-sdk) — [AI-readable page](https://docs.ovok.com/native-sdk/llms.txt)
 - [Guides](https://docs.ovok.com/guides) — [AI-readable page](https://docs.ovok.com/guides/llms.txt)

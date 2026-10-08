@@ -151,6 +151,7 @@ function sectionForUrl(url) {
     cms: 'CMS',
     'data-ingestion': 'Data ingestion',
     'email-templates': 'Email templates',
+    'example-rpm-app': 'Example RPM App',
     'fhir-basics': 'FHIR basics',
     'fhir-elements': 'FHIR elements',
     graphql: 'GraphQL',
@@ -186,7 +187,7 @@ function rootIndex(docs) {
     },
     {
       title: 'Build applications',
-      urls: ['/web-sdk', '/native-sdk', '/guides'],
+      urls: ['/example-rpm-app', '/web-sdk', '/native-sdk', '/guides'],
     },
     {
       title: 'Platform integrations',

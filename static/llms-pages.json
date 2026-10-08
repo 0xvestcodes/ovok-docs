@@ -169,6 +169,7 @@
   "/email-templates/set-up-email",
   "/email-templates/template-catalogue",
   "/email-templates/troubleshooting",
+  "/example-rpm-app",
   "/fhir-basics",
   "/fhir-elements",
   "/fhir-elements/complex/address",

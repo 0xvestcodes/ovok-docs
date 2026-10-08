@@ -5,6 +5,7 @@ const sidebars: SidebarsConfig = {
     'intro',
     'fhir-basics',
     'working-with-ai-agents',
+    'example-rpm-app',
     {
       type: 'category',
       label: 'Settings and features',

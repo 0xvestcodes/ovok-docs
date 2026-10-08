@@ -1540,6 +1540,15 @@
       "llmsUrl": "https://docs.ovok.com/email-templates/troubleshooting/llms.txt"
     },
     {
+      "path": "/example-rpm-app",
+      "title": "Run the example RPM app from scratch",
+      "description": "Clone and run Ovok Care, explore its local demo, and connect it to an authorized Ovok sandbox patient account.",
+      "section": "Example RPM App",
+      "canonicalUrl": "https://docs.ovok.com/example-rpm-app",
+      "markdownUrl": "https://docs.ovok.com/llms/example-rpm-app.md",
+      "llmsUrl": "https://docs.ovok.com/example-rpm-app/llms.txt"
+    },
+    {
       "path": "/fhir-basics",
       "title": "FHIR Basics",
       "description": "Learn the FHIR concepts used to represent and connect healthcare data in Ovok.",
