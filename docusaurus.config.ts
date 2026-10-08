@@ -158,8 +158,8 @@ const config: Config = {
     ],
     colorMode: {
       defaultMode: 'light',
-      disableSwitch: true,
-      respectPrefersColorScheme: false,
+      disableSwitch: false,
+      respectPrefersColorScheme: true,
     },
     mermaid: { theme: { light: 'neutral', dark: 'dark' } },
     navbar: {
