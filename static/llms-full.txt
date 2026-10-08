@@ -13368,6 +13368,8 @@ npm ci
 
 `npm ci` installs the exact dependency tree from `package-lock.json`. If installation fails, check the Node.js version first, then remove `node_modules` and run `npm ci` again. Keep the lockfile; do not replace this step with `npm install` when following the example as published.
 
+**Explore the source:** [package.json](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/package.json) lists the scripts and pinned dependencies; [app.config.ts](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/app.config.ts) declares the native app and Bluetooth configuration.
+
 ## 2. Build and launch the iOS app
 
 Start the native development build:
@@ -13390,6 +13392,8 @@ Open the installed **Ovok Care** development app in the simulator. When Metro is
 npx expo run:ios --port 8091
 ```
 
+**Explore the source:** [App.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/App.tsx) assembles the app providers and four tabs; [app.config.ts](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/app.config.ts) supplies Expo's native configuration.
+
 ## 3. Explore Demo mode
 
 The app has four tabs:
@@ -13402,6 +13406,8 @@ The app has four tabs:
 | **Settings** | Switch appearance, reset demo history, or open the patient sign-in form. |
 
 The app seeds synthetic history so the diary is useful immediately. Demo records are stored separately from patient records, and the upload boundary rejects demo entries. Completing the demo does not create a patient, authenticate you, or send data to Ovok.
+
+**Explore the source:** [Home.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/Home.tsx) and [Diary.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/Diary.tsx) render the main experience; [model.ts](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/model.ts), [care-store.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/care-store.tsx), and [storage.ts](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/storage.ts) define records, demo/patient separation, and local persistence.
 
 ## 4. Connect the app to a sandbox project (optional)
 
@@ -13444,6 +13450,8 @@ Every `EXPO_PUBLIC_` value is included in the app bundle and can be read by its 
 
 In the app, open **Settings → Sign in to your project** and use the sandbox Patient account. If the account uses MFA, enter its verification code when prompted. Then complete a questionnaire and check that the same Patient has a QuestionnaireResponse in the sandbox. The app persists readings locally before upload; if a reading shows **Needs sync**, use **Retry sync** and confirm the save.
 
+**Explore the source:** [ovok.ts](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/ovok.ts) configures the `OvokClient` and saves Patient-scoped FHIR data; [Settings.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/Settings.tsx) implements patient sign-in; [care-store.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/care-store.tsx) handles local persistence and retryable sync states.
+
 Signing in does not upload the synthetic demo diary. The example diary shows records captured on this phone; it is not a complete cross-device server-history view. Sync runs in the foreground, so this example does not provide background monitoring or emergency response.
 
 ## 5. Try Bluetooth devices (optional)
@@ -13456,6 +13464,8 @@ Bluetooth testing needs a physical phone with Bluetooth enabled and permission g
 | Viatom F4 / LeScale (`IntegratedDevices.F4`) | Body weight in kilograms. |
 
 Follow the [supported-device catalog](/native-sdk/guide/supported-devices) and the instructions supplied with the exact device model. The app does not interpret an ECG, establish a diagnosis, or set clinical alert thresholds. The three-question check-in is illustrative, not a validated clinical questionnaire.
+
+**Explore the source:** [bluetooth.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/bluetooth.tsx) sets up the SDK Bluetooth provider, device allowlist, pairing, and normalized result handling; [MeasurementSheet.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/MeasurementSheet.tsx) guides a measurement; [device-readings.ts](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/device-readings.ts) retains readings until local persistence succeeds; [Support.tsx](https://github.com/Ovok-Dev/rpm-mobile-app/blob/dev/src/Support.tsx) provides device instructions and troubleshooting.
 
 ## Troubleshooting
 
