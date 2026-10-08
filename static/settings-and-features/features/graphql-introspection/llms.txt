@@ -5,6 +5,8 @@ Source Markdown: https://docs.ovok.com/llms/settings-and-features/features/graph
 
 The graphql-introspection flag has no effect today. Introspection is controlled platform-wide and works in the sandbox with the flag off.
 
+For the GraphQL endpoint, query patterns, and a sandbox schema check, see the [GraphQL guide](/graphql).
+
 A project feature flag for GraphQL schema introspection. Ovok accepts and stores it, but **turning it on does not enable introspection today**: introspection is governed by a platform-wide setting, not by this flag.
 
 | | |

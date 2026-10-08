@@ -24,7 +24,7 @@ before copying the example.
 - Bluetooth Low Energy discovery, device protocols, measurement decoding, and device UI.
 - Apple HealthKit and Android Health Connect authorization and import components.
 - Background Bluetooth and Health Connect orchestration.
-- Expo/Medplum polyfills used by the mobile client.
+- Expo-compatible runtime polyfills used by the mobile client.
 
 The package has two import layers. The root import contains the shared application
 surface and Bluetooth management. Optional integrations are published as subpaths so

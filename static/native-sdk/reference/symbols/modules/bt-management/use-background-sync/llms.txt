@@ -19,14 +19,14 @@ import { useBackgroundSync } from '@ovok/native/bt-management';
 ### TypeScript signatures
 
 ```ts
-({ enabled: initialEnabled, canEnable, onEnabledChange, }?: UseBackgroundSyncOptions): { enabled: boolean; setEnabled: (enabled: boolean) => Promise<void>; status: BackgroundSyncStatus; reason?: string; error?: Error; }
+({ enabled: initialEnabled, canEnable, onEnabledChange, }?: UseBackgroundSyncOptions): { enabled: boolean; setEnabled: (enabled: boolean) => Promise<void>; status: BackgroundSyncStatus; reason?: string; error?: Error; flush: () => Promise<void>; }
 ```
 
 | Parameter | Type | Details |
 | --- | --- | --- |
 | `__0` | `UseBackgroundSyncOptions` | — |
 
-**Returns:** `{ enabled: boolean; setEnabled: (enabled: boolean) => Promise<void>; status: BackgroundSyncStatus; reason?: string; error?: Error; }`.
+**Returns:** `{ enabled: boolean; setEnabled: (enabled: boolean) => Promise<void>; status: BackgroundSyncStatus; reason?: string; error?: Error; flush: () => Promise<void>; }`.
 
 ### Learn the workflow
 

@@ -1,7 +1,7 @@
 # checkmePodCommand
 
-Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-338
-Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-338.md
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-339
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-339.md
 
 Builds the AA command envelope used by Checkme Pod and Checkme Pod-WPS.
 

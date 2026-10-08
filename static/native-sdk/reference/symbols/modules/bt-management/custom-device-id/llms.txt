@@ -31,7 +31,7 @@ This is a type-level export; it has no call parameters.
 
 | Member | Type | Details |
 | --- | --- | --- |
-| `__@customDeviceIdBrand@807` | `true` | — |
+| `__@customDeviceIdBrand@813` | `true` | — |
 ### Learn the workflow
 
 Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.

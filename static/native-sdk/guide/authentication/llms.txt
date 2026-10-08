@@ -62,6 +62,9 @@ children, validation, and callback types.
 The built-in auth fields show validation errors after the person changes a field or
 submits the form. Focusing and leaving an untouched required field does not show an
 error; see the [sign-in input reference](/native-sdk/components/auth/sign-in/form/inputs).
+Network error keys are used for recognized transport failures and timeouts only
+when no HTTP response is present. Other `TypeError`s remain generic errors, so a
+programming bug is not presented as a connectivity problem.
 
 ## 2. Add registration and password recovery
 

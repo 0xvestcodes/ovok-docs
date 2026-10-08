@@ -66,7 +66,7 @@ This is a type-level export; it has no call parameters.
 | `tmb` | `CustomTmbSpec` | Optional. Validated TMB protocol declaration, with its UUIDs normalised. |
 | `decorateReading` | `CustomReadingDecorator` | Optional. Adds protocol metadata that is not a numeric measurement field. |
 | `createFrameHandler` | `CustomFrameHandlerFactory` | Optional. Creates per-device state for frames that need a protocol-specific decoder. |
-| `__@CUSTOM_DEVICE_BRAND@13437` | `true` | — |
+| `__@CUSTOM_DEVICE_BRAND@13455` | `true` | — |
 ### Learn the workflow
 
 Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.

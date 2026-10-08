@@ -68,9 +68,13 @@ a process exit between server acceptance and local removal can deliver it again.
 `result.id` as a server-side idempotency key. `queueId` identifies one enqueue
 operation; `attempt` is the current delivery attempt; `queuedAt` is the enqueue time.
 The default is three attempts with a 30-second exponential backoff base. Exhausted
-items remain persisted and are retried when the provider next flushes the queue, such
-as when it mounts or the app returns to the foreground. The queue has no public
-inspection or manual-flush API.
+items remain persisted and are retried when the provider flushes the queue, such as
+when it mounts, the app returns to the foreground, or network connectivity returns.
+If the signed-in account changes while the app remains online, call
+`useBackgroundSync().flush()` from a component inside `BTProvider` to retry entries
+owned by that account. It retries pending and exhausted entries immediately,
+resetting their retry delay, and resolves when its current delivery pass finishes.
+The SDK also starts a flush when network connectivity returns.
 
 The coordinator checks `getOwnerKey()` before every queued delivery, so a mid-flush
 account switch stops later readings from being handed to the new account. Each
@@ -79,6 +83,18 @@ the reading with that key rather than looking up whichever account is active whe
 your callback runs. A callback already in progress cannot be canceled by an account
 switch, so it must use the supplied owner key for the entire request. Mismatched
 readings remain queued until their owner is active again.
+
+New results capture `getOwnerKey()` when they enter the queue, before waiting for
+storage or another delivery. Results left by older SDK versions without an owner
+cannot be safely assigned to an account. On the first flush while an account is
+available, the SDK drops those legacy results and reports their count through
+`backgroundSync.onError` with code `BluetoothErrorCode.BACKGROUND_SYNC`; it never
+guesses which account owns them. Delivery errors also report that stable code and
+are retried according to the configured limit. Retry metrics include the error
+code, whether another attempt will run, and whether the item is exhausted.
+`backgroundSync.onError` receives a `BluetoothErrorCode.BACKGROUND_SYNC` error for
+each delivery failure; inspect its `originalError` for the underlying transport or
+native details.
 
 `BTProvider.onResult` is a separate immediate measurement callback. With background
 sync enabled it still fires when a measurement arrives, while
@@ -151,6 +167,8 @@ standalone [`AndroidBluetoothForegroundService`](/native-sdk/components/backgrou
 the start/stop functions from `@ovok/native/background-sync`. Use one service owner
 per scan; `BTProvider` already starts its own service. Android service permissions
 must be present in the native build. See [installation and native setup](/native-sdk/guide/installation).
+Changing an inline `onError` callback does not restart the service. If the component
+unmounts while the battery-exemption prompt is pending, the service is not started.
 
 ## Schedule Health Connect imports
 

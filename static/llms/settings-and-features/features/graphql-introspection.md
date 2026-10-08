@@ -7,6 +7,8 @@ description: The graphql-introspection flag has no effect today. Introspection i
 
 # graphql-introspection
 
+For the GraphQL endpoint, query patterns, and a sandbox schema check, see the [GraphQL guide](/graphql).
+
 A project feature flag for GraphQL schema introspection. Ovok accepts and stores it, but **turning it on does not enable introspection today**: introspection is governed by a platform-wide setting, not by this flag.
 
 | | |

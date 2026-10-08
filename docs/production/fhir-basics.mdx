@@ -117,7 +117,7 @@ This fictional prescription request refers to a patient and the practitioner who
 
 </details>
 
-Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based on supported parameters for each resource rather than arbitrary fields. See the [FHIR resource reference](/api/fhir/r4) for resource-specific search parameters and the [Primitives reference](/primitives) for Ovok operations.
+Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based on supported parameters for each resource rather than arbitrary fields. See the [GraphQL guide](/graphql), the [FHIR resource reference](/api/fhir/r4) for resource-specific search parameters, and the [Primitives reference](/primitives) for Ovok operations.
 
 ## Describing coded values: [CodeableConcept](/fhir-elements/complex/codeable-concept)
 

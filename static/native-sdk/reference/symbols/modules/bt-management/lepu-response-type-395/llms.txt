@@ -1,7 +1,7 @@
 # lepuResponseType
 
-Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-394
-Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-394.md
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-395
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-395.md
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 

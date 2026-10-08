@@ -62,6 +62,12 @@ Yup `validation`, `disabled`, and `testID` value.
 The default submit handler compares values with the provided initial values,
 creates patch operations for changed fields, updates the active Patient, and
 refetches the profile. It then calls `onSuccess` with the updated Patient.
+`onError(error)` receives a failed default save or a rejected custom `onSubmit`;
+it receives the original error, including available status, code, or request-ID
+details. Default-save failures also show the form's generic or network submit error.
+`onSuccess` is called only after the save and profile refresh succeed. Errors
+thrown by `onSuccess` are application callback errors, not save failures, and are
+not sent to `onError`.
 
 Pass `onSubmit(values, helpers)` to own persistence. A custom submitter replaces
 the default patch; your handler must set form errors and refresh app data as

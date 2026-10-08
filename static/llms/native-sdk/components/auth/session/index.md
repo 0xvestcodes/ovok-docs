@@ -23,7 +23,8 @@ export function SecurityStatus() {
   const {
     status,
     reason,
-    profile,
+    activeAccountId,
+    patientId,
     sessions,
     loading,
     switching,
@@ -54,7 +55,8 @@ export function SecurityStatus() {
 
   return (
     <>
-      <Text>Patient: {profile?.id}</Text>
+      <Text>Account: {activeAccountId}</Text>
+      <Text>Patient: {patientId}</Text>
       <Text>Active sessions: {sessions.length}</Text>
       {switching && <Text>Updating account…</Text>}
     </>
@@ -63,7 +65,8 @@ export function SecurityStatus() {
 ```
 
 The hook returns `status` (`loading`, `authenticated`, `offline`, or `signed-out`),
-`isAuthenticated`, saved `accounts`, `profile`, normalized `sessions`, `loading`,
+`isAuthenticated`, `activeAccountId`, `patientId` when the active profile is a
+Patient, saved `accounts`, `profile`, normalized `sessions`, `loading`,
 `switching`, `reason`, `error`, `refresh`, `refreshSessions`, `switchAccount`,
 `removeAccount`, `logout`, and `revokeSessions`. `offline` means the saved login is
 still present but profile refresh failed; it remains authenticated. The hook
@@ -76,14 +79,15 @@ clears an active login unexpectedly; it is absent after a user-requested logout.
 when a screen only needs profile state. Set `refreshOnForeground: false` if the
 host already refreshes on app resume. The hook also refreshes when a mounted
 auth component publishes a session change; call `refresh()` after a custom auth
-flow that does not publish that event. Pass `sessions: false` when a screen only
-needs profile state; pass `refreshOnForeground: false` when the host owns app-resume
-refreshes.
+flow that does not publish that event.
 
-`switchAccount()` and `removeAccount()` preserve the current `status` and `profile`
-while they run. Use `switching` to disable account controls or show local progress;
-do not replace the screen or navigator based on it. Removing an inactive account
-does not change the active session.
+`activeAccountId` identifies the selected saved account. When it changes, `profile`
+is cleared until a profile can be matched to that account; if the identity cannot
+be confirmed, `profile` and `patientId` are undefined. A failed refresh will not
+expose the previous account's profile. `switchAccount()` and `removeAccount()`
+preserve the current `status` while they run. Use `switching` to disable account
+controls or show local progress; do not replace the screen or navigator based on
+it. Removing an inactive account does not change the active session.
 
 Account-switch recovery, offline-switch behavior, and the `session-ended` reason
 require `@ovok/core` 0.4.27 or later, which provides the account-management and

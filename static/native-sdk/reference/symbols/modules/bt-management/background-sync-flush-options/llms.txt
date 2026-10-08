@@ -22,6 +22,7 @@ import { BackgroundSyncFlushOptions } from '@ovok/native/bt-management';
 interface BackgroundSyncFlushOptions {
     includeExhausted?: boolean;
     resetExhausted?: boolean;
+    resetRetryBackoff?: boolean;
 }
 ```
 
@@ -33,10 +34,11 @@ This is a type-level export; it has no call parameters.
 | --- | --- | --- |
 | `includeExhausted` | `boolean` | Optional. — |
 | `resetExhausted` | `boolean` | Optional. — |
+| `resetRetryBackoff` | `boolean` | Optional. — |
 ### Learn the workflow
 
 Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L18).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-queue.ts#L19).

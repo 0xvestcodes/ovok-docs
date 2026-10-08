@@ -1,6 +1,6 @@
 # Ovok Documentation — Full Markdown
 
-This file contains 2181 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
+This file contains 2183 published Ovok documentation pages. For an individual page, use that page's llms.txt URL.
 
 ---
 
@@ -13449,7 +13449,7 @@ This fictional prescription request refers to a patient and the practitioner who
 
 </details>
 
-Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based on supported parameters for each resource rather than arbitrary fields. See the [FHIR resource reference](/api/fhir/r4) for resource-specific search parameters and the [Primitives reference](/primitives) for Ovok operations.
+Ovok exposes REST and GraphQL interfaces for querying FHIR data. Search is based on supported parameters for each resource rather than arbitrary fields. See the [GraphQL guide](/graphql), the [FHIR resource reference](/api/fhir/r4) for resource-specific search parameters, and the [Primitives reference](/primitives) for Ovok operations.
 
 ## Describing coded values: [CodeableConcept](/fhir-elements/complex/codeable-concept)
 
@@ -15362,6 +15362,140 @@ Primitive data type in FHIR R4. Maturity: Not stated.
 ## Reference
 
 Official FHIR R4 specification: [xhtml](https://hl7.org/fhir/R4/datatypes.html#xhtml).
+
+---
+
+# GraphQL
+
+Canonical page: https://docs.ovok.com/graphql
+
+Query Ovok FHIR data with GraphQL, inspect the sandbox schema, and choose between GraphQL and REST.
+
+GraphQL lets a client describe the fields it needs and receive them in one JSON response. In Ovok, the GraphQL schema exposes FHIR resources and search operations. The resource remains FHIR; GraphQL changes how your application asks for it.
+
+Use GraphQL when a client needs a focused response shape. Use the FHIR REST API when you need a standard resource interaction or an Ovok FHIR operation. Both paths are governed by the authenticated client's project access. GraphQL does not bypass an [AccessPolicy](/access-policies).
+
+## Endpoint
+
+Send a `POST` request to the FHIR R4 GraphQL endpoint:
+
+```text
+https://api.sandbox.ovok.com/fhir/R4/$graphql
+```
+
+The request body is JSON with a `query` string. Add `variables` when the query declares variables.
+
+| Header | Value |
+| --- | --- |
+| `Authorization` | `Bearer <access-token>` |
+| `Content-Type` | `application/json` |
+
+## How a query is shaped
+
+A GraphQL operation names the operation, calls a field exposed by the schema, and selects the fields to return. This example asks for a limited list of Patient IDs:
+
+```graphql
+query ListPatients($count: Int) {
+  PatientList(_count: $count) {
+    id
+  }
+}
+```
+
+The sandbox schema exposes `PatientList` with `_count: Int` and returns Patient resources. The `id` selection keeps this example's response small. Add only the FHIR fields the screen needs, and use the [Patient reference](/api/fhir/r4/patient) to understand those fields.
+
+Pass the variable separately from the query:
+
+```json
+{
+  "query": "query ListPatients($count: Int) { PatientList(_count: $count) { id } }",
+  "variables": {
+    "count": 10
+  }
+}
+```
+
+GraphQL variables keep values separate from the operation text. Use the exact argument names and types exposed by your environment's schema. FHIR search still uses supported search parameters; GraphQL does not make arbitrary resource fields searchable. See [FHIR basics](/fhir-basics) and the [FHIR resource reference](/api/fhir/r4) for the model and supported parameters.
+
+## Get a sandbox token
+
+For this guide, use a confidential `ClientApplication` with the OAuth `client_credentials` grant. The client secret must stay on a trusted server or in a local secret manager. **Never bundle it in a browser or mobile application, commit it to source control, or print it in logs.** Patient-facing apps should use the Ovok authentication flow or SDK instead; see [Authentication](/authentication), [React SDK](/web-sdk), and [Mobile SDK](/native-sdk).
+
+Set `OVOK_CLIENT_ID` and `OVOK_CLIENT_SECRET` in your local environment from a secure source. The sandbox discovery document advertises the token endpoint; for the checked sandbox it is `https://api.sandbox.ovok.com/oauth2/token`.
+
+```bash
+OVOK_TOKEN="$(
+  curl --fail-with-body --silent --show-error \
+    --request POST \
+    --url 'https://api.sandbox.ovok.com/oauth2/token' \
+    --user "${OVOK_CLIENT_ID}:${OVOK_CLIENT_SECRET}" \
+    --header 'Content-Type: application/x-www-form-urlencoded' \
+    --data-urlencode 'grant_type=client_credentials' \
+  | jq -er '.access_token'
+)"
+```
+
+The command keeps the token in `OVOK_TOKEN` rather than printing it. Client-credentials tokens represent the client application, not a patient or practitioner. Grant the client only the project permissions its integration needs.
+
+## Test the GraphQL endpoint
+
+Start with an introspection query. It checks that the authenticated request reaches the GraphQL schema without reading or changing patient data.
+
+```bash
+curl --fail-with-body --silent --show-error \
+  --request POST \
+  --url 'https://api.sandbox.ovok.com/fhir/R4/$graphql' \
+  --header "Authorization: Bearer ${OVOK_TOKEN}" \
+  --header 'Content-Type: application/json' \
+  --data '{"query":"query SchemaCheck { __schema { queryType { name } mutationType { name } } }"}'
+```
+
+The sandbox returned this schema summary during verification:
+
+```json
+{
+  "data": {
+    "__schema": {
+      "queryType": { "name": "QueryType" },
+      "mutationType": { "name": "MutationType" }
+    }
+  }
+}
+```
+
+The verified schema also exposes `PatientList(_count: Int, ...): [Patient]` and `PatientCreate(res: PatientCreate!): Patient`. Those signatures describe available operations; they do not grant permission to use them. This guide demonstrates read-only requests. Before using a mutation, inspect its input type and confirm the ClientApplication's AccessPolicy and project scope. Use synthetic records in sandbox.
+
+## Introspection and the schema
+
+GraphQL introspection asks the server to describe its schema using fields such as `__schema` and `__type`. In sandbox, the query above is enabled. Other environments may disable introspection with a platform-wide setting. The project feature named [`graphql-introspection`](/settings-and-features/features/graphql-introspection) does not enable or disable it.
+
+If a query fails because a field or argument is unknown, inspect the schema available in that environment and compare it with the published [FHIR resources](/api/fhir/r4). Do not assume every field in the FHIR specification is exposed as a GraphQL argument.
+
+## Read the response
+
+A successful response puts selected values under `data`. A request can also return an `errors` array; check for it even when the HTTP response is `200`.
+
+```json
+{
+  "data": {
+    "PatientList": [
+      { "id": "<patient-id>" }
+    ]
+  }
+}
+```
+
+The response above illustrates the shape of a resource query; it is not a patient record returned during the schema check. Avoid selecting or logging personal or clinical fields your application does not need.
+
+## GraphQL or REST?
+
+| Use GraphQL when… | Use FHIR REST when… |
+| --- | --- |
+| A screen needs a selected set of fields. | You need the standard FHIR read, create, update, patch, delete, or search interaction. |
+| The environment's schema exposes the query or mutation you need. | You need an Ovok FHIR operation such as `$populate`, `$extract`, or `$lastn`. |
+| You want to send query variables separately from the operation. | An SDK or integration is already built around the REST resource format. |
+
+For resource structure, search parameters, and REST interactions, use [FHIR resources](/api/fhir/r4), [FHIR basics](/fhir-basics), and [Ovok primitives](/primitives). For environment-specific introspection behavior, see [`graphql-introspection`](/settings-and-features/features/graphql-introspection).
 
 ---
 
@@ -24068,6 +24202,12 @@ Yup `validation`, `disabled`, and `testID` value.
 The default submit handler compares values with the provided initial values,
 creates patch operations for changed fields, updates the active Patient, and
 refetches the profile. It then calls `onSuccess` with the updated Patient.
+`onError(error)` receives a failed default save or a rejected custom `onSubmit`;
+it receives the original error, including available status, code, or request-ID
+details. Default-save failures also show the form's generic or network submit error.
+`onSuccess` is called only after the save and profile refresh succeed. Errors
+thrown by `onSuccess` are application callback errors, not save failures, and are
+not sent to `onError`.
 
 Pass `onSubmit(values, helpers)` to own persistence. A custom submitter replaces
 the default patch; your handler must set form errors and refresh app data as
@@ -27342,7 +27482,8 @@ export function SecurityStatus() {
   const {
     status,
     reason,
-    profile,
+    activeAccountId,
+    patientId,
     sessions,
     loading,
     switching,
@@ -27373,7 +27514,8 @@ export function SecurityStatus() {
 
   return (
     <>
-      <Text>Patient: {profile?.id}</Text>
+      <Text>Account: {activeAccountId}</Text>
+      <Text>Patient: {patientId}</Text>
       <Text>Active sessions: {sessions.length}</Text>
       {switching && <Text>Updating account…</Text>}
     </>
@@ -27382,7 +27524,8 @@ export function SecurityStatus() {
 ```
 
 The hook returns `status` (`loading`, `authenticated`, `offline`, or `signed-out`),
-`isAuthenticated`, saved `accounts`, `profile`, normalized `sessions`, `loading`,
+`isAuthenticated`, `activeAccountId`, `patientId` when the active profile is a
+Patient, saved `accounts`, `profile`, normalized `sessions`, `loading`,
 `switching`, `reason`, `error`, `refresh`, `refreshSessions`, `switchAccount`,
 `removeAccount`, `logout`, and `revokeSessions`. `offline` means the saved login is
 still present but profile refresh failed; it remains authenticated. The hook
@@ -27395,14 +27538,15 @@ clears an active login unexpectedly; it is absent after a user-requested logout.
 when a screen only needs profile state. Set `refreshOnForeground: false` if the
 host already refreshes on app resume. The hook also refreshes when a mounted
 auth component publishes a session change; call `refresh()` after a custom auth
-flow that does not publish that event. Pass `sessions: false` when a screen only
-needs profile state; pass `refreshOnForeground: false` when the host owns app-resume
-refreshes.
+flow that does not publish that event.
 
-`switchAccount()` and `removeAccount()` preserve the current `status` and `profile`
-while they run. Use `switching` to disable account controls or show local progress;
-do not replace the screen or navigator based on it. Removing an inactive account
-does not change the active session.
+`activeAccountId` identifies the selected saved account. When it changes, `profile`
+is cleared until a profile can be matched to that account; if the identity cannot
+be confirmed, `profile` and `patientId` are undefined. A failed refresh will not
+expose the previous account's profile. `switchAccount()` and `removeAccount()`
+preserve the current `status` while they run. Use `switching` to disable account
+controls or show local progress; do not replace the screen or navigator based on
+it. Removing an inactive account does not change the active session.
 
 Account-switch recovery, offline-switch behavior, and the `session-ended` reason
 require `@ovok/core` 0.4.27 or later, which provides the account-management and
@@ -36707,9 +36851,8 @@ of the app or `expo-router/entry` can evaluate SDK modules before the initialize
 
 | Export | Purpose |
 | --- | --- |
-| `polyfillOvokWebAPIs` | Installs the web APIs required by the mobile Medplum/Ovok client |
-| `cleanupMedplumWebAPIs` | Removes the installed polyfills for tests or controlled teardown |
-| `cleanupOvokNativeRuntime` | Preferred alias for `cleanupMedplumWebAPIs` |
+| `polyfillOvokWebAPIs` | Installs the web APIs required by the OVOK native runtime |
+| `cleanupOvokNativeRuntime` | Removes the installed polyfills for tests or controlled teardown |
 | `ExpoClientStorage` | Client storage implementation backed by Expo storage primitives |
 | `ExtendedExpoCrypto` | Expo-compatible crypto implementation |
 | `IExpoClientStorage` | Storage adapter type |
@@ -36718,11 +36861,8 @@ of the app or `expo-router/entry` can evaluate SDK modules before the initialize
 
 Call `polyfillOvokWebAPIs` once from the application entry point, before importing
 the app module, creating, or using `OvokClient`. Do not call it during render or
-once per screen. The former
-`polyfillMedplumWebAPIs` and `initializeOvokNativeRuntime` names remain available as
-deprecated aliases; use `polyfillOvokWebAPIs` for new code. Use
-`cleanupMedplumWebAPIs` or its `cleanupOvokNativeRuntime` alias only when a test or
-controlled runtime teardown needs to remove the globals.
+once per screen. Use `cleanupOvokNativeRuntime` only when a test or controlled
+runtime teardown needs to remove the globals.
 
 ## Storage and credentials
 
@@ -37292,6 +37432,12 @@ The SDK-managed mode assigns a stable identifier and uses `createResourceIfNoneE
 The identifier is retained for the form instance, so a second legitimate submission
 of the same questionnaire can be treated as an existing response. Remount the form or
 use the app-owned `onSubmit` mode when repeated submissions are separate records.
+
+When observation extraction is enabled, the SDK saves extracted resources and the
+completed `QuestionnaireResponse` in one FHIR transaction. After the transaction
+succeeds, it invalidates cached searches for the response and each extracted
+resource type before returning the reloaded response. A rejected transaction does
+not invalidate caches or report submission success.
 
 `initialValues` can seed answers. Values are strings, booleans, `null`, or `undefined`; the SDK removes disabled conditional answers during validation.
 
@@ -41302,6 +41448,9 @@ children, validation, and callback types.
 The built-in auth fields show validation errors after the person changes a field or
 submits the form. Focusing and leaving an untouched required field does not show an
 error; see the [sign-in input reference](/native-sdk/components/auth/sign-in/form/inputs).
+Network error keys are used for recognized transport failures and timeouts only
+when no HTTP response is present. Other `TypeError`s remain generic errors, so a
+programming bug is not presented as a connectivity problem.
 
 ## 2. Add registration and password recovery
 
@@ -41453,9 +41602,13 @@ a process exit between server acceptance and local removal can deliver it again.
 `result.id` as a server-side idempotency key. `queueId` identifies one enqueue
 operation; `attempt` is the current delivery attempt; `queuedAt` is the enqueue time.
 The default is three attempts with a 30-second exponential backoff base. Exhausted
-items remain persisted and are retried when the provider next flushes the queue, such
-as when it mounts or the app returns to the foreground. The queue has no public
-inspection or manual-flush API.
+items remain persisted and are retried when the provider flushes the queue, such as
+when it mounts, the app returns to the foreground, or network connectivity returns.
+If the signed-in account changes while the app remains online, call
+`useBackgroundSync().flush()` from a component inside `BTProvider` to retry entries
+owned by that account. It retries pending and exhausted entries immediately,
+resetting their retry delay, and resolves when its current delivery pass finishes.
+The SDK also starts a flush when network connectivity returns.
 
 The coordinator checks `getOwnerKey()` before every queued delivery, so a mid-flush
 account switch stops later readings from being handed to the new account. Each
@@ -41464,6 +41617,18 @@ the reading with that key rather than looking up whichever account is active whe
 your callback runs. A callback already in progress cannot be canceled by an account
 switch, so it must use the supplied owner key for the entire request. Mismatched
 readings remain queued until their owner is active again.
+
+New results capture `getOwnerKey()` when they enter the queue, before waiting for
+storage or another delivery. Results left by older SDK versions without an owner
+cannot be safely assigned to an account. On the first flush while an account is
+available, the SDK drops those legacy results and reports their count through
+`backgroundSync.onError` with code `BluetoothErrorCode.BACKGROUND_SYNC`; it never
+guesses which account owns them. Delivery errors also report that stable code and
+are retried according to the configured limit. Retry metrics include the error
+code, whether another attempt will run, and whether the item is exhausted.
+`backgroundSync.onError` receives a `BluetoothErrorCode.BACKGROUND_SYNC` error for
+each delivery failure; inspect its `originalError` for the underlying transport or
+native details.
 
 `BTProvider.onResult` is a separate immediate measurement callback. With background
 sync enabled it still fires when a measurement arrives, while
@@ -41536,6 +41701,8 @@ standalone [`AndroidBluetoothForegroundService`](/native-sdk/components/backgrou
 the start/stop functions from `@ovok/native/background-sync`. Use one service owner
 per scan; `BTProvider` already starts its own service. Android service permissions
 must be present in the native build. See [installation and native setup](/native-sdk/guide/installation).
+Changing an inline `onError` callback does not restart the service. If the component
+unmounts while the battery-exemption prompt is pending, the service is not started.
 
 ## Schedule Health Connect imports
 
@@ -42639,7 +42806,7 @@ const client = new OvokClient({
 });
 ~~~
 
-Mount `OvokProvider` near the app root. The [Quick start](/native-sdk/quick-start) shows a complete app shell and sign-in route. The package also exports `cleanupMedplumWebAPIs`, `ExtendedExpoCrypto`, and `initWebSocketManager` for explicit cleanup, crypto, and WebSocket setup.
+Mount `OvokProvider` near the app root. The [Quick start](/native-sdk/quick-start) shows a complete app shell and sign-in route. The package also exports `cleanupOvokNativeRuntime`, `ExtendedExpoCrypto`, and `initWebSocketManager` for explicit cleanup, crypto, and WebSocket setup.
 
 ## Check the native configuration
 
@@ -43045,7 +43212,7 @@ before copying the example.
 - Bluetooth Low Energy discovery, device protocols, measurement decoding, and device UI.
 - Apple HealthKit and Android Health Connect authorization and import components.
 - Background Bluetooth and Health Connect orchestration.
-- Expo/Medplum polyfills used by the mobile client.
+- Expo-compatible runtime polyfills used by the mobile client.
 
 The package has two import layers. The root import contains the shared application
 surface and Bluetooth management. Optional integrations are published as subpaths so
@@ -43360,7 +43527,7 @@ see [App UI](/native-sdk/guide/ui-modules) and [Reusable flows](/native-sdk/guid
 
 The package root also exports runtime helpers from `polyfills`, including
 `polyfillOvokWebAPIs`, `ExpoClientStorage`, `ExtendedExpoCrypto`,
-`cleanupMedplumWebAPIs`, and `initWebSocketManager`. The dedicated
+`cleanupOvokNativeRuntime`, and `initWebSocketManager`. The dedicated
 `@ovok/native/polyfills` subpath loads only this module, so app entry code can
 initialize the runtime before importing the app or other SDK modules. See
 [Polyfills and runtime setup](/native-sdk/components/polyfills) for the Expo Router entry
@@ -43924,7 +44091,7 @@ Canonical page: https://docs.ovok.com/native-sdk/guide/supported-devices
 
 Complete list of devices in the @ovok/native Bluetooth catalog.
 
-This page lists all **189** entries in the `SUPPORTED_DEVICES` catalog for `@ovok/native` **1.10.6**. Each row has at least one `acceptedDevices` declaration and can be used to configure Bluetooth discovery.
+This page lists all **189** entries in the `SUPPORTED_DEVICES` catalog for `@ovok/native` **1.10.7**. Each row has at least one `acceptedDevices` declaration and can be used to configure Bluetooth discovery.
 
 Use the [device catalog guide](/native-sdk/guide/device-catalog) to display an entry and pass its accepted-device declarations to `BTProvider`. A family entry may cover multiple model-specific declarations, and family and model entries can both appear when the SDK exposes both choices.
 
@@ -44481,7 +44648,7 @@ truth for:
 - peer dependencies and native config plugins;
 - iOS Bluetooth, HealthKit, Apple Sign-In, and background requirements;
 - Android Bluetooth, foreground service, Health Connect, and notification permissions;
-- Medplum polyfill initialization;
+- native runtime polyfill initialization;
 - native build and verification steps.
 
 After setup, use [App shell and providers](/native-sdk/guide/app-shell) before adding screens.
@@ -44670,7 +44837,7 @@ Canonical page: https://docs.ovok.com/native-sdk/reference/index
 
 Generated reference for every SDK-owned public export and public class method.
 
-This reference is generated from the package root and every published module entrypoint for `@ovok/native`. It covers 528 exported symbols and 87 public class methods, including hooks, functions, components, classes, types, constants, and enums.
+This reference is generated from the package root and every published module entrypoint for `@ovok/native`. It covers 528 exported symbols and 88 public class methods, including hooks, functions, components, classes, types, constants, and enums.
 
 Each symbol page includes its import path, TypeScript contract, parameter and return types where applicable, declaration comments, public members, and a link to its source declaration. The navigation groups pages by module and source domain.
 
@@ -47963,11 +48130,9 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator
 
-A small durable, at-least-once queue. The result is written before delivery and removed only\nafter the consumer resolves. A process death between those two operations can
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
-A small durable, at-least-once queue. The result is written before delivery and removed only
-after the consumer resolves. A process death between those two operations can deliver a
-result twice, so consumers should de-duplicate by `id`.
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
 **Kind:** Class<br />
 **Package:** `@ovok/native`
@@ -47994,6 +48159,7 @@ import { BackgroundSyncCoordinator } from '@ovok/native/bt-management';
 
 | Member | Type | Details |
 | --- | --- | --- |
+| `updateOptions` | `(options: BackgroundSyncOptions<T>): void` | — |
 | `enqueue` | `(result: ResultCallback<T>): Promise<void>` | — |
 | `flush` | `(options?: BackgroundSyncFlushOptions): Promise<void>` | — |
 ### Learn the workflow
@@ -48002,7 +48168,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L46).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L22).
 
 ---
 
@@ -48044,7 +48210,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L61).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L34).
 
 ---
 
@@ -48086,7 +48252,49 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L87).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L64).
+
+---
+
+# BackgroundSyncCoordinator.updateOptions
+
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator--update-options
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
+
+**Kind:** Class method<br />
+**Package:** `@ovok/native`
+
+### Import
+
+```ts
+import { BackgroundSyncCoordinator } from '@ovok/native/bt-management';
+```
+
+### TypeScript signatures
+
+```ts
+updateOptions(options: BackgroundSyncOptions<T>): void
+```
+
+| Parameter | Type | Details |
+| --- | --- | --- |
+| `options` | `BackgroundSyncOptions<T>` | — |
+
+**Returns:** `void`.
+
+### Class
+
+This method is available on `BackgroundSyncCoordinator`.
+### Learn the workflow
+
+Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
+
+### Source
+
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L30).
 
 ---
 
@@ -48113,6 +48321,7 @@ import { BackgroundSyncFlushOptions } from '@ovok/native/bt-management';
 interface BackgroundSyncFlushOptions {
     includeExhausted?: boolean;
     resetExhausted?: boolean;
+    resetRetryBackoff?: boolean;
 }
 ```
 
@@ -48124,13 +48333,14 @@ This is a type-level export; it has no call parameters.
 | --- | --- | --- |
 | `includeExhausted` | `boolean` | Optional. — |
 | `resetExhausted` | `boolean` | Optional. — |
+| `resetRetryBackoff` | `boolean` | Optional. — |
 ### Learn the workflow
 
 Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L18).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-queue.ts#L19).
 
 ---
 
@@ -48810,6 +49020,8 @@ interface BluetoothRuntime {
     getBackgroundScanEnabled: () => boolean;
     initializeBackgroundScanEnabled: (enabled: boolean) => void;
     setBackgroundScanEnabled: (enabled: boolean) => void;
+    setBackgroundSyncFlush: (flush?: () => Promise<void>) => void;
+    flushBackgroundSync: () => Promise<void>;
     setBluetoothState: (state: RuntimeBluetoothState) => void;
     setBluetoothPermissionStatus: (status: BluetoothPermissionStatus) => void;
     subscribe: <K extends RuntimeEvent>(event: K, callback: (value: RuntimeEventMap[K]) => void) => () => void;
@@ -48847,6 +49059,8 @@ This is a type-level export; it has no call parameters.
 | `getBackgroundScanEnabled` | `(): boolean` | — |
 | `initializeBackgroundScanEnabled` | `(enabled: boolean): void` | — |
 | `setBackgroundScanEnabled` | `(enabled: boolean): void` | — |
+| `setBackgroundSyncFlush` | `(flush?: () => Promise<void>): void` | — |
+| `flushBackgroundSync` | `(): Promise<void>` | — |
 | `setBluetoothState` | `(state: RuntimeBluetoothState): void` | — |
 | `setBluetoothPermissionStatus` | `(status: BluetoothPermissionStatus): void` | — |
 | `subscribe` | `<K extends RuntimeEvent>(event: K, callback: (value: RuntimeEventMap[K]) => void): () => void` | — |
@@ -48870,7 +49084,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L56).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L57).
 
 ---
 
@@ -48915,7 +49129,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L99).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L102).
 
 ---
 
@@ -48954,7 +49168,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L430).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L447).
 
 ---
 
@@ -49004,7 +49218,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L48).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L49).
 
 ---
 
@@ -50984,7 +51198,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 # checkmeCommand
 
-Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command-295
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command-296
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
@@ -51481,7 +51695,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 # checkmePodCommand
 
-Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-338
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-339
 
 Builds the AA command envelope used by Checkme Pod and Checkme Pod-WPS.
 
@@ -53535,7 +53749,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L111).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L114).
 
 ---
 
@@ -54081,7 +54295,7 @@ This is a type-level export; it has no call parameters.
 | `tmb` | `CustomTmbSpec` | Optional. Validated TMB protocol declaration, with its UUIDs normalised. |
 | `decorateReading` | `CustomReadingDecorator` | Optional. Adds protocol metadata that is not a numeric measurement field. |
 | `createFrameHandler` | `CustomFrameHandlerFactory` | Optional. Creates per-device state for frames that need a protocol-specific decoder. |
-| `__@CUSTOM_DEVICE_BRAND@13437` | `true` | — |
+| `__@CUSTOM_DEVICE_BRAND@13455` | `true` | — |
 ### Learn the workflow
 
 Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
@@ -54124,7 +54338,7 @@ This is a type-level export; it has no call parameters.
 
 | Member | Type | Details |
 | --- | --- | --- |
-| `__@customDeviceIdBrand@807` | `true` | — |
+| `__@customDeviceIdBrand@813` | `true` | — |
 ### Learn the workflow
 
 Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.
@@ -55110,7 +55324,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-coordinator.ts#L23).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/services/background-sync/background-sync-queue.ts#L25).
 
 ---
 
@@ -58373,7 +58587,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 # lepuResponseType
 
-Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-394
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-395
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
@@ -59763,7 +59977,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L20).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L21).
 
 ---
 
@@ -59809,7 +60023,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L19).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L20).
 
 ---
 
@@ -59868,7 +60082,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L22).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L23).
 
 ---
 
@@ -59910,7 +60124,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L18).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L19).
 
 ---
 
@@ -59945,7 +60159,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L46).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L47).
 
 ---
 
@@ -59999,7 +60213,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L37).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L38).
 
 ---
 
@@ -60041,7 +60255,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L17).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L18).
 
 ---
 
@@ -61027,14 +61241,14 @@ import { useBackgroundSync } from '@ovok/native/bt-management';
 ### TypeScript signatures
 
 ```ts
-({ enabled: initialEnabled, canEnable, onEnabledChange, }?: UseBackgroundSyncOptions): { enabled: boolean; setEnabled: (enabled: boolean) => Promise<void>; status: BackgroundSyncStatus; reason?: string; error?: Error; }
+({ enabled: initialEnabled, canEnable, onEnabledChange, }?: UseBackgroundSyncOptions): { enabled: boolean; setEnabled: (enabled: boolean) => Promise<void>; status: BackgroundSyncStatus; reason?: string; error?: Error; flush: () => Promise<void>; }
 ```
 
 | Parameter | Type | Details |
 | --- | --- | --- |
 | `__0` | `UseBackgroundSyncOptions` | — |
 
-**Returns:** `{ enabled: boolean; setEnabled: (enabled: boolean) => Promise<void>; status: BackgroundSyncStatus; reason?: string; error?: Error; }`.
+**Returns:** `{ enabled: boolean; setEnabled: (enabled: boolean) => Promise<void>; status: BackgroundSyncStatus; reason?: string; error?: Error; flush: () => Promise<void>; }`.
 
 ### Learn the workflow
 
@@ -61210,7 +61424,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L437).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L454).
 
 ---
 
@@ -61250,7 +61464,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L462).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L479).
 
 ---
 
@@ -61834,7 +62048,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L447).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/hooks/runtime-context.tsx#L464).
 
 ---
 
@@ -67415,7 +67629,7 @@ This class has no public constructor parameters.
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/utils/questionnaire-submit-utils.ts#L39).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/questionnaire-response-form/utils/questionnaire-submit-utils.ts#L40).
 
 ---
 
@@ -73542,6 +73756,8 @@ Start from the list `GET /v1/projects/me/features` returns, and add `google-auth
 Canonical page: https://docs.ovok.com/settings-and-features/features/graphql-introspection
 
 The graphql-introspection flag has no effect today. Introspection is controlled platform-wide and works in the sandbox with the flag off.
+
+For the GraphQL endpoint, query patterns, and a sandbox schema check, see the [GraphQL guide](/graphql).
 
 A project feature flag for GraphQL schema introspection. Ovok accepts and stores it, but **turning it on does not enable introspection today**: introspection is governed by a platform-wide setting, not by this flag.
 

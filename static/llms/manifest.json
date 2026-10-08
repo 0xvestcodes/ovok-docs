@@ -2125,6 +2125,15 @@
       "llmsUrl": "https://docs.ovok.com/fhir-elements/primitive/xhtml/llms.txt"
     },
     {
+      "path": "/graphql",
+      "title": "GraphQL",
+      "description": "Query Ovok FHIR data with GraphQL, inspect the sandbox schema, and choose between GraphQL and REST.",
+      "section": "Graphql",
+      "canonicalUrl": "https://docs.ovok.com/graphql",
+      "markdownUrl": "https://docs.ovok.com/llms/graphql.md",
+      "llmsUrl": "https://docs.ovok.com/graphql/llms.txt"
+    },
+    {
       "path": "/guides",
       "title": "Guides",
       "description": "Step-by-step guides for building with OVOK.",
@@ -5691,7 +5700,7 @@
     {
       "path": "/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator",
       "title": "BackgroundSyncCoordinator",
-      "description": "A small durable, at-least-once queue. The result is written before delivery and removed only\\nafter the consumer resolves. A process death between those two operations can",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
       "section": "Native SDK",
       "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator.md",
@@ -5714,6 +5723,15 @@
       "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator--flush",
       "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator--flush.md",
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator--flush/llms.txt"
+    },
+    {
+      "path": "/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator--update-options",
+      "title": "BackgroundSyncCoordinator.updateOptions",
+      "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
+      "section": "Native SDK",
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator--update-options",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator--update-options.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/background-sync-coordinator--update-options/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/bt-management/background-sync-flush-options",
@@ -6292,13 +6310,13 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command/llms.txt"
     },
     {
-      "path": "/native-sdk/reference/symbols/modules/bt-management/checkme-command-295",
+      "path": "/native-sdk/reference/symbols/modules/bt-management/checkme-command-296",
       "title": "checkmeCommand",
       "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
       "section": "Native SDK",
-      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command-295",
-      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-command-295.md",
-      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command-295/llms.txt"
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command-296",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-command-296.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command-296/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/bt-management/checkme-daily-record",
@@ -6400,13 +6418,13 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command/llms.txt"
     },
     {
-      "path": "/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-338",
+      "path": "/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-339",
       "title": "checkmePodCommand",
       "description": "Builds the AA command envelope used by Checkme Pod and Checkme Pod-WPS.",
       "section": "Native SDK",
-      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-338",
-      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-338.md",
-      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-338/llms.txt"
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-339",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-339.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-pod-command-339/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/bt-management/checkme-pod-device",
@@ -7804,13 +7822,13 @@
       "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type/llms.txt"
     },
     {
-      "path": "/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-394",
+      "path": "/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-395",
       "title": "lepuResponseType",
       "description": "No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.",
       "section": "Native SDK",
-      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-394",
-      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-394.md",
-      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-394/llms.txt"
+      "canonicalUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-395",
+      "markdownUrl": "https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-395.md",
+      "llmsUrl": "https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/lepu-response-type-395/llms.txt"
     },
     {
       "path": "/native-sdk/reference/symbols/modules/bt-management/lepu-transport-name",

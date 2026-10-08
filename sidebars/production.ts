@@ -4,6 +4,7 @@ const sidebars: SidebarsConfig = {
   docs: [
     'intro',
     'fhir-basics',
+    'graphql',
     'working-with-ai-agents',
     {
       type: 'category',

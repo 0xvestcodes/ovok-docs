@@ -1,7 +1,7 @@
 # checkmeCommand
 
-Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command-295
-Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-command-295.md
+Canonical page: https://docs.ovok.com/native-sdk/reference/symbols/modules/bt-management/checkme-command-296
+Source Markdown: https://docs.ovok.com/llms/native-sdk/reference/symbols/modules/bt-management/checkme-command-296.md
 
 No behavioral description is attached to this declaration. The public signature, parameter and return types, and source location below document its published contract.
 
