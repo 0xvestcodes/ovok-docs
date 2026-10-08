@@ -21,6 +21,7 @@ import { BackgroundSyncResult } from '@ovok/native/bt-management';
 ```ts
 interface BackgroundSyncResult<T extends DeviceKey = DeviceKey> extends ResultCallback<T> {
     id: string;
+    ownerKey: string;
     queueId?: string;
     queuedAt: string;
     attempt: number;
@@ -34,6 +35,7 @@ This is a type-level export; it has no call parameters.
 | Member | Type | Details |
 | --- | --- | --- |
 | `id` | `string` | Stable reading identity for idempotent delivery by the application backend. |
+| `ownerKey` | `string` | Stable owner that queued this reading; use it instead of the active account when routing. |
 | `queueId` | `string` | Optional. Queue entry identity; unlike `id`, this changes when a reading is enqueued again. |
 | `queuedAt` | `string` | — |
 | `attempt` | `number` | — |

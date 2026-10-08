@@ -13,9 +13,9 @@ The `QuestionnaireHeader.Subtitle` component automatically displays progress inf
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
+import { Questionnaire } from "@medplum/fhirtypes";
 
-const questionnaire: QuestionnaireFormProps["questionnaire"] = {
+const questionnaire: Questionnaire = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header",

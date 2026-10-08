@@ -179,7 +179,7 @@ const client = new OvokClient({
 });
 ~~~
 
-Mount `OvokProvider` near the app root. The [Quick start](/native-sdk/quick-start) shows a complete app shell and sign-in route. The package also exports `cleanupOvokNativeRuntime`, `ExtendedExpoCrypto`, and `initWebSocketManager` for explicit cleanup, crypto, and WebSocket setup.
+Mount `OvokProvider` near the app root. The [Quick start](/native-sdk/quick-start) shows a complete app shell and sign-in route. The package also exports `cleanupMedplumWebAPIs`, `ExtendedExpoCrypto`, and `initWebSocketManager` for explicit cleanup, crypto, and WebSocket setup.
 
 ## Check the native configuration
 

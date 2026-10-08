@@ -62,7 +62,9 @@ Required validation runs before submission and considers only enabled items. Pag
 `Header`, `Header.Title`, `Header.Subtitle`, `Content`, `Content.Item`, `Content.AllItems`, `Content.Error`, `Navigation`, `Navigation.PreviousButton`, `Navigation.NextButton`, and `Navigation.SubmitButton` are exported from the compound root. The form provider and hooks are public for custom layouts; use them only inside the corresponding form context.
 
 `useQuestionnaireForm()` returns the Formik state plus questionnaire navigation data,
-`errorMessage`, `submissionError`, and `retrySubmit()`. `submissionError` is the
+`errorMessage`, `submissionError`, and `retrySubmit()`. Validation errors clear once
+the enabled items are valid. `submissionError` takes precedence in the default error
+component and is the
 error message from the latest failed async submission; it may already be a
 translation key, but arbitrary backend text is not translated automatically. The
 default `Content.Error` renders that value through `i18next` and offers a `Try again`

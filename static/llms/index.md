@@ -65,7 +65,7 @@ Start with your data, explore the RPM App, then build the application your produ
       <span>Optional</span>
       <p>Import sample data to explore the workflows.</p>
     </div>
-    <a className="get-started-action" href="https://ovok.com/register">
+    <a className="get-started-action" href="https://ovok.com/console">
       Register a project <span aria-hidden="true">→</span>
     </a>
   </li>

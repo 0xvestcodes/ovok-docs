@@ -67,7 +67,7 @@ Start with your data, explore the RPM App, then build the application your produ
       <span>Optional</span>
       <p>Import sample data to explore the workflows.</p>
     </div>
-    <a className="get-started-action" href="https://ovok.com/register">
+    <a className="get-started-action" href="https://ovok.com/console">
       Register a project <span aria-hidden="true">→</span>
     </a>
   </li>
@@ -30425,8 +30425,12 @@ delivery callback:
       getItem: (key) => measurementStore.getItem(key),
       setItem: (key, value) => measurementStore.setItem(key, value),
     },
+    getOwnerKey: () => authStore.currentAccountKey,
     onResult: async (result) => {
-      await uploadMeasurement(result, { idempotencyKey: result.id });
+      await uploadMeasurement(result, {
+        accountKey: result.ownerKey,
+        idempotencyKey: result.id,
+      });
     },
     android: {
       foregroundService: {
@@ -30444,7 +30448,11 @@ delivery callback:
 `onResult` and removes it after that promise resolves. Delivery is at least once, so
 deduplicate server writes by `result.id`. The result also includes `queueId`,
 `queuedAt`, and `attempt`. Failed items remain queued for automatic retry; default
-retry settings are three attempts with a 30-second exponential backoff base.
+retry settings are three attempts with a 30-second exponential backoff base. The
+coordinator checks the active `getOwnerKey()` before each delivery and each result
+includes the `ownerKey` captured when it was queued. Use that value to select the
+account for persistence. A callback already running cannot be canceled by an account
+switch; its remaining queued results wait until their owner is active again.
 
 The provider's separate `onResult` prop remains an immediate measurement callback. It
 is not the queue acknowledgement and its return value is not awaited. Use
@@ -35398,7 +35406,7 @@ The Patient module offers healthcare-specific components for displaying patient 
 The Patient module follows the SDK's compound component pattern:
 
 - **Compound Structure**: `PatientCard` serves as the main container with composable sub-components
-- **FHIR Integration**: Works directly with FHIR Patient resources
+- **FHIR Integration**: Direct compatibility with `@medplum/fhirtypes` Patient resources
 - **Flexible Composition**: Mix and match components based on specific healthcare workflows
 - **Performance Optimized**: Efficient rendering for large patient directories
 
@@ -35758,11 +35766,11 @@ High-performance patient directory component built on [FlashList](https://shopif
 
 ```typescript
 import { PatientList } from "@ovok/native";
-import type { PatientListProps } from "@ovok/native/patient";
+import { Patient } from "@medplum/fhirtypes";
 import * as React from "react";
 import { Alert } from "react-native";
 
-const patients: PatientListProps["data"] = [
+const patients: Patient[] = [
   {
     id: "1",
     name: [{ given: ["John"], family: "Doe" }],
@@ -35841,7 +35849,7 @@ SDK-specific `estimatedItemSize` prop.
 
 ### FHIR Integration
 
-- Accepts FHIR Patient resources through the component's `data` prop
+- Direct compatibility with `@medplum/fhirtypes` Patient resources
 - Handles optional FHIR fields gracefully
 - Supports various patient data completeness levels
 
@@ -36699,8 +36707,9 @@ of the app or `expo-router/entry` can evaluate SDK modules before the initialize
 
 | Export | Purpose |
 | --- | --- |
-| `polyfillOvokWebAPIs` | Installs the web APIs required by the Ovok mobile client |
-| `cleanupOvokNativeRuntime` | Removes the installed polyfills for tests or controlled teardown |
+| `polyfillOvokWebAPIs` | Installs the web APIs required by the mobile Medplum/Ovok client |
+| `cleanupMedplumWebAPIs` | Removes the installed polyfills for tests or controlled teardown |
+| `cleanupOvokNativeRuntime` | Preferred alias for `cleanupMedplumWebAPIs` |
 | `ExpoClientStorage` | Client storage implementation backed by Expo storage primitives |
 | `ExtendedExpoCrypto` | Expo-compatible crypto implementation |
 | `IExpoClientStorage` | Storage adapter type |
@@ -36709,9 +36718,11 @@ of the app or `expo-router/entry` can evaluate SDK modules before the initialize
 
 Call `polyfillOvokWebAPIs` once from the application entry point, before importing
 the app module, creating, or using `OvokClient`. Do not call it during render or
-once per screen. Legacy initializer aliases remain available for compatibility;
-use `polyfillOvokWebAPIs` for new code. Use `cleanupOvokNativeRuntime` only when a
-test or controlled runtime teardown needs to remove the globals.
+once per screen. The former
+`polyfillMedplumWebAPIs` and `initializeOvokNativeRuntime` names remain available as
+deprecated aliases; use `polyfillOvokWebAPIs` for new code. Use
+`cleanupMedplumWebAPIs` or its `cleanupOvokNativeRuntime` alias only when a test or
+controlled runtime teardown needs to remove the globals.
 
 ## Storage and credentials
 
@@ -36955,8 +36966,8 @@ Show validation and submission errors with retry
 ```
 
 It renders a Paper `Text` with the error color. A custom `children` value replaces the
-translation lookup. Otherwise the component passes `errorMessage` or
-`submissionError` to `i18next`; values that are not keys may be rendered unchanged by
+translation lookup. Otherwise the component passes `submissionError` first, then
+`errorMessage`, to `i18next`; values that are not keys may be rendered unchanged by
 the active i18next configuration. When a submission error exists, it also renders a
 compact `Try again` button that calls the form's `retrySubmit` function. The component
 does not provide a dismiss action or an accessibility announcement by itself; add
@@ -37044,9 +37055,9 @@ The header component system consists of a main container and specialized sub-com
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
+import { Questionnaire } from "@medplum/fhirtypes";
 
-const questionnaire: QuestionnaireFormProps["questionnaire"] = {
+const questionnaire: Questionnaire = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header",
@@ -37108,9 +37119,9 @@ The `QuestionnaireHeader.Subtitle` component automatically displays progress inf
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
+import { Questionnaire } from "@medplum/fhirtypes";
 
-const questionnaire: QuestionnaireFormProps["questionnaire"] = {
+const questionnaire: Questionnaire = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header",
@@ -37189,9 +37200,9 @@ The `QuestionnaireHeader.Title` component automatically displays the questionnai
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
+import { Questionnaire } from "@medplum/fhirtypes";
 
-const questionnaire: QuestionnaireFormProps["questionnaire"] = {
+const questionnaire: Questionnaire = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header", // it will be displayed in the header
@@ -37299,7 +37310,9 @@ Required validation runs before submission and considers only enabled items. Pag
 `Header`, `Header.Title`, `Header.Subtitle`, `Content`, `Content.Item`, `Content.AllItems`, `Content.Error`, `Navigation`, `Navigation.PreviousButton`, `Navigation.NextButton`, and `Navigation.SubmitButton` are exported from the compound root. The form provider and hooks are public for custom layouts; use them only inside the corresponding form context.
 
 `useQuestionnaireForm()` returns the Formik state plus questionnaire navigation data,
-`errorMessage`, `submissionError`, and `retrySubmit()`. `submissionError` is the
+`errorMessage`, `submissionError`, and `retrySubmit()`. Validation errors clear once
+the enabled items are valid. `submissionError` takes precedence in the default error
+component and is the
 error message from the latest failed async submission; it may already be a
 translation key, but arbitrary backend text is not translated automatically. The
 default `Content.Error` renders that value through `i18next` and offers a `Try again`
@@ -40848,9 +40861,9 @@ handlers.
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
+import type { Questionnaire } from "@medplum/fhirtypes";
 
-export function IntakeRoute({ questionnaire }: Pick<QuestionnaireFormProps, "questionnaire">) {
+export function IntakeRoute({ questionnaire }: { questionnaire: Questionnaire }) {
   return (
     <QuestionnaireForm
       questionnaire={questionnaire}
@@ -41413,8 +41426,12 @@ const acceptedDevices = [IntegratedDevices.BP2] as const;
       getItem: (key) => measurementStore.getItem(key),
       setItem: (key, value) => measurementStore.setItem(key, value),
     },
+    getOwnerKey: () => authStore.currentAccountKey,
     onResult: async (result) => {
-      await uploadMeasurement(result, { idempotencyKey: result.id });
+      await uploadMeasurement(result, {
+        accountKey: result.ownerKey,
+        idempotencyKey: result.id,
+      });
     },
     maxRetries: 3,
     retryBackoffMs: 30_000,
@@ -41439,6 +41456,14 @@ The default is three attempts with a 30-second exponential backoff base. Exhaust
 items remain persisted and are retried when the provider next flushes the queue, such
 as when it mounts or the app returns to the foreground. The queue has no public
 inspection or manual-flush API.
+
+The coordinator checks `getOwnerKey()` before every queued delivery, so a mid-flush
+account switch stops later readings from being handed to the new account. Each
+`backgroundSync.onResult` value also includes the original `ownerKey`; route or save
+the reading with that key rather than looking up whichever account is active when
+your callback runs. A callback already in progress cannot be canceled by an account
+switch, so it must use the supplied owner key for the entire request. Mismatched
+readings remain queued until their owner is active again.
 
 `BTProvider.onResult` is a separate immediate measurement callback. With background
 sync enabled it still fires when a measurement arrives, while
@@ -42614,7 +42639,7 @@ const client = new OvokClient({
 });
 ~~~
 
-Mount `OvokProvider` near the app root. The [Quick start](/native-sdk/quick-start) shows a complete app shell and sign-in route. The package also exports `cleanupOvokNativeRuntime`, `ExtendedExpoCrypto`, and `initWebSocketManager` for explicit cleanup, crypto, and WebSocket setup.
+Mount `OvokProvider` near the app root. The [Quick start](/native-sdk/quick-start) shows a complete app shell and sign-in route. The package also exports `cleanupMedplumWebAPIs`, `ExtendedExpoCrypto`, and `initWebSocketManager` for explicit cleanup, crypto, and WebSocket setup.
 
 ## Check the native configuration
 
@@ -43020,7 +43045,7 @@ before copying the example.
 - Bluetooth Low Energy discovery, device protocols, measurement decoding, and device UI.
 - Apple HealthKit and Android Health Connect authorization and import components.
 - Background Bluetooth and Health Connect orchestration.
-- Expo runtime polyfills used by the mobile client.
+- Expo/Medplum polyfills used by the mobile client.
 
 The package has two import layers. The root import contains the shared application
 surface and Bluetooth management. Optional integrations are published as subpaths so
@@ -43335,7 +43360,7 @@ see [App UI](/native-sdk/guide/ui-modules) and [Reusable flows](/native-sdk/guid
 
 The package root also exports runtime helpers from `polyfills`, including
 `polyfillOvokWebAPIs`, `ExpoClientStorage`, `ExtendedExpoCrypto`,
-`cleanupOvokNativeRuntime`, and `initWebSocketManager`. The dedicated
+`cleanupMedplumWebAPIs`, and `initWebSocketManager`. The dedicated
 `@ovok/native/polyfills` subpath loads only this module, so app entry code can
 initialize the runtime before importing the app or other SDK modules. See
 [Polyfills and runtime setup](/native-sdk/components/polyfills) for the Expo Router entry
@@ -43426,6 +43451,11 @@ handle submission errors at the screen boundary. If the SDK is configured to cre
 a FHIR `QuestionnaireResponse`, review that behavior and the resulting resource before
 using it as the persisted clinical record. Do not treat hidden conditional questions
 as answered.
+
+After a required-field or answer-validation message appears, it clears when the
+enabled questionnaire items become valid. If saving then fails, the save error takes
+precedence and `QuestionnaireForm.Content.Error` shows its retry button; retrying
+submits the current form values again.
 
 ## References
 
@@ -43894,7 +43924,7 @@ Canonical page: https://docs.ovok.com/native-sdk/guide/supported-devices
 
 Complete list of devices in the @ovok/native Bluetooth catalog.
 
-This page lists all **189** entries in the maintained `SUPPORTED_DEVICES` catalog for `@ovok/native`. Each row has at least one `acceptedDevices` declaration and can be used to configure Bluetooth discovery.
+This page lists all **189** entries in the `SUPPORTED_DEVICES` catalog for `@ovok/native` **1.10.6**. Each row has at least one `acceptedDevices` declaration and can be used to configure Bluetooth discovery.
 
 Use the [device catalog guide](/native-sdk/guide/device-catalog) to display an entry and pass its accepted-device declarations to `BTProvider`. A family entry may cover multiple model-specific declarations, and family and model entries can both appear when the SDK exposes both choices.
 
@@ -44451,7 +44481,7 @@ truth for:
 - peer dependencies and native config plugins;
 - iOS Bluetooth, HealthKit, Apple Sign-In, and background requirements;
 - Android Bluetooth, foreground service, Health Connect, and notification permissions;
-- Ovok runtime polyfill initialization;
+- Medplum polyfill initialization;
 - native build and verification steps.
 
 After setup, use [App shell and providers](/native-sdk/guide/app-shell) before adding screens.
@@ -48172,7 +48202,7 @@ Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context 
 
 ### Source
 
-[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/types/background-sync.ts#L24).
+[View the declaration in the SDK source](https://github.com/Actimi/ovok-mobile-sdk/blob/main/src/modules/bt-management/types/background-sync.ts#L27).
 
 ---
 
@@ -48198,6 +48228,7 @@ import { BackgroundSyncResult } from '@ovok/native/bt-management';
 ```ts
 interface BackgroundSyncResult<T extends DeviceKey = DeviceKey> extends ResultCallback<T> {
     id: string;
+    ownerKey: string;
     queueId?: string;
     queuedAt: string;
     attempt: number;
@@ -48211,6 +48242,7 @@ This is a type-level export; it has no call parameters.
 | Member | Type | Details |
 | --- | --- | --- |
 | `id` | `string` | Stable reading identity for idempotent delivery by the application backend. |
+| `ownerKey` | `string` | Stable owner that queued this reading; use it instead of the active account when routing. |
 | `queueId` | `string` | Optional. Queue entry identity; unlike `id`, this changes when a reading is enqueued again. |
 | `queuedAt` | `string` | — |
 | `attempt` | `number` | — |
@@ -54049,7 +54081,7 @@ This is a type-level export; it has no call parameters.
 | `tmb` | `CustomTmbSpec` | Optional. Validated TMB protocol declaration, with its UUIDs normalised. |
 | `decorateReading` | `CustomReadingDecorator` | Optional. Adds protocol metadata that is not a numeric measurement field. |
 | `createFrameHandler` | `CustomFrameHandlerFactory` | Optional. Creates per-device state for frames that need a protocol-specific decoder. |
-| `__@CUSTOM_DEVICE_BRAND@13386` | `true` | — |
+| `__@CUSTOM_DEVICE_BRAND@13437` | `true` | — |
 ### Learn the workflow
 
 Continue with [Bluetooth](/native-sdk/guide/bluetooth) for the workflow context and examples.

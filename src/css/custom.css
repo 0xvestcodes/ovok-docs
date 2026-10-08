@@ -765,7 +765,7 @@ article {
   gap: 0.6rem;
   margin-top: auto;
   padding: 0.65rem 0.85rem;
-  color: #fff;
+  color: #fff !important;
   background: var(--primary);
   border-radius: var(--radius-md);
   font-size: var(--docs-type-body);
@@ -779,7 +779,7 @@ article {
 .theme-doc-markdown a.get-started-action:hover,
 .theme-doc-markdown a.get-started-action:focus-visible,
 .theme-doc-markdown a.get-started-action:active {
-  color: #fff;
+  color: #fff !important;
 }
 
 .theme-doc-markdown a.get-started-action:hover {
@@ -791,6 +791,11 @@ article {
 .theme-doc-markdown a.get-started-action:focus-visible {
   outline: 2px solid var(--ovok-deep);
   outline-offset: 3px;
+}
+
+.theme-doc-markdown a.get-started-action > p {
+  margin: 0;
+  color: inherit;
 }
 
 .markdown :where(h1, h2, h3, h4, h5, h6) {

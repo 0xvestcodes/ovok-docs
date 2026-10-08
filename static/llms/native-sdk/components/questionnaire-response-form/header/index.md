@@ -24,9 +24,9 @@ The header component system consists of a main container and specialized sub-com
 
 ```tsx
 import { QuestionnaireForm } from "@ovok/native";
-import type { QuestionnaireFormProps } from "@ovok/native/questionnaire-response-form";
+import { Questionnaire } from "@medplum/fhirtypes";
 
-const questionnaire: QuestionnaireFormProps["questionnaire"] = {
+const questionnaire: Questionnaire = {
   resourceType: "Questionnaire",
   status: "draft",
   title: "Basic Header",

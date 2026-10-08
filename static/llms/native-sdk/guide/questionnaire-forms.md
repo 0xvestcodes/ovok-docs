@@ -40,6 +40,11 @@ a FHIR `QuestionnaireResponse`, review that behavior and the resulting resource 
 using it as the persisted clinical record. Do not treat hidden conditional questions
 as answered.
 
+After a required-field or answer-validation message appears, it clears when the
+enabled questionnaire items become valid. If saving then fails, the save error takes
+precedence and `QuestionnaireForm.Content.Error` shows its retry button; retrying
+submits the current form values again.
+
 ## References
 
 - [QuestionnaireForm and compound children](/native-sdk/components/questionnaire-response-form)

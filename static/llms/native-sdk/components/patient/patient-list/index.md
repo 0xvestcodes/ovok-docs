@@ -6,11 +6,11 @@ High-performance patient directory component built on [FlashList](https://shopif
 
 ```typescript
 import { PatientList } from "@ovok/native";
-import type { PatientListProps } from "@ovok/native/patient";
+import { Patient } from "@medplum/fhirtypes";
 import * as React from "react";
 import { Alert } from "react-native";
 
-const patients: PatientListProps["data"] = [
+const patients: Patient[] = [
   {
     id: "1",
     name: [{ given: ["John"], family: "Doe" }],
@@ -89,7 +89,7 @@ SDK-specific `estimatedItemSize` prop.
 
 ### FHIR Integration
 
-- Accepts FHIR Patient resources through the component's `data` prop
+- Direct compatibility with `@medplum/fhirtypes` Patient resources
 - Handles optional FHIR fields gracefully
 - Supports various patient data completeness levels
 
